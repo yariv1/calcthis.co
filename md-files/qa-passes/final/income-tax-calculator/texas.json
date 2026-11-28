@@ -1,0 +1,14 @@
+{
+ "slug": "income-tax-calculator/texas",
+ "pass": true,
+ "at": "2026-11-28T14:29:26.129Z",
+ "passHash": "0317ed803c697d7a",
+ "scriptHash": "a4ac59d8729401ec",
+ "cats": {
+  "textVsTool": 51,
+  "extremes": 34,
+  "visual": 212
+ },
+ "runs": 134,
+ "fails": []
+}

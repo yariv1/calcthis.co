@@ -1,0 +1,36 @@
+{
+ "slug": "income-tax-calculator/texas",
+ "pass": true,
+ "at": "2026-11-28T14:23:20.947Z",
+ "hash": "0317ed803c697d7a",
+ "viewports": {
+  "mobile": {
+   "steps": 6981,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 6981,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 170,
+  "fails": [],
+  "compared": 1558
+ },
+ "shots": [
+  "md-files/qa-passes/shots/income-tax-calculator/texas-1-empty-mobile.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-2-filled-mobile.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-3-result-mobile.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-5-error-mobile.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-1-empty-desktop.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-2-filled-desktop.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-3-result-desktop.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-5-error-desktop.png",
+  "md-files/qa-passes/shots/income-tax-calculator/texas-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

@@ -4,6 +4,11 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-11-28', 'November 28, 2026', [
+    'New: ' + A('income-tax-calculator', 'Income Tax Calculator') + ' — federal refund or tax for 2026 and 2025 with the alternative minimum tax, a searchable list of expenses and taxes that shows what each one saves, a bracket staircase, a refund planner per paycheck, married joint against separate and take-home pay, in your own currency at the rate you type.',
+    'New: ' + A('income-tax-calculator/california', 'California Income Tax Calculator') + ' — California and federal tax together from the Franchise Tax Board yearly rules, with the state credits, disability insurance and take-home pay.',
+    'New: ' + A('income-tax-calculator/texas', 'Texas Income Tax Calculator') + ' — Texas has no state income tax: the federal refund or tax, payroll taxes and take-home pay.',
+  ]],
   ['2026-11-27', 'November 27, 2026', [
     'New: ' + A('self-employment-tax-calculator', 'Self-Employment Tax Calculator') + ' — 2026 self-employment, income and state tax for 1099 and freelance income, by year or month by month, in your own currency at the rate you type; a picture of where the money goes, the Social Security limit, quarterly payments, the income to bill for the take-home pay you want and what to set aside from a payment.',
     'New: ' + A('anova-calculator', 'ANOVA Calculator') + ' — one-way ANOVA, Welch and Kruskal-Wallis from your values or summary numbers, a picture of which groups differ, Tukey, Games-Howell, Bonferroni and Dunn comparisons, assumption checks, the result with each group left out, power and the p-value or critical value from F.',

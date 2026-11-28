@@ -16,5 +16,8 @@
  "linear-regression-calculator",
  "chi-square-calculator",
  "anova-calculator",
- "self-employment-tax-calculator"
+ "self-employment-tax-calculator",
+ "income-tax-calculator",
+ "income-tax-calculator/california",
+ "income-tax-calculator/texas"
 ]

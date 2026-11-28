@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "8935fdd87ec12141",
-  "date": "2026-11-27"
+  "hash": "7ee4c18304a3df1b",
+  "date": "2026-11-28"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "e8a97c8b543d7f23",
-  "date": "2026-11-27"
+  "hash": "4cbb4c3f63a9af54",
+  "date": "2026-11-28"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -998,5 +998,17 @@
  "/self-employment-tax-calculator/": {
   "hash": "a7fff22d2c1640cb",
   "date": "2026-11-27"
+ },
+ "/income-tax-calculator/": {
+  "hash": "c974743bd4e41318",
+  "date": "2026-11-28"
+ },
+ "/income-tax-calculator/california/": {
+  "hash": "b2134a77e50bbd5a",
+  "date": "2026-11-28"
+ },
+ "/income-tax-calculator/texas/": {
+  "hash": "41a6639ef8bc802f",
+  "date": "2026-11-28"
  }
 }

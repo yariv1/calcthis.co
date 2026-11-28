@@ -1,0 +1,19 @@
+{
+ "slug": "income-tax-calculator",
+ "hash": "c4f547dbcf9635cb",
+ "shots": [
+  "income-tax-calculator-1-empty-mobile.png",
+  "income-tax-calculator-2-filled-mobile.png",
+  "income-tax-calculator-3-result-mobile.png",
+  "income-tax-calculator-4-advanced-mobile.png",
+  "income-tax-calculator-5-error-mobile.png",
+  "income-tax-calculator-6-after-chaos-mobile.png",
+  "income-tax-calculator-1-empty-desktop.png",
+  "income-tax-calculator-2-filled-desktop.png",
+  "income-tax-calculator-3-result-desktop.png",
+  "income-tax-calculator-4-advanced-desktop.png",
+  "income-tax-calculator-5-error-desktop.png",
+  "income-tax-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-11-28T14:28:35.525Z"
+}

@@ -1,3 +1,5 @@
+**NEWEST (2026-11-28, SESSION #20): INCOME TAX CALCULATOR (hub + Texas + California) BUILT, ALL GATES PASSED, NOT DEPLOYED, NOT COMMITTED. Waiting for his preview and "Deploy". Preview: `calcthis-static-8200`, http://localhost:8200/income-tax-calculator/ (+ texas/, california/). On "Deploy" follow §000000000000002j section 5. Details: CLAUDE.md addendum 55. Every banner below this line is history.**
+
 **NEWEST (2026-11-28, END OF SESSION #19): BUILD THE INCOME TAX CALCULATOR (hub + Texas + California); researched and decided, nothing built; v368 live. Read `HANDOFF.md` §000000000000002j (first numbered section below) in full + `md-files/calcthis-incometax-research.md`. First reply = ONE sync line from §2j, then work silently. NO narration. Every banner below this line is history.**
 
 **(older) NEWEST (2026-11-27 night): SELF-EMPLOYMENT TAX CALCULATOR DEPLOYED v368. Read `HANDOFF.md` §000000000000002i (first section below) in full. First reply = ONE sync line, then work silently.**

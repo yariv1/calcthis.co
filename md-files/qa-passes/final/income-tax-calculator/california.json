@@ -1,0 +1,14 @@
+{
+ "slug": "income-tax-calculator/california",
+ "pass": true,
+ "at": "2026-11-28T14:29:25.170Z",
+ "passHash": "7b57c58437e2f327",
+ "scriptHash": "8529ab2c627afabc",
+ "cats": {
+  "textVsTool": 63,
+  "extremes": 34,
+  "visual": 212
+ },
+ "runs": 155,
+ "fails": []
+}

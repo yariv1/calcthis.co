@@ -1,0 +1,41 @@
+{
+ "date": "2026-11-28",
+ "competitors": [
+  {
+   "name": "SmartAsset Texas",
+   "url": "https://smartasset.com/taxes/texas-tax-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "talent.com Texas",
+   "url": "https://www.talent.com/tax-calculator?region=Texas",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/tax-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a bracket staircase with the dollars and tax inside each step, gains stacked on top and a next-dollar marker (none of the pages opened draws one)",
+  "Functional: an add-an-expense list where each credit, deduction or tax is computed and shows what it saves or why it saves nothing",
+  "Functional: refund planner per remaining paycheck, what-moves-your-tax table, married joint against separate, every-state comparison",
+  "Both 2025 and 2026, alternative minimum tax computed, month-by-month entry, any currency"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print",
+  "Copy button with a real clipboard",
+  "AARP calculator figures were not run side by side (inputs read)",
+  "the FTB web calculator result (bot challenge, not passed)",
+  "state estimates outside California, Texas and the no-wage-tax states",
+  "SmartAsset 2025 California state tax at $80,000 shows 3,334 against our 3,195 from the 2025 booklet; the reason on their side is not known",
+  "talent.com federal figure 10,368 differs from the 8,770 of the 2026 brackets and standard deduction"
+ ]
+}

@@ -32739,3 +32739,1344 @@ CalcThis.initSeTaxCalc = function () {
   curUI(); modeUI(); render();
 };
 /* SETAX:END */
+
+/* ITAX:BEGIN */
+/* =========================================================
+   MONEY - INCOME TAX CALCULATOR (/income-tax-calculator/ + /texas/ + /california/)
+   Tax years 2025 and 2026. Every figure is from an official document listed with its address in
+   md-files/calcthis-incometax-sources.md (IRS revenue procedures, forms and instructions; 26 U.S.C.; FTB).
+   Engine: CalcThis.itEngine (all amounts US dollars); page: CalcThis.initIncomeTaxCalc (ids it*).
+   ========================================================= */
+/* ITAX-ENGINE:START */
+/* 2025 California earned income tax credit table (FTB 3514 booklet), see md-files/incometax-data/caleitc.js */
+CalcThis.itEitcData = ["bcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdcccdccdcccdcccdcccdcccdcaWWVWWWVWWWVWWWVYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZYZYZYZZYZYZYZYZYZZYZYZYZ","gononononnononononnonononononnononononnonononononnononononnonononononnononononnonononononnononononnonononononnononononnonononononnononononnoXLLKLKLKLKLLKLKLKLKLKLLKLKLKLKLLKLKLKLKLKLLKLKLKLKLLKLKLKLKLKLLKLKLKLKLLKLKLKLKLKLLKLKLKLKLLKLKLRXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXY","iq195oI159WXXWX9WX9WX9WX9WX9WX9WX9WX9WX10WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX9WX10WX6","js5ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts7ts5qG6FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG7FG4TXXWX7WX7WX6WX7WX7WX7WX6WX7WX7WX7WX6WX7WX7WX7WX6WX7WX7WX6WX7WX7WX7WX6WX7WX7WX7WX6WX7WX7WX7WX6WX7WX7WX7WX6WX7WX7WX6WX8"];
+CalcThis.itEngine = (function () {
+  var INF = Infinity;
+  // arrays are in the order single, joint, separate, head
+  var Y = {
+    2025: {
+      tops: [[11925, 48475, 103350, 197300, 250525, 626350], [23850, 96950, 206700, 394600, 501050, 751600], [11925, 48475, 103350, 197300, 250525, 375800], [17000, 64850, 103350, 197300, 250500, 626350]],
+      cg: [[48350, 533400], [96700, 600050], [48350, 300000], [64750, 566700]],
+      std: [15750, 31500, 15750, 23625], ageU: 2000, ageM: 1600,
+      ctc: 2200, actc: 1700,
+      eic: { inv: 11950, amt: [8490, 12730, 17880, 17880], max: [649, 4328, 7152, 8046], sM: [17730, 30470, 30470, 30470], sO: [10620, 23350, 23350, 23350], eM: [26214, 57554, 64430, 68675], eO: [19104, 50434, 57310, 61555] },
+      amt: { ex: [88100, 137000, 68500, 88100], start: [626350, 1252700, 626350, 626350], rate: 0.25, bp: 239100, bpS: 119550, addAt: 900350 },
+      qbiThr: [197300, 394600, 197300, 197300], qbiTop: [247300, 494600, 247300, 247300], qbiMin: 0,
+      sl: [[85000, 100000], [170000, 200000]], educator: 300,
+      wageBase: 176100, deferral: 23500, catch50: 7500, catch60: 11250, ira: 7000, ira50: 1000, dcLimit: 70000, compCap: 350000,
+      iraSingle: [79000, 89000], iraJoint: [126000, 146000], iraSpouse: [236000, 246000],
+      saver: [[23750, 25500, 39500], [47500, 51000, 79000], [23750, 25500, 39500], [35625, 38250, 59250]],
+      hsa: [4300, 8550],
+      salt: { cap: 40000, thr: 500000, floor: 10000 },
+      senior: 'Jan 2, 1961', hh: 2800,
+      adopt: { max: 17280, start: 259190, refund: 5000 },
+      care: 'old', charFloor: 0, charNon: 0, itemCut: false, energy: true, ev: true,
+      ptcCap: true, fpl: { us: [15060, 5380], ak: [18810, 6730], hi: [17310, 6190] }, sdi: 0.012
+    },
+    2026: {
+      tops: [[12400, 50400, 105700, 201775, 256225, 640600], [24800, 100800, 211400, 403550, 512450, 768700], [12400, 50400, 105700, 201775, 256225, 384350], [17700, 67450, 105700, 201750, 256200, 640600]],
+      cg: [[49450, 545500], [98900, 613700], [49450, 306850], [66200, 579600]],
+      std: [16100, 32200, 16100, 24150], ageU: 2050, ageM: 1650,
+      ctc: 2200, actc: 1700,
+      eic: { inv: 12200, amt: [8680, 13020, 18290, 18290], max: [664, 4427, 7316, 8231], sM: [18140, 31160, 31160, 31160], sO: [10860, 23890, 23890, 23890], eM: [26820, 58863, 65899, 70244], eO: [19540, 51593, 58629, 62974] },
+      amt: { ex: [90100, 140200, 70100, 90100], start: [500000, 1000000, 500000, 500000], rate: 0.5, bp: 244500, bpS: 122250, addAt: 640200 },
+      qbiThr: [201750, 403500, 201775, 201750], qbiTop: [276750, 553500, 276775, 276750], qbiMin: 400,
+      sl: [[85000, 100000], [175000, 205000]], educator: 350,
+      wageBase: 184500, deferral: 24500, catch50: 8000, catch60: 11250, ira: 7500, ira50: 1100, dcLimit: 72000, compCap: 360000,
+      iraSingle: [81000, 91000], iraJoint: [129000, 149000], iraSpouse: [242000, 252000],
+      saver: [[24250, 26250, 40250], [48500, 52500, 80500], [24250, 26250, 40250], [36375, 39375, 60375]],
+      hsa: [4400, 8750],
+      salt: { cap: 40400, thr: 505000, floor: 10000 },
+      senior: 'Jan 2, 1962', hh: 3000,
+      adopt: { max: 17670, start: 265080, refund: 5120 },
+      care: 'new', charFloor: 0.005, charNon: 1000, itemCut: true, energy: false, ev: false,
+      ptcCap: false, fpl: { us: [15650, 5500], ak: [19550, 6880], hi: [17990, 6330] }, sdi: 0.013
+    }
+  };
+  var RATE = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  // California. Tops of the 1, 2, 4, 6, 8, 9.3, 10.3, 11.3 % brackets (12.3% above), order single, joint, separate, head
+  var CA = {
+    2025: {
+      tops: [[11079, 26264, 41452, 57542, 72724, 371479, 445771, 742953], [22158, 52528, 82904, 115084, 145448, 742958, 891542, 1485906], null, [22173, 52530, 67716, 83805, 98990, 505208, 606251, 1010417]],
+      std: [5706, 11412, 5706, 11412], ex: 153, dep: 475, renter: [53994, 107988], phaseFrom: 2025
+    },
+    2026: {
+      tops: [[11456, 27157, 42861, 59498, 75197, 384109, 460927, 768213], [22912, 54314, 85722, 118996, 150394, 768218, 921854, 1536426], null, [22927, 54316, 70018, 86654, 102356, 522385, 626864, 1044771]],
+      std: [5900, 11800, 5900, 11800], ex: 158, dep: 491, renter: [55830, 111660], phaseFrom: 2025
+    }
+  };
+  var CARATE = [0.01, 0.02, 0.04, 0.06, 0.08, 0.093, 0.103, 0.113, 0.123];
+  // not yet published by the FTB for 2026: the 2025 amounts are used and the page says so
+  var CAPHASE = [252203, 504411, 252203, 378310], CAAMT = { ex: [92749, 123667, 61830, 92749], start: [347808, 463745, 231868, 347808] };
+  var CAEITC = null;
+
+  function n(v) { v = +v; return isFinite(v) ? v : 0; }
+  function p(v) { return Math.max(0, n(v)); }
+  function cl(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  function idx(st) { return st === 'mfj' || st === 'qss' ? 1 : st === 'mfs' ? 2 : st === 'hoh' ? 3 : 0; }
+  function copy(o, more) { var r = {}, k; for (k in o) r[k] = o[k]; for (k in more) r[k] = more[k]; return r; }
+  function band(tops, rates, x) {
+    var t = 0, lo = 0, i, hi;
+    for (i = 0; i < rates.length; i++) { hi = i < tops.length ? tops[i] : INF; if (x > lo) t += (Math.min(x, hi) - lo) * rates[i]; lo = hi; }
+    return t;
+  }
+  function ordTax(year, st, x) { return band(Y[year].tops[idx(st)], RATE, Math.max(0, x)); }
+  function rateAt(year, st, x) { var t = Y[year].tops[idx(st)], i = 0; while (i < t.length && x > t[i]) i++; return x > 0 ? RATE[i] : 0; }
+
+  /* Qualified Dividends and Capital Gain Tax Worksheet */
+  function regular(year, st, taxable, prefAll) {
+    var c = Y[year].cg[idx(st)], pref = Math.min(taxable, prefAll), ord = taxable - pref;
+    var z = Math.max(0, Math.min(pref, c[0] - ord)), f = Math.max(0, Math.min(pref - z, c[1] - ord - z)), top = pref - z - f;
+    var ordPart = ordTax(year, st, ord), tax = ordPart + 0.15 * f + 0.2 * top, plain = ordTax(year, st, taxable);
+    if (plain <= tax) return { tax: plain, ord: taxable, pref: 0, ordTax: plain, g0: 0, g15: 0, g20: 0 };
+    return { tax: tax, ord: ord, pref: pref, ordTax: ordPart, g0: z, g15: f, g20: top };
+  }
+  /* Form 6251 */
+  function amtCalc(year, st, amti0, regTax, taxable, prefAll) {
+    var A = Y[year].amt, i = idx(st), amti = amti0;
+    if (st === 'mfs' && amti > A.addAt) amti += Math.min(A.ex[2], A.rate * (amti - A.addAt));
+    var ex = Math.max(0, A.ex[i] - A.rate * Math.max(0, amti - A.start[i]));
+    var excess = Math.max(0, amti - ex), bp = st === 'mfs' ? A.bpS : A.bp;
+    var flat = function (x) { return x <= bp ? 0.26 * x : 0.28 * x - 0.02 * bp; };
+    var tmt = flat(excess);
+    if (prefAll > 0 && excess > 0) {
+      var c = Y[year].cg[i], gp = Math.min(excess, prefAll), ordPart = excess - gp, regOrd = Math.max(0, taxable - prefAll);
+      var room0 = Math.max(0, c[0] - regOrd), z = Math.min(gp, room0), room15 = Math.max(0, c[1] - (room0 + regOrd));
+      var f = Math.min(gp - z, room15), top = gp - z - f;
+      tmt = Math.min(tmt, flat(ordPart) + 0.15 * f + 0.2 * top);
+    }
+    return { amti: amti, exemption: ex, excess: excess, tmt: tmt, amt: Math.max(0, tmt - regTax) };
+  }
+
+  function seOne(year, business, wages) {
+    var a = business > 0 ? business * 0.9235 : 0; if (a < 400) a = 0;
+    var ssBase = Math.min(a, Math.max(0, Y[year].wageBase - wages)), ss = 0.124 * ssBase, med = 0.029 * a;
+    return { base: a, ssBase: ssBase, ss: ss, med: med, se: ss + med };
+  }
+  function deferralLimit(year, age) { var q = Y[year]; return q.deferral + (age >= 60 && age <= 63 ? q.catch60 : age >= 50 ? q.catch50 : 0); }
+  function iraDeduct(year, st, put, comp, age, covered, spouseCovered, magi) {
+    var q = Y[year], limit = q.ira + (age >= 50 ? q.ira50 : 0), allowed = Math.min(p(put), limit, Math.max(0, comp)), range = null;
+    if (st === 'mfs') range = covered || spouseCovered ? [0, 10000] : null;
+    else if (covered) range = st === 'mfj' || st === 'qss' ? q.iraJoint : q.iraSingle;
+    else if (st === 'mfj' && spouseCovered) range = q.iraSpouse;
+    var cap = limit;
+    if (range) {
+      if (magi >= range[1]) cap = 0;
+      else if (magi > range[0]) cap = Math.max(200, Math.ceil(limit * (range[1] - magi) / (range[1] - range[0]) / 10 - 1e-9) * 10);
+    }
+    return { ded: Math.min(allowed, cap), limit: limit, cap: cap, comp: Math.max(0, comp), phased: !!range && cap < limit };
+  }
+  /* Social Security Benefits Worksheet */
+  function ssTaxable(st, ben, other, exempt, adj) {
+    if (!(ben > 0)) return 0;
+    var l7 = 0.5 * ben + other + exempt - adj;
+    if (l7 <= 0) return 0;
+    if (st === 'mfs') return Math.min(0.85 * l7, 0.85 * ben);
+    var base = st === 'mfj' ? 32000 : 25000, l9 = l7 - base;
+    if (l9 <= 0) return 0;
+    var step = st === 'mfj' ? 12000 : 9000, l11 = Math.max(0, l9 - step), l12 = Math.min(l9, step), l14 = Math.min(0.5 * ben, l12 / 2);
+    return Math.min(l14 + 0.85 * l11, 0.85 * ben);
+  }
+  function figure2025(pc) {
+    var f = pc <= 150 ? 0 : pc <= 200 ? 0.0004 * (pc - 150) : pc <= 250 ? 0.02 + 0.0004 * (pc - 200) : pc <= 300 ? 0.04 + 0.0004 * (pc - 250) : pc < 400 ? 0.06 + 0.00025 * (pc - 300) : 0.085;
+    return Math.round(f * 10000 + 1e-7) / 10000;
+  }
+  function figure2026(pc) {
+    if (pc < 133) return 0.021;
+    var b = [[133, 150, 3.14, 4.19], [150, 200, 4.19, 6.60], [200, 250, 6.60, 8.44], [250, 300, 8.44, 9.96], [300, 400, 9.96, 9.96]], i;
+    for (i = 0; i < b.length; i++) if (pc < b[i][1] || i === b.length - 1) return Math.round((b[i][2] + (b[i][3] - b[i][2]) * (Math.min(pc, b[i][1]) - b[i][0]) / (b[i][1] - b[i][0])) * 100) / 10000;
+    return 0.0996;
+  }
+  function careRate(year, agi, joint) {
+    if (Y[year].care === 'old') return Math.max(20, 35 - Math.ceil(Math.max(0, agi - 15000) / 2000 - 1e-9)) / 100;
+    var r = Math.max(35, 50 - Math.ceil(Math.max(0, agi - 15000) / 2000 - 1e-9));
+    var t = joint ? 150000 : 75000, step = joint ? 4000 : 2000;
+    if (agi > t) r = Math.max(20, r - Math.ceil((agi - t) / step - 1e-9));
+    return r / 100;
+  }
+
+  function base(inp) {
+    var year = inp.year === 2025 ? 2025 : 2026;
+    var st = /^(single|mfj|mfs|hoh|qss)$/.test(inp.status) ? inp.status : 'single';
+    return { year: year, st: st, i: idx(st), q: Y[year], joint: st === 'mfj' };
+  }
+
+  function compute(inp) {
+    var B = base(inp), year = B.year, st = B.st, i = B.i, q = B.q, joint = B.joint;
+    var why = {}, got = {};
+    var age = inp.age ? n(inp.age) : 35, spAge = inp.spAge ? n(inp.spAge) : 35;
+    var dependent = !!inp.dependent, kids = Math.floor(p(inp.kids)), deps = Math.floor(p(inp.deps));
+    function person(pre) {
+      var P = pre ? { wages: p(inp.spWages), k: p(inp.spK401), med: inp.spMedWages, biz: n(inp.spBiz), ira: p(inp.spIra), age: spAge, covered: inp.spCovered } : { wages: p(inp.wages), k: p(inp.k401), med: inp.medWages, biz: n(inp.biz), ira: p(inp.ira), age: age, covered: inp.covered };
+      if (pre && !joint) { P.wages = 0; P.k = 0; P.med = undefined; P.biz = 0; P.ira = 0; P.covered = false; }
+      P.k401Limit = deferralLimit(year, P.age);
+      P.k401 = Math.min(P.k, P.k401Limit, P.wages);
+      P.fed = P.wages - P.k401;
+      P.medW = P.med === undefined || P.med === null || P.med === '' ? P.wages : p(P.med);
+      P.ssW = Math.min(P.medW, q.wageBase);
+      if (P.covered === undefined || P.covered === null) P.covered = P.k401 > 0;
+      return P;
+    }
+    var A = person(false), S = person(true);
+    var wages = A.fed + S.fed;
+    var farm = n(inp.farm);
+    var seA = seOne(year, A.biz + farm, A.ssW), seS = seOne(year, S.biz, S.ssW);
+    var seTax = seA.se + seS.se, half = seTax / 2, seBase = seA.base + seS.base;
+    var bizInc = A.biz + S.biz + farm;
+    var intTax = p(inp.intTax), intExempt = p(inp.intExempt), divQual = p(inp.divQual), divOrd = Math.max(p(inp.divOrd), divQual);
+    var gST = n(inp.gainST), gLT = n(inp.gainLT), netCap = gST + gLT;
+    var capInc = netCap >= 0 ? netCap : -Math.min(-netCap, st === 'mfs' ? 1500 : 3000);
+    var ltPref = netCap > 0 ? Math.max(0, Math.min(gLT, netCap)) : 0;
+    var gainOther = n(inp.gainOther), rental = p(inp.rental), iraDist = p(inp.iraDist), pension = p(inp.pension), unemp = p(inp.unemp), ssBen = p(inp.ss), stateRefund = p(inp.stateRefund), alimonyIn = p(inp.alimonyIn), otherInc = n(inp.otherInc);
+    var otherSum = gainOther + rental + iraDist + pension + unemp + stateRefund + alimonyIn + otherInc;
+    var preSS = wages + intTax + divOrd + capInc + bizInc + otherSum;
+
+    /* adjustments */
+    var hsaLimit = q.hsa[inp.hsaFam ? 1 : 0] + (age >= 55 ? 1000 : 0), hsa = dependent ? 0 : Math.min(p(inp.hsa), hsaLimit);
+    var comp = Math.max(0, bizInc - half);
+    var sep = Math.min(p(inp.sep), Math.min(0.2 * comp, q.dcLimit));
+    var health = Math.min(p(inp.health), Math.max(0, comp - sep));
+    var eduN = joint && n(inp.educators) === 2 ? 2 : 1, educator = Math.min(p(inp.educator), q.educator * eduN);
+    var earlyPen = p(inp.earlyPen), alimonyOut = p(inp.alimonyOut), reservist = p(inp.reservist), otherAdj = p(inp.otherAdj);
+    var adj0 = hsa + sep + health + half + educator + earlyPen + alimonyOut + reservist + otherAdj;
+    var ssT0 = ssTaxable(st, ssBen, preSS, intExempt, adj0);
+    var magiIra = preSS + ssT0 - adj0;
+    var compA = A.fed + A.k401 + Math.max(0, A.biz + farm - seA.se / 2), compS = S.wages + Math.max(0, S.biz - seS.se / 2);
+    var iraA = iraDeduct(year, st, A.ira, joint ? compA + compS : compA, A.age, !!A.covered, joint && !!S.covered, magiIra);
+    var iraS = joint ? iraDeduct(year, st, S.ira, Math.max(0, compA + compS - Math.min(A.ira, compA + compS)), S.age, !!S.covered, !!A.covered, magiIra) : { ded: 0 };
+    var iraDed = iraA.ded + iraS.ded;
+    var ssT = ssTaxable(st, ssBen, preSS, intExempt, adj0 + iraDed);
+    var magiSL = preSS + ssT - adj0 - iraDed;
+    var slPaid = p(inp.student), sl = 0;
+    if (slPaid > 0) {
+      if (st === 'mfs') why.student = 'Not allowed for married filing separately.';
+      else if (dependent) why.student = 'Not allowed if someone else can claim you.';
+      else {
+        var r = q.sl[joint ? 1 : 0], part = cl((magiSL - r[0]) / (r[1] - r[0]), 0, 1);
+        sl = Math.min(slPaid, 2500) * (1 - part);
+        if (part >= 1) why.student = 'Your income is above the ' + year + ' limit for this deduction.';
+      }
+    }
+    var adj = adj0 + iraDed + sl;
+    var totalIncome = preSS + ssT;
+    var agi = totalIncome - adj;
+
+    var earnedDed = Math.max(0, wages + Math.max(0, bizInc) - half);
+    /* standard deduction */
+    var boxes = (age >= 65 ? 1 : 0) + (inp.blind ? 1 : 0) + (joint ? (spAge >= 65 ? 1 : 0) + (inp.spBlind ? 1 : 0) : 0);
+    var extra = boxes * (st === 'single' || st === 'hoh' ? q.ageU : q.ageM);
+    var stdBasic = q.std[i];
+    if (dependent) stdBasic = Math.min(stdBasic, Math.max(1350, earnedDed + 450));
+    var std = stdBasic + extra;
+
+    /* itemized */
+    var medical = p(inp.medical), medDed = Math.max(0, medical - 0.075 * Math.max(0, agi));
+    var saltInc = inp.saltIncome === undefined || inp.saltIncome === null || inp.saltIncome === '' ? p(inp.stW) + p(inp.locW) : p(inp.saltIncome);
+    var saltProp = p(inp.saltProp), saltPaid = saltInc + saltProp;
+    var saltCap = Math.max(q.salt.floor, q.salt.cap - 0.3 * Math.max(0, agi - (st === 'mfs' ? q.salt.thr / 2 : q.salt.thr)));
+    if (st === 'mfs') saltCap /= 2;
+    var salt = Math.min(saltPaid, saltCap);
+    var mortgage = p(inp.mortgage), mortBal = p(inp.mortBal), mortLim = st === 'mfs' ? 375000 : 750000;
+    var mortDed = mortBal > mortLim ? mortgage * mortLim / mortBal : mortgage;
+    var charCash = p(inp.charCash), charOther = p(inp.charOther);
+    var cash = Math.min(charCash, 0.6 * Math.max(0, agi)), noncash = Math.min(charOther, 0.3 * Math.max(0, agi));
+    var charDed = Math.max(0, cash + noncash - q.charFloor * Math.max(0, agi));
+    var itemized = medDed + salt + mortDed + charDed;
+
+    /* Schedule 1-A */
+    var over = function (a, b) { return Math.max(0, agi - (joint ? b : a)); };
+    var tips = 0, ot = 0, car = 0, senior = 0;
+    var notSep = st !== 'mfs';
+    if (p(inp.tips) > 0) { if (!notSep) why.tips = 'Married people must file jointly for this deduction.'; else { tips = Math.max(0, Math.min(p(inp.tips), 25000) - 100 * Math.floor(over(150000, 300000) / 1000)); if (!tips) why.tips = 'Your income is too high for this deduction.'; } }
+    if (p(inp.overtime) > 0) { if (!notSep) why.overtime = 'Married people must file jointly for this deduction.'; else { ot = Math.max(0, Math.min(p(inp.overtime), joint ? 25000 : 12500) - 100 * Math.floor(over(150000, 300000) / 1000)); if (!ot) why.overtime = 'Your income is too high for this deduction.'; } }
+    if (p(inp.carInt) > 0) { car = Math.max(0, Math.min(p(inp.carInt), 10000) - 200 * Math.ceil(over(100000, 200000) / 1000 - 1e-9)); if (!car) why.carInt = 'Your income is too high for this deduction.'; }
+    var seniors = (age >= 65 ? 1 : 0) + (joint && spAge >= 65 ? 1 : 0);
+    if (seniors && notSep) senior = seniors * Math.max(0, 6000 - 0.06 * over(75000, 150000));
+    var sched1a = tips + ot + car + senior;
+    var nonItemChar = q.charNon ? Math.min(charCash, joint ? 2 * q.charNon : q.charNon) : 0;
+
+    var qualDiv = divQual, prefAll = qualDiv + ltPref;
+    var qbiBase = Math.max(0, bizInc - half - health - sep);
+    var other6251 = p(inp.iso) + p(inp.pab) + p(inp.idc);
+    var aptc = inp.ptc ? p(inp.ptc.aptc) : 0;
+
+    /* premium tax credit (needs household income only) */
+    var ptc = { credit: 0, net: 0, repay: 0, pct: null };
+    if (inp.ptc && (p(inp.ptc.premium) > 0 || aptc > 0)) {
+      var T = inp.ptc, size = Math.max(1, Math.floor(p(T.size) || 1)), reg = q.fpl[T.region === 'ak' || T.region === 'hi' ? T.region : 'us'];
+      var line = reg[0] + reg[1] * (size - 1), hhInc = Math.max(0, agi + intExempt + (ssBen - ssT)), pc = Math.floor(hhInc / line * 100 + 1e-9);
+      ptc.pct = pc; ptc.line = line; ptc.income = hhInc;
+      var bar = st === 'mfs' ? 'Married filing separately cannot take this credit.' : dependent ? 'Not allowed if someone else can claim you.' : pc < 100 ? 'Household income is under 100% of the poverty line (' + pc + '%).' : (!q.ptcCap && hhInc > 4 * line) ? 'For ' + year + ' there is no credit above 400% of the poverty line; yours is ' + pc + '%.' : '';
+      if (!bar) {
+        ptc.figure = q.ptcCap ? figure2025(Math.min(pc, 400)) : figure2026(pc);
+        ptc.contribution = Math.round(ptc.figure * hhInc * 100) / 100;
+        ptc.credit = Math.max(0, Math.min(p(T.premium), p(T.slcsp) - ptc.contribution));
+      } else why.ptc = bar;
+      var diff = ptc.credit - aptc;
+      if (diff >= 0) ptc.net = diff;
+      else {
+        var owe = -diff;
+        if (q.ptcCap && pc < 400) { var cap = pc < 200 ? 375 : pc < 300 ? 975 : 1625; if (!(st === 'single')) cap *= 2; owe = Math.min(owe, cap); }
+        ptc.repay = owe;
+      }
+    }
+
+    function scenario(useItem) {
+      var ded = useItem ? itemized : std, below = sched1a + (!useItem ? nonItemChar : 0);
+      var tiBefore = Math.max(0, agi - ded - below);
+      var thr = q.qbiThr[i], range = q.qbiTop[i] - thr, ph = cl((tiBefore - thr) / range, 0, 1);
+      var full = 0.2 * qbiBase, compQ = full;
+      if (ph > 0) compQ = full * (1 - ph) * (inp.sstb ? 1 - ph : 1);
+      var lim = 0.2 * Math.max(0, tiBefore - prefAll), qbid = Math.min(compQ, lim), qmin = false;
+      if (q.qbiMin && qbiBase >= 1000 && !(inp.sstb && ph >= 1) && qbid < q.qbiMin) { qbid = Math.min(q.qbiMin, tiBefore); qmin = true; }
+      if (!(tiBefore > 0)) qbid = 0;
+      var cut = 0;
+      if (useItem && q.itemCut) { var b = agi - below - qbid, ex = Math.max(0, b - q.tops[i][5]); cut = 2 / 37 * Math.min(ded, ex); ded -= cut; }
+      var taxable = Math.max(0, agi - ded - below - qbid);
+      var reg = regular(year, st, taxable, prefAll);
+      var amti = agi - ded - below - qbid + senior + (useItem ? salt : std) + (!useItem ? nonItemChar * 0 : 0) - stateRefund + other6251;
+      var a = amtCalc(year, st, amti, reg.tax + ptc.repay, taxable, prefAll);
+      return { item: useItem, ded: ded, cut: cut, below: below, tiBefore: tiBefore, qbid: qbid, qbiPhase: ph, qbiMin: qmin, taxable: taxable, reg: reg, amt: a, total: reg.tax + a.amt };
+    }
+    var mode = inp.dedMode === 'std' || inp.dedMode === 'item' ? inp.dedMode : 'auto', sc;
+    if (mode === 'std') sc = scenario(false);
+    else if (mode === 'item') sc = scenario(true);
+    else {
+      var s0 = scenario(false), s1 = itemized > 0 ? scenario(true) : null;
+      sc = s1 && (s1.total < s0.total - 0.005 || (Math.abs(s1.total - s0.total) < 0.005 && s1.taxable < s0.taxable - 0.005)) ? s1 : s0;
+    }
+    var taxable = sc.taxable, regTax = sc.reg.tax, amt = sc.amt.amt;
+    var pool = regTax + amt + ptc.repay, left = pool;
+    function use(x) { var u = Math.min(Math.max(0, x), left); left -= u; return u; }
+
+    /* foreign tax credit */
+    var ftc = 0;
+    if (inp.ftc && p(inp.ftc.paid) > 0) {
+      var fp = p(inp.ftc.paid), simple = inp.ftc.passive !== false && fp <= (joint ? 600 : 300);
+      var lim = simple ? fp : (taxable > 0 ? regTax * Math.min(1, p(inp.ftc.income) / taxable) : 0);
+      ftc = use(Math.min(fp, lim));
+      if (!ftc) why.ftc = !simple && !(p(inp.ftc.income) > 0) ? 'Over ' + (joint ? '$600' : '$300') + ' (or not only interest and dividends) the limit needs your foreign income: type it.' : 'There is no tax left for it to reduce.';
+      got.ftcSimple = simple;
+    }
+    /* child and dependent care */
+    var care = 0, careInfo = null;
+    if (inp.care && p(inp.care.exp) > 0) {
+      var cn = Math.floor(p(inp.care.num)), lowEarn = Math.max(0, A.fed + Math.max(0, A.biz + farm - seA.se / 2));
+      if (joint) lowEarn = Math.min(lowEarn, Math.max(0, S.fed + Math.max(0, S.biz - seS.se / 2)));
+      var benCap = Math.min(p(inp.care.benefits), 5000);
+      var cap2 = Math.max(0, (cn >= 2 ? 6000 : cn === 1 ? 3000 : 0) - benCap);
+      var ce = Math.min(p(inp.care.exp), cap2, lowEarn), rate = careRate(year, agi, joint);
+      careInfo = { expense: ce, rate: rate };
+      if (st === 'mfs') why.care = 'Married filing separately usually cannot take this credit.';
+      else if (!cn) why.care = 'Say how many people received the care.';
+      else if (!(lowEarn > 0)) why.care = joint ? 'Both spouses need earned income.' : 'You need earned income.';
+      else if (!(cap2 > 0)) why.care = 'Employer dependent care benefits already use the whole limit.';
+      else { care = use(ce * rate); if (!care) why.care = 'There is no tax left for it to reduce.'; }
+    }
+    /* education */
+    var eduRef = 0, edu = 0, eduInfo = null;
+    if (inp.edu && inp.edu.length) {
+      var aotcSum = 0, llcExp = 0, picks = [];
+      inp.edu.forEach(function (s) {
+        var e = p(s.exp); if (!e) { picks.push(null); return; }
+        var ao = Math.min(e, 2000) + 0.25 * Math.max(0, Math.min(e, 4000) - 2000), ll = 0.2 * Math.min(e, 10000);
+        var type = s.type === 'llc' ? 'llc' : s.type === 'aotc' ? 'aotc' : (ao >= ll ? 'aotc' : 'llc');
+        picks.push(type); if (type === 'aotc') aotcSum += ao; else llcExp += e;
+      });
+      var llc = 0.2 * Math.min(llcExp, 10000), hi = joint ? 180000 : 90000, width = joint ? 20000 : 10000;
+      var ratio = Math.round(cl((hi - agi) / width, 0, 1) * 1000) / 1000;
+      eduInfo = { picks: picks, aotc: aotcSum, llc: llc, ratio: ratio };
+      if (aotcSum + llc > 0) {
+        if (st === 'mfs') why.edu = 'Married filing separately cannot take education credits.';
+        else if (dependent) why.edu = 'The person who claims you takes this credit, not you.';
+        else if (!ratio) why.edu = 'Your income is above the limit (' + (joint ? '$180,000' : '$90,000') + ').';
+        else { eduRef = 0.4 * aotcSum * ratio; edu = use((0.6 * aotcSum + llc) * ratio); }
+      }
+    }
+    /* saver's credit */
+    var saver = 0, saverInfo = null, sv = inp.savers || {};
+    var contA = A.k401 + Math.min(A.ira, iraDeduct(year, st, A.ira, 1e12, A.age, false, false, 0).limit), contS = joint ? S.k401 + Math.min(S.ira, q.ira + (S.age >= 50 ? q.ira50 : 0)) : 0;
+    contA += p(sv.able);
+    if (contA + contS > 0) {
+      var dist = p(sv.distr), eA = Math.min(2000, Math.max(0, contA - dist)), eS = joint ? Math.min(2000, Math.max(0, contS - dist)) : 0;
+      if (sv.student || A.age < 18) eA = 0;
+      if (sv.spStudent || S.age < 18) eS = 0;
+      var t = q.saver[i === 1 && st === 'qss' ? 0 : i], srate = agi <= t[0] ? 0.5 : agi <= t[1] ? 0.2 : agi <= t[2] ? 0.1 : 0;
+      saverInfo = { base: eA + eS, rate: srate };
+      if (dependent) why.savers = 'Not allowed if someone else can claim you.';
+      else if (!srate) why.savers = 'Saver’s credit: your income is above $' + t[2].toLocaleString('en-US') + '.';
+      else if (!(eA + eS)) why.savers = 'Saver’s credit: no qualifying contribution (students and people under 18 are excluded).';
+      else saver = use((eA + eS) * srate);
+    }
+    /* home energy */
+    var homeImp = 0, clean = 0, cleanCarry = 0, energyInfo = null, en = inp.energy || {};
+    var cleanCost = p(en.solar) + p(en.solarWater) + p(en.wind) + p(en.geo) + p(en.battery);
+    var impAny = p(en.insul) + p(en.door) + p(en.doors) + p(en.windows) + p(en.ac) + p(en.water) + p(en.furnace) + p(en.panel) + p(en.audit) + p(en.heatpump);
+    if (cleanCost + p(en.fuel) + impAny > 0) {
+      var c30 = function (v, m) { return Math.min(m, 0.3 * p(v)); };
+      var small = c30(en.insul, 1200) + Math.min(500, c30(en.door, 250) + 0.3 * p(en.doors)) + c30(en.windows, 600) + c30(en.ac, 600) + c30(en.water, 600) + c30(en.furnace, 600) + c30(en.panel, 600) + c30(en.audit, 150);
+      var impAmt = Math.min(1200, small) + c30(en.heatpump, 2000);
+      var cleanAmt = 0.3 * cleanCost + Math.min(0.3 * p(en.fuel), p(en.fuelKw) >= 0.5 ? p(en.fuelKw) * 1000 : 0);
+      energyInfo = { improvement: impAmt, clean: cleanAmt };
+      if (!q.energy) why.energy = 'These credits ended: they can be claimed for 2025, not for ' + year + '.';
+      else { homeImp = use(impAmt); energyInfo.cleanPending = cleanAmt; }
+    }
+    /* clean vehicle (acquired by Sep 30, 2025) */
+    var evc = 0, evi = inp.ev || {};
+    if (p(evi.newCredit) + p(evi.usedPrice) > 0) {
+      var amtV = 0, notes = [];
+      if (!q.ev) notes.push('The vehicle credits ended: vehicles acquired after September 30, 2025 get none.');
+      else {
+        if (p(evi.newCredit) > 0) {
+          var ml = joint || st === 'qss' ? 300000 : st === 'hoh' ? 225000 : 150000, msrp = evi.newBig ? 80000 : 55000;
+          if (agi > ml) notes.push('New vehicle: your income is above $' + ml.toLocaleString('en-US') + '.');
+          else if (p(evi.newPrice) > msrp) notes.push('New vehicle: the sticker price is above $' + msrp.toLocaleString('en-US') + '.');
+          else amtV += Math.min(p(evi.newCredit), 7500);
+        }
+        if (p(evi.usedPrice) > 0) {
+          var ul = joint || st === 'qss' ? 150000 : st === 'hoh' ? 112500 : 75000;
+          if (agi > ul) notes.push('Used vehicle: your income is above $' + ul.toLocaleString('en-US') + '.');
+          else if (p(evi.usedPrice) > 25000) notes.push('Used vehicle: the price is above $25,000.');
+          else if (dependent) notes.push('Used vehicle: not allowed if someone else can claim you.');
+          else amtV += Math.min(4000, 0.3 * p(evi.usedPrice));
+        }
+      }
+      evc = use(amtV);
+      if (notes.length) why.ev = notes.join(' '); else if (!evc) why.ev = 'There is no tax left for it to reduce.';
+    }
+    /* child tax credit and credit for other dependents */
+    var ctcFull = dependent ? 0 : q.ctc * kids + 500 * deps;
+    var ctcThr = joint ? 400000 : 200000;
+    var ctcCut = 50 * Math.ceil(Math.max(0, agi - ctcThr) / 1000 - 1e-9), ctcAfter = Math.max(0, ctcFull - ctcCut);
+    var ctc = use(ctcAfter);
+    /* a credit the user already knows the amount of */
+    var otherCredit = use(p(inp.otherCredit));
+    if (p(inp.otherCredit) > 0 && !otherCredit) why.otherCredit = 'There is no tax left for it to reduce.';
+    /* adoption */
+    var adoptRef = 0, adopt = 0, ad = inp.adopt || {};
+    if (p(ad.exp) > 0 || ad.special) {
+      var am = ad.special ? q.adopt.max : Math.min(p(ad.exp), q.adopt.max), aph = cl((agi - q.adopt.start) / 40000, 0, 1), ac = am * (1 - aph);
+      if (st === 'mfs') why.adopt = 'Married filing separately usually cannot take this credit.';
+      else if (aph >= 1) why.adopt = 'Your income is above the limit.';
+      else { adoptRef = Math.min(ac, q.adopt.refund); adopt = use(ac - adoptRef); }
+    }
+    if (q.energy && energyInfo) { clean = use(energyInfo.cleanPending); cleanCarry = energyInfo.cleanPending - clean; if (!(homeImp + clean)) why.energy = 'There is no tax left for it to reduce' + (cleanCarry > 0 ? '; the clean energy part carries to next year.' : '.'); }
+    if (care === 0 && edu === 0) { /* nothing */ }
+
+    var nonref = pool - left;
+    var incomeTaxAfter = left;
+
+    /* other taxes */
+    var thrM = joint ? 250000 : st === 'mfs' ? 125000 : 200000;
+    var medTotal = A.medW + S.medW;
+    var addlW = 0.009 * Math.max(0, medTotal - thrM), addlSe = 0.009 * Math.max(0, seBase - Math.max(0, thrM - medTotal)), addl = addlW + addlSe;
+    var addlHeld = 0.009 * (Math.max(0, A.medW - 200000) + Math.max(0, S.medW - 200000));
+    var nii = Math.max(0, intTax + divOrd + capInc + rental);
+    var niiThr = joint || st === 'qss' ? 250000 : st === 'mfs' ? 125000 : 200000;
+    var niit = 0.038 * Math.max(0, Math.min(nii, agi - niiThr));
+    var hhw = 0, hhi = inp.household || {};
+    if (p(hhi.wages) > 0) {
+      var fica = p(hhi.wages) >= q.hh ? 0.153 * Math.min(p(hhi.wages), q.wageBase) : 0;
+      var futa = hhi.quarter ? 0.006 * Math.min(p(hhi.wages), 7000) : 0;
+      hhw = fica + futa; got.hhFica = fica; got.futa = futa;
+      if (!hhw) why.household = 'Under $' + q.hh.toLocaleString('en-US') + ' to one person in ' + year + ' (and under $1,000 in every quarter): no tax is due.';
+    }
+    var hbr = p(inp.hbr);
+    var otherTax = p(inp.otherTax), otherTaxes = seTax + addl + niit + hhw + hbr + otherTax;
+    var totalTax = incomeTaxAfter + otherTaxes;
+
+    /* earned income credit */
+    var combat = p(inp.combat), eiq = inp.eic || {};
+    var earnedBase = wages + (seA.base || seS.base || bizInc ? bizInc - half : 0);
+    var investInc = intTax + intExempt + divOrd + Math.max(0, capInc) + rental;
+    var eicKids = eiq.kids === undefined || eiq.kids === null || eiq.kids === '' ? kids : Math.floor(p(eiq.kids));
+    function eicFor(earned) {
+      var E = q.eic, k = Math.min(3, eicKids), mx = E.max[k], inPart = mx * Math.min(1, Math.max(0, earned) / E.amt[k]);
+      var ST = joint ? E.sM[k] : E.sO[k], EN = joint ? E.eM[k] : E.eO[k];
+      var z = Math.max(agi, earned), out = mx - mx / (EN - ST) * Math.max(0, z - ST);
+      return Math.max(0, Math.min(inPart, out));
+    }
+    var eic = 0, combatUsed = false;
+    var eicBar = dependent ? 'Not allowed if someone else can claim you.' : (st === 'mfs' && !eiq.apart) ? 'Married filing separately: only if you lived apart under the special rule (say so in the earned income credit item).' : investInc > q.eic.inv ? 'Investment income is over $' + q.eic.inv.toLocaleString('en-US') + '.' : (!eicKids && !((age >= 25 && age < 65) || (joint && spAge >= 25 && spAge < 65))) ? 'Without a child you must be 25 to 64.' : '';
+    if (!eicBar && (earnedBase > 0 || combat > 0)) {
+      var e0 = earnedBase > 0 ? eicFor(earnedBase) : 0, e1 = combat > 0 ? eicFor(earnedBase + combat) : 0;
+      eic = Math.max(e0, e1); combatUsed = e1 > e0;
+    }
+    if (!eic) why.eic = eicBar || (earnedBase + combat > 0 ? 'Your income is above the limit for ' + Math.min(3, eicKids) + (eicKids >= 3 ? ' or more' : '') + ' qualifying children.' : 'You need earned income.');
+
+    /* additional child tax credit */
+    var actc = 0, earnedCtc = Math.max(0, earnedBase) + combat;
+    var unused = ctcAfter - ctc;
+    if (!dependent && kids > 0 && unused > 0) {
+      var capA = Math.min(unused, q.actc * kids), fif = 0.15 * Math.max(0, earnedCtc - 2500);
+      actc = Math.min(capA, fif);
+      if (q.actc * kids >= 5100 && fif < capA) {
+        var paidFica = 0.062 * (A.ssW + S.ssW) + 0.0145 * medTotal + addlHeld + half;
+        actc = Math.min(capA, Math.max(fif, Math.max(0, paidFica - eic)));
+      }
+    }
+    var refundable = actc + eic + eduRef + adoptRef + ptc.net;
+    var withheld = p(inp.fedW), estPaid = p(inp.estPaid), otherPaid = p(inp.otherPaid);
+    var payments = withheld + addlHeld + estPaid + otherPaid + refundable;
+    var refund = payments - totalTax;
+    var fedNet = totalTax - refundable;
+
+    return {
+      year: year, status: st, age: age, spAge: spAge, kids: kids, deps: deps, dependent: dependent,
+      A: A, S: S, wages: wages, seA: seA, seS: seS, seTax: seTax, half: half, bizInc: bizInc,
+      intTax: intTax, intExempt: intExempt, divOrd: divOrd, divQual: divQual, capInc: capInc, netCap: netCap, ltPref: ltPref, prefAll: prefAll,
+      ssBen: ssBen, ssTaxable: ssT, totalIncome: totalIncome, hsa: hsa, hsaLimit: hsaLimit, sep: sep, health: health, educator: educator, iraDed: iraDed, iraA: iraA, iraS: iraS, student: sl,
+      otherAdjAll: earlyPen + alimonyOut + reservist + otherAdj, adj: adj, agi: agi,
+      std: std, itemized: itemized, medDed: medDed, salt: salt, saltCap: saltCap, saltPaid: saltPaid, mortDed: mortDed, charDed: charDed,
+      useItem: sc.item, deduction: sc.ded, itemCut: sc.cut, tips: tips, overtime: ot, carInt: car, senior: senior, nonItemChar: sc.item ? 0 : nonItemChar, qbid: sc.qbid, qbiPhase: sc.qbiPhase, qbiMin: sc.qbiMin, qbiBase: qbiBase,
+      taxable: taxable, reg: sc.reg, regTax: regTax, amtParts: sc.amt, amt: amt, ptc: ptc,
+      ftc: ftc, care: care, careInfo: careInfo, edu: edu, eduRef: eduRef, eduInfo: eduInfo, saver: saver, saverInfo: saverInfo, homeImp: homeImp, clean: clean, cleanCarry: cleanCarry, energyInfo: energyInfo, ev: evc,
+      otherCredit: otherCredit, otherTax: otherTax, ctcFull: ctcFull, ctcCut: ctcCut, ctc: ctc, adopt: adopt, adoptRef: adoptRef, nonref: nonref, incomeTaxAfter: incomeTaxAfter,
+      addl: addl, addlHeld: addlHeld, niit: niit, household: hhw, hbr: hbr, otherTaxes: otherTaxes, totalTax: totalTax,
+      eic: eic, eicKids: eicKids, combatUsed: combatUsed, earned: earnedBase, investInc: investInc, actc: actc, refundable: refundable,
+      withheld: withheld, estPaid: estPaid, otherPaid: otherPaid, payments: payments, refund: refund, fedNet: fedNet,
+      bracket: rateAt(year, st, sc.reg.ord), why: why, got: got, medTotal: medTotal
+    };
+  }
+
+  /* ---------- California (Form 540, full-year resident) ---------- */
+  function caSched(year, st, x) { var t = CA[year].tops, i = idx(st); return band(i === 2 ? t[0] : t[i], CARATE, Math.max(0, x)); }
+  function eitcTable() {
+    if (CAEITC) return CAEITC;
+    var S = CalcThis.itEitcData || [], A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    CAEITC = S.map(function (s) { var v = 0, o = [], re = /([A-Za-z])(\d*)/g, m, d, k, c; while ((m = re.exec(s))) { d = A.indexOf(m[1]) - 25; c = m[2] ? +m[2] : 1; for (k = 0; k < c; k++) { v += d; o.push(v); } } return o; });
+    return CAEITC;
+  }
+  function eitcAt(x, kids) { var t = eitcTable()[kids]; if (!(x >= 0.5) || !t) return 0; var w = Math.round(x); if (w < 1 || w > 32900) return 0; return t[Math.floor((w - 1) / 50)] || 0; }
+  function california(inp, f) {
+    var year = f.year, st = f.status, i = idx(st), q = CA[year], joint = st === 'mfj', ca = inp.ca || {}, why = {};
+    var caAgi = f.agi - f.ssTaxable - p(inp.unemp) - p(inp.stateRefund) + f.hsa + f.educator;
+    var earned = Math.max(0, f.wages + Math.max(0, f.bizInc) - f.half);
+    var std = q.std[i]; if (f.dependent) std = Math.min(std, Math.max(1350, earned + 450));
+    var fagi = Math.max(0, f.agi);
+    var medDed = Math.max(0, p(inp.medical) - 0.075 * fagi), prop = p(inp.saltProp);
+    var mortgage = p(inp.mortgage), bal = p(inp.mortBal), mlim = st === 'mfs' ? 500000 : 1000000, mort = bal > mlim ? mortgage * mlim / bal : mortgage;
+    var chr = Math.min(p(inp.charCash), 0.5 * fagi) + Math.min(p(inp.charOther), 0.3 * fagi);
+    var item = medDed + prop + mort + chr, thr = CAPHASE[i], cut = 0;
+    if (f.agi > thr && item > medDed) cut = Math.min(0.8 * (item - medDed), 0.06 * (f.agi - thr));
+    item -= cut;
+    var useItem = inp.dedMode === 'std' ? false : inp.dedMode === 'item' ? true : item > std;
+    var ded = useItem ? item : std;
+    var taxable = Math.max(0, caAgi - ded);
+    var tax = caSched(year, st, taxable);
+    var persons = f.dependent ? 0 : (st === 'mfj' || st === 'qss' ? 2 : 1);
+    var boxes = f.dependent ? 0 : persons + (inp.blind ? 1 : 0) + (joint && inp.spBlind ? 1 : 0) + (f.age >= 65 ? 1 : 0) + (joint && f.spAge >= 65 ? 1 : 0);
+    var nd = f.dependent ? 0 : f.kids + f.deps;
+    var steps = f.agi > thr ? Math.ceil((f.agi - thr) / (st === 'mfs' ? 1250 : 2500) - 1e-9) : 0;
+    var exFull = q.ex * boxes + q.dep * nd;
+    var exemption = Math.max(0, q.ex * boxes - 6 * steps * boxes) + Math.max(0, q.dep * nd - 6 * steps * nd);
+    var left = tax, useEx = Math.min(exemption, left); left -= useEx;
+    var care = 0;
+    if (inp.care && p(inp.care.exp) > 0) {
+      var cn = Math.floor(p(inp.care.num));
+      var lowE = Math.max(0, f.A.fed + Math.max(0, f.A.biz + n(inp.farm) - f.seA.se / 2));
+      if (joint) lowE = Math.min(lowE, Math.max(0, f.S.fed + Math.max(0, f.S.biz - f.seS.se / 2)));
+      var capC = Math.max(0, (cn >= 2 ? 6000 : cn === 1 ? 3000 : 0) - Math.min(p(inp.care.benefits), 5000));
+      var exp = Math.min(p(inp.care.exp), capC, lowE);
+      var fr = Math.max(20, 35 - Math.ceil(Math.max(0, f.agi - 15000) / 2000 - 1e-9)) / 100;
+      var cr = f.agi <= 40000 ? 0.5 : f.agi <= 70000 ? 0.43 : f.agi <= 100000 ? 0.34 : 0;
+      if (!cr) why.care = 'California: federal adjusted gross income is over $100,000.';
+      else if (st !== 'mfs') { care = Math.min(exp * fr * cr, left); left -= care; }
+    }
+    var renter = 0;
+    if (ca.rent) {
+      var lim = q.renter[(st === 'single' || st === 'mfs') ? 0 : 1];
+      if (f.dependent) why.rent = 'Not available if someone else can claim you.';
+      else if (caAgi > lim) why.rent = 'California adjusted gross income is over $' + lim.toLocaleString('en-US') + '.';
+      else { renter = Math.min(st === 'single' || st === 'mfs' ? 60 : 120, left); left -= renter; if (!renter) why.rent = 'There is no California tax left for it to reduce.'; }
+    }
+    var amti = taxable + (useItem ? prop : std) + p(inp.iso) + p(inp.idc);
+    var ex = Math.max(0, CAAMT.ex[i] - 0.25 * Math.max(0, amti - CAAMT.start[i]));
+    var tmt = 0.07 * Math.max(0, amti - ex), amt = Math.max(0, tmt - tax);
+    var bhs = 0.01 * Math.max(0, taxable - 1000000);
+    var total = left + amt + bhs;
+    var eitc = 0, yctc = 0, fytc = 0;
+    var kidsE = Math.min(3, f.eicKids), invest = f.investInc, earnedCa = f.earned;
+    if (year === 2025) {
+      var bar = f.dependent ? 'Not allowed if someone else can claim you.' : (st === 'mfs' && !(inp.eic && inp.eic.apart)) ? 'Not for married filing separately.' : invest > 4814 ? 'Investment income is over $4,814.' : (!kidsE && f.age < 18) ? 'You must be 18 or older.' : !(earnedCa >= 1) ? 'You need earned income.' : earnedCa > 32900 ? 'Earned income is over $32,900.' : '';
+      if (!bar) {
+        eitc = eitcAt(earnedCa, kidsE);
+        var fa = f.agi, floor = [4661, 6998, 9823, 9823][kidsE];
+        if (Math.round(fa) !== Math.round(earnedCa) && fa >= floor) eitc = Math.min(eitc, eitcAt(fa, kidsE));
+        if (!eitc) bar = 'Your income is above the limit.';
+      }
+      if (bar) why.caEitc = bar;
+      var part = Math.max(0, Math.round((1189 - 21.71 * Math.ceil(Math.max(0, earnedCa - 27425) / 100 - 1e-9)) ));
+      if (ca.young) { if (eitc > 0) yctc = part; if (!yctc) why.young = 'It needs the California earned income tax credit first.'; }
+      if (ca.foster) { if (eitc > 0 && f.age >= 18 && f.age <= 25) fytc = part; if (!fytc) why.foster = 'It needs the California earned income tax credit and an age of 18 to 25.'; }
+    } else {
+      why.caEitc = 'The Franchise Tax Board has not published the 2026 earned income tax credit table yet.';
+      if (ca.young) why.young = why.caEitc; if (ca.foster) why.foster = why.caEitc;
+    }
+    var refundable = eitc + yctc + fytc;
+    var sdi = Y[year].sdi * (f.A.medW + f.S.medW);
+    return {
+      code: 'CA', agi: caAgi, std: std, itemized: item, useItem: useItem, deduction: ded, itemCut: cut, taxable: taxable, schedule: tax, exemption: useEx, exemptionFull: exFull, exemptionSteps: steps, care: care, renter: renter, amt: amt, bhs: bhs, tax: total,
+      eitc: eitc, yctc: yctc, fytc: fytc, refundable: refundable, net: total - refundable, sdi: sdi, why: why, known: true, full: true,
+      borrowed: year === 2026 && (f.agi > thr || amt > 0), bracket: taxable > 0 ? CARATE[(function () { var t = q.tops[i === 2 ? 0 : i], k = 0; while (k < t.length && taxable > t[k]) k++; return k; })()] : 0
+    };
+  }
+  var NOTAX = { AK: 1, FL: 1, NV: 1, NH: 1, SD: 1, TN: 1, TX: 1, WA: 1, WY: 1 };
+  function stateCalc(inp, f) {
+    var code = inp.state || '';
+    if (!code) return { code: '', tax: 0, net: 0, refundable: 0, sdi: 0, known: false };
+    if (code === 'CA') return california(inp, f);
+    if (NOTAX[code]) return { code: code, tax: 0, net: 0, refundable: 0, sdi: 0, known: true, none: true };
+    var nyc = code === 'NYC', c = nyc ? 'NY' : code, P = CalcThis.payEngine, S = P && P.STATES[c], agi = Math.max(0, f.agi);
+    var typed = f.year !== 2026 || !S || S.method === 'pending';
+    if (typed) { var rate = p(inp.stRate); return { code: code, tax: agi * rate / 100, net: agi * rate / 100, refundable: 0, sdi: 0, known: rate > 0, typed: true, est: true }; }
+    var status = f.status === 'mfj' || f.status === 'qss' ? 'married' : f.status === 'hoh' ? 'hoh' : 'single';
+    var r = agi > 0 ? P.stateTax(c, { wages: agi / 12, ppy: 12, status: status, fedTax: Math.max(0, f.incomeTaxAfter) / 12, fica: Math.max(0, f.half) / 12, county: inp.county || '' }) : { tax: 0 };
+    var t = (Math.max(0, n(r && r.tax)) + Math.max(0, n(r && r.county))) * 12;
+    if (nyc && agi > 0) t += Math.max(0, P.nycTax(agi / 12, 12, status, 0)) * 12;
+    return { code: code, tax: t, net: t, refundable: 0, sdi: 0, known: true, est: true, none: S.method === 'none', counties: !!S.counties };
+  }
+
+  /* the whole picture: federal return, state, payroll tax, take-home */
+  function all(inp) {
+    var f = compute(inp), s = stateCalc(inp, f), q = Y[f.year];
+    var stPaid = p(inp.stW) + p(inp.locW);
+    var fica = 0.062 * (f.A.ssW + f.S.ssW) + 0.0145 * f.medTotal;
+    var cashIn = f.A.wages + f.S.wages + f.bizInc + f.intTax + f.intExempt + f.divOrd + f.netCap + n(inp.gainOther) + p(inp.rental) + p(inp.iraDist) + p(inp.pension) + p(inp.unemp) + f.ssBen + p(inp.stateRefund) + p(inp.alimonyIn) + n(inp.otherInc);
+    var stNet = s.known ? s.net : 0;
+    var taxAll = f.fedNet + stNet;
+    var takeHome = cashIn - fica - (s.sdi || 0) - f.fedNet - stNet;
+    return {
+      f: f, s: s, fica: fica, cashIn: cashIn, taxAll: taxAll, takeHome: takeHome, k401: f.A.k401 + f.S.k401,
+      stPaid: stPaid, stRefund: s.known ? stPaid + (s.refundable || 0) - s.tax : null,
+      effective: f.totalIncome > 0 ? f.fedNet / f.totalIncome : 0,
+      effectiveAll: cashIn > 0 ? (taxAll + fica + (s.sdi || 0)) / cashIn : 0
+    };
+  }
+  function taxOnly(inp) { var r = all(inp); return r.taxAll; }
+  /* each added item: the tax without it minus the tax with it */
+  var ITEMS = {
+    care: ['care'], edu: ['edu'], savers: ['ira', 'savers'], energy: ['energy'], ev: ['ev'], ptc: ['ptc'], ftc: ['ftc'], adopt: ['adopt'], student: ['student'], medical: ['medical'],
+    charity: ['charCash', 'charOther'], property: ['saltProp'], mortgage: ['mortgage'], carInt: ['carInt'], tips: ['tips'], overtime: ['overtime'], hsa: ['hsa'], ira: ['ira', 'spIra'], sep: ['sep'], health: ['health'],
+    educator: ['educator'], earlyPen: ['earlyPen'], alimonyOut: ['alimonyOut'], reservist: ['reservist'], otherAdj: ['otherAdj'], household: ['household'], hbr: ['hbr'], othercredit: ['otherCredit'], othertax: ['otherTax'], idc: ['idc'], iso: ['iso'], pab: ['pab'], eic: ['eic'], combat: ['combat'], blind: ['blind', 'spBlind'], dependent: ['dependent'], ca: ['ca']
+  };
+  function saving(inp, key) {
+    var drop = {}, f = ITEMS[key] || [key];
+    f.forEach(function (k) { drop[k] = undefined; });
+    return taxOnly(copy(inp, drop)) - taxOnly(inp);
+  }
+  /* married: one joint return against two separate ones */
+  function jointVsSeparate(inp) {
+    if (inp.status !== 'mfj' && inp.status !== 'mfs') return null;
+    var j = all(copy(inp, { status: 'mfj' }));
+    var halfKeys = ['intTax', 'intExempt', 'divOrd', 'divQual', 'gainST', 'gainLT', 'gainOther', 'rental', 'iraDist', 'pension', 'unemp', 'ss', 'stateRefund', 'alimonyIn', 'otherInc', 'medical', 'saltProp', 'mortgage', 'mortBal', 'charCash', 'charOther', 'estPaid', 'otherPaid', 'carInt', 'iso', 'pab', 'idc'];
+    var shared = { status: 'mfs', care: undefined, edu: undefined, ptc: undefined, adopt: undefined, ftc: undefined, ev: undefined, energy: undefined, household: undefined, hbr: undefined, combat: undefined, fedW: 0, stW: 0, locW: 0, saltIncome: undefined };
+    var a = copy(inp, shared), b = copy(inp, shared);
+    halfKeys.forEach(function (k) { if (inp[k] !== undefined && inp[k] !== '') { a[k] = n(inp[k]) / 2; b[k] = n(inp[k]) / 2; } });
+    if (inp.saltIncome !== undefined && inp.saltIncome !== '') { a.saltIncome = n(inp.saltIncome) / 2; b.saltIncome = n(inp.saltIncome) / 2; }
+    else { var sw = (p(inp.stW) + p(inp.locW)) / 2; a.saltIncome = sw; b.saltIncome = sw; }
+    b.wages = inp.spWages; b.k401 = inp.spK401; b.medWages = inp.spMedWages; b.biz = inp.spBiz; b.ira = inp.spIra; b.covered = inp.spCovered; b.age = inp.spAge; b.blind = inp.spBlind; b.farm = 0;
+    b.hsa = 0; b.sep = 0; b.health = 0; b.student = 0; b.educator = 0; b.tips = 0; b.overtime = 0; b.earlyPen = 0; b.alimonyOut = 0; b.reservist = 0; b.otherAdj = 0;
+    var aBig = p(inp.wages) + n(inp.biz) >= p(inp.spWages) + n(inp.spBiz);
+    if (aBig) { b.kids = 0; b.deps = 0; if (b.eic) b.eic = copy(b.eic, { kids: 0 }); }
+    else { a.kids = 0; a.deps = 0; if (a.eic) a.eic = copy(a.eic, { kids: 0 }); }
+    var ra = all(a), rb = all(b);
+    var d = ra.f.useItem || rb.f.useItem;
+    if (d) { var ia = all(copy(a, { dedMode: 'item' })), ib = all(copy(b, { dedMode: 'item' })), sa = all(copy(a, { dedMode: 'std' })), sb = all(copy(b, { dedMode: 'std' })); if (ia.taxAll + ib.taxAll < sa.taxAll + sb.taxAll) { ra = ia; rb = ib; } else { ra = sa; rb = sb; } }
+    return { joint: j, a: ra, b: rb, jointTax: j.taxAll, sepTax: ra.taxAll + rb.taxAll, aBig: aBig };
+  }
+  /* what moves the tax */
+  function moves(inp) {
+    var r = all(inp), f = r.f, t0 = r.taxAll;
+    var out = { pay: taxOnly(copy(inp, { wages: p(inp.wages) + 1000 })) - t0, k401: null, ira: null, up: null, down: null };
+    if (f.A.wages >= f.A.k401 + 1000 && f.A.k401 + 1000 <= f.A.k401Limit) out.k401 = t0 - taxOnly(copy(inp, { k401: f.A.k401 + 1000 }));
+    if (p(inp.ira) + 1000 <= f.iraA.limit && f.iraA.comp >= p(inp.ira) + 1000) out.ira = t0 - taxOnly(copy(inp, { ira: p(inp.ira) + 1000 }));
+    var tops = Y[f.year].tops[idx(f.status)], x = f.reg.ord, k = 0;
+    while (k < tops.length && x > tops[k]) k++;
+    if (x > 0) {
+      if (k < tops.length) out.up = { room: tops[k] - x, rate: RATE[k + 1] };
+      if (k > 0) out.down = { over: x - tops[k - 1], rate: RATE[k - 1] };
+    }
+    out.rate = x > 0 ? RATE[k] : 0;
+    return out;
+  }
+  function table(inp, incomes) {
+    var keep = { year: inp.year, status: inp.status, age: inp.age, spAge: inp.spAge, kids: inp.kids, deps: inp.deps, state: inp.state, county: inp.county, stRate: inp.stRate };
+    return incomes.map(function (x) { var r = all(copy(keep, { wages: x })); return { income: x, fed: r.f.fedNet, state: r.s.known ? r.s.net : null, fica: r.fica, sdi: r.s.sdi || 0, take: r.takeHome, rate: r.effective, bracket: r.f.bracket }; });
+  }
+  /* the same return in every state this page can work out (2026) */
+  function byState(inp, codes) {
+    return codes.map(function (c) { var r = all(copy(inp, { state: c, county: '', stRate: 0 })); return { code: c, tax: r.s.net, take: r.takeHome, sdi: r.s.sdi || 0 }; }).sort(function (a, b) { return b.take - a.take; });
+  }
+  return { byState: byState, Y: Y, CA: CA, RATE: RATE, CARATE: CARATE, CAPHASE: CAPHASE, NOTAX: NOTAX, idx: idx, ordTax: ordTax, regular: regular, amtCalc: amtCalc, ssTaxable: ssTaxable, figure2025: figure2025, figure2026: figure2026, careRate: careRate, caSched: caSched, eitcAt: eitcAt, compute: compute, california: california, stateCalc: stateCalc, all: all, saving: saving, jointVsSeparate: jointVsSeparate, moves: moves, table: table, ITEMS: ITEMS };
+})();
+/* ITAX-ENGINE:END */
+
+CalcThis.initIncomeTaxCalc = function () {
+  var E = CalcThis.itEngine, PE = CalcThis.payEngine, SE = CalcThis.salaryEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('itPay')) return;
+  var card = $('itPay').closest('.card'), PAGE = card.getAttribute('data-state') || '';
+  var st = { year: 2026, per: 'year', sper: 'year', adv: false, ded: 'auto', sstb: 'no', cur: 'USD', dec: 2, rate: 1, items: [], tog: {}, mo: {} };
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var NAMES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
+  var H = $('itHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) {
+      var el = $(at), f = el ? (el.closest('.fld') || el) : null;
+      if (f) { var par = f.parentNode; if (par && par.parentNode && par.parentNode.classList && par.parentNode.classList.contains('cc-two')) par = par.parentNode; if (par && par.classList && par.classList.contains('cc-two')) f = par; if (f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+    }
+  }
+
+  /* ---------- money ---------- */
+  function usd(x) { if (Math.abs(x) < 0.005) x = 0; return (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function usd0(x) { x = Math.round(x) || 0; return (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US'); }
+  var NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : c; } catch (e) { return c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function isUsd() { return st.cur === 'USD'; }
+  function loc(x, d) {
+    if (d === undefined) d = st.dec;
+    if (isUsd()) return d ? usd(x) : usd0(x);
+    if (Math.abs(x) < Math.pow(10, -d) / 2) x = 0;
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return (x < 0 ? '−' : '') + CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function fx() { return isUsd() ? 1 : st.rate; }
+  function mon(x) { return loc(x / fx()); }
+  function monW(x) { return loc(x / fx(), 0); }
+  function pctT(x) { var v = Math.round(x * 1000) / 10; return String(v === 0 ? 0 : v).replace('-', '−') + '%'; }
+  function ratePct(x) { return Math.round(x * 1000) / 10 + '%'; }
+
+  /* ---------- the "add an expense or tax" list ---------- */
+  var M = { m: 1 }, S = { neg: true };
+  function f(id, key, label, o) { return { id: id, key: key, label: label, o: o || {} }; }
+  var ITEMS = [
+    { k: 'care', g: 'Family', t: 'Child or dependent care', s: 'daycare nanny babysitter after school child care credit', fields: [f('itCareExp', 'care.exp', 'Care costs for the year'), f('itCareNum', 'care.num', 'People cared for (child under 13 or disabled)', { count: 1, max: 20 }), f('itCareBen', 'care.benefits', 'Paid by your employer plan or FSA')] },
+    { k: 'adopt', g: 'Family', t: 'Adoption', s: 'adopt adoption credit', fields: [f('itAdoptExp', 'adopt.exp', 'Adoption costs')], togs: [['itAdoptSp', 'adopt.special', 'Special needs adoption']] },
+    { k: 'eic', g: 'Family', t: 'Earned income credit questions', s: 'eitc eic earned income credit qualifying children', fields: [f('itEicKids', 'eic.kids', 'Qualifying children (under 19, or student under 24)', { count: 1, max: 20 })], togs: [['itEicApart', 'eic.apart', 'Married filing separately and lived apart under the special rule']] },
+    { k: 'combat', g: 'Family', t: 'Military combat pay (not taxed)', s: 'combat pay military zone', fields: [f('itCombat', 'combat', 'Nontaxable combat pay')] },
+    { k: 'blind', g: 'Family', t: 'Blindness', s: 'blind visually impaired', fields: [], togs: [['itBlind', 'blind', 'You are blind'], ['itSpBlind', 'spBlind', 'Your spouse is blind']] },
+    { k: 'dependent', g: 'Family', t: 'Someone else can claim you', s: 'dependent filer student parents claim me', fields: [], togs: [['itDependent', 'dependent', 'Someone can claim you as a dependent']] },
+    { k: 'edu', g: 'Education', t: 'College tuition (education credits)', s: 'college tuition education american opportunity lifetime learning student', fields: [f('itEdu1', 'edu.0', 'Student 1: tuition and course materials'), f('itEdu2', 'edu.1', 'Student 2'), f('itEdu3', 'edu.2', 'Student 3'), f('itEdu4', 'edu.3', 'Student 4')], seg: [['itEduType', 'eduType', 'Which education credit', [['best', 'Best one'], ['aotc', 'Opportunity'], ['llc', 'Lifetime']]]] },
+    { k: 'student', g: 'Education', t: 'Student loan interest', s: 'student loan interest', fields: [f('itStudent', 'student', 'Interest paid in the year')] },
+    { k: 'educator', g: 'Education', t: 'Teacher classroom expenses', s: 'teacher educator classroom supplies', fields: [f('itEducator', 'educator', 'What you spent'), f('itEducators', 'educators', 'Eligible educators (1, or 2 if both spouses)', { count: 1, max: 2 })] },
+    { k: 'ira', g: 'Saving and retirement', t: 'IRA and retirement saving', s: 'ira traditional retirement saving saver credit able', fields: [f('itIra', 'ira', 'Your traditional IRA contribution'), f('itSpIra', 'spIra', 'Spouse’s traditional IRA', { joint: 1 }), f('itAble', 'savers.able', 'ABLE account contribution'), f('itDistr', 'savers.distr', 'Money taken out of retirement plans recently')], togs: [['itCovered', 'covered', 'A retirement plan at work covers you'], ['itSpCovered', 'spCovered', 'A plan at work covers your spouse'], ['itStudentSt', 'savers.student', 'You were a full-time student']] },
+    { k: 'hsa', g: 'Saving and retirement', t: 'Health savings account (HSA)', s: 'hsa health savings account', fields: [f('itHsa', 'hsa', 'Contributions not taken from pay')], togs: [['itHsaFam', 'hsaFam', 'Family health plan']] },
+    { k: 'sep', g: 'Saving and retirement', t: 'SEP or solo 401(k)', s: 'sep solo 401k self employed retirement', fields: [f('itSep', 'sep', 'Your contribution as the business')] },
+    { k: 'health', g: 'Health', t: 'Self-employed health insurance', s: 'self employed health insurance premiums', fields: [f('itHealth', 'health', 'Premiums paid')] },
+    { k: 'ptc', g: 'Health', t: 'Marketplace health insurance', s: 'marketplace aca obamacare premium tax credit 1095-a', fields: [f('itPtcPrem', 'ptc.premium', 'Premiums for the year (Form 1095-A, column A)'), f('itPtcBench', 'ptc.slcsp', 'Benchmark plan for the year (column B)'), f('itPtcAptc', 'ptc.aptc', 'Credit already paid to the insurer (column C)'), f('itPtcSize', 'ptc.size', 'People in your tax household', { count: 1, max: 30 })] },
+    { k: 'medical', g: 'Health', t: 'Medical and dental costs', s: 'medical dental doctor hospital', fields: [f('itMedical', 'medical', 'Costs you paid yourself')] },
+    { k: 'mortgage', g: 'Home', t: 'Mortgage interest', s: 'mortgage home loan interest', fields: [f('itMort', 'mortgage', 'Interest paid in the year'), f('itMortBal', 'mortBal', 'Loan balance (only if over $750,000)')] },
+    { k: 'salt', g: 'Home', t: 'Property, state and local taxes', s: 'property tax real estate salt sales tax state local', fields: [f('itProp', 'saltProp', 'Property taxes paid'), f('itSaltInc', 'saltIncome', 'State income or sales tax paid (empty: your withholding)')] },
+    { k: 'energy', g: 'Home', t: 'Home energy improvements (2025)', s: 'solar heat pump windows insulation energy battery geothermal', fields: [f('itSolar', 'energy.solar', 'Solar electric'), f('itSolarW', 'energy.solarWater', 'Solar water heating'), f('itBattery', 'energy.battery', 'Battery storage (3 kWh or more)'), f('itGeo', 'energy.geo', 'Geothermal heat pump'), f('itWind', 'energy.wind', 'Small wind'), f('itFuel', 'energy.fuel', 'Fuel cell cost'), f('itFuelKw', 'energy.fuelKw', 'Fuel cell size in kilowatts', { plain: 1, max: 10000 }), f('itInsul', 'energy.insul', 'Insulation and air sealing'), f('itDoor', 'energy.door', 'The most expensive exterior door'), f('itDoors', 'energy.doors', 'All other exterior doors'), f('itWindows', 'energy.windows', 'Windows and skylights'), f('itAc', 'energy.ac', 'Central air conditioner'), f('itWater', 'energy.water', 'Gas, propane or oil water heater'), f('itFurnace', 'energy.furnace', 'Furnace or boiler'), f('itPanel', 'energy.panel', 'Electrical panel upgrade'), f('itAudit', 'energy.audit', 'Home energy audit'), f('itHeatpump', 'energy.heatpump', 'Heat pump or biomass stove')] },
+    { k: 'charity', g: 'Giving', t: 'Charity donations', s: 'charity donation giving church', fields: [f('itCash', 'charCash', 'Cash gifts'), f('itNoncash', 'charOther', 'Goods and other gifts')] },
+    { k: 'tips', g: 'Newer deductions', t: 'Tips (no tax on tips)', s: 'tips tipped income server', fields: [f('itTips', 'tips', 'Qualified tips (already in your pay)')] },
+    { k: 'overtime', g: 'Newer deductions', t: 'Overtime (no tax on overtime)', s: 'overtime premium time and a half', fields: [f('itOt', 'overtime', 'Overtime premium (the extra half)')] },
+    { k: 'carInt', g: 'Newer deductions', t: 'Car loan interest (new US-built car)', s: 'car loan auto interest vehicle', fields: [f('itCarInt', 'carInt', 'Interest paid in the year')] },
+    { k: 'ev', g: 'Vehicles', t: 'Electric vehicle (bought by Sep 30, 2025)', s: 'electric vehicle ev clean car credit', fields: [f('itEvNew', 'ev.newCredit', 'New car: credit shown by the dealer (up to $7,500)'), f('itEvPrice', 'ev.newPrice', 'New car: sticker price'), f('itEvUsed', 'ev.usedPrice', 'Used car: price paid')], togs: [['itEvBig', 'ev.newBig', 'The new one is a van, SUV or pickup']] },
+    { k: 'ftc', g: 'Investing', t: 'Foreign tax paid', s: 'foreign tax credit international dividends abroad', fields: [f('itFtcPaid', 'ftc.paid', 'Foreign tax paid (Form 1099-DIV, box 7)'), f('itFtcInc', 'ftc.income', 'Taxable foreign income (needed above the limit)')], togs: [['itFtcOther', 'ftc.other', 'Some of it was not interest or dividends']] },
+    { k: 'iso', g: 'Investing', t: 'Incentive stock options exercised', s: 'iso incentive stock options alternative minimum tax amt', fields: [f('itIso', 'iso', 'Market value minus what you paid')] },
+    { k: 'pab', g: 'Investing', t: 'Private activity bond interest', s: 'private activity bond amt', fields: [f('itPab', 'pab', 'Tax-exempt interest from these bonds')] },
+    { k: 'idc', g: 'Investing', t: 'Oil and gas drilling costs', s: 'drilling costs intangible oil gas amt preference', fields: [f('itIdc', 'idc', 'Excess drilling cost preference (from your partnership statement)')] },
+    { k: 'household', g: 'Other taxes', t: 'Household employee tax (nanny tax)', s: 'household employee nanny housekeeper schedule h', fields: [f('itHhW', 'household.wages', 'Cash wages paid to your employee')], togs: [['itHhQ', 'household.quarter', 'You paid $1,000 or more in some quarter']] },
+    { k: 'hbr', g: 'Other taxes', t: 'Home buyer credit repayment', s: 'first time homebuyer repayment', fields: [f('itHbr', 'hbr', 'Repayment due this year')] },
+    { k: 'reservist', g: 'Other adjustments', t: 'Military reservist travel expenses', s: 'reservist military national guard travel', fields: [f('itReservist', 'reservist', 'Deductible reservist expenses')] },
+    { k: 'earlyPen', g: 'Other adjustments', t: 'Early withdrawal penalty (savings)', s: 'early withdrawal penalty cd', fields: [f('itEarly', 'earlyPen', 'Penalty charged by the bank')] },
+    { k: 'alimonyOut', g: 'Other adjustments', t: 'Alimony paid (pre-2019 agreement)', s: 'alimony paid divorce', fields: [f('itAlimOut', 'alimonyOut', 'Alimony paid')] },
+    { k: 'otherAdj', g: 'Other adjustments', t: 'Another adjustment to income', s: 'other adjustment moving jury', fields: [f('itOtherAdj', 'otherAdj', 'Amount')] },
+    { k: 'othercredit', g: 'Other credits and taxes', t: 'Another credit you already know', s: 'other credit elderly mortgage interest certificate', fields: [f('itOtherCredit', 'otherCredit', 'Credit amount (only reduces tax)')] },
+    { k: 'othertax', g: 'Other credits and taxes', t: 'Another tax you already know', s: 'other tax early distribution additional tax penalty', fields: [f('itOtherTax', 'otherTax', 'Tax amount to add')] },
+    { k: 'caknown', g: 'California', t: 'Tax on a California taxable income you know', s: 'california taxable income line 19 rate schedule', ca: 1, fields: [f('itCaTi', 'ca.known', 'California taxable income (Form 540, line 19)')] },
+    { k: 'carent', g: 'California', t: 'Rent in California (renter’s credit)', s: 'renter rent california', ca: 1, fields: [], togs: [['itRent', 'ca.rent', 'You rented your home for half the year or more']] },
+    { k: 'cayoung', g: 'California', t: 'California young child tax credit', s: 'young child california', ca: 1, fields: [], togs: [['itYoung', 'ca.young', 'You have a child under 6']] },
+    { k: 'cafoster', g: 'California', t: 'California foster youth tax credit', s: 'foster youth california', ca: 1, fields: [], togs: [['itFoster', 'ca.foster', 'You were in foster care at 13 or older']] }
+  ];
+  var SAVEKEY = { caknown: ['ca.known'], salt: ['saltProp', 'saltIncome'], mortgage: ['mortgage', 'mortBal'], ira: ['ira', 'spIra', 'savers'], carent: ['ca.rent'], cayoung: ['ca.young'], cafoster: ['ca.foster'], blind: ['blind', 'spBlind'], educator: ['educator'] };
+  var ITEM = {}; ITEMS.forEach(function (it) { ITEM[it.k] = it; });
+
+  /* ---------- reading ---------- */
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e9 : o.max;
+    if (v < 0 && !o.neg) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (Math.abs(v) > max) return { msg: (o.name || 'This box') + ' must be no more than ' + max.toLocaleString('en-US') + '.' };
+    if (o.int && v % 1 !== 0) return { msg: (o.name || 'This box') + ' must be a whole number.' };
+    return { v: v };
+  }
+  /* static boxes: id -> [input key, name, options] */
+  var BOX = {
+    itAge: ['age', 'Your age', { int: true, max: 120, plain: 1 }], itSpAge: ['spAge', 'Spouse’s age', { int: true, max: 120, plain: 1 }],
+    itKids: ['kids', 'Children under 17', { int: true, max: 20, plain: 1 }], itDeps: ['deps', 'Other dependents', { int: true, max: 20, plain: 1 }],
+    itFedW: ['fedW', 'Federal tax withheld', { usd: 1 }], itStW: ['stW', 'State tax withheld', { usd: 1 }], itLocW: ['locW', 'Local tax withheld', { usd: 1 }], itEst: ['estPaid', 'Estimated tax paid', { usd: 1 }], itOtherPay: ['otherPaid', 'Other payments', { usd: 1 }],
+    itK401: ['k401', 'Your 401(k) contributions', {}], itSpK401: ['spK401', 'Spouse’s 401(k) contributions', {}], itMed: ['medWages', 'Your Medicare wages', {}], itSpMed: ['spMedWages', 'Spouse’s Medicare wages', {}],
+    itBiz: ['biz', 'Business profit', { neg: true }], itSpBiz: ['spBiz', 'Spouse’s business profit', { neg: true }], itFarm: ['farm', 'Farm profit', { neg: true }],
+    itInt: ['intTax', 'Interest', {}], itExInt: ['intExempt', 'Tax-exempt interest', {}], itDivO: ['divOrd', 'Ordinary dividends', {}], itDivQ: ['divQual', 'Qualified dividends', {}], itGainS: ['gainST', 'Short-term gains', { neg: true }], itGainL: ['gainLT', 'Long-term gains', { neg: true }], itGainO: ['gainOther', 'Other gains', { neg: true }], itRent2: ['rental', 'Rental income', {}],
+    itIraD: ['iraDist', 'IRA distributions', {}], itPension: ['pension', 'Pensions', {}], itUnemp: ['unemp', 'Unemployment pay', {}], itSS: ['ss', 'Social Security benefits', {}],
+    itRefundSt: ['stateRefund', 'State tax refund', {}], itAlimIn: ['alimonyIn', 'Alimony received', {}], itOther: ['otherInc', 'Other income', { neg: true }]
+  };
+  var INCOME = ['itBiz', 'itSpBiz', 'itFarm', 'itInt', 'itExInt', 'itDivO', 'itDivQ', 'itGainS', 'itGainL', 'itGainO', 'itRent2', 'itIraD', 'itPension', 'itUnemp', 'itSS', 'itRefundSt', 'itAlimIn', 'itOther'];
+  var SPOUSE = ['itSpAgeF', 'itSpPayW', 'itSpK401F', 'itSpMedF', 'itSpBizF'];
+  var FREQ = { w: 52, b: 26, s: 24, m: 12, d: 260, h: 2080 };
+
+  function put(o, path, v) { var p = path.split('.'); if (p.length === 1) o[p[0]] = v; else if (p[0] === 'edu') { o.edu = o.edu || []; o.edu[+p[1]] = { exp: v }; } else { o[p[0]] = o[p[0]] || {}; o[p[0]][p[1]] = v; } }
+  function drop(o, path) { var c = {}, k; for (k in o) c[k] = o[k]; var p = path.split('.'); if (p.length === 1) delete c[p[0]]; else if (p[0] === 'edu') { c.edu = (c.edu || []).slice(); c.edu[+p[1]] = { exp: 0 }; } else if (c[p[0]]) { var s = {}, j; for (j in c[p[0]]) s[j] = c[p[0]][j]; delete s[p[1]]; c[p[0]] = s; } return c; }
+  /* on a state page an empty box means that page's state; 'NONE' means federal only */
+  function stateVal() { var v = $('itState').value || ''; return v === 'NONE' ? '' : v || PAGE; }
+  function stateCode() { var v = stateVal(); return v === 'NYC' ? 'NY' : v; }
+  function joint() { return $('itStatus').value === 'mfj'; }
+  function married() { var v = $('itStatus').value; return v === 'mfj' || v === 'mfs'; }
+
+  function readAll() {
+    var inp = { year: st.year, status: $('itStatus').value || 'single', state: stateVal(), county: $('itCounty').value || '', dedMode: st.ded, sstb: st.sstb === 'yes' };
+    var soft = null, bad = {}, vals = {};
+    function note(r, id) { if (r.msg) { bad[id] = r.msg; if (!soft) soft = { msg: r.msg + ' It is left out for now.', at: id }; } if (r.partial) bad[id] = 'Finish the number.'; }
+    Object.keys(BOX).forEach(function (id) {
+      var b = BOX[id], el = $(id), hidden = el.closest('.it-off');
+      if (hidden) return;
+      var r = read(id, { name: b[1], int: b[2].int, max: b[2].max, neg: b[2].neg, ex: b[2].plain ? '35' : '1000' });
+      note(r, id);
+      if (r.v !== undefined) { vals[id] = r.v; put(inp, b[0], b[2].plain || b[2].usd ? r.v : r.v * fx()); }
+    });
+    [['itPay', 'wages', 'per', 'itFreq', 'Your pay'], ['itSpPay', 'spWages', 'sper', 'itSpFreq', 'Spouse’s pay']].forEach(function (q) {
+      if (q[1] === 'spWages' && !married()) return;
+      var r = read(q[0], { name: q[4], ex: st[q[2]] === 'year' ? '80000' : '3000' }); note(r, q[0]);
+      if (r.v !== undefined) { var m = st[q[2]] === 'month' ? 12 : st[q[2]] === 'check' ? FREQ[$(q[3]).value || 'b'] : 1; inp[q[1]] = r.v * m * fx(); vals[q[0]] = r.v; }
+    });
+    st.items.forEach(function (k) {
+      var it = ITEM[k]; if (it.ca && stateVal() !== 'CA') return;
+      it.fields.forEach(function (fl) {
+        if (fl.o.joint && !married()) return;
+        var r = read(fl.id, { name: fl.label.replace(/ \(.*\)$/, ''), int: !!fl.o.count, max: fl.o.max, ex: fl.o.count ? '2' : '1000' }); note(r, fl.id);
+        if (r.v !== undefined) { vals[fl.id] = r.v; put(inp, fl.key, fl.o.count || fl.o.plain ? r.v : r.v * fx()); }
+      });
+      (it.togs || []).forEach(function (t) { var on = st.tog[t[0]]; if (t[1] === 'covered' || t[1] === 'spCovered') { if (on !== undefined) put(inp, t[1], on); } else if (t[1] === 'ftc.other') { if (inp.ftc) inp.ftc.passive = !on; } else if (on) put(inp, t[1], true); });
+    });
+    if (inp.edu) inp.edu = [0, 1, 2, 3].map(function (i) { return { exp: inp.edu[i] ? inp.edu[i].exp : 0, type: st.eduType || 'best' }; });
+    if (inp.ptc) { var c = stateCode(); inp.ptc.region = c === 'AK' ? 'ak' : c === 'HI' ? 'hi' : 'us'; if (inp.ptc.size === undefined) inp.ptc.size = 1 + (joint() ? 1 : 0) + (inp.kids || 0) + (inp.deps || 0); }
+    if (needRate()) { var rr = read('itStRate', { name: 'State tax rate', pc: true, max: 20, ex: '4.5' }); note(rr, 'itStRate'); if (rr.v !== undefined) { inp.stRate = rr.v; vals.itStRate = rr.v; } }
+    return { inp: inp, soft: soft, bad: bad, vals: vals };
+  }
+  function needRate() { var c = stateCode(); if (!c || c === 'CA' || E.NOTAX[c]) return false; var s = PE.STATES[c]; return st.year !== 2026 || !s || s.method === 'pending'; }
+
+  /* ---------- month by month ---------- */
+  var MOS = [{ box: 'itPay', pre: 'itMo', btn: 'itMoBtn', wrap: 'itMoIn', note: 'itMoNote', fill: 'itMoFill', what: 'pay' }, { box: 'itBiz', pre: 'itBm', btn: 'itBmBtn', wrap: 'itBmIn', note: 'itBmNote', fill: 'itBmFill', what: 'business profit' }];
+  MOS.forEach(function (m) { st.mo[m.pre] = { open: false, from: false, manual: '', manPer: 'year', fill: 'zero' }; });
+  function giveBack(m) { var s = st.mo[m.pre]; if (s.from) { $(m.box).value = s.manual; if (m.pre === 'itMo') segSet('itPer', 'per', s.manPer); s.from = false; } $(m.box).readOnly = false; }
+  function syncMonths(m) {
+    var s = st.mo[m.pre]; if (!s.open) return null;
+    var count = 0, sum = 0, bad = null, i, q;
+    for (i = 1; i <= 12; i++) { q = read(m.pre + i, { name: MONTHS[i - 1], ex: '6000', neg: m.pre === 'itBm' }); if (q.msg && !bad) bad = { msg: q.msg + ' It is left out for now.', at: m.pre + i }; if (q.v !== undefined) { count++; sum += q.v; } }
+    if (count) {
+      if (!s.from) { s.manual = $(m.box).value; s.manPer = st.per; s.from = true; }
+      var total = Math.round((s.fill === 'avg' ? sum / count * 12 : sum) * 100) / 100;
+      if (m.pre === 'itMo') segSet('itPer', 'per', 'year');
+      $(m.box).value = String(total); $(m.box).readOnly = true;
+      setNote(m.note, count + (count === 1 ? ' month' : ' months') + ' typed: ' + loc(sum) + (12 - count ? (s.fill === 'avg' ? '. The ' + (12 - count) + ' empty ones at your average: ' + loc(total) + ' for the year.' : '. Empty months count as nothing.') : '.'));
+    } else { giveBack(m); setNote(m.note, 'Type any month. The months add up in the ' + m.what + ' box above.'); }
+    return bad;
+  }
+  function moUI(m) { var s = st.mo[m.pre]; show(m.wrap, s.open); $(m.btn).textContent = s.open ? 'Type one total instead' : 'Add it up month by month'; $(m.btn).setAttribute('aria-expanded', s.open ? 'true' : 'false'); }
+
+  /* ---------- pictures and tables ---------- */
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function drawStairs(f) {
+    var tops = E.Y[f.year].tops[E.idx(f.status)], ord = f.reg.ord, h = '', lo = 0, cur = 0;
+    while (cur < tops.length && ord > tops[cur]) cur++;
+    var last = Math.max(cur + (cur < 6 ? 1 : 0), 2);
+    for (var i = 0; i < 7; i++) {
+      var hi = i < 6 ? tops[i] : Infinity, inb = Math.max(0, Math.min(ord, hi) - lo), width = hi === Infinity ? Math.max(inb, 1) : hi - lo, frac = hi === Infinity ? (inb > 0 ? 1 : 0) : inb / width;
+      if (i <= last) h += '<div class="it-step' + (i === cur && ord > 0 ? ' it-now' : '') + (inb > 0 ? '' : ' it-empty') + '" data-v="' + inb.toFixed(2) + '" data-rate="' + E.RATE[i] + '" style="margin-left:' + (i * 3) + '%"><div class="it-sl"><b>' + ratePct(E.RATE[i]) + '</b><span>' + (hi === Infinity ? 'over ' + monW(lo) : monW(lo) + ' to ' + monW(hi)) + '</span></div><div class="it-track"><i style="width:' + (frac * 100).toFixed(4) + '%"></i></div><div class="it-sr"><span>' + mon(inb) + ' here</span><span>tax ' + mon(inb * E.RATE[i]) + '</span></div>' + (i === cur && ord > 0 ? '<div class="it-next">▲ your next dollar is taxed at ' + ratePct(E.RATE[i]) + (hi === Infinity ? '' : ' (' + monW(hi - ord) + ' of room left)') + '</div>' : '') + '</div>';
+      lo = hi;
+    }
+    if (f.reg.pref > 0) {
+      var g = [[0, f.reg.g0], [0.15, f.reg.g15], [0.2, f.reg.g20]];
+      h += '<div class="it-gh">Long-term gains and qualified dividends, stacked on top</div>';
+      g.forEach(function (q) { h += '<div class="it-step it-gain" data-v="' + q[1].toFixed(2) + '" data-rate="' + q[0] + '"><div class="it-sl"><b>' + ratePct(q[0]) + '</b><span>gains rate</span></div><div class="it-track"><i style="width:' + (q[1] / f.reg.pref * 100).toFixed(4) + '%"></i></div><div class="it-sr"><span>' + mon(q[1]) + ' here</span><span>tax ' + mon(q[1] * q[0]) + '</span></div></div>'; });
+    }
+    $('itStairs').innerHTML = h;
+    setNote('itStairKey', ord + f.reg.pref > 0 ? 'Taxable income ' + mon(f.taxable) + '. Each bar fills only with the dollars inside that step; the rate applies to those dollars alone.' + (f.amt > 0 ? ' The alternative minimum tax adds ' + mon(f.amt) + ' on top of these steps.' : '') : 'No taxable income: deductions cover it all.');
+  }
+  function row(L, cls, k, v, c) { L.push([k, v]); cls.push(c || ''); }
+  function fedLines(r) {
+    var f = r.f, L = [], C = [], add = function (k, v, c) { row(L, C, k, v, c); };
+    add('Wages after 401(k)', mon(f.wages));
+    if (f.bizInc) add('Business and farm profit', mon(f.bizInc));
+    if (f.intTax + f.divOrd) add('Interest and dividends', mon(f.intTax + f.divOrd));
+    if (f.capInc) add('Capital gains or losses counted', mon(f.capInc));
+    if (f.ssBen) add('Taxable Social Security', mon(f.ssTaxable));
+    var rest = f.totalIncome - f.wages - f.bizInc - f.intTax - f.divOrd - f.capInc - f.ssTaxable;
+    if (Math.abs(rest) > 0.004) add('Other income', mon(rest));
+    add('Total income', mon(f.totalIncome), 'it-sum');
+    if (f.half) add('Half of self-employment tax', mon(-f.half));
+    if (f.iraDed) add('IRA deduction', mon(-f.iraDed));
+    if (f.hsa) add('HSA deduction', mon(-f.hsa));
+    if (f.sep) add('SEP or solo 401(k)', mon(-f.sep));
+    if (f.health) add('Self-employed health insurance', mon(-f.health));
+    if (f.student) add('Student loan interest', mon(-f.student));
+    if (f.educator) add('Teacher expenses', mon(-f.educator));
+    if (f.otherAdjAll) add('Other adjustments', mon(-f.otherAdjAll));
+    add('Adjusted gross income', mon(f.agi), 'it-sum');
+    add(f.useItem ? 'Itemized deductions' : 'Standard deduction', mon(-f.deduction));
+    if (f.useItem && f.itemCut) add('(after the high-income cut of ' + mon(f.itemCut) + ')', '');
+    if (f.tips) add('Tips deduction', mon(-f.tips));
+    if (f.overtime) add('Overtime deduction', mon(-f.overtime));
+    if (f.carInt) add('Car loan interest deduction', mon(-f.carInt));
+    if (f.senior) add('Extra deduction for 65 and over', mon(-f.senior));
+    if (f.nonItemChar) add('Cash gifts without itemizing', mon(-f.nonItemChar));
+    if (f.qbid) add('Business income deduction', mon(-f.qbid));
+    add('Taxable income', mon(f.taxable), 'it-sum');
+    add('Tax on ordinary income', mon(f.reg.ordTax));
+    if (f.reg.pref) add('Tax on gains and qualified dividends', mon(f.regTax - f.reg.ordTax));
+    if (f.amt) add('Alternative minimum tax', mon(f.amt));
+    if (f.ptc.repay) add('Health credit to pay back', mon(f.ptc.repay));
+    if (f.ftc) add('Foreign tax credit', mon(-f.ftc));
+    if (f.care) add('Child and dependent care credit', mon(-f.care));
+    if (f.edu) add('Education credits', mon(-f.edu));
+    if (f.saver) add('Saver’s credit', mon(-f.saver));
+    if (f.homeImp) add('Home improvement energy credit', mon(-f.homeImp));
+    if (f.ev) add('Clean vehicle credit', mon(-f.ev));
+    if (f.ctc) add('Child and other dependent credit', mon(-f.ctc));
+    if (f.otherCredit) add('Another credit you entered', mon(-f.otherCredit));
+    if (f.adopt) add('Adoption credit', mon(-f.adopt));
+    if (f.clean) add('Residential clean energy credit', mon(-f.clean));
+    add('Income tax after credits', mon(f.incomeTaxAfter), 'it-sum');
+    if (f.seTax) add('Self-employment tax', mon(f.seTax));
+    if (f.addl) add('Extra 0.9% Medicare tax', mon(f.addl));
+    if (f.niit) add('Net investment income tax (3.8%)', mon(f.niit));
+    if (f.household) add('Household employee tax', mon(f.household));
+    if (f.hbr) add('Home buyer credit repayment', mon(f.hbr));
+    if (f.otherTax) add('Another tax you entered', mon(f.otherTax));
+    add('Total federal tax', mon(f.totalTax), 'it-sum');
+    if (f.withheld + f.addlHeld) add('Withheld from pay', mon(f.withheld + f.addlHeld));
+    if (f.estPaid + f.otherPaid) add('Estimated and other payments', mon(f.estPaid + f.otherPaid));
+    if (f.eic) add('Earned income credit', mon(f.eic));
+    if (f.actc) add('Additional child tax credit (refundable)', mon(f.actc));
+    if (f.eduRef) add('Education credit (refundable)', mon(f.eduRef));
+    if (f.adoptRef) add('Adoption credit (refundable)', mon(f.adoptRef));
+    if (f.ptc.net) add('Health insurance credit', mon(f.ptc.net));
+    add(f.refund >= 0 ? 'Federal refund' : 'Federal tax to pay', mon(Math.abs(f.refund)), 'it-sum');
+    return [L, C];
+  }
+  function caLines(r) {
+    var s = r.s, L = [], C = [], add = function (k, v, c) { row(L, C, k, v, c); };
+    add('California adjusted gross income', mon(s.agi), 'it-sum');
+    add(s.useItem ? 'California itemized deductions' : 'California standard deduction', mon(-s.deduction));
+    add('California taxable income', mon(s.taxable), 'it-sum');
+    add('Tax from the rate schedule', mon(s.schedule));
+    if (s.exemption) add('Exemption credits', mon(-s.exemption));
+    if (s.care) add('Child care credit', mon(-s.care));
+    if (s.renter) add('Renter’s credit', mon(-s.renter));
+    if (s.amt) add('California alternative minimum tax', mon(s.amt));
+    if (s.bhs) add('Behavioral health services tax (1%)', mon(s.bhs));
+    add('California income tax', mon(s.tax), 'it-sum');
+    if (r.stPaid) add('State tax withheld', mon(r.stPaid));
+    if (s.eitc) add('California earned income credit', mon(s.eitc));
+    if (s.yctc) add('Young child tax credit', mon(s.yctc));
+    if (s.fytc) add('Foster youth tax credit', mon(s.fytc));
+    add(r.stRefund >= 0 ? 'California refund' : 'California tax to pay', mon(Math.abs(r.stRefund)), 'it-sum');
+    return [L, C];
+  }
+
+  /* ---------- effect of one box ---------- */
+  function effect(inp, path, t0) { return E.all(drop(inp, path)).taxAll - t0; }
+  function effText(d) { return Math.abs(d) < 0.005 ? 'No change to your tax with these numbers.' : d > 0 ? 'Saves you ' + mon(d) + ' in tax.' : 'Adds ' + mon(-d) + ' of tax.'; }
+
+  function itemNotes(r, A) {
+    var f = r ? r.f : null, s = r ? r.s : null;
+    st.items.forEach(function (k) {
+      var it = ITEM[k], out = $('itSave_' + k), msg = '', sv = '';
+      var has = it.fields.some(function (fl) { return A.vals[fl.id] !== undefined; }) || (it.togs || []).some(function (t) { return st.tog[t[0]]; });
+      if (!r) msg = has ? 'Saved. Type your pay or another income to see what it does.' : 'Fill it in; your saving shows here.';
+      else if (it.ca && stateVal() !== 'CA') msg = 'This one counts only with California picked as your state.';
+      else if (!has) msg = 'Fill it in; your saving shows here.';
+      else {
+        var base = A.inp, paths = SAVEKEY[k] || (it.fields.map(function (x) { return x.key.split('.')[0]; }).concat((it.togs || []).map(function (x) { return x[1].split('.')[0]; })));
+        paths.filter(function (v, i, a) { return a.indexOf(v) === i; }).forEach(function (pth) { base = drop(base, pth); });
+        var without = E.all(base), save = without.taxAll - r.taxAll, fedSave = without.f.fedNet - f.fedNet, stSave = save - fedSave, stName = s.known && s.code ? NAMES[stateCode()] : '';
+        var why = [];
+        var map = { care: ['care'], adopt: ['adopt'], edu: ['edu'], student: ['student'], ira: ['savers'], energy: ['energy'], ev: ['ev'], ptc: ['ptc'], ftc: ['ftc'], tips: ['tips'], overtime: ['overtime'], carInt: ['carInt'], household: ['household'], eic: ['eic'], combat: [] };
+        (map[k] || []).forEach(function (w) { if (f.why[w]) why.push(f.why[w]); });
+        var swhy = []; if (s && s.why) { if (k === 'care' && s.why.care) swhy.push(s.why.care.replace(/^California: /, 'No California credit: ')); if (k === 'carent' && s.why.rent) swhy.push(s.why.rent); if (k === 'cayoung' && s.why.young) swhy.push(s.why.young); if (k === 'cafoster' && s.why.foster) swhy.push(s.why.foster); }
+        sv = Math.abs(save) < 0.005 ? '' : save > 0 ? 'Saves you ' + mon(save) : 'Adds ' + mon(-save) + ' of tax';
+        var split = !sv || !stName || Math.abs(stSave) < 0.005 ? '' : Math.abs(fedSave) < 0.005 ? ' (all ' + stName + ' tax)' : ' (' + mon(Math.abs(fedSave)) + ' federal, ' + mon(Math.abs(stSave)) + ' ' + stName + ')';
+        var info = [];
+        if (k === 'care' && f.careInfo && f.care) info.push(ratePct(f.careInfo.rate) + ' of ' + mon(f.careInfo.expense) + ' counts');
+        if (k === 'edu' && f.eduInfo && (f.edu || f.eduRef)) info.push('credits ' + mon(f.edu + f.eduRef) + ', ' + mon(f.eduRef) + ' of it refundable');
+        if (k === 'ira') { info.push('IRA deduction ' + mon(f.iraDed) + (f.iraA.phased ? ' (a work plan covers you and your income is in or above the limit range)' : '')); if (f.saver) info.push('saver’s credit ' + mon(f.saver)); }
+        if (k === 'hsa') info.push(mon(f.hsa) + ' deducted' + (f.hsa < A.inp.hsa - 0.004 ? ' (the ' + st.year + ' limit)' : ''));
+        if (k === 'sep') info.push(mon(f.sep) + ' deducted' + (f.sep < (A.inp.sep || 0) - 0.004 ? (f.bizInc > 0 ? ' (the most your profit allows)' : ': it needs business profit (Go advanced)') : ''));
+        if (k === 'health') info.push(mon(f.health) + ' deducted' + (f.health < (A.inp.health || 0) - 0.004 ? (f.bizInc > 0 ? ' (limited by your profit)' : ': it needs business profit (Go advanced)') : ''));
+        if (k === 'student') info.push(mon(f.student) + ' deducted');
+        if (k === 'educator') info.push(mon(f.educator) + ' deducted');
+        if (k === 'medical') info.push(f.useItem ? mon(f.medDed) + ' counts (above 7.5% of income)' : 'only costs above 7.5% of income count, and only when itemizing beats ' + mon(f.std));
+        if (k === 'mortgage' || k === 'salt' || k === 'charity') info.push((stName ? 'on the federal return ' : '') + (f.useItem ? 'you itemize (' + mon(f.itemized) + ' against ' + mon(f.std) + ' standard)' : 'the standard deduction ' + mon(f.std) + ' is bigger than itemizing ' + mon(f.itemized)) + (k === 'charity' && !f.useItem && f.nonItemChar ? ', and ' + mon(f.nonItemChar) + ' of cash gifts still counts' : '') + (s.full && s.useItem ? '; California itemizes ' + mon(s.itemized) : ''));
+        if (k === 'salt' && f.saltPaid > f.salt) info.push('capped at ' + mon(f.saltCap));
+        if (k === 'tips' && f.tips) info.push(mon(f.tips) + ' deducted');
+        if (k === 'overtime' && f.overtime) info.push(mon(f.overtime) + ' deducted');
+        if (k === 'carInt' && f.carInt) info.push(mon(f.carInt) + ' deducted');
+        if (k === 'energy' && f.energyInfo) info.push('credit used ' + mon(f.homeImp + f.clean) + (f.cleanCarry > 0.004 ? ', ' + mon(f.cleanCarry) + ' carries to next year' : ''));
+        if (k === 'ev' && f.ev) info.push('credit ' + mon(f.ev));
+        if (k === 'ptc' && f.ptc.pct !== null) info.push('income is ' + f.ptc.pct + '% of the poverty line; credit ' + mon(f.ptc.credit) + (f.ptc.repay ? ', ' + mon(f.ptc.repay) + ' to pay back' : f.ptc.net ? ', ' + mon(f.ptc.net) + ' more for you' : ''));
+        if (k === 'ftc' && f.ftc) info.push('credit ' + mon(f.ftc));
+        if (k === 'adopt' && (f.adopt || f.adoptRef)) info.push('credit ' + mon(f.adopt + f.adoptRef));
+        if (k === 'eic' && f.eic) info.push('earned income credit ' + mon(f.eic) + ' with ' + f.eicKids + ' qualifying children');
+        if (k === 'combat') info.push(f.combatUsed ? 'counting it raises your earned income credit' : 'it is not taxed; counting it for the earned income credit would not raise it');
+        if ((k === 'iso' || k === 'pab' || k === 'idc')) info.push(f.amt > 0 ? 'alternative minimum tax is ' + mon(f.amt) : 'no alternative minimum tax yet: it stays below your regular tax');
+        if (k === 'household' && f.household) info.push('tax ' + mon(f.household) + ' (both halves of Social Security and Medicare' + (f.got.futa ? ' plus unemployment tax' : '') + ')');
+        if (k === 'hbr' && f.hbr) info.push('added to your tax');
+        if (k === 'blind') info.push('standard deduction ' + mon(f.std));
+        if (k === 'dependent') info.push('smaller standard deduction and no dependent credits');
+        if (k === 'carent' && s.renter) info.push('California credit ' + mon(s.renter));
+        if (k === 'caknown' && A.inp.ca && A.inp.ca.known !== undefined) info.push('the ' + st.year + ' rate schedule gives ' + mon(E.caSched(st.year, A.inp.status, A.inp.ca.known)) + ' on that, before credits and the 1% above $1 million. It is a lookup and does not change the result above');
+        if (k === 'cayoung' && s.yctc) info.push('credit ' + mon(s.yctc));
+        if (k === 'cafoster' && s.fytc) info.push('credit ' + mon(s.fytc));
+        var said = info.length ? info.join('; ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '';
+        var txt = [sv ? sv + split + '.' : why.length || swhy.length ? 'Saves nothing.' : 'No change to your tax here.', said, why.join(' '), swhy.join(' ')].filter(Boolean).join(' ');
+        msg = txt;
+        out.setAttribute('data-save', save.toFixed(2));
+      }
+      if (!r) out.removeAttribute('data-save');
+      out.textContent = msg; out.className = 'it-save' + (sv && sv.indexOf('Saves') === 0 ? ' it-good' : '');
+      it.fields.forEach(function (fl) {
+        var bad = A.bad[fl.id], v = A.vals[fl.id], t = '';
+        if (fl.o.joint && !married()) t = '';
+        else if (v === undefined) t = '';
+        else if (!r) t = 'Saved. It counts once your pay or another income is in.';
+        else if (it.ca && stateVal() !== 'CA') t = 'Counts with California only.';
+        else { var d = effect(A.inp, fl.key, r.taxAll); t = fl.key === 'ca.known' ? 'Schedule tax: ' + mon(E.caSched(st.year, A.inp.status, A.inp.ca.known)) + '.' : Math.abs(d) >= 0.005 ? effText(d) : fieldWhy(fl, A, r); }
+        setNote(fl.id + 'Note', bad ? '' : t);
+      });
+      (it.togs || []).forEach(function (t) { var on = st.tog[t[0]]; if (t[1] === 'covered' || t[1] === 'spCovered') { var autoYes = !!(A.inp[t[1] === 'covered' ? 'k401' : 'spK401'] > 0), shown = on === undefined ? autoYes : on; [].forEach.call($(t[0]).children, function (b) { b.classList.toggle('on', (b.getAttribute('data-v') === 'yes') === shown); }); } setNote(t[0] + 'Note', on === undefined ? '' : !r ? 'Saved. It counts once your income is in.' : effect(A.inp, t[1], r.taxAll) ? effText(effect(A.inp, t[1], r.taxAll)) : (on ? 'Yes: ' : 'No: ') + 'no change to your tax with these numbers.'); });
+    });
+  }
+  function fieldWhy(fl, A, r) {
+    var k = fl.id;
+    if (k === 'itCareNum') return 'The limit is $' + (A.vals[k] >= 2 ? '6,000' : A.vals[k] === 1 ? '3,000' : '0') + ' of care costs.';
+    if (k === 'itCareExp' && A.vals.itCareNum === undefined) return 'Also type how many people were cared for.';
+    if (k === 'itCareBen' && A.vals.itCareExp === undefined) return 'Type the care costs first.';
+    if (k === 'itMortBal') return A.vals.itMort === undefined ? 'Type the interest paid first.' : A.vals[k] * fx() <= (r.f.status === 'mfs' ? 375000 : 750000) ? 'Within the limit: all the interest counts.' : 'Over the limit: only part of the interest counts, and only if you itemize.';
+    if (k === 'itPtcSize') return A.vals.itPtcPrem === undefined && A.vals.itPtcAptc === undefined ? 'Type the premiums first.' : 'Poverty line for that many: ' + (r.f.ptc.line ? usd0(r.f.ptc.line) : '—') + '.';
+    if (k === 'itPtcBench' && A.vals.itPtcPrem === undefined) return 'Type the premiums first.';
+    if (k === 'itPtcPrem' && A.vals.itPtcBench === undefined) return 'Also type the benchmark plan amount.';
+    if (k === 'itFtcInc') return A.vals.itFtcPaid === undefined ? 'Type the foreign tax paid first.' : 'Within the simple limit, this is not needed.';
+    if (k === 'itFuelKw') return A.vals.itFuel === undefined ? 'Type the fuel cell cost first.' : 'The credit is capped at $1,000 per kilowatt.';
+    if (k === 'itEvPrice') return A.vals.itEvNew === undefined ? 'Type the credit amount first.' : 'Within the price limit it does not change the credit.';
+    if (k === 'itEducators') return A.vals.itEducator === undefined ? 'Type what you spent first.' : 'The limit is per eligible educator.';
+    if (k === 'itEicKids') return 'Earned income credit now: ' + mon(r.f.eic) + '.';
+    if (k === 'itSaltInc') return r.f.useItem ? 'This replaces your withholding in the deduction.' : 'It counts only when itemizing beats the standard deduction.';
+    if (/^it(Medical|Mort|Prop|Cash|Noncash)$/.test(k)) return 'Counted in itemized deductions (' + mon(r.f.itemized) + '); the standard deduction ' + mon(r.f.std) + (r.f.useItem ? ' is smaller.' : ' is bigger, so it is used.');
+    var w = { otherCredit: 'otherCredit', care: 'care', energy: 'energy', ev: 'ev', ptc: 'ptc', ftc: 'ftc', student: 'student', adopt: 'adopt', edu: 'edu', tips: 'tips', overtime: 'overtime', carInt: 'carInt', household: 'household' }, key = fl.key.split('.')[0];
+    return w[key] && r.f.why[w[key]] ? r.f.why[w[key]] : 'No change to your tax with these numbers.';
+  }
+
+  function boxNotes(r, A) {
+    var f = r ? r.f : null, i = A.inp;
+    var set = function (id, t) { setNote(id + 'Note', A.bad[id] ? '' : t); };
+    var q = E.Y[st.year];
+    setNote('itStatusNote', 'Standard deduction for ' + st.year + ': ' + usd0(q.std[E.idx(i.status)]) + '.' + (i.status === 'qss' ? ' Uses the joint rates.' : ''));
+    set('itAge', A.vals.itAge === undefined ? 'Empty counts as under 65.' : A.vals.itAge >= 65 ? '65 or older: a bigger deduction.' : 'Under 65.' + (!i.kids && A.vals.itAge < 25 ? ' Without a child, the earned income credit starts at 25.' : ''));
+    set('itSpAge', A.vals.itSpAge === undefined ? 'Empty counts as under 65.' : A.vals.itSpAge >= 65 ? '65 or older: a bigger deduction.' : 'Under 65.');
+    set('itKids', A.vals.itKids === undefined ? '' : !r ? 'Saved. Credits show once your income is in.' : 'Child and dependent credits: ' + mon(f.ctc + f.actc) + (f.dependent ? ' (none when someone else claims you)' : '') + '.');
+    set('itDeps', A.vals.itDeps === undefined ? '' : !r ? 'Saved. Credits show once your income is in.' : A.vals.itDeps + ' × $500, as far as your tax allows.');
+    Object.keys(BOX).forEach(function (id) {
+      if (/^it(Age|SpAge|Kids|Deps)$/.test(id)) return;
+      var v = A.vals[id], t = '';
+      if (v !== undefined) {
+        if (!r) t = 'Saved. It counts once your pay or another income is in.';
+        else if (id === 'itFedW' || id === 'itEst' || id === 'itOtherPay') t = 'Counts toward the federal tax.';
+        else if (id === 'itStW' || id === 'itLocW') t = r.s.known ? 'Counts toward the state tax.' : 'Used for the deduction of state taxes; pick a state to compare it.';
+        else if (id === 'itK401' || id === 'itSpK401') { var P = id === 'itK401' ? f.A : f.S; t = P.wages ? 'Lowers taxable pay by ' + mon(P.k401) + (P.k401 < v * fx() - 0.004 ? ' (the most allowed)' : '') + '. ' + effText(effect(i, BOX[id][0], r.taxAll)) : 'Type the pay first.'; }
+        else if (id === 'itMed' || id === 'itSpMed') t = 'Social Security and Medicare are figured on this: ' + mon(0.062 * (id === 'itMed' ? f.A.ssW : f.S.ssW) + 0.0145 * (id === 'itMed' ? f.A.medW : f.S.medW)) + '.';
+        else if (id === 'itDivQ') t = 'Taxed at 0%, 15% or 20%. ' + effText(effect(i, 'divQual', r.taxAll));
+        else if (id === 'itExInt') t = 'Not taxed federally' + (f.ssBen ? ', but it counts when taxing Social Security' : '') + '. ' + (Math.abs(effect(i, 'intExempt', r.taxAll)) >= 0.005 ? effText(effect(i, 'intExempt', r.taxAll)) : '');
+        else if (id === 'itSS') t = mon(f.ssTaxable) + ' of it is taxable.';
+        else if (id === 'itRent2') t = 'Counted as profit. Rental losses are not figured here. ' + effText(effect(i, 'rental', r.taxAll));
+        else if (id === 'itGainS' || id === 'itGainL') t = 'Net capital result counted: ' + mon(f.capInc) + (f.netCap < f.capInc ? ' (a loss is limited to ' + usd0(f.status === 'mfs' ? 1500 : 3000) + ')' : '') + '. ' + effText(effect(i, BOX[id][0], r.taxAll));
+        else t = effText(effect(i, BOX[id][0], r.taxAll));
+      }
+      set(id, t);
+    });
+    [['itPay', 'wages', 'per', 'itFreq'], ['itSpPay', 'spWages', 'sper', 'itSpFreq']].forEach(function (p) {
+      var v = A.vals[p[0]]; set(p[0], v === undefined ? '' : (st[p[2]] === 'year' ? 'That is ' + loc(v / 12) + ' a month.' : 'That is ' + loc(i[p[1]] / fx()) + ' a year.'));
+    });
+    var c = stateCode(), s = c ? PE.STATES[c] : null;
+    setNote('itStateNote', !c ? (PAGE ? 'Federal taxes only. Clear the box to go back to ' + NAMES[PAGE] + '.' : 'Pick a state to add its income tax.') : c === 'CA' ? 'California is worked out from the Franchise Tax Board yearly rules.' + (st.year === 2026 ? ' 2026 uses the brackets, deduction and credits the FTB published in October 2026.' : '') : E.NOTAX[c] ? NAMES[c] + ' has no state tax on wages.' : needRate() ? (st.year !== 2026 ? 'No built-in ' + st.year + ' formula for ' + NAMES[c] + ': type your rate.' : NAMES[c] + ' has no built-in formula here: type your effective rate.') : 'Estimate: the ' + (stateVal() === 'NYC' ? 'New York State and City' : NAMES[c]) + ' paycheck withholding formula on your yearly income, not the state return.');
+    setNote('itCountyNote', r && r.s.counties ? (i.county ? 'Local tax for ' + i.county + ' is included.' : c === 'MD' ? 'No county picked: the highest local rate is used.' : 'County tax is left out until you pick a county.') : '');
+    setNote('itStRateNote', A.vals.itStRate === undefined ? 'Leave empty to leave state tax out.' : A.vals.itStRate + '% of adjusted gross income is counted as state tax.');
+    setNote('itSstbNote', !r ? 'Matters only for business profit at high incomes.' : f.qbiBase > 0 ? (f.qbiPhase > 0 ? 'Your income is above the threshold: business deduction ' + mon(f.qbid) + '.' : 'No effect below ' + usd0(q.qbiThr[E.idx(f.status)]) + ' of taxable income.') : 'It matters only with business profit.');
+    setNote('itDedNote', !r ? 'Best for me picks whichever gives less tax.' : (f.useItem ? 'Itemizing: ' : 'Standard deduction: ') + mon(f.deduction) + '. Itemized total ' + mon(f.itemized) + ', standard ' + mon(f.std) + '.');
+  }
+
+  function visible() {
+    var mar = married(), j = joint(), c = stateCode(), s = c ? PE.STATES[c] : null;
+    SPOUSE.forEach(function (id) { var e = $(id); e.classList.toggle('it-off', !(id === 'itSpAgeF' ? mar : mar)); });
+    var live = !!(s && s.method !== 'pending' && st.year === 2026);
+    cOpts = live && s.counties ? s.counties.map(function (q) { return { v: q.n, label: q.n, s: q.n.toLowerCase() }; }) : [];
+    show('itCountyFld', cOpts.length > 0); show('itRateFld', needRate());
+    if (cOpts.length) $('itCountyLab').textContent = c === 'MD' ? 'County or Baltimore City where you live' : 'County where you live (on January 1)';
+    $('itStWF').classList.toggle('it-off', !!c && !!E.NOTAX[c]);
+    [].forEach.call(document.querySelectorAll('#itItems [data-joint]'), function (e) { e.classList.toggle('it-off', !mar); });
+    show('itFreqF', st.per === 'check'); show('itSpFreqF', st.sper === 'check');
+    $('itH2').textContent = 'Your ' + st.year + ' return';
+  }
+
+  function render() {
+    if (!isUsd()) { var rv = read('itFx', { name: 'The exchange rate', max: 100000 }); st.rate = rv.v > 0 ? rv.v : 1; setNote('itFxNote', rv.v > 0 ? 'Tax is worked out in US dollars at 1 ' + st.cur + ' = ' + $('itFx').value.trim() + ' USD. Withholding and payment boxes are in US dollars.' : 'US tax is worked out in dollars, and this page does not look rates up.'); }
+    visible();
+    var mb1 = syncMonths(MOS[0]), mb2 = syncMonths(MOS[1]);
+    var A = readAll(), inp = A.inp, soft = A.soft || mb1 || mb2, empty = null, req = null;
+    if (!isUsd()) {
+      var rr = read('itFx', { name: 'The exchange rate', ex: '1.25', max: 100000 });
+      if (rr.msg || rr.e || !(rr.v > 0)) { empty = 'Type how many US dollars one ' + st.cur + ' is worth to see your US tax.'; if (rr.msg) req = { msg: rr.msg, at: 'itFx' }; else if (rr.v === 0) req = { msg: 'The exchange rate must be above 0.', at: 'itFx' }; }
+    }
+    if (!empty) {
+      var any = INCOME.some(function (id) { return A.vals[id] !== undefined && A.vals[id] !== 0; }) || A.vals.itPay !== undefined || A.vals.itSpPay !== undefined || (inp.combat > 0);
+      if (!any) {
+        if (A.bad.itPay) { empty = 'Fix your pay to see the result.'; req = { msg: A.bad.itPay, at: 'itPay' }; }
+        else empty = 'Type your pay (or another income) to see your refund or tax.';
+      }
+    }
+    if (empty) {
+      $('itLab').textContent = 'Your ' + st.year + ' refund or tax'; $('itBig').textContent = '—'; $('itBig').parentNode.classList.remove('cc-long'); $('itSub').textContent = empty; show('itBody', false);
+      $('itMLab').textContent = 'Refund'; $('itMVal').textContent = '—';
+      var h = req || soft; if (h) setHint(h.msg, h.at); else setHint('');
+      boxNotes(null, A); itemNotes(null, A);
+      return;
+    }
+    var r = E.all(inp), f = r.f, s = r.s;
+    var owe = f.refund < 0, big = mon(Math.abs(f.refund));
+    $('itLab').textContent = owe ? 'Federal tax to pay for ' + st.year : 'Federal refund for ' + st.year;
+    $('itBig').textContent = big; $('itBig').parentNode.classList.toggle('cc-long', big.length > 14); $('itBig').parentNode.classList.toggle('it-owe', owe);
+    $('itSub').textContent = (f.fedNet < -0.004 ? 'Refundable credits are ' + mon(-f.fedNet) + ' more than your federal tax' : 'Federal tax ' + mon(f.fedNet) + (f.refundable > 0.004 ? ' after refundable credits' : '')) + ' · paid ' + mon(f.payments - f.refundable) + (isUsd() ? '' : ' · ' + usd(Math.abs(f.refund)) + ' in US dollars');
+    $('itMLab').textContent = owe ? 'To pay' : 'Refund'; $('itMVal').textContent = big;
+    show('itBody', true);
+    var tip = '';
+    if (s.known && s.code) tip = (NAMES[stateCode()] || '') + ' income tax ' + mon(s.tax) + (s.refundable > 0.004 ? ', refundable credits ' + mon(s.refundable) : '') + (r.stPaid > 0 || s.refundable ? ': ' + (r.stRefund >= 0 ? 'state refund ' : 'state tax to pay ') + mon(Math.abs(r.stRefund)) : s.net > 0 ? ' (add the state tax withheld to see the refund or balance)' : '') + (s.est && !s.none ? ', an estimate' : '') + '.';
+    else if (s.code) tip = 'State tax is not included: type your ' + NAMES[stateCode()] + ' rate.';
+    if (f.amt > 0) tip += ' The alternative minimum tax applies: ' + mon(f.amt) + '.';
+    $('itTip').textContent = tip.trim(); show('itTip', !!tip);
+    tbl('itKey', null, [['Total income', mon(f.totalIncome)], ['Adjusted gross income', mon(f.agi)], [f.useItem ? 'Itemized deductions' : 'Standard deduction', mon(f.deduction)], ['Taxable income', mon(f.taxable)], ['Top bracket (next dollar of ordinary income)', ratePct(f.bracket)], ['Effective federal rate (tax ÷ total income)', pctT(r.effective)]]);
+    drawStairs(f);
+
+    /* savings list */
+    var saves = [];
+    st.items.forEach(function (k) { var it = ITEM[k]; if (it.ca && stateVal() !== 'CA') return; var has = it.fields.some(function (fl) { return A.vals[fl.id] !== undefined; }) || (it.togs || []).some(function (t) { return st.tog[t[0]]; }); if (has) saves.push(k); });
+    itemNotes(r, A);
+    show('itSavesW', saves.length > 0);
+    if (saves.length) tbl('itSaves', ['What you added', 'Changes your tax by'], saves.map(function (k) { var d = +$('itSave_' + k).getAttribute('data-save'); return [esc(ITEM[k].t), Math.abs(d) < 0.005 ? 'nothing' : (d > 0 ? '−' : '+') + mon(Math.abs(d))]; }), saves.map(function (k) { return +$('itSave_' + k).getAttribute('data-save') > 0.004 ? 'cc-flag' : ''; }));
+
+    /* take-home */
+    var T = [['A year', r.takeHome], ['A month', r.takeHome / 12], ['Every two weeks', r.takeHome / 26], ['A week', r.takeHome / 52], ['A day (260 a year)', r.takeHome / 260], ['An hour (2,080 a year)', r.takeHome / 2080]];
+    tbl('itTake', null, [['Money coming in a year', mon(r.cashIn)], ['Social Security and Medicare from pay', mon(-r.fica)]].concat(s.sdi ? [['California disability insurance (' + (st.year === 2026 ? '1.3%' : '1.2%') + ')', mon(-s.sdi)]] : []).concat([['Federal tax', mon(-f.fedNet)]]).concat(s.known && s.code ? [[s.net < -0.004 ? 'State credits paid to you beyond the tax' : 'State tax', mon(-s.net)]] : []).concat(T.map(function (x) { return ['Take-home ' + x[0].toLowerCase().replace(/^a /, 'a '), mon(x[1])]; })), null);
+    setNote('itTakeKey', (r.fica > 0 ? 'Your employer also pays ' + mon(r.fica - 0) + ' of Social Security and Medicare on that pay; counting both halves, taxes take ' + pctT((r.taxAll + 2 * r.fica + (s.sdi || 0)) / (r.cashIn + r.fica)) + ' of what the money costs. ' : '') + 'Take-home is what is left of that money after these taxes' + (r.k401 ? '; your 401(k) money (' + mon(r.k401) + ') is part of it, saved for you' : '') + (s.code && !s.known ? '. State tax is not included yet' : !s.code ? '. No state picked: federal only' : '') + '.');
+
+    /* refund planner */
+    var want = read('itWant', { name: 'The refund you want', ex: '1000' }), left = read('itChecks', { name: 'Paychecks left', int: true, max: 53, ex: '10' }), po = $('itPlanOut');
+    if (want.msg || left.msg) po.textContent = want.msg || left.msg;
+    else if (left.e || !(left.v > 0)) po.textContent = left.v === 0 ? 'With no paychecks left, withholding cannot change this year: pay the difference with an estimated payment.' : 'Type how many paychecks are left this year.';
+    else {
+      var target = (want.v || 0) * fx(), diff = target - f.refund, per = diff / left.v;
+      po.textContent = Math.abs(diff) < 0.005 ? 'You are already on target.' : per > 0 ? 'Withhold ' + mon(per) + ' more from each of the ' + left.v + ' paychecks (Form W-4, step 4c) to end with a ' + mon(target) + ' refund.' : 'You can withhold ' + mon(-per) + ' less from each of the ' + left.v + ' paychecks and still end with a ' + mon(target) + ' refund' + (-diff > f.withheld ? '. That is more than the whole withholding you typed' : '') + '.';
+      po.setAttribute('data-per', per.toFixed(2));
+    }
+
+    /* what moves it */
+    var mv = E.moves(inp), more5 = E.all(Object.assign({}, inp, { wages: (inp.wages || 0) + 5000 })).taxAll - r.taxAll, mrows = [['$1,000 more pay', (mv.pay >= 0 ? '+' : '−') + mon(Math.abs(mv.pay))], ['A $5,000 bonus', (more5 >= 0 ? '+' : '−') + mon(Math.abs(more5))]];
+    var cut = function (v, none) { return v === null ? none : Math.abs(v) < 0.005 ? 'no change' : (v > 0 ? '−' : '+') + mon(Math.abs(v)); };
+    mrows.push(['$1,000 more into a 401(k)', cut(mv.k401, 'no room or no pay')]);
+    mrows.push(['$1,000 more into a traditional IRA', cut(mv.ira, 'no room')]);
+    if (mv.up) mrows.push(['Room before the ' + ratePct(mv.up.rate) + ' bracket', mon(mv.up.room)]);
+    if (mv.down) mrows.push(['Income to remove to drop to ' + ratePct(mv.down.rate), mon(mv.down.over)]);
+    tbl('itMoves', ['Change', 'Your tax'], mrows);
+    setNote('itMovesKey', 'Federal and state tax together, with everything else unchanged. $1,000 means US dollars.');
+
+    /* joint or separate */
+    var js = E.jointVsSeparate(inp);
+    show('itJsW', !!js);
+    if (js) {
+      tbl('itJs', ['', 'Joint', 'Separate (both)'], [['Taxable income', mon(js.joint.f.taxable), mon(js.a.f.taxable + js.b.f.taxable)], ['Federal tax', mon(js.joint.f.fedNet), mon(js.a.f.fedNet + js.b.f.fedNet)]].concat(js.joint.s.known && inp.state ? [['State tax', mon(js.joint.s.net), mon(js.a.s.net + js.b.s.net)]] : []).concat([['Together', mon(js.jointTax), mon(js.sepTax)]]));
+      var gap = js.sepTax - js.jointTax;
+      setNote('itJsKey', (Math.abs(gap) < 0.5 ? 'Both ways cost about the same.' : gap > 0 ? 'Filing jointly saves ' + mon(gap) + '.' : 'Filing separately saves ' + mon(-gap) + '.') + ' For the separate returns each spouse keeps their own pay and business; shared amounts are split in half, children go with the higher earner, and items that need one return (care, education, health credit) are left out.');
+    }
+
+    var fl = fedLines(r); tbl('itSteps', null, fl[0], fl[1]);
+    show('itCaW', s.full === true);
+    if (s.full) { var cl = caLines(r); tbl('itCa', null, cl[0], cl[1]); setNote('itCaKey', (st.year === 2026 ? 'The Franchise Tax Board publishes the complete 2026 tables in late December. ' + (s.borrowed ? 'Your income reaches amounts not published yet (exemption and deduction phase-out, California alternative minimum tax): the 2025 amounts are used. ' : '') + (s.why.caEitc && f.earned <= 40000 ? 'The 2026 earned income and young child credits are left out: their table is not out yet. ' : '') : '') + (st.year === 2025 && s.taxable <= 100000 && s.taxable > 0 ? 'Returns with $100,000 or less use the printed tax table, which can differ from this schedule by a few dollars.' : '')); }
+
+    /* by income */
+    var list = [25000, 50000, 75000, 100000, 150000, 200000, 300000], mine = Math.round(inp.wages || 0);
+    if (mine > 0 && mine <= 1e9 && list.indexOf(mine) < 0) list.push(mine);
+    list.sort(function (a, b) { return a - b; });
+    var tb = E.table(inp, list), hasS = tb[0].state !== null && inp.state && !E.NOTAX[stateCode()];
+    tbl('itTab', ['Pay', 'Federal'].concat(hasS ? ['State'] : []).concat(['Take-home', 'Rate']), tb.map(function (x) { return ['<span class="it-nw">' + (isUsd() && x.income % 1000 === 0 ? '$' + (x.income / 1000).toLocaleString('en-US') + 'K' : monW(x.income)) + '</span>', monW(x.fed)].concat(hasS ? [x.state === null ? '—' : monW(x.state)] : []).concat([monW(x.take), pctT(x.rate)]); }), tb.map(function (x) { return x.income === mine ? 'cc-flag' : ''; }));
+    setNote('itTabKey', 'Pay only, with your year, status, ages, dependents and state; nothing else you added. Rate is federal tax ÷ pay' + (tb.some(function (x) { return x.fed < 0; }) ? '; a minus means credits pay you.' : '.') + (isUsd() ? '' : ' The pay steps are US dollar amounts shown in ' + st.cur + '.') + (mine > 0 ? ' Your pay is highlighted.' : ''));
+
+    drawStates(r, inp);
+
+    var how = ['Total income ' + mon(f.totalIncome) + ' minus adjustments ' + mon(f.adj) + ' = adjusted gross income ' + mon(f.agi) + '.', 'Minus the ' + (f.useItem ? 'itemized' : 'standard') + ' deduction ' + mon(f.deduction) + ' and other deductions ' + mon(f.tips + f.overtime + f.carInt + f.senior + f.nonItemChar + f.qbid) + ' = taxable income ' + mon(f.taxable) + '.', 'The ' + st.year + ' brackets (and the 0/15/20% gains rates) give ' + mon(f.regTax) + '; the alternative minimum tax adds ' + mon(f.amt) + '.', 'Credits take off ' + mon(f.nonref) + '; other taxes add ' + mon(f.otherTaxes) + ' = total federal tax ' + mon(f.totalTax) + '.', 'Payments and refundable credits ' + mon(f.payments) + ' minus total tax = ' + (owe ? 'tax to pay ' : 'refund ') + mon(Math.abs(f.refund)) + '.'];
+    $('itHow').innerHTML = how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    $('itCopyTxt').textContent = [st.year + ' income tax estimate', 'Total income: ' + mon(f.totalIncome), 'Adjusted gross income: ' + mon(f.agi), 'Taxable income: ' + mon(f.taxable), (f.fedNet < -0.004 ? 'Refundable credits beyond federal tax: ' + mon(-f.fedNet) : 'Federal tax: ' + mon(f.fedNet)), (owe ? 'Federal tax to pay: ' : 'Federal refund: ') + mon(Math.abs(f.refund))].concat(s.known && s.code ? ['State income tax: ' + mon(s.tax)].concat(s.refundable > 0.004 ? ['State refundable credits: ' + mon(s.refundable)] : []) : []).concat(['Take-home a year: ' + mon(r.takeHome)]).concat(isUsd() ? [] : ['1 ' + st.cur + ' = ' + st.rate + ' US dollars']).join('\n');
+    boxNotes(r, A);
+    if (soft) setHint(soft.msg, soft.at); else setHint('');
+    fit();
+  }
+  function fit() { [].forEach.call(document.querySelectorAll('#itBody table'), function (t) { t.classList.remove('it-tight'); var w = t.parentNode.clientWidth; if (w && t.getBoundingClientRect().width > w + 0.5) t.classList.add('it-tight'); }); }
+
+  /* every state at once */
+  function drawStates(r, inp) {
+    show('itStatesW', st.year === 2026);
+    $('itStatesBtn').textContent = st.allStates ? 'Hide the states' : 'Compare all states';
+    $('itStatesBtn').setAttribute('aria-expanded', st.allStates ? 'true' : 'false');
+    show('itStatesT', !!st.allStates); show('itStatesKey', !!st.allStates);
+    if (!st.allStates || st.year !== 2026) return;
+    var codes = Object.keys(NAMES).filter(function (c) { var q = PE.STATES[c]; return c === 'CA' || E.NOTAX[c] || (q && q.method !== 'pending'); });
+    var list = E.byState(inp, codes), mine = stateCode();
+    tbl('itStates', ['State', 'State tax', 'Take-home'], list.map(function (x, i) { return [(i + 1) + '. ' + NAMES[x.code], monW(x.tax), monW(x.take)]; }), list.map(function (x) { return x.code === mine ? 'cc-flag' : ''; }));
+    setNote('itStatesKey', 'Your return in ' + codes.length + ' states, best take-home first. California uses its return rules; the others are paycheck-formula estimates, without county or city tax unless the formula sets it. ' + (Object.keys(NAMES).length - codes.length) + ' states need a rate you type and are not listed.');
+  }
+  $('itStatesBtn').addEventListener('click', function () { st.allStates = !st.allStates; render(); });
+
+  /* ---------- the add list ---------- */
+  function itemHtml(it) {
+    var h = '<div class="it-item" id="itBox_' + it.k + '" data-k="' + it.k + '"><div class="it-ih"><b>' + esc(it.t) + '</b><button type="button" class="it-x" aria-label="Remove ' + esc(it.t) + '">×</button></div>';
+    (it.togs || []).forEach(function (t) {
+      var isCov = t[1] === 'covered' || t[1] === 'spCovered';
+      h += '<div class="fld it-tog"' + (t[1] === 'spBlind' || t[1] === 'spCovered' ? ' data-joint="1"' : '') + '><div class="lab">' + esc(t[2]) + (isCov ? ' (set from your 401(k) entry until you choose)' : '') + '</div><div class="seg" id="' + t[0] + '"><button type="button" data-v="no">No</button><button type="button" data-v="yes">Yes</button></div></div><p class="av-note" id="' + t[0] + 'Note" style="display:none"></p>';
+    });
+    it.fields.forEach(function (fl) {
+      var money = !fl.o.count && !fl.o.plain;
+      h += '<label class="fld"' + (fl.o.joint ? ' data-joint="1"' : '') + '><span class="lab">' + esc(fl.label) + (money ? ' <span class="unit">$</span>' : '') + '</span><div class="inp"><input type="text" id="' + fl.id + '" inputmode="decimal" autocomplete="off" placeholder="' + (fl.o.count ? 'e.g. 2' : fl.o.plain ? 'e.g. 5' : 'e.g. 1,000') + '"></div></label><p class="av-note" id="' + fl.id + 'Note" style="display:none"></p>';
+    });
+    (it.seg || []).forEach(function (g) { h += '<div class="fld"><div class="lab">' + g[2] + '</div><div class="seg cc-seg" id="' + g[0] + '">' + g[3].map(function (o, i) { return '<button type="button" data-v="' + o[0] + '"' + (i === 0 ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div></div><p class="av-note" id="' + g[0] + 'Note"></p>'; });
+    return h + '<p class="it-save" id="itSave_' + it.k + '" aria-live="polite"></p></div>';
+  }
+  function addItem(k) {
+    if (st.items.indexOf(k) >= 0) { var b = $('itBox_' + k); if (b) b.scrollIntoView({ block: 'nearest' }); return; }
+    var it = ITEM[k]; st.items.push(k);
+    var d = document.createElement('div'); d.innerHTML = itemHtml(it); var node = d.firstChild; $('itItems').appendChild(node);
+    node.querySelector('.it-x').addEventListener('click', function () { removeItem(k); });
+    (it.togs || []).forEach(function (t) { [].forEach.call($(t[0]).children, function (b) { b.addEventListener('click', function () { st.tog[t[0]] = b.getAttribute('data-v') === 'yes'; [].forEach.call($(t[0]).children, function (x) { x.classList.toggle('on', x === b); }); render(); }); }); if (t[1] !== 'covered' && t[1] !== 'spCovered') { $(t[0]).children[0].classList.add('on'); st.tog[t[0]] = false; } });
+    /* one-switch items start switched on: adding them says yes */
+    if (!it.fields.length && it.togs && it.togs.length) $(it.togs[0][0]).children[1].click();
+    (it.seg || []).forEach(function (g) { [].forEach.call($(g[0]).children, function (b) { b.addEventListener('click', function () { st[g[1]] = b.getAttribute('data-v'); [].forEach.call($(g[0]).children, function (x) { x.classList.toggle('on', x === b); }); var gv = b.getAttribute('data-v'); setNote(g[0] + 'Note', gv === 'best' ? 'Each student gets whichever credit is larger.' : 'Every student uses the ' + (gv === 'aotc' ? 'American opportunity' : 'lifetime learning') + ' credit.'); render(); }); }); setNote(g[0] + 'Note', 'Each student gets whichever credit is larger.'); });
+    listUI(); render();
+  }
+  function removeItem(k) {
+    var it = ITEM[k]; st.items = st.items.filter(function (x) { return x !== k; });
+    (it.togs || []).forEach(function (t) { delete st.tog[t[0]]; }); (it.seg || []).forEach(function (g) { delete st[g[1]]; });
+    var b = $('itBox_' + k); if (b) { if (b.contains(H)) $('itAddW').appendChild(H); b.parentNode.removeChild(b); }
+    listUI(); render();
+  }
+  function listUI() {
+    var q = $('itFind').value.trim().toLowerCase(), h = '', g = '', ca = stateVal() === 'CA', n = 0;
+    ITEMS.forEach(function (it) {
+      if (it.ca && !ca) return;
+      if (q && (it.t + ' ' + it.s + ' ' + it.g).toLowerCase().indexOf(q) < 0) return;
+      if (it.g !== g) { g = it.g; h += '<div class="it-grp">' + g + '</div>'; }
+      var on = st.items.indexOf(it.k) >= 0; n++;
+      h += '<button type="button" class="it-opt' + (on ? ' on' : '') + '" id="itOpt_' + it.k + '" data-k="' + it.k + '"><span>' + esc(it.t) + '</span><b>' + (on ? 'added' : '+ add') + '</b></button>';
+    });
+    $('itList').innerHTML = n ? h : '<div class="it-none">Nothing matches “' + esc($('itFind').value) + '”. Try “child”, “home” or “health”.</div>';
+  }
+  $('itAddBtn').addEventListener('click', function () { var open = $('itAddW').style.display === 'none'; show('itAddW', open); $('itAddBtn').setAttribute('aria-expanded', open ? 'true' : 'false'); $('itAddBtn').textContent = open ? 'Close the list' : '+ Add an expense or tax'; if (open) { $('itFind').value = ''; listUI(); } });
+  $('itFind').addEventListener('input', function (e) { e.stopPropagation(); listUI(); });
+  $('itList').addEventListener('click', function (e) { var b = e.target.closest('.it-opt'); if (!b) return; var k = b.getAttribute('data-k'); show('itAddW', false); $('itAddBtn').setAttribute('aria-expanded', 'false'); $('itAddBtn').textContent = '+ Add an expense or tax'; addItem(k); var box = $('itBox_' + k); if (box) box.scrollIntoView({ block: 'nearest' }); });
+
+  /* ---------- state and county typeahead (same behaviour as the paycheck State field) ---------- */
+  var cOpts = [];
+  function typeahead(hidId, inId, listId, opts, label, onPick, none) {
+    var el = $(hidId), input = $(inId), box = $(listId), val = '', hits = [], act = -1;
+    Object.defineProperty(el, 'value', { configurable: true, get: function () { return val; }, set: function (v) { val = v || ''; input.value = label(val); } });
+    function rank(o, q) { if (o.label.toLowerCase().indexOf(q) === 0) return 0; if ((' ' + o.s).indexOf(' ' + q) >= 0) return 1; return o.s.indexOf(q) >= 0 ? 2 : -1; }
+    function close() { box.style.display = 'none'; input.setAttribute('aria-expanded', 'false'); act = -1; }
+    function open(full) {
+      var q = full ? '' : input.value.trim().toLowerCase(), found = [];
+      opts().forEach(function (o, i) { var rk = q ? rank(o, q) : 0; if (rk >= 0) found.push({ o: o, r: rk, i: i }); });
+      found.sort(function (x, y) { return x.r - y.r || x.i - y.i; });
+      hits = found.map(function (h) { return h.o; });
+      act = q && hits.length ? 0 : -1;
+      box.innerHTML = hits.length ? hits.map(function (o, i) { return '<button type="button" class="st-ta-opt' + (!q && o.v === val ? ' on' : '') + (q && i === act ? ' kb' : '') + '" role="option" data-i="' + i + '"><span>' + o.label + '</span>' + (o.typed ? '<b>type a rate</b>' : '') + '</button>'; }).join('') : '<div class="st-ta-none">' + none + ' “' + esc(input.value) + '”.</div>';
+      box.style.display = 'block'; input.setAttribute('aria-expanded', 'true');
+      var cur = box.querySelector('.st-ta-opt.on'); box.scrollTop = cur && !q ? Math.max(0, cur.offsetTop - 60) : 0;
+    }
+    function pick(o) { if (!o) return; var changed = o.v !== val; close(); el.value = o.v; input.blur(); if (changed) onPick(); }
+    input.addEventListener('focus', function () { input.select(); open(true); });
+    input.addEventListener('input', function (e) { e.stopPropagation(); if (!input.value.trim() && val) { val = ''; onPick(); } open(!input.value.trim()); });
+    input.addEventListener('blur', function () { setTimeout(function () { close(); input.value = label(val); }, 150); });
+    input.addEventListener('keydown', function (e) {
+      var os = box.querySelectorAll('.st-ta-opt');
+      if (e.key === 'Escape') { close(); input.value = label(val); return; }
+      if (!os.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = e.key === 'ArrowDown' ? Math.min(os.length - 1, act + 1) : Math.max(0, act - 1); [].forEach.call(os, function (o, i) { o.classList.toggle('kb', i === act); }); os[act].scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(hits[act >= 0 ? act : 0]); }
+    });
+    box.addEventListener('mousedown', function (e) { e.preventDefault(); var bt = e.target.closest('.st-ta-opt'); if (bt) pick(hits[+bt.getAttribute('data-i')]); });
+  }
+  var ST_OPTS = [{ v: PAGE ? 'NONE' : '', label: 'Federal taxes only', s: 'federal taxes only no state' }];
+  Object.keys(NAMES).sort(function (x, y) { return NAMES[x] < NAMES[y] ? -1 : 1; }).forEach(function (cd) {
+    var s = PE.STATES[cd], ok = cd === 'CA' || E.NOTAX[cd] || (s && s.method !== 'pending');
+    ST_OPTS.push({ v: cd, label: NAMES[cd], s: (NAMES[cd] + ' ' + cd).toLowerCase(), typed: !ok });
+    if (cd === 'NY') ST_OPTS.push({ v: 'NYC', label: 'New York City', s: 'new york city nyc manhattan brooklyn queens bronx staten island' });
+  });
+  typeahead('itState', 'itStateIn', 'itStateList', function () { return ST_OPTS; }, function (v) { if (!v || (!PAGE && v === 'NONE')) return ''; for (var i = 0; i < ST_OPTS.length; i++) if (ST_OPTS[i].v === v) return ST_OPTS[i].label; return ''; }, function () { $('itCounty').value = ''; $('itStRate').value = ''; listUI(); render(); }, 'No state matches');
+  typeahead('itCounty', 'itCountyIn', 'itCountyList', function () { return cOpts; }, function (v) { return v; }, function () { render(); }, 'No county matches');
+
+  /* ---------- controls ---------- */
+  function segSet(id, key, v) { st[key] = key === 'year' ? +v : v; [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === String(v)); }); }
+  [['itYear', 'year'], ['itPer', 'per'], ['itSpPer', 'sper'], ['itDed', 'ded'], ['itSstb', 'sstb']].forEach(function (p) {
+    [].forEach.call($(p[0]).children, function (b) { b.addEventListener('click', function () { segSet(p[0], p[1], b.getAttribute('data-v')); render(); }); });
+  });
+  MOS.forEach(function (m) {
+    $(m.btn).addEventListener('click', function () { var s = st.mo[m.pre]; s.open = !s.open; if (!s.open) { s.from = false; $(m.box).readOnly = false; } moUI(m); render(); });
+    [].forEach.call($(m.fill).children, function (b) { b.addEventListener('click', function () { st.mo[m.pre].fill = b.getAttribute('data-v'); [].forEach.call($(m.fill).children, function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+  });
+  function clearMonths(m) { for (var i = 1; i <= 12; i++) $(m.pre + i).value = ''; giveBack(m); st.mo[m.pre].open = false; st.mo[m.pre].fill = 'zero'; [].forEach.call($(m.fill).children, function (x) { x.classList.toggle('on', x.getAttribute('data-v') === 'zero'); }); setNote(m.note, ''); moUI(m); }
+  card.addEventListener('input', function () { render(); });
+  ['itWant', 'itChecks'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['itStatus', 'itFreq', 'itSpFreq'].forEach(function (id) { $(id).addEventListener('change', render); });
+  function pickFirst(id, v) { var o = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (o && $(id).value !== v) o.click(); }
+  var ADVBOX = ['itK401', 'itSpK401', 'itMed', 'itSpMed'].concat(INCOME).concat(['itLocW', 'itEst', 'itOtherPay']);
+  function resetAdv() { clearMonths(MOS[1]); ADVBOX.forEach(function (id) { $(id).value = ''; }); segSet('itDed', 'ded', 'auto'); segSet('itSstb', 'sstb', 'no'); }
+  $('itAdvBtn').addEventListener('click', function () { st.adv = !st.adv; $('itAdvBtn').classList.toggle('open', st.adv); $('itAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced'; show('itAdvIn', st.adv); if (!st.adv) resetAdv(); render(); });
+  $('itEx').addEventListener('click', function () { clearMonths(MOS[0]); segSet('itPer', 'per', 'year'); $('itPay').value = '80000'; $('itFedW').value = '9000'; if (!$('itAge').value) $('itAge').value = '35'; render(); });
+  $('itClear').addEventListener('click', function () {
+    st.allStates = false; MOS.forEach(clearMonths); st.items.slice().forEach(removeItem); resetAdv();
+    ['itPay', 'itSpPay', 'itAge', 'itSpAge', 'itKids', 'itDeps', 'itFedW', 'itStW', 'itStRate', 'itWant', 'itChecks'].forEach(function (id) { $(id).value = ''; });
+    segSet('itPer', 'per', 'year'); segSet('itSpPer', 'sper', 'year'); segSet('itYear', 'year', '2026'); $('itState').value = ''; $('itCounty').value = ''; pickFirst('itStatus', 'single'); pickFirst('itFreq', 'b'); pickFirst('itSpFreq', 'b'); show('itAddW', false); $('itAddBtn').textContent = '+ Add an expense or tax'; render();
+  });
+  /* the currency picker: the markup page's searchable list */
+  (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('itCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('itCur'));
+    $('itCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  function curUI() {
+    show('itFxW', !isUsd());
+    $('itFxLab').textContent = '1 ' + st.cur + ' in US dollars';
+    ['itFedW', 'itStW', 'itLocW', 'itEst', 'itOtherPay'].forEach(function (id) { var u = $(id).closest('.fld').querySelector('.unit'); if (u) u.textContent = isUsd() ? '$' : 'USD'; });
+  }
+  $('itCur').addEventListener('change', function () { var c = $('itCur').value || 'USD'; if (c !== st.cur) $('itFx').value = ''; st.cur = c; st.dec = decOf(c); $('itCur').querySelector('.csel-val').textContent = c; curUI(); render(); });
+  window.addEventListener('resize', fit);
+  $('itState').value = '';
+  MOS.forEach(moUI); curUI(); listUI(); render();
+};
+/* ITAX:END */

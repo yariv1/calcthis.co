@@ -1,0 +1,19 @@
+{
+ "slug": "income-tax-calculator/texas",
+ "hash": "0317ed803c697d7a",
+ "shots": [
+  "texas-1-empty-mobile.png",
+  "texas-2-filled-mobile.png",
+  "texas-3-result-mobile.png",
+  "texas-4-advanced-mobile.png",
+  "texas-5-error-mobile.png",
+  "texas-6-after-chaos-mobile.png",
+  "texas-1-empty-desktop.png",
+  "texas-2-filled-desktop.png",
+  "texas-3-result-desktop.png",
+  "texas-4-advanced-desktop.png",
+  "texas-5-error-desktop.png",
+  "texas-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-11-28T14:29:06.706Z"
+}

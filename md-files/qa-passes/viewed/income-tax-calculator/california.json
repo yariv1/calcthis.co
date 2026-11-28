@@ -1,0 +1,19 @@
+{
+ "slug": "income-tax-calculator/california",
+ "hash": "7b57c58437e2f327",
+ "shots": [
+  "california-1-empty-mobile.png",
+  "california-2-filled-mobile.png",
+  "california-3-result-mobile.png",
+  "california-4-advanced-mobile.png",
+  "california-5-error-mobile.png",
+  "california-6-after-chaos-mobile.png",
+  "california-1-empty-desktop.png",
+  "california-2-filled-desktop.png",
+  "california-3-result-desktop.png",
+  "california-4-advanced-desktop.png",
+  "california-5-error-desktop.png",
+  "california-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-11-28T14:28:51.585Z"
+}

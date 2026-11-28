@@ -1,0 +1,12 @@
+{
+ "slug": "income-tax-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "c4f547dbcf9635cb",
+ "at": "2026-11-28T14:52:14.361Z",
+ "results": {
+  "silent": "ok   income-tax-calculator  fields 28",
+  "duplicate": "most overlap 7.3% with /income-tax-calculator/california/ (limit 12%)",
+  "registration": "sitemap urls 253 | income-tax-calculator cards 1 inbound 252 ld WebApplication,FAQPage,BreadcrumbList | income-tax-calculator/california cards 1 inbound 252 ld WebApplication,FAQPage,BreadcrumbList | income-tax-calculator/texas cards 1 inbound 252 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "slug": "income-tax-calculator/california",
+ "research": "md-files/calcthis-incometax-research.md",
+ "competitors": [
+  {
+   "name": "SmartAsset California",
+   "url": "https://smartasset.com/taxes/california-tax-calculator",
+   "openedLive": true,
+   "date": "2026-11-28",
+   "inputs": [
+    "household income, location, filing status",
+    "standard or itemized deduction, standard amount shown",
+    "401(k) and traditional IRA contributions",
+    "tax credits, dependent deductions, other pre-tax deductions",
+    "output federal, FICA, state, local, total and take-home",
+    "output marginal and effective rates"
+   ]
+  },
+  {
+   "name": "talent.com California",
+   "url": "https://www.talent.com/tax-calculator?region=California",
+   "openedLive": true,
+   "date": "2026-11-28",
+   "inputs": [
+    "gross income per year, month, two weeks, week, day or hour, and state",
+    "output SDI, Medicare, Social Security, state, federal, total and net pay per period",
+    "output marginal and average rate",
+    "output employer tax and real tax rate",
+    "output effect of a bonus",
+    "output tax by income table",
+    "output ranking of states"
+   ]
+  },
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/tax-calculator.html",
+   "openedLive": true,
+   "date": "2026-11-28",
+   "inputs": [
+    "filing status incl. qualifying widow",
+    "dependents under 17 and 17 or older",
+    "tax year 2026 or 2025",
+    "age of filer and spouse",
+    "W-2 wages, both spouses, with Medicare wages",
+    "federal, state and local tax withheld",
+    "business income and estimated tax paid",
+    "Social Security, interest, ordinary and qualified dividends",
+    "passive income, short and long capital gains, other income",
+    "state and local tax rate",
+    "tips, overtime, car loan interest",
+    "IRA, real estate tax, mortgage interest, donations, student loan interest",
+    "child care expense and college expense for four students",
+    "other deductibles",
+    "output refund or owed",
+    "output total income, deductions, taxable income",
+    "output regular tax, AMT, investment income tax, credits, total tax, prepayments",
+    "output marginal tax rate"
+   ]
+  },
+  {
+   "name": "FTB tax calculator",
+   "url": "https://webapp.ftb.ca.gov/taxcalc/",
+   "openedLive": true,
+   "date": "2026-11-28",
+   "inputs": [
+    "filing status (five)",
+    "California taxable income to tax"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "SmartAsset California: household income, location, filing status"
+   ],
+   "status": "match",
+   "ids": [
+    "itPay",
+    "itStateIn",
+    "itCounty",
+    "itStatus"
+   ]
+  },
+  {
+   "covers": [
+    "SmartAsset California: standard or itemized deduction, standard amount shown"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itDed",
+    "itStatusNote"
+   ]
+  },
+  {
+   "covers": [
+    "SmartAsset California: 401(k) and traditional IRA contributions"
+   ],
+   "status": "match",
+   "ids": [
+    "itK401",
+    "itAddBtn"
+   ]
+  },
+  {
+   "covers": [
+    "SmartAsset California: tax credits, dependent deductions, other pre-tax deductions"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itAddBtn",
+    "itKids",
+    "itDeps"
+   ]
+  },
+  {
+   "covers": [
+    "SmartAsset California: output federal, FICA, state, local, total and take-home"
+   ],
+   "status": "match",
+   "ids": [
+    "itTake",
+    "itSteps"
+   ]
+  },
+  {
+   "covers": [
+    "SmartAsset California: output marginal and effective rates"
+   ],
+   "status": "match",
+   "ids": [
+    "itKey",
+    "itStairs"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: gross income per year, month, two weeks, week, day or hour, and state"
+   ],
+   "status": "match",
+   "ids": [
+    "itPay",
+    "itPer",
+    "itFreq",
+    "itStateIn"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: output SDI, Medicare, Social Security, state, federal, total and net pay per period"
+   ],
+   "status": "match",
+   "ids": [
+    "itTake"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: output marginal and average rate"
+   ],
+   "status": "match",
+   "ids": [
+    "itKey"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: output employer tax and real tax rate"
+   ],
+   "status": "match",
+   "ids": [
+    "itTakeKey"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: output effect of a bonus"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itMoves"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: output tax by income table"
+   ],
+   "status": "match",
+   "ids": [
+    "itTab"
+   ]
+  },
+  {
+   "covers": [
+    "talent.com California: output ranking of states"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itStatesBtn",
+    "itStates"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: filing status incl. qualifying widow"
+   ],
+   "status": "match",
+   "ids": [
+    "itStatus"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: dependents under 17 and 17 or older"
+   ],
+   "status": "match",
+   "ids": [
+    "itKids",
+    "itDeps"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: tax year 2026 or 2025"
+   ],
+   "status": "match",
+   "ids": [
+    "itYear"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: age of filer and spouse"
+   ],
+   "status": "match",
+   "ids": [
+    "itAge",
+    "itSpAge"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: W-2 wages, both spouses, with Medicare wages"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itPay",
+    "itSpPay",
+    "itMed",
+    "itSpMed"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: federal, state and local tax withheld"
+   ],
+   "status": "match",
+   "ids": [
+    "itFedW",
+    "itStW",
+    "itLocW"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: business income and estimated tax paid"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itBiz",
+    "itSpBiz",
+    "itEst"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: Social Security, interest, ordinary and qualified dividends"
+   ],
+   "status": "match",
+   "ids": [
+    "itSS",
+    "itInt",
+    "itDivO",
+    "itDivQ"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: passive income, short and long capital gains, other income"
+   ],
+   "status": "match",
+   "ids": [
+    "itRent2",
+    "itGainS",
+    "itGainL",
+    "itOther"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: state and local tax rate"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itStateIn",
+    "itStRate"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: tips, overtime, car loan interest"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itAddBtn",
+    "itList"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: IRA, real estate tax, mortgage interest, donations, student loan interest"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itAddBtn",
+    "itList"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: child care expense and college expense for four students"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itAddBtn",
+    "itList"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: other deductibles"
+   ],
+   "status": "match",
+   "ids": [
+    "itAddBtn",
+    "itDed"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: output refund or owed"
+   ],
+   "status": "match",
+   "ids": [
+    "itBig",
+    "itLab"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: output total income, deductions, taxable income"
+   ],
+   "status": "match",
+   "ids": [
+    "itKey"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: output regular tax, AMT, investment income tax, credits, total tax, prepayments"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itSteps"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: output marginal tax rate"
+   ],
+   "status": "exceed",
+   "ids": [
+    "itKey",
+    "itStairs"
+   ]
+  },
+  {
+   "covers": [
+    "FTB tax calculator: filing status (five)"
+   ],
+   "status": "match",
+   "ids": [
+    "itStatus"
+   ]
+  },
+  {
+   "covers": [
+    "FTB tax calculator: California taxable income to tax"
+   ],
+   "status": "match",
+   "ids": [
+    "itAddBtn",
+    "itCa",
+    "itCaKey"
+   ]
+  }
+ ]
+}

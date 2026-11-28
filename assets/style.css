@@ -4225,3 +4225,72 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-se .sl-cur .csel-panel{left:auto;right:0;width:max-content;min-width:100%;max-width:min(280px,86vw)}
 .p-se .sl-cur .csel-panel{width:300px;max-width:86vw;max-height:min(380px,60vh)}
 /* SETAX:CSS END */
+
+/* ITAX:CSS ---- income tax calculator (page class p-it, also p-cc) ---- */
+.p-it .it-off{display:none !important}
+.p-it .av-note:empty{display:none}
+.p-it .av-note,.p-it .cb-note{margin-bottom:15px}
+.p-it .cc-two > div{min-width:0}
+.p-it .it-exbtn{margin:10px 0 0;text-align:center}
+.p-it .it-mlink{margin:-6px 0 15px;line-height:1}
+.p-it .it-mlink .linkbtn{display:block;margin:0;padding:0;line-height:1.35}
+.p-it #itPay[readonly],.p-it #itBiz[readonly]{color:var(--ink-soft)}
+.p-it .st-ta{position:relative}
+.p-it .st-ta-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;max-height:320px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:7px;scrollbar-color:var(--amber) transparent;scrollbar-width:thin}
+.p-it .st-ta-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink-soft);background:none;border:0;border-radius:8px;padding:9px 11px;cursor:pointer;transition:.12s}
+.p-it .st-ta-opt b{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.p-it .st-ta-opt:hover,.p-it .st-ta-opt.kb{background:#F5EFE4;color:var(--ink)}
+.p-it .st-ta-opt.on{background:#F3EADA;color:var(--ink);font-weight:600}
+.p-it .st-ta-none{font-size:14px;color:var(--muted);padding:9px 11px;line-height:1.45}
+.p-it .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-it .sl-head .card-h2{margin:0}
+.p-it .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-it .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-it .it-add{display:block;width:100%;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#F5EFE4;border:1.5px dashed var(--amber);border-radius:12px;padding:13px 14px;cursor:pointer;margin:0 0 15px}
+.p-it .it-add:hover{background:#F3EADA}
+.p-it #itList{max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:7px;margin:0 0 15px;scrollbar-color:var(--amber) transparent;scrollbar-width:thin}
+.p-it .it-grp{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:10px 11px 3px}
+.p-it .it-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--ink);background:none;border:0;border-radius:8px;padding:9px 11px;cursor:pointer}
+.p-it .it-opt:hover{background:#F5EFE4}
+.p-it .it-opt b{flex:none;font-size:13px;color:var(--amber-d,#8F5C13)}
+.p-it .it-opt.on b{color:var(--muted)}
+.p-it .it-none{font-size:14px;color:var(--muted);padding:9px 11px}
+.p-it .it-item{border:1px solid var(--line);border-radius:12px;padding:13px 13px 2px;margin:0 0 15px;background:#FDFBF6}
+.p-it .it-ih{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+.p-it .it-ih b{font-size:15.5px;color:var(--ink)}
+.p-it .it-x{flex:0 0 32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;color:var(--ink-soft);cursor:pointer}
+.p-it .it-save{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink-soft);margin:0 0 12px}
+.p-it .it-save.it-good{color:#2F5E3F}
+.p-it .it-wrapseg{display:flex;flex-wrap:wrap}
+.p-it .res-big.it-owe{color:#8E3B26}
+.p-it #itBody > div{min-width:0}
+.p-it .it-step{margin:0 0 11px}
+.p-it .it-sl{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px;color:var(--ink-soft)}
+.p-it .it-sl b{font-size:15px;color:var(--ink)}
+.p-it .it-sl span{text-align:right}
+.p-it .it-track{display:block;height:14px;background:#F1EADD;border-radius:5px;overflow:hidden;margin:3px 0}
+.p-it .it-track i{display:block;height:100%;background:#B5761F}
+.p-it .it-gain .it-track i{background:#4C7A5A}
+.p-it .it-sr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.p-it .it-empty .it-sl b,.p-it .it-empty .it-sr{color:var(--muted)}
+.p-it .it-next{font-size:14px;font-weight:700;color:#8F5C13;margin-top:2px}
+.p-it .it-now .it-track{outline:2px solid #8F5C13;outline-offset:0}
+.p-it .it-gh{font-size:14px;font-weight:700;color:var(--ink);margin:14px 0 9px}
+.p-it #itPlanOut{color:var(--ink);font-weight:600}
+.p-it #itBody .dtable{width:100%}
+.p-it #itBody .dtable td:nth-child(n+2),.p-it #itBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-it #itBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-it #itKey{margin-bottom:6px}
+.p-it #itBody tr.cc-flag td{background:#FBF1DC}
+.p-it #itSteps tr.it-sum td,.p-it #itCa tr.it-sum td{font-weight:700;color:var(--ink)}
+.p-it #itTab td,.p-it #itTab th{font-size:13px;padding-left:2px;padding-right:2px}
+.p-it #itJs td,.p-it #itJs th{font-size:14px;padding-left:3px;padding-right:3px}
+.p-it #itBody table.it-tight{table-layout:fixed}
+.p-it #itBody table.it-tight td,.p-it #itBody table.it-tight th{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-it .it-ex-t td:nth-child(n+2),.p-it .it-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-it #txByPay + .it-ex-t td,.p-it #txByPay + .it-ex-t th{padding-left:3px;padding-right:3px;font-size:13px}
+.p-it .it-nw{white-space:nowrap}
+.p-it .it-mlink2{margin:0 0 12px}
+.p-it .it-mlink2 .linkbtn{margin:0;padding:0}
+.p-it #itStates td:first-child{white-space:normal}
+/* ITAX:CSS END */

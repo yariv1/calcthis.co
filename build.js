@@ -96,6 +96,9 @@ const PAGES = [
   { file: 'compound-interest-calculator/index.html',          slug: '/compound-interest-calculator/' },
   { file: 'amortization-calculator/index.html',          slug: '/amortization-calculator/' },
   { file: 'self-employment-tax-calculator/index.html',          slug: '/self-employment-tax-calculator/' },
+  { file: 'income-tax-calculator/index.html',          slug: '/income-tax-calculator/' },
+  { file: 'income-tax-calculator/california/index.html',          slug: '/income-tax-calculator/california/' },
+  { file: 'income-tax-calculator/texas/index.html',          slug: '/income-tax-calculator/texas/' },
   { file: 'mg-to-ml-calculator/index.html', slug: '/mg-to-ml-calculator/' },
   { file: 'dilution-calculator/index.html', slug: '/dilution-calculator/' },
   { file: 'retatrutide-dosage-calculator/index.html', slug: '/retatrutide-dosage-calculator/' },
@@ -504,7 +507,7 @@ try { fs.readdirSync(path.join(__dirname, 'paycheck-calculator'), { withFileType
       while ((m = re.exec(h))) {
         if (!/data-search/.test(m[0])) continue;
         const id = (/id="([^"]+)"/.exec(m[0]) || [])[1];
-        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
+        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
       }
     });
   })(ROOT);

@@ -1,0 +1,14 @@
+{
+ "slug": "income-tax-calculator",
+ "pass": true,
+ "at": "2026-11-28T14:29:28.970Z",
+ "passHash": "c4f547dbcf9635cb",
+ "scriptHash": "f0029fab8125e088",
+ "cats": {
+  "textVsTool": 67,
+  "extremes": 34,
+  "visual": 212
+ },
+ "runs": 153,
+ "fails": []
+}
