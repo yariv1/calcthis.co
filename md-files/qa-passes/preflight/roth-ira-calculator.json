@@ -1,0 +1,12 @@
+{
+ "slug": "roth-ira-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "829d84b28281f7a2",
+ "at": "2026-12-03T20:19:46.663Z",
+ "results": {
+  "silent": "ok   roth-ira-calculator  fields 12",
+  "duplicate": "most overlap 0.2% with /chi-square-calculator/ (limit 12%)",
+  "registration": "sitemap urls 255 | roth-ira-calculator cards 1 inbound 254 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

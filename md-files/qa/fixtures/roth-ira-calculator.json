@@ -1,0 +1,53 @@
+{
+ "slug": "roth-ira-calculator",
+ "bodyClass": "p-ri",
+ "blocks": ["ROTHIRA"],
+ "result": { "big": "riBig", "body": "riBody", "hint": "riHint" },
+ "required": ["riAge", "riRet", "riRate"],
+ "fill": [
+  ["click", "riClear"],
+  ["seg", "riWhen", "end"],
+  ["set", "riStatus", "single"],
+  ["set", "riAge", "30"],
+  ["set", "riRet", "65"],
+  ["set", "riRate", "7"],
+  ["set", "riMagi", "95000"],
+  ["set", "riBal", "10000"]
+ ],
+ "optionalSamples": {
+  "riMagi": ["95,000", "$160000"],
+  "riBal": ["10,000", "$5000"],
+  "riAmt": ["5,000", "7500"],
+  "riComp": ["40,000", "3000"],
+  "riInfl": ["2.5", "3"],
+  "riGoal": ["1,000,000", "500000"],
+  "riTax": ["22", "24"],
+  "riTaxRet": ["12", "30"],
+  "riGain": ["15", "20"]
+ },
+ "variants": [
+  [["seg", "riWhen", "start"]],
+  [["set", "riStatus", "mfj"], ["set", "riMagi", "245000"]],
+  [["set", "riStatus", "mfs"], ["set", "riMagi", "5000"]],
+  [["set", "riStatus", "mfsapart"], ["set", "riMagi", "160000"]],
+  [["set", "riMagi", "200000"]],
+  [["set", "riAge", "55"], ["set", "riRet", "70"]],
+  [["set", "riTax", "22"], ["set", "riTaxRet", "12"]],
+  [["set", "riGain", "15"]]
+ ],
+ "scrollTo": "riBody",
+ "errorState": [["set", "riBal", "abc"]],
+ "pools": {
+  "riAge": ["18", "30", "49", "50", "75"],
+  "riRet": ["60", "65", "67", "100"],
+  "riRate": ["0", "5.5", "7", "12", "30"],
+  "riMagi": ["0", "95000", "160000", "245000", "400000"],
+  "riBal": ["0", "10000", "250000"],
+  "riAmt": ["0", "3000", "7500", "20000"],
+  "riComp": ["0", "3000", "60000"],
+  "riInfl": ["0", "2.5"],
+  "riGoal": ["100000", "2000000"],
+  "riTax": ["0", "22", "35"],
+  "riGain": ["0", "15"]
+ }
+}

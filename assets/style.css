@@ -4348,3 +4348,34 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-nt .nt-occ td,.p-nt .nt-occ th{text-align:left!important;white-space:normal!important;font-size:14px;vertical-align:top}
 .p-nt .nt-occ td:first-child{white-space:nowrap!important;width:1%}
 /* NOTIPS:CSS END */
+/* ROTHIRA:CSS ---- roth ira calculator (page class p-ri, also p-cc) ---- */
+.p-ri .av-note:empty{display:none}
+.p-ri .ri-ex{margin:10px 0 0;text-align:center}
+.p-ri .av-note,.p-ri .cb-note{margin-bottom:15px}
+.p-ri #riBody > div{min-width:0}
+.p-ri .ri-lim{position:relative;display:block;height:14px;border-radius:7px;overflow:hidden;background:#F1EADD;margin:6px 0 10px}
+.p-ri .ri-seg{position:absolute;top:0;bottom:0;display:block}
+.p-ri .ri-full,.p-ri .ri-sw.ri-full{background:#37503F}
+.p-ri .ri-red,.p-ri .ri-sw.ri-red{background:#D4AC6C}
+.p-ri .ri-none,.p-ri .ri-sw.ri-none{background:#B9B1A3}
+.p-ri .ri-dot{position:absolute;top:-2px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#B5761F;border:3px solid #fff;box-shadow:0 0 0 1px #7A4E10;box-sizing:border-box}
+.p-ri .ri-lim-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:0 0 8px}
+.p-ri .ri-lim-k span{display:inline-flex;align-items:center;gap:6px}
+.p-ri .ri-sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.p-ri #riBody .dtable{width:100%}
+.p-ri #riBody .dtable td:nth-child(n+2),.p-ri #riBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-ri #riBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-ri #riBody #riSplit.dtable td:nth-child(n+2),.p-ri #riBody #riTradT.dtable td:nth-child(n+2){white-space:normal;overflow-wrap:anywhere}
+.p-ri #riBody tr.cc-flag td{background:#FBF1DC}
+.p-ri #riBody tr.ri-sum td{font-weight:700;color:var(--ink)}
+.p-ri #riBody table.ri-tight{table-layout:fixed}
+.p-ri #riBody table.ri-tight td,.p-ri #riBody table.ri-tight th{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-ri .ri-ex-t td:nth-child(n+2),.p-ri .ri-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-ri .ri-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-ri #riGoalT{color:var(--ink);font-weight:600}
+.p-ri .ri-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-ri .ri-embedw{margin-top:18px}
+.p-ri .ri-pow{text-align:center;font-size:14px;margin:12px 0 0}
+.ri-embed .p-ri header,.ri-embed .p-ri .hero,.ri-embed .p-ri .related-calcs,.ri-embed .p-ri .content,.ri-embed .p-ri .site-footer,.ri-embed .p-ri .mbar,.ri-embed .p-ri .ri-embedw{display:none!important}
+@media print{.p-ri header,.p-ri .hero,.p-ri .related-calcs,.p-ri .content,.p-ri .site-footer,.p-ri .mbar,.p-ri .ri-embedw,.p-ri .cc-tools,.p-ri #fbBtn{display:none!important}.p-ri .grid{display:block}.p-ri .grid > .card:first-child{display:none}}
+/* ROTHIRA:CSS END */

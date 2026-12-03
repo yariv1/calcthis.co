@@ -1,0 +1,19 @@
+{
+ "slug": "roth-ira-calculator",
+ "hash": "829d84b28281f7a2",
+ "shots": [
+  "roth-ira-calculator-1-empty-mobile.png",
+  "roth-ira-calculator-2-filled-mobile.png",
+  "roth-ira-calculator-3-result-mobile.png",
+  "roth-ira-calculator-4-advanced-mobile.png",
+  "roth-ira-calculator-5-error-mobile.png",
+  "roth-ira-calculator-6-after-chaos-mobile.png",
+  "roth-ira-calculator-1-empty-desktop.png",
+  "roth-ira-calculator-2-filled-desktop.png",
+  "roth-ira-calculator-3-result-desktop.png",
+  "roth-ira-calculator-4-advanced-desktop.png",
+  "roth-ira-calculator-5-error-desktop.png",
+  "roth-ira-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-03T20:18:31.667Z"
+}

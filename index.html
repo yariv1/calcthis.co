@@ -131,6 +131,7 @@
         { "@type": "WebApplication", "name": "Seconds to Minutes Calculator", "url": "https://calcthis.co/seconds-to-minutes-calculator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Overtime Calculator", "url": "https://calcthis.co/overtime-calculator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "No Tax on Tips Calculator", "url": "https://calcthis.co/no-tax-on-tips-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "Roth IRA Calculator", "url": "https://calcthis.co/roth-ira-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Car Sales Tax Calculator", "url": "https://calcthis.co/car-sales-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Salary Calculator", "url": "https://calcthis.co/salary-calculator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Markup Calculator", "url": "https://calcthis.co/markup-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -167,7 +168,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=370">
+<link rel="stylesheet" href="/assets/style.css?v=372">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -337,6 +338,7 @@
           <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
           <a href="/overtime-calculator/">Overtime</a>
           <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
           <a href="/salary-calculator/">Salary</a>
           <a href="/markup-calculator/">Markup</a>
           <a href="/profit-margin-calculator/">Profit Margin</a>
@@ -2144,6 +2146,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/roth-ira-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><rect x="6" y="6" width="5" height="21" rx="1" fill="#37503F"/><rect x="13.5" y="12" width="5" height="9" rx="1" fill="#B5761F"/><rect x="21" y="17" width="5" height="10" rx="1" fill="#8F5C13"/></svg>
+      </span>
+      <h3>Roth IRA Calculator</h3>
+      <p>Your 2026 Roth IRA limit from income, the balance at retirement and what you can take out tax-free.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/no-tax-on-tips-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><rect x="6" y="6" width="5" height="21" rx="1" fill="#37503F"/><rect x="13.5" y="12" width="5" height="9" rx="1" fill="#B5761F"/><rect x="21" y="17" width="5" height="10" rx="1" fill="#8F5C13"/></svg>
@@ -2427,6 +2440,7 @@
           <li><a href="/paycheck-calculator/">Paycheck</a><span> — take-home pay after federal and state tax</span></li>
           <li><a href="/overtime-calculator/">Overtime</a><span> — pay, take-home and no tax on overtime</span></li>
           <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips</a><span> — the tips deduction for 2025 and 2026, the IRS list of 71 jobs and the federal tax you save</span></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA</a><span> — your 2026 limit from income, the balance at retirement and tax-free withdrawals</span></li>
           <li><a href="/car-sales-tax-calculator/">Car Sales Tax</a><span> — tax with your state’s trade-in, rebate and fee rules</span></li>
           <li><a href="/salary-calculator/">Salary</a><span> — hourly to yearly, monthly and take-home</span></li>
           <li><a href="/markup-calculator/">Markup</a><span> — cost, price, profit, markup and margin: type any two, get the rest</span></li>
@@ -2538,6 +2552,7 @@
           <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
           <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
           <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
           <li><a href="/salary-calculator/">Salary Calculator</a></li>
           <li><a href="/markup-calculator/">Markup Calculator</a></li>
           <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
@@ -2790,7 +2805,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=370"></script>
+<script src="/assets/app.js?v=372"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

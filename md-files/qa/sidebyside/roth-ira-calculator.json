@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-03",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/roth-ira-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/roth-ira", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a limit bar that shows where the user's income sits against the full / reduced / no-contribution ranges, and a growth chart with the money put in, the Roth balance, the taxable-account line and the 59½ marker (calculator.net has a plain balance graph, Omnicalculator draws nothing)",
+  "Functional: the exact 2026 reduced limit from income and filing status by the IRS worksheet, catch-up at 50, capped by pay, in one page; calculator.net has no income limit at all and Omnicalculator has no growth schedule",
+  "Functional: Roth against a taxable account AND against a traditional IRA with the user's own tax rates, today's dollars after inflation, a goal solver (what to put in each year to reach a target), tax-free access rows, schedule by year",
+  "Functional: embed code for other sites and a Print result button",
+  "Same example as calculator.net (30 to 65, 6%, $30,000 start, $7,500 a year, deposits at year end) gives the same Roth balance"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "embed inside a real third-party page",
+  "Copy buttons with a real clipboard",
+  "NerdWallet and Bankrate Roth IRA calculators (not opened)",
+  "Omnicalculator's after-tax eligible contribution uses a different model (eligible x (1 - tax rate)); our Pay before tax row is the inverse view",
+  "currency picker and Cite button dropped with his sign-off; save as an image not built"
+ ]
+}

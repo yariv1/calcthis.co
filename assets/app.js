@@ -34437,3 +34437,291 @@ CalcThis.initNoTipsCalc = function () {
   workUI(); render();
 };
 /* NOTIPS:END */
+
+/* ROTHIRA:BEGIN */
+/* ROTHIRA-ENGINE:START */
+CalcThis.riEngine = (function () {
+  /* IRS Notice 2025-67 (2026) and Pub 590-A worksheet 2-2 (2025): IRA limit, 50+ catch-up, Roth MAGI phase-out bands */
+  var Y = {
+    2026: { cap: 7500, catchUp: 1100, single: [153000, 168000], mfj: [242000, 252000], mfs: [0, 10000] },
+    2025: { cap: 7000, catchUp: 1000, single: [150000, 165000], mfj: [236000, 246000], mfs: [0, 10000] }
+  };
+  function band(year, status) { var y = Y[year]; return status === 'mfj' ? y.mfj : status === 'mfs' ? y.mfs : y.single; }
+  /* o: year, status (single|hoh|mfj|mfs|mfsapart), magi (number or null), age, comp (number or null) -> the most that can go into a Roth IRA that year */
+  function limit(o) {
+    var y = Y[o.year], b = band(o.year, o.status), catchUp = o.age >= 50 ? y.catchUp : 0, full = y.cap + catchUp, base = full;
+    if (o.comp !== undefined && o.comp !== null) base = Math.min(full, Math.max(0, o.comp));
+    var r = { full: full, base: base, lo: b[0], hi: b[1], kind: 'full', max: base, frac: 0, catchUp: catchUp };
+    if (o.magi === undefined || o.magi === null) { r.kind = 'unknown'; return r; }
+    if (o.magi <= b[0]) return r;
+    if (o.magi >= b[1]) { r.kind = 'none'; r.max = 0; r.frac = 1; return r; }
+    r.kind = 'reduced';
+    r.frac = Math.min(1, Math.round((o.magi - b[0]) / (b[1] - b[0]) * 1000) / 1000);
+    var l8 = Math.ceil((base - r.frac * base) / 10 - 1e-9) * 10;
+    if (l8 < 200) l8 = 200;
+    r.max = Math.min(l8, base);
+    return r;
+  }
+  /* o: age0, ret, bal0, c (number or null = the most allowed), rate (%), year, status, magi, comp, when ('end'|'start'), infl (%), taxGain, taxNow, taxRet (%, null when not typed) */
+  function project(o) {
+    var n = o.ret - o.age0, g = 1 + o.rate / 100, gt = 1 + o.rate / 100 * (1 - (o.taxGain || 0) / 100), start = o.when === 'start';
+    var roth = o.bal0 || 0, tax = o.bal0 || 0, rn = 0, tr = 0, put = 0, capped = false, zero = false, rows = [], k, a, L, c, dep;
+    var hasTrad = o.taxNow !== null && o.taxNow !== undefined, tNow = (o.taxNow || 0) / 100, tRet = (o.taxRet === null || o.taxRet === undefined ? o.taxNow || 0 : o.taxRet) / 100;
+    for (k = 0; k < n; k++) {
+      a = o.age0 + k;
+      L = limit({ year: o.year, status: o.status, magi: o.magi, age: a, comp: o.comp }).max;
+      c = o.c === null || o.c === undefined ? L : Math.min(o.c, L);
+      if (o.c !== null && o.c !== undefined && o.c > L) capped = true;
+      if (L <= 0) zero = true;
+      dep = hasTrad ? c / (1 - tNow) : 0;
+      if (start) { roth = (roth + c) * g; tax = (tax + c) * gt; rn = (rn + c) * g; tr = (tr + dep) * g; }
+      else { roth = roth * g + c; tax = tax * gt + c; rn = rn * g + c; tr = tr * g + dep; }
+      put += c;
+      rows.push({ age: a + 1, c: c, put: put, roth: roth, taxable: tax, rothNew: rn, trad: tr, tradAfter: tr * (1 - tRet), limit: L });
+    }
+    var out = { n: n, rows: rows, roth: roth, taxable: tax, put: put, start: o.bal0 || 0, growth: roth - (o.bal0 || 0) - put, capped: capped, zero: zero, rothNew: rn, tradAfter: tr * (1 - tRet), tradPre: tr };
+    out.real = o.infl ? roth / Math.pow(1 + o.infl / 100, n) : roth;
+    out.mult = Math.pow(g, n);
+    out.taxOnGrowth = (roth - tax);
+    return out;
+  }
+  /* steady yearly amount that reaches a goal (limits ignored) */
+  function need(o, goal) {
+    var n = o.ret - o.age0, g = 1 + o.rate / 100, F, gn = Math.pow(g, n);
+    F = Math.abs(g - 1) < 1e-12 ? n : (gn - 1) / (g - 1);
+    if (o.when === 'start') F *= g;
+    var x = (goal - (o.bal0 || 0) * gn) / F;
+    return x > 0 ? x : 0;
+  }
+  return { Y: Y, limit: limit, project: project, need: need, band: band };
+})();
+/* ROTHIRA-ENGINE:END */
+
+CalcThis.initRothIraCalc = function () {
+  var E = CalcThis.riEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('riAge')) return;
+  var YEAR = 2026;
+  var st = { when: 'end', adv: false };
+  var ADV = ['riComp', 'riInfl', 'riGoal', 'riTax', 'riTaxRet', 'riGain'];
+  var H = $('riHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function mon0(x) { x = Math.round(x) || 0; return (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US'); }
+  function pct(x) { return String(Math.round(x * 100) / 100) + '%'; }
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e9 : o.max;
+    if (v < 0) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (v > max) return { msg: (o.name || 'This box') + ' must be ' + (o.maxText || 'no more than 1,000,000,000') + '.' };
+    if (o.int && v % 1 !== 0) return { msg: (o.name || 'This box') + ' must be a whole number.' };
+    return { v: v };
+  }
+  var SPEC = {
+    riAge: { name: 'Your age', ex: '30', int: true, max: 100, maxText: 'a whole number up to 100' },
+    riRet: { name: 'Retirement age', ex: '65', int: true, max: 110, maxText: 'a whole number up to 110' },
+    riRate: { name: 'The yearly return', ex: '7', pc: true, max: 30, maxText: 'no more than 30%' },
+    riBal: { name: 'The balance', ex: '20000' }, riAmt: { name: 'The yearly contribution', ex: '7500' }, riMagi: { name: 'Your income', ex: '95000' },
+    riComp: { name: 'Your pay', ex: '40000' }, riInfl: { name: 'Inflation', ex: '2.5', pc: true, max: 30, maxText: 'no more than 30%' }, riGoal: { name: 'The goal', ex: '1000000' },
+    riTax: { name: 'The tax rate', ex: '24', pc: true, max: 60, maxText: 'no more than 60%' }, riTaxRet: { name: 'The tax rate', ex: '15', pc: true, max: 60, maxText: 'no more than 60%' },
+    riGain: { name: 'The tax rate on gains', ex: '15', pc: true, max: 60, maxText: 'no more than 60%' }
+  };
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function statusVal() { return $('riStatus').value || 'single'; }
+  var STAT = { single: 'single or head of household', hoh: 'single or head of household', mfj: 'married filing jointly', mfs: 'married filing separately', mfsapart: 'married filing separately, lived apart' };
+  /* read every box; required ones end the result, optional bad ones become a hint and are ignored */
+  function readAll() {
+    var o = { year: YEAR, status: statusVal(), when: st.when, magi: null, comp: null, bal0: 0, c: null, infl: 0, taxGain: 0, taxNow: null, taxRet: null, goal: null }, soft = null, req = null, empty = null;
+    var KEY = { riBal: 'bal0', riAmt: 'c', riMagi: 'magi', riComp: 'comp', riInfl: 'infl', riGoal: 'goal', riTax: 'taxNow', riTaxRet: 'taxRet', riGain: 'taxGain' };
+    Object.keys(KEY).forEach(function (id) {
+      var r = read(id, SPEC[id]);
+      if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: id };
+      if (r.v !== undefined) o[KEY[id]] = r.v;
+    });
+    if (o.taxNow === null) o.taxRet = null;
+    var ra = read('riAge', SPEC.riAge), rr = read('riRet', SPEC.riRet), rt = read('riRate', SPEC.riRate);
+    [[ra, 'riAge', 'your age'], [rr, 'riRet', 'the age you plan to retire'], [rt, 'riRate', 'the yearly return']].forEach(function (q) {
+      if (empty || req) return;
+      if (q[0].msg) { empty = 'Fix ' + q[2] + ' to see the result.'; req = { msg: q[0].msg, at: q[1] }; }
+      else if (q[0].partial) { empty = 'Finish typing ' + q[2] + '.'; req = { msg: 'Finish the number.', at: q[1] }; }
+      else if (q[0].e) empty = 'Type ' + (q[1] === 'riAge' ? 'your age, the age you plan to retire and the yearly return' : q[1] === 'riRet' ? 'the age you plan to retire and the yearly return' : 'the yearly return') + ' to see your balance.';
+    });
+    if (!empty) {
+      if (!(rr.v > ra.v)) { empty = 'Retirement age must be after your age.'; req = { msg: 'The age you plan to retire (' + rr.v + ') must be above your age (' + ra.v + ').', at: 'riRet' }; }
+      else { o.age0 = ra.v; o.ret = rr.v; o.rate = rt.v; }
+    }
+    return { o: o, soft: soft, req: req, empty: empty, ra: ra, rr: rr, rt: rt };
+  }
+
+  /* ---------- pictures ---------- */
+  function drawLimit(lim, magi) {
+    var hi = lim.hi, lo = lim.lo, top = Math.max(hi * 1.18, (magi || 0) * 1.06, 1), w1 = lo / top * 100, w2 = (hi - lo) / top * 100, h = '';
+    h += '<div class="ri-lim"><span class="ri-seg ri-full" style="left:0;width:' + w1.toFixed(3) + '%"></span><span class="ri-seg ri-red" style="left:' + w1.toFixed(3) + '%;width:' + w2.toFixed(3) + '%"></span><span class="ri-seg ri-none" style="left:' + (w1 + w2).toFixed(3) + '%;width:' + (100 - w1 - w2).toFixed(3) + '%"></span>';
+    if (magi !== null) h += '<i class="ri-dot" style="left:' + Math.min(99.2, Math.max(0.8, magi / top * 100)).toFixed(3) + '%"></i>';
+    h += '</div><div class="ri-lim-k"><span><b class="ri-sw ri-full"></b>Full limit' + (lo > 0 ? ' under ' + mon0(lo) : ' at ' + mon0(0)) + '</span><span><b class="ri-sw ri-red"></b>Reduced up to ' + mon0(hi) + '</span><span><b class="ri-sw ri-none"></b>Nothing from ' + mon0(hi) + '</span></div>';
+    $('riLimBar').innerHTML = h;
+  }
+  function drawChart(p, o) {
+    var rows = p.rows, n = rows.length, W = 340, Ht = 240, L = 58, R = 10, T = 14, B = 36, pw = W - L - R, ph = Ht - T - B, ymax = 1, i;
+    var hasTax = o.taxGainTyped;
+    rows.forEach(function (r) { ymax = Math.max(ymax, r.roth, hasTax ? r.taxable : 0); });
+    ymax = ymax * 1.06;
+    function X(k) { return L + k / n * pw; }
+    function Y(y) { return T + ph - Math.max(0, y) / ymax * ph; }
+    var base = o.bal0 || 0, line = [[X(0), Y(o.bal0 || 0)]], putL = [[X(0), Y(base)]], taxL = [[X(0), Y(base)]];
+    rows.forEach(function (r, k) { line.push([X(k + 1), Y(r.roth)]); putL.push([X(k + 1), Y(base + r.put)]); taxL.push([X(k + 1), Y(r.taxable)]); });
+    function pts(a) { return a.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Roth IRA balance by age" class="ri-svg">';
+    [0, 0.5, 1].forEach(function (f) { var y = ymax / 1.06 * f; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + short(y) + '</text>'; });
+    [[0, o.age0, 'start'], [n, o.ret, 'end']].forEach(function (q) { s += '<text x="' + X(q[0]).toFixed(1) + '" y="' + (Ht - 10) + '" text-anchor="' + q[2] + '" font-size="14" fill="#6B5F52">Age ' + q[1] + '</text>'; });
+    var a59 = 59.5;
+    if (o.age0 < a59 && o.ret > a59) { var k59 = a59 - o.age0; s += '<line x1="' + X(k59).toFixed(1) + '" x2="' + X(k59).toFixed(1) + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#8A8F99" stroke-width="1.5" stroke-dasharray="4 3"/><text x="' + (X(k59) - 4).toFixed(1) + '" y="' + (T + 12) + '" text-anchor="end" font-size="14" fill="#5C616B">59½</text>'; }
+    s += '<polygon fill="rgba(181,118,31,.16)" points="' + pts(line.concat(putL.slice().reverse())) + '"/>';
+    s += '<polyline fill="none" stroke="#37503F" stroke-width="2.2" stroke-linejoin="round" points="' + pts(putL) + '"/>';
+    if (hasTax) s += '<polyline fill="none" stroke="#8A8F99" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="' + pts(taxL) + '"/>';
+    s += '<polyline fill="none" stroke="#B5761F" stroke-width="2.6" stroke-linejoin="round" points="' + pts(line) + '"/>';
+    s += '<circle cx="' + X(n).toFixed(1) + '" cy="' + Y(p.roth).toFixed(1) + '" r="5.5" fill="#B5761F" stroke="#fff" stroke-width="2"/></svg>';
+    $('riChart').innerHTML = s;
+    setNote('riChartKey', 'Amber line: your Roth IRA balance. Green line: what you put in. The shaded gap is growth you never pay tax on' + (hasTax ? '; the dashed line is a taxable account with the same savings' : '') + '.' + (o.age0 < a59 && o.ret > a59 ? ' Dashed vertical line: age 59½, when earnings come out tax-free if the account is five years old.' : ''));
+  }
+  function short(x) { x = Math.abs(x); if (x >= 1e9) return '$' + (Math.round(x / 1e8) / 10) + 'B'; if (x >= 1e6) return '$' + (Math.round(x / 1e5) / 10) + 'M'; if (x >= 1e3) return '$' + Math.round(x / 1e3) + 'K'; return '$' + Math.round(x); }
+
+  function notes(A, r, lim, p) {
+    var o = A.o, age = A.ra.v !== undefined ? A.ra.v : 0;
+    var bd = E.band(YEAR, o.status);
+    setNote('riStatusNote', 'Roth income range for ' + STAT[o.status] + ' in ' + YEAR + ': the full limit' + (bd[0] > 0 ? ' under ' + mon0(bd[0]) : ' only at $0') + ', less up to ' + mon0(bd[1]) + ', nothing above.');
+    var magiT = $('riMagi').value.trim();
+    if (!magiT) setNote('riMagiNote', 'Optional. Empty: the full ' + YEAR + ' limit is assumed. Type your income to apply the phase-out.');
+    else if (o.magi === null) setNote('riMagiNote', '');
+    else { var l0 = E.limit({ year: YEAR, status: o.status, magi: o.magi, age: age, comp: o.comp }); setNote('riMagiNote', l0.kind === 'none' ? 'At ' + mon0(o.magi) + ' you cannot contribute directly in ' + YEAR + '. A backdoor Roth (a conversion from a traditional IRA) is the usual way around the limit.' : l0.kind === 'reduced' ? 'At ' + mon0(o.magi) + ' your limit is reduced to ' + mon0(l0.max) + ' (from ' + mon0(l0.base) + ').' : 'Under the ' + mon0(l0.lo) + ' where the limit starts to shrink: the full ' + mon0(l0.max) + '.'); }
+    setNote('riAgeNote', A.ra.v === undefined ? 'The 50+ catch-up of $1,100 a year starts the year you turn 50.' : age >= 50 ? 'At 50 or older the limit is ' + mon0(E.Y[YEAR].cap + E.Y[YEAR].catchUp) + ' (' + mon0(E.Y[YEAR].cap) + ' plus the ' + mon0(E.Y[YEAR].catchUp) + ' catch-up).' : 'Under 50 the limit is ' + mon0(E.Y[YEAR].cap) + '. The ' + mon0(E.Y[YEAR].catchUp) + ' catch-up is added the year you turn 50.');
+    if (A.rr.v !== undefined && A.ra.v === undefined) setNote('riRetNote', 'Retiring at ' + A.rr.v + '. Type your age too to see the years of saving. Earnings come out tax-free from 59½, if the account is five years old.');
+    else if (A.rr.v === undefined || A.ra.v === undefined) setNote('riRetNote', 'Earnings come out tax-free from 59½, if the account is five years old.');
+    else if (A.rr.v <= A.ra.v) setNote('riRetNote', '');
+    else setNote('riRetNote', (A.rr.v - A.ra.v) + ' years of saving.' + (A.rr.v < 59.5 ? ' Before 59½ earnings you take out can be taxed and charged 10%; your own contributions still come out tax-free.' : ' You are past 59½, so qualified withdrawals are tax-free.'));
+    setNote('riBalNote', $('riBal').value.trim() ? (o.bal0 > 0 ? mon0(o.bal0) + ' is already in your Roth IRA: it grows with the rest but is not counted as a new contribution.' : '') : 'Optional. Empty: you start from $0.');
+    if (!$('riAmt').value.trim()) setNote('riAmtNote', r ? 'Empty: the most you can put in. ' + (lim.max > 0 ? mon0(p.rows[0].c) + ' the first year.' : 'Your income leaves no room this year.') : 'Optional. Empty: the most you can put in each year.');
+    else if (o.c === null) setNote('riAmtNote', '');
+    else setNote('riAmtNote', r ? (p.capped ? 'Above your limit of ' + mon0(lim.max) + ': the limit is used instead.' : mon0(o.c) + ' a year is ' + mon0(o.c / 12) + ' a month.') : mon0(o.c) + ' a year is ' + mon0(o.c / 12) + ' a month. Type your ages and return to see the balance.');
+    var rt = A.rt.v;
+    setNote('riRateNote', rt === undefined ? 'Stock funds have averaged about 7% a year after inflation is ignored; nobody can promise a return.' : A.rr.v > A.ra.v ? 'At ' + pct(rt) + ' a year, money grows ' + (Math.round(Math.pow(1 + rt / 100, A.rr.v - A.ra.v) * 10) / 10) + ' times over ' + (A.rr.v - A.ra.v) + ' years.' : pct(rt) + ' a year.');
+    setNote('riCompNote', $('riComp').value.trim() ? (o.comp !== null ? 'You can only put in what you earn: ' + mon0(Math.min(o.comp, E.Y[YEAR].cap + (age >= 50 ? E.Y[YEAR].catchUp : 0))) + ' at most.' : '') : 'Optional. Empty: your pay is not a limit. A Roth IRA needs earned income at least as big as the amount you put in.');
+    setNote('riWhenNote', st.when === 'start' ? 'Each year\'s contribution goes in on 1 January and earns the whole year.' : 'Each year\'s contribution goes in at the end of the year, like the other calculators.');
+    setNote('riInflNote', $('riInfl').value.trim() ? (r && o.infl > 0 ? 'The balance in today\'s dollars is ' + mon0(p.real) + '.' : o.infl > 0 ? 'Type your ages and return to see it in today\'s dollars.' : '') : 'Optional. Shows the balance in today\'s money.');
+    setNote('riGoalNote', $('riGoal').value.trim() ? (r && o.goal ? goalText(A, p) : o.goal ? 'Type your ages and return to see what you need.' : '') : 'Optional. Type the balance you want and see the yearly amount that gets there.');
+    setNote('riTaxNote', $('riTax').value.trim() ? (o.taxNow !== null ? 'Used to compare a traditional IRA: you save ' + pct(o.taxNow) + ' now on each deposit.' : '') : 'Optional. Your tax rate now: unlocks the Roth against traditional comparison.');
+    setNote('riTaxRetNote', $('riTaxRet').value.trim() ? (o.taxNow === null ? 'Type your tax rate now first.' : o.taxRet !== null ? 'The tax on traditional IRA withdrawals in retirement.' : '') : (o.taxNow === null ? 'Optional. Needs your tax rate now.' : 'Empty: the same ' + pct(o.taxNow) + ' as now.'));
+    setNote('riGainNote', $('riGain').value.trim() ? (o.taxGainTyped ? (r ? 'Compared with a taxable account: ' + mon0(p.taxable) + ' after tax on growth each year.' : 'Type your ages and return to see the comparison.') : '') : 'Optional. Tax rate on gains in an ordinary account (15% is typical for long-term gains): unlocks the taxable account line.');
+  }
+  function goalText(A, p) {
+    var o = A.o, nd = E.need(o, o.goal), first = p.rows[0].limit;
+    if (p.roth >= o.goal && E.need(o, o.goal) <= 0) return 'Your balance alone grows to ' + mon0(p.roth) + ': the goal is reached without new money.';
+    if (nd <= 0) return 'The balance grows past the goal by itself.';
+    var most = p.rows.reduce(function (m, r) { return Math.max(m, r.limit); }, 0);
+    return mon0(nd) + ' a year (' + mon0(nd / 12) + ' a month) reaches ' + mon0(o.goal) + (nd <= first + 0.005 ? ': within your limit of ' + mon0(first) + '.' : p.rows.length && p.roth >= o.goal ? ': more than this year\'s limit, but the most you can put in each year (' + mon0(p.rows[0].limit) + (most > first ? ' rising to ' + mon0(most) + ' from 50' : '') + ') reaches it.' : ': more than the limit allows. The most you can put in reaches ' + mon0(p.roth) + '.');
+  }
+
+  function render() {
+    var A = readAll(), o = A.o;
+    o.taxGainTyped = o.taxGain > 0 || (!!$('riGain').value.trim() && read('riGain', SPEC.riGain).v !== undefined);
+    var lab = A.empty ? 'Roth IRA balance' : 'Roth IRA balance at ' + o.ret;
+    var magiAge = A.ra.v !== undefined ? A.ra.v : 0;
+    var lim = E.limit({ year: YEAR, status: o.status, magi: o.magi, age: magiAge, comp: o.comp });
+    if (A.empty) {
+      $('riLab').textContent = 'Roth IRA balance'; $('riBig').textContent = '—'; $('riBig').parentNode.classList.remove('cc-long'); $('riSub').textContent = A.empty; $('riBody').style.display = 'none';
+      $('riMLab').textContent = 'Roth IRA balance'; $('riMVal').textContent = '—';
+      var hh = A.req || A.soft; if (hh) setHint(hh.msg, hh.at); else setHint('');
+      notes(A, null, lim, null); return;
+    }
+    var p = E.project(o), big = mon0(p.roth);
+    $('riLab').textContent = lab; $('riBig').textContent = big; $('riBig').parentNode.classList.toggle('cc-long', big.length > 14);
+    $('riSub').textContent = 'You put in ' + mon0(p.put) + ' over ' + p.n + ' years and it earns ' + mon0(p.growth);
+    $('riBody').style.display = ''; $('riMLab').textContent = lab; $('riMVal').textContent = mon0(p.roth);
+    var tip;
+    if (p.put === 0) tip = (lim.kind === 'none' ? 'Your income of ' + mon0(o.magi) + ' is above the Roth limit, so nothing can go in directly' : o.c === 0 ? 'You put in $0 a year, so nothing is added' : 'Your pay from work is ' + mon0(o.comp) + ', so nothing can go in') + (o.bal0 > 0 ? '. Your ' + mon0(o.bal0) + ' still grows to ' + mon0(p.roth) + '.' : ' and there is no balance to grow.');
+    else tip = 'Putting in ' + (o.c === null ? 'the most you can' : mon0(Math.min(o.c, lim.max || o.c))) + ' a year from age ' + o.age0 + ' to ' + o.ret + ' grows to ' + mon0(p.roth) + ', all of it tax-free if you follow the withdrawal rules' + (p.mult > 1 ? '. Growth is ' + mon0(p.growth) + ', ' + (p.put + p.start > 0 ? 'about ' + (Math.round(p.growth / (p.put + p.start) * 100) / 100) + ' times what you put in' : 'on nothing put in') + '.' : '.');
+    $('riTip').textContent = tip; $('riTip').style.display = '';
+    var hh2 = A.soft; if (hh2) setHint(hh2.msg, hh2.at); else setHint('');
+    /* limit */
+    var lm = E.limit({ year: YEAR, status: o.status, magi: o.magi, age: o.age0, comp: o.comp });
+    drawLimit(lm, o.magi);
+    setNote('riLimKey', lm.kind === 'unknown' ? 'No income typed, so the full limit is used. Type your modified AGI above to see where you sit.' : lm.kind === 'none' ? 'Your income is above the range: no direct Roth contribution.' : lm.kind === 'reduced' ? 'Inside the reduced range: ' + mon0(lm.max) + ' instead of ' + mon0(lm.base) + '.' : 'Below the range: the full limit applies.');
+    tbl('riLimT', ['Your ' + YEAR + ' Roth IRA limit', ''], [['IRA limit' + (lm.catchUp ? ' plus 50+ catch-up' : ''), mon0(lm.full)], lm.base < lm.full ? ['Limited by your pay', mon0(lm.base)] : null, ['After the income phase-out', mon0(lm.max)], ['Per month', mon0(lm.max / 12)], o.taxNow !== null ? ['Pay before tax to put in the limit (' + pct(o.taxNow) + ' tax)', mon0(lm.max / (1 - o.taxNow / 100))] : null].filter(Boolean));
+    drawChart(p, o);
+    /* what the balance is made of */
+    var rows = [['Money already in the account', mon0(p.start)], ['Money you put in', mon0(p.put)], ['Growth, never taxed', mon0(p.growth)], ['Balance at ' + o.ret, mon0(p.roth)]];
+    var cls = ['', '', '', 'ri-sum'];
+    if (o.infl > 0) { rows.push(['In today\'s dollars (' + pct(o.infl) + ' inflation)', mon0(p.real)]); cls.push(''); }
+    rows.push(['Take out tax-free at any time', o.age0 < 59.5 && p.put > 0 ? mon0(p.put) + ' of your new contributions' : 'Everything, once the account is five years old']); cls.push('');
+    rows.push(['Earnings tax-free from', o.ret >= 59.5 ? 'Age ' + o.ret + ', if the account is five years old' : 'Age 59½, which is after your retirement age']); cls.push(o.ret < 59.5 ? 'cc-flag' : '');
+    tbl('riSplit', ['Your balance', ''], rows, cls);
+    /* taxable account */
+    if (o.taxGainTyped) {
+      show('riTaxWrap', true);
+      tbl('riTaxT', ['', 'Roth IRA', 'Taxable account'], [['Balance at ' + o.ret, mon0(p.roth), mon0(p.taxable)], ['Money you put in', mon0(p.put), mon0(p.put)], ['Tax on growth along the way', '$0', mon0(p.taxOnGrowth)], ['Roth ahead by', mon0(p.roth - p.taxable), '']], ['', '', '', 'ri-sum']);
+      setNote('riTaxKey', 'The taxable account pays ' + pct(o.taxGain) + ' tax on its growth every year. Same savings, same return, nothing else different.');
+    } else show('riTaxWrap', false);
+    /* traditional */
+    if (o.taxNow !== null) {
+      show('riTradWrap', true);
+      var tR = o.taxRet === null ? o.taxNow : o.taxRet, diff = p.rothNew - p.tradAfter;
+      tbl('riTradT', ['New contributions only', 'Roth IRA', 'Traditional IRA'], [['You put in each year', mon0(p.rows[0].c), mon0(p.rows[0].c / (1 - o.taxNow / 100))], ['Tax rate now → in retirement', '', pct(o.taxNow) + ' → ' + pct(tR)], ['Balance at ' + o.ret, mon0(p.rothNew), mon0(p.tradPre)], ['After tax at ' + o.ret, mon0(p.rothNew), mon0(p.tradAfter)], [diff > 0.5 ? 'Roth ahead by' : diff < -0.5 ? 'Traditional ahead by' : 'Same result', mon0(Math.abs(diff)), '']], ['', '', '', '', 'ri-sum']);
+      setNote('riTradKey', 'Same cost to you: the traditional IRA deposit is bigger because the deduction pays part of it. ' + (diff > 0.5 ? 'A higher tax rate in retirement than now favours the Roth.' : diff < -0.5 ? 'A lower tax rate in retirement than now favours the traditional IRA.' : 'Equal tax rates: the two are the same.') + (p.rows[0].c / (1 - o.taxNow / 100) > p.rows[0].limit + 0.5 ? ' The traditional deposit is above the IRA limit, so in practice you could not deposit that much.' : ''));
+    } else show('riTradWrap', false);
+    /* goal */
+    if (o.goal) { show('riGoalWrap', true); $('riGoalT').textContent = goalText(A, p); } else show('riGoalWrap', false);
+    /* schedule */
+    var step = p.rows.length > 45 ? 2 : 1, sc = [], head = ['Age', 'You put in', 'Roth IRA balance'];
+    if (o.taxGainTyped) head.push('Taxable account');
+    p.rows.forEach(function (r, i) { if (i % step === step - 1 || i === p.rows.length - 1) { var line = [String(r.age), mon0(r.c), mon0(r.roth)]; if (o.taxGainTyped) line.push(mon0(r.taxable)); sc.push(line); } });
+    tbl('riSched', head, sc);
+    setNote('riSchedKey', 'Balance at the end of the year at that age.' + (step > 1 ? ' Every second year is shown.' : '') + ' Limits are held at their ' + YEAR + ' size.');
+    $('riCopyTxt').textContent = 'Roth IRA: ' + mon0(o.c === null ? p.rows[0].c : Math.min(o.c, p.rows[0].limit)) + ' a year from age ' + o.age0 + ' to ' + o.ret + ' at ' + pct(o.rate) + ' a year grows to ' + mon0(p.roth) + ' (' + mon0(p.put) + ' put in, ' + mon0(p.growth) + ' growth). Estimate from calcthis.co/roth-ira-calculator/.';
+    var how = ['Your ' + YEAR + ' limit is ' + mon0(lm.max) + (lm.kind === 'reduced' ? ' after the income phase-out (IRS worksheet 2-2)' : lm.kind === 'none' ? ': your income is above the range' : lm.kind === 'full' ? '' : ' with no income typed') + '.',
+      'Each year the balance grows by ' + pct(o.rate) + ' and ' + (st.when === 'start' ? 'the contribution goes in first, on 1 January.' : 'the contribution goes in at the end of the year.'),
+      'After ' + p.n + ' years: ' + mon0(p.start) + ' already there + ' + mon0(p.put) + ' put in + ' + mon0(p.growth) + ' growth = ' + mon0(p.roth) + '.'];
+    $('riHow').innerHTML = how.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    notes(A, true, lim, p);
+    fitTables();
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#riBody table'), function (t) { t.classList.remove('ri-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('ri-tight'); }); }
+
+  /* ---------- controls ---------- */
+  function segSet(v) { st.when = v; [].forEach.call($('riWhen').children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  [].forEach.call($('riWhen').children, function (b) { b.addEventListener('click', function () { segSet(b.getAttribute('data-v')); render(); }); });
+  $('riAge').closest('.card').addEventListener('input', function () { render(); });
+  $('riStatus').addEventListener('change', render);
+  $('riEx').addEventListener('click', function () { $('riAge').value = '30'; $('riRet').value = '65'; $('riRate').value = '7'; $('riMagi').value = '95,000'; $('riBal').value = '10,000'; render(); });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  function resetAdv() { ADV.forEach(function (id) { $(id).value = ''; }); segSet('end'); }
+  $('riClear').addEventListener('click', function () {
+    ['riAge', 'riRet', 'riRate', 'riMagi', 'riBal', 'riAmt'].forEach(function (id) { $(id).value = ''; });
+    resetAdv(); pickFirst('riStatus', 'single'); render();
+  });
+  $('riAdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('riAdvBtn').classList.toggle('open', st.adv); $('riAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced'; $('riAdvIn').style.display = st.adv ? '' : 'none';
+    if (!st.adv) resetAdv();
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  /* embed: ?embed=1 shows only the calculator (no header, footer, text, chat button) with a link back; the panel gives the iframe code */
+  if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('ri-embed'); window.__fbWidget = true; show('riPow', true); }
+  $('riEmbedTxt').textContent = '<iframe src="https://calcthis.co/roth-ira-calculator/?embed=1" title="Roth IRA Calculator" width="100%" height="1300" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>Roth IRA calculator by <a href="https://calcthis.co/roth-ira-calculator/">CalcThis</a></p>';
+  $('riEmbedBtn').addEventListener('click', function () { var on = $('riEmbed').style.display === 'none'; show('riEmbed', on); $('riEmbedBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); });
+  $('riPrint').addEventListener('click', function () { window.print(); });
+  render();
+};
+/* ROTHIRA:END */

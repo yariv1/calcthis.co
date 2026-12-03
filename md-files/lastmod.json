@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "8e9ae3a1ecb71efa",
+  "hash": "5955a477fbe7a01a",
   "date": "2026-12-03"
  },
  "/board-foot-calculator/": {
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "4cbb4c3f63a9af54",
-  "date": "2026-11-28"
+  "hash": "fb811347e5fc4031",
+  "date": "2026-12-03"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1013,6 +1013,10 @@
  },
  "/no-tax-on-tips-calculator/": {
   "hash": "46193a6a1141392a",
+  "date": "2026-12-03"
+ },
+ "/roth-ira-calculator/": {
+  "hash": "d72b07b2e5047413",
   "date": "2026-12-03"
  }
 }

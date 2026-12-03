@@ -4,6 +4,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-03', 'December 3, 2026', [
+    'New: ' + A('roth-ira-calculator', 'Roth IRA Calculator') + ' — your 2026 contribution limit from income and filing status (including the 50 and older catch-up), the balance at retirement, Roth against a taxable account and a traditional IRA, a goal solver, and an embed code for other sites.',
+    'New: ' + A('no-tax-on-tips-calculator', 'No Tax on Tips Calculator') + ' — the federal deduction on qualified tips, with the official list of jobs and what the final rules exclude.',
+  ]],
   ['2026-11-28', 'November 28, 2026', [
     'New: ' + A('income-tax-calculator', 'Income Tax Calculator') + ' — federal refund or tax for 2026 and 2025 with the alternative minimum tax, a searchable list of expenses and taxes that shows what each one saves, a bracket staircase, a refund planner per paycheck, married joint against separate and take-home pay, in your own currency at the rate you type.',
     'New: ' + A('income-tax-calculator/california', 'California Income Tax Calculator') + ' — California and federal tax together from the Franchise Tax Board yearly rules, with the state credits, disability insurance and take-home pay.',

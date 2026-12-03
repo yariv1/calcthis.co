@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/roth-ira-calculator/": {
+    "t": "Roth IRA Calculator: 2026 Limits and Growth",
+    "d": "Roth IRA calculator: your 2026 contribution limit from income, the balance at retirement, tax-free withdrawals and Roth vs traditional. Free."
+  },
   "/no-tax-on-tips-calculator/": {
     "t": "No Tax on Tips Calculator: 2026 Tax Savings",
     "d": "No tax on tips calculator: your tips deduction, the federal tax it saves, the IRS list of 71 jobs and which tips count. Free, 2025 and 2026."

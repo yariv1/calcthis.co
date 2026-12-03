@@ -1589,3 +1589,7 @@ For every new calculator: Rule 8 research report → approval → build → QA (
 ## 0.6 UNIT CONVERTER — DEPLOYED v241 (2026-10-29, commit 7ce0c67)
 - Hub `/unit-converter/` + 9 category pages (length, weight, volume, temperature, area, speed, data-storage, cooking, px-to-rem). Engine `CalcThis.unitEngine` + `CalcThis.initUnitConverter` (app.js), generator `md-files/gen-unit-pages.js`, notes `md-files/calcthis-unit-converter-research.md`. **NEXT:** GSC request for speed/data-storage/cooking/px-to-rem converters (quota hit 2026-10-29; Bing done), then PAIR pages (cm-to-inches, kg-to-lbs, celsius-to-fahrenheit, px-to-rem, cups-to-grams, mb-to-gb…) once the user sends Ahrefs screenshots; add visuals for weight/volume/area/speed/data later.
 - Same session: homepage "about" cards (`md-files/gen-home-about.js`), homepage tab scroll arrows, GLOBAL clear-X in text fields, readable-paragraph rule (all in design system). Sales Tax Minnesota is live and indexed.
+
+
+## 000000000000002l (2026-12-03, session #22): ROTH IRA BUILT, NOT DEPLOYED
+Roth IRA calculator built and all gates pass (see CLAUDE.md addendum 58). Preview http://localhost:8200/roth-ira-calculator/ . Waiting for his preview and 'Deploy' (then Pages build check, 200, Bing manual submit, tracker). Next calculator: ROI (md-files/calcthis-roadmap-2026-11.md 13e). Embed mode is a pilot; ask whether to roll it to other pages if traffic shows.

@@ -1,0 +1,14 @@
+{
+ "slug": "roth-ira-calculator",
+ "pass": true,
+ "at": "2026-12-03T20:18:35.717Z",
+ "passHash": "829d84b28281f7a2",
+ "scriptHash": "bc85108d70f77e94",
+ "cats": {
+  "textVsTool": 39,
+  "extremes": 48,
+  "visual": 38
+ },
+ "runs": 73,
+ "fails": []
+}
