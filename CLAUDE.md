@@ -245,8 +245,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v370 (live; no tax on tips calculator 2026-12-03, 254 pages)
-- **Total pages:** 254 stamped at v370
+- **Asset version:** v372 (live; Roth IRA calculator 2026-12-03, 255 pages)
+- **Total pages:** 255 stamped at v372
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,7 +350,7 @@ Total live calculators: **89** (v322, + max heart rate, v321, + weight loss perc
 
 ---
 
-## Last session addendum 58 (2026-12-03, BUILT NOT DEPLOYED): ROTH IRA `/roth-ira-calculator/` (#11 money roadmap, first of §13e)
+## Last session addendum 58 (2026-12-03, DEPLOYED v372 d6d1c1d0, Pages built, URL 200; Bing submit + GSC pending): ROTH IRA `/roth-ira-calculator/` (#11 money roadmap, first of §13e)
 Research `md-files/calcthis-rothira-research.md` ("Approve all"; his answers: currency picker dropped, Cite dropped, Print + Embed built, save-as-image not built). Engine `ROTHIRA-ENGINE` (`CalcThis.riEngine`: IRS 2026/2025 limits, MAGI phase-out by Pub 590-A worksheet 2-2, catch-up at 50, pay cap, yearly projection, Roth vs taxable vs traditional, goal solver), init `CalcThis.initRothIraCalc` (ids `ri*`, block `ROTHIRA:BEGIN/END` at end of app.js), css `ROTHIRA:CSS` (`p-ri`), generator `md-files/gen-rothira-page.js` (chains after no-tax-on-tips). Embed mode `?embed=1` (html class `ri-embed`, hides header/footer/content, skips feedback widget; embed iframe code panel on the page) is a PILOT, page-specific. Gates PASS: run.js (340 oracle runs), viewed 12/12, final 39/48/38, parity, preflight (dup 0.2%). Not verified: real phone, other browsers, print, embed inside a real third-party page, Copy in a real clipboard, NerdWallet / Bankrate unread, Omnicalculator after-tax model differs. NEXT: his preview, then "Deploy" (real build, Bing submit, GSC); next calculator = ROI (§13e).
 
 ## Last session addendum 57 (2026-12-03, no code changed, docs only): MONEY & FINANCE ROADMAP v3 + GA READ

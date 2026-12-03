@@ -1593,3 +1593,6 @@ For every new calculator: Rule 8 research report → approval → build → QA (
 
 ## 000000000000002l (2026-12-03, session #22): ROTH IRA BUILT, NOT DEPLOYED
 Roth IRA calculator built and all gates pass (see CLAUDE.md addendum 58). Preview http://localhost:8200/roth-ira-calculator/ . Waiting for his preview and 'Deploy' (then Pages build check, 200, Bing manual submit, tracker). Next calculator: ROI (md-files/calcthis-roadmap-2026-11.md 13e). Embed mode is a pilot; ask whether to roll it to other pages if traffic shows.
+
+
+UPDATE: Roth IRA DEPLOYED v372 (commit d6d1c1d0, Pages built, /roth-ira-calculator/ and /whats-new/ 200, IndexNow 255 URLs). Pending: Bing manual submit (his sign-in), GSC on his 'Start queue', tracker line. Next calculator: ROI.
