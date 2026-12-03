@@ -45,6 +45,10 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 
 **(older, superseded) NEWEST (2026-11-13, END OF SESSION #10): live v351 · 108 calcs · 238 pages. Read `HANDOFF.md` §0000000000000026 in full (first section below). First reply = ONE sync line, then the #12 AMORTIZATION calculator research report (wait for "Approve all"). GSC queue = "Start queue" on his word (quota was exceeded twice on 2026-11-13); Bing submits are done for everything live. z-score v350 + compound interest v351 deployed. Re-read GSC ~2026-11-26.**
 
+## 000000000000002l. NEWEST — 2026-12-03: ROTH IRA DEPLOYED v372; ROI CALCULATOR BUILT + ALL GATES PASS, AWAITING HIS PREVIEW
+- ROI `/roi-calculator/` built per `md-files/calcthis-roi-research.md` (see CLAUDE.md addendum 59). Preview http://localhost:8200/roi-calculator/ (preview config `calcthis-static-8200`). Do NOT deploy until he says "Deploy"; then: new What's New entry at the top of `md-files/gen-whatsnew-page.js` ENTRIES, `node md-files/gen-whatsnew-page.js && node build.js`, commit, push, check Pages `built` + 200, IndexNow, tracker, docs. Roth IRA Bing manual submit + GSC still pending (GSC only on his "Start queue").
+- After ROI: #3 future value, #4 capital gains tax (§13e).
+
 ## 000000000000002k. START HERE — 2026-12-03 END OF SESSION #21: NO TAX ON TIPS DEPLOYED v370, MONEY & FINANCE ROADMAP v3 WRITTEN, NEXT = ROTH IRA RESEARCH REPORT — AUTHORITATIVE; older sections are history
 
 ### 0. First reply and first move

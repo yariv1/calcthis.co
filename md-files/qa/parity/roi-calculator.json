@@ -1,0 +1,95 @@
+{
+ "slug": "roi-calculator",
+ "research": "md-files/calcthis-roi-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/roi-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-03",
+   "inputs": [
+    "amount invested",
+    "amount returned",
+    "investment time: by dates or by length",
+    "result: gain",
+    "result: ROI",
+    "result: annualized ROI",
+    "result: length in years",
+    "invested against profit pie chart",
+    "clear button",
+    "text: ROI formula and example",
+    "text: annualized ROI explanation"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/roi",
+   "openedLive": true,
+   "date": "2026-12-03",
+   "inputs": [
+    "investment period: days, months, years",
+    "initial amount",
+    "periodic contribution with frequency",
+    "rate of return",
+    "returned amount",
+    "result: ROI",
+    "result: total gain or loss",
+    "annualized ROI",
+    "start and end date",
+    "compare with another investment",
+    "currency picker (21 currencies)",
+    "share result button",
+    "reload and clear buttons",
+    "embed button",
+    "text: ROI against ROE and pros and cons"
+   ]
+  },
+  {
+   "name": "calculatorsoup.com",
+   "url": "https://www.calculatorsoup.com/calculators/financial/return-on-investment-roi-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-03",
+   "inputs": [
+    "initial investment",
+    "final value",
+    "total income received",
+    "total expenses",
+    "length in years and months",
+    "result: ROI and annualized ROI",
+    "text: example comparing two investments"
+   ]
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/roi-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-03",
+   "inputs": [
+    "initial investment",
+    "final return",
+    "years",
+    "result: overall ROI and annualized ROI",
+    "result: realized gain",
+    "text: related ROE, ROA, ROS, ROIC and break-even"
+   ]
+  }
+ ],
+ "features": [
+  { "covers": ["calculator.net: amount invested", "omnicalculator.com: initial amount", "calculatorsoup.com: initial investment", "gigacalculator.com: initial investment"], "status": "match", "ids": ["roInv"] },
+  { "covers": ["calculator.net: amount returned", "omnicalculator.com: returned amount", "calculatorsoup.com: final value", "gigacalculator.com: final return"], "status": "match", "ids": ["roRet"] },
+  { "covers": ["omnicalculator.com: rate of return"], "status": "exceed", "ids": ["roPct", "roGain", "roPctNote"] },
+  { "covers": ["calculatorsoup.com: total income received", "calculatorsoup.com: total expenses"], "status": "exceed", "ids": ["roInc", "roCost", "roTax"] },
+  { "covers": ["calculator.net: investment time: by dates or by length", "omnicalculator.com: investment period: days, months, years", "omnicalculator.com: start and end date", "calculatorsoup.com: length in years and months", "gigacalculator.com: years"], "status": "match", "ids": ["roT", "roTU", "roD1", "roD2"] },
+  { "covers": ["omnicalculator.com: periodic contribution with frequency"], "status": "exceed", "ids": ["roAdd", "roAddF", "roAddNote"] },
+  { "covers": ["calculator.net: result: gain", "omnicalculator.com: result: total gain or loss", "gigacalculator.com: result: realized gain", "calculator.net: result: ROI", "omnicalculator.com: result: ROI", "calculatorsoup.com: result: ROI and annualized ROI", "gigacalculator.com: result: overall ROI and annualized ROI"], "status": "exceed", "ids": ["roBig", "roNumT", "roBody"] },
+  { "covers": ["calculator.net: result: annualized ROI", "omnicalculator.com: annualized ROI", "calculator.net: result: length in years"], "status": "exceed", "ids": ["roNumT", "roSpread", "roSpreadKey"] },
+  { "covers": ["calculator.net: invested against profit pie chart"], "status": "exceed", "ids": ["roBar", "roBarKey"] },
+  { "covers": ["omnicalculator.com: compare with another investment"], "status": "exceed", "ids": ["roBI", "roBR", "roBT", "roCI", "roCR", "roCT", "roCmpBar", "roCmpT"] },
+  { "covers": ["omnicalculator.com: share result button"], "status": "match", "ids": ["roCopyTxt"] },
+  { "covers": ["calculator.net: clear button", "omnicalculator.com: reload and clear buttons"], "status": "match", "ids": ["roClear"] },
+  { "covers": ["omnicalculator.com: embed button"], "status": "exceed", "ids": ["roEmbedBtn", "roEmbedTxt"] },
+  { "covers": ["omnicalculator.com: currency picker (21 currencies)"], "status": "dropped", "signoff": { "quote": "if currency picker is not needed here, than drop it, if it has value to the users, than add it", "date": "2026-12-03" } },
+  { "covers": ["calculator.net: text: ROI formula and example", "calculatorsoup.com: text: example comparing two investments"], "status": "exceed", "ids": ["roFormula", "roExample", "roCompare"] },
+  { "covers": ["calculator.net: text: annualized ROI explanation", "omnicalculator.com: text: ROI against ROE and pros and cons", "gigacalculator.com: text: related ROE, ROA, ROS, ROIC and break-even"], "status": "match", "ids": ["roLimits", "roFaq"] }
+ ]
+}

@@ -5,6 +5,9 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-03', 'December 3, 2026', [
+    'New: ' + A('roi-calculator', 'ROI Calculator') + ' — return on investment and annualized ROI from any two of amount invested, final value, gain and ROI, with fees, income, tax and money added along the way, a comparison of up to three investments, rental property ROI (cap rate and cash-on-cash) and marketing ROI, and an embed code for other sites.',
+  ]],
+  ['2026-12-03', 'December 3, 2026', [
     'New: ' + A('roth-ira-calculator', 'Roth IRA Calculator') + ' — your 2026 contribution limit from income and filing status (including the 50 and older catch-up), the balance at retirement, Roth against a taxable account and a traditional IRA, a goal solver, and an embed code for other sites.',
     'New: ' + A('no-tax-on-tips-calculator', 'No Tax on Tips Calculator') + ' — the federal deduction on qualified tips, with the official list of jobs and what the final rules exclude.',
   ]],

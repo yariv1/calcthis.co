@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROI Calculator: Return on Investment and Annualized ROI</title>
+<meta name="description" content="ROI calculator: your return on investment, annualized ROI, rental ROI and marketing ROI. Type any two of amount, return, gain or ROI. Free.">
+<link rel="canonical" href="https://calcthis.co/roi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROI Calculator: Return on Investment and Annualized ROI">
+<meta property="og:description" content="ROI calculator: your return on investment, annualized ROI, rental ROI and marketing ROI. Type any two of amount, return, gain or ROI. Free.">
+<meta property="og:url" content="https://calcthis.co/roi-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=373">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ROI Calculator",
+  "url": "https://calcthis.co/roi-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free ROI calculator: return on investment, gain or loss and annualized ROI from any two of amount invested, final value, gain or ROI, with costs, income, tax and added payments, a comparison of up to three investments, rental property ROI (cap rate and cash-on-cash) and marketing ROI."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROI = (final value − amount invested) ÷ amount invested, shown as a percentage. Putting in $1,000 and getting back $2,000 gives (2,000 − 1,000) ÷ 1,000 = 100.00%. A negative result is a loss: $1,000 that ends at $800 is −20.00%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is annualized ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It restates the total ROI as a yearly rate so that a short and a long investment can be compared: (1 + ROI)^(1 ÷ years) − 1. A 100.00% ROI over 4 years is 18.92% a year; the same ROI over 2 years would be 41.42% a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the risk and the time. A total ROI means little without the time: compare the annualized ROI of the options, and compare it with what a low-risk alternative would have paid over the same period. No single number is good for every investment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I find the ROI from the gain or the final value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type any two of the amount invested, the final value, the gain and the ROI and the calculator works out the rest. With the amount invested typed, the final value is used first, then the gain, then the ROI. Without it, two of the other three are enough."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do fees, income and tax change the ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Go advanced you can add income you received (dividends, rent), fees and costs, and the tax rate on the gain. For $10,000 that grows to $13,000 with $200 of dividends, $150 of fees and 15% tax on the gain, the final value after costs and tax is $12,592.50 and the ROI is 25.92%, not 30.00%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two investments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the annualized ROI, not the total. $1,000 that becomes $1,150 in 1 year is 15.00% (15.00% a year); $600 that becomes $800 in 3 years is 33.33% (10.06% a year). The first is the better yearly return even though its total ROI is lower. Under Go advanced add up to two more investments and the calculator ranks them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is ROI worked out when I add money along the way?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the amount and how often (weekly to yearly) under Go advanced. The total put in is the starting amount plus every payment, and the yearly rate is the one that makes each payment grow to the final value from the day it went in. $1,000 plus $100 a month for 5 years that ends at $9,000 puts in $7,000 and has an ROI of 28.57%, a yearly rate of 8.95%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is rental property ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two numbers are common. The cap rate is the net operating income (rent after vacancy and expenses, before the loan) divided by the price. Cash-on-cash ROI is the yearly cash flow after the loan payments divided by the cash you put in. For a $250,000 property that rents for $1,800 a month with $600 of monthly expenses and 5% vacancy, the cap rate is 5.33%; with a $50,000 down payment on a 6.5% 30-year loan and $8,000 of closing costs the cash-on-cash ROI is −3.19%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is marketing ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the profit a campaign made after its cost, divided by the cost. $5,000 of spend that brought in $20,000 of revenue at a 40% margin made $3,000 of profit, an ROI of 60.00%. ROAS, revenue divided by spend, is 4.00 for the same campaign."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate ROI in Excel or Google Sheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With the amount invested in A2 and the final value in B2, type =(B2-A2)/A2 and format the cell as a percentage. For the yearly rate over C2 years use =(B2/A2)^(1/C2)-1, or =RRI(C2,A2,B2), which returns the same value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between ROI and rate of return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The two are often used for the same thing. ROI is usually the total gain on the cost, with no time attached; a rate of return is stated per period, such as a year. The annualized ROI on this page is the rate per year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does ROI leave out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Time (unless you annualize it), risk, and anything you do not count: different people include different costs and income, which is why two ROI figures for the same investment can differ. Write down what you included. For money added or taken out at different dates, use the yearly rate with payments under Go advanced."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ROI Calculator",
+      "item": "https://calcthis.co/roi-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="ROI Calculator: Return on Investment and Annualized ROI">
+<meta name="twitter:description" content="ROI calculator: your return on investment, annualized ROI, rental ROI and marketing ROI. Type any two of amount, return, gain or ROI. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-ro">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/" class="current">ROI</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">return on investment · annualized ROI · rental · marketing</div>
+    <h1>ROI Calculator</h1>
+    <p>Type what you invested and what you got back to see your <strong>return on investment</strong>, the gain or loss and the <strong>annualized ROI</strong> that lets you compare investments of different lengths. Turning $1,000 into $2,000 is an ROI of <strong>100.00%</strong>; over 4 years that is <strong>18.92%</strong> a year. You can also type the gain or the ROI instead, or switch to a rental property or a marketing campaign.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <h2 class="card-h2">Your return</h2>
+        <div class="fld"><span class="lab">What do you want to work out?</span><div class="seg cc-seg" id="roMode" role="group" aria-label="What do you want to work out?"><button type="button" data-v="inv" class="on">Investment</button><button type="button" data-v="rent">Rental property</button><button type="button" data-v="mkt">Marketing</button></div></div>
+        <div id="roInvIn">
+          <div class="fld"><label class="lab" for="roInv">Amount you invested <span class="unit">$</span></label><div class="inp"><input id="roInv" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000"></div></div><p class="av-note" id="roInvNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roRet">What it is worth now (final value) <span class="unit">$</span></label><div class="inp"><input id="roRet" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,000"></div></div><p class="av-note" id="roRetNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roGain">Gain or loss <span class="unit">$</span></label><div class="inp"><input id="roGain" type="text" inputmode="decimal" autocomplete="off" placeholder="Or type the gain"></div></div><p class="av-note" id="roGainNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roPct">ROI <span class="unit">%</span></label><div class="inp"><input id="roPct" type="text" inputmode="decimal" autocomplete="off" placeholder="Or type the ROI"></div></div><p class="av-note" id="roPctNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roT">How long you held it</label><div class="inp"><input id="roT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4"></div></div><p class="av-note" id="roTNote" style="display:none"></p>
+          <div class="fld"><span class="lab">In</span><div class="seg cc-seg" id="roTU" role="group" aria-label="In"><button type="button" data-v="years" class="on">Years</button><button type="button" data-v="months">Months</button><button type="button" data-v="days">Days</button></div></div>
+        </div>
+        <div id="rtIn" style="display:none">
+          <div class="fld"><label class="lab" for="rtPrice">Purchase price <span class="unit">$</span></label><div class="inp"><input id="rtPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250,000"></div></div><p class="av-note" id="rtPriceNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rtRent">Rent you collect each month <span class="unit">$</span></label><div class="inp"><input id="rtRent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800"></div></div><p class="av-note" id="rtRentNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rtCost">Closing costs and repairs <span class="unit">$</span></label><div class="inp"><input id="rtCost" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8,000"></div></div><p class="av-note" id="rtCostNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rtExp">Expenses each month (tax, insurance, upkeep) <span class="unit">$</span></label><div class="inp"><input id="rtExp" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 600"></div></div><p class="av-note" id="rtExpNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rtVac">Share of the year it sits empty <span class="unit">%</span></label><div class="inp"><input id="rtVac" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="rtVacNote" style="display:none"></p>
+        </div>
+        <div id="mkIn" style="display:none">
+          <div class="fld"><label class="lab" for="mkSpend">What you spent <span class="unit">$</span></label><div class="inp"><input id="mkSpend" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"></div></div><p class="av-note" id="mkSpendNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="mkRev">Revenue it brought in <span class="unit">$</span></label><div class="inp"><input id="mkRev" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20,000"></div></div><p class="av-note" id="mkRevNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="mkMargin">Profit margin on that revenue <span class="unit">%</span></label><div class="inp"><input id="mkMargin" type="text" inputmode="decimal" autocomplete="off" placeholder="Empty = 100%"></div></div><p class="av-note" id="mkMarginNote" style="display:none"></p>
+        </div>
+        <div class="res-hint" id="roHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="roAdvInv" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Dates instead of a length of time</p>
+          <div class="fld"><label class="lab" for="roD1">Date you invested</label><div class="inp"><input id="roD1" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 15 March 2021"></div></div><p class="av-note" id="roD1Note" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roD2">Date you cashed out</label><div class="inp"><input id="roD2" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 15 March 2025"></div></div><p class="av-note" id="roD2Note" style="display:none"></p>
+          <p class="zs-sech">Costs, income and tax (with the amount and the final value)</p>
+          <div class="fld"><label class="lab" for="roInc">Income received (dividends, rent) <span class="unit">$</span></label><div class="inp"><input id="roInc" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 200"></div></div><p class="av-note" id="roIncNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roCost">Fees and costs <span class="unit">$</span></label><div class="inp"><input id="roCost" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 150"></div></div><p class="av-note" id="roCostNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roTax">Tax on the gain <span class="unit">%</span></label><div class="inp"><input id="roTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15"></div></div><p class="av-note" id="roTaxNote" style="display:none"></p>
+          <p class="zs-sech">Money added along the way</p>
+          <div class="fld"><label class="lab" for="roAdd">Amount you add each time <span class="unit">$</span></label><div class="inp"><input id="roAdd" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100"></div></div><p class="av-note" id="roAddNote" style="display:none"></p>
+          <div class="fld"><span class="lab">How often</span><div class="csel" id="roAddF" data-value="none"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="How often"><span class="csel-val">Never</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="none">Never</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="weekly">Every week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="biweekly">Every 2 weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="monthly">Every month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="semi">Twice a year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="annual">Every year</button></div></div></div>
+          <p class="zs-sech">What it takes</p>
+          <div class="fld"><label class="lab" for="roTarget">Yearly return you want <span class="unit">%</span></label><div class="inp"><input id="roTarget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"></div></div><p class="av-note" id="roTargetNote" style="display:none"></p>
+          <p class="zs-sech">Compare with another investment</p>
+          <div class="fld"><label class="lab" for="roBI">Investment B: amount invested <span class="unit">$</span></label><div class="inp"><input id="roBI" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 600"></div></div><p class="av-note" id="roBINote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roBR">Investment B: final value <span class="unit">$</span></label><div class="inp"><input id="roBR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 800"></div></div><p class="av-note" id="roBRNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roBT">Investment B: years</label><div class="inp"><input id="roBT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="roBTNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roCI">Investment C: amount invested <span class="unit">$</span></label><div class="inp"><input id="roCI" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"></div></div><p class="av-note" id="roCINote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roCR">Investment C: final value <span class="unit">$</span></label><div class="inp"><input id="roCR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6,000"></div></div><p class="av-note" id="roCRNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="roCT">Investment C: years</label><div class="inp"><input id="roCT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2"></div></div><p class="av-note" id="roCTNote" style="display:none"></p>
+        </div>
+        <div id="rtAdv" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Loan</p>
+          <div class="fld"><label class="lab" for="rtDown">Down payment <span class="unit">$</span></label><div class="inp"><input id="rtDown" type="text" inputmode="decimal" autocomplete="off" placeholder="Empty = all cash"></div></div><p class="av-note" id="rtDownNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rtRate">Loan rate <span class="unit">%</span></label><div class="inp"><input id="rtRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6.5"></div></div><p class="av-note" id="rtRateNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rtTerm">Loan length <span class="unit">years</span></label><div class="inp"><input id="rtTerm" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30"></div></div><p class="av-note" id="rtTermNote" style="display:none"></p>
+        </div>
+        <div id="mkAdv" style="display:none">
+          <div class="proj-sep"></div>
+          <div class="fld"><label class="lab" for="mkTarget">ROI you want <span class="unit">%</span></label><div class="inp"><input id="mkTarget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100"></div></div><p class="av-note" id="mkTargetNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="roClear" type="button">Clear fields</button>
+          <button class="advbtn" id="roAdvBtn" type="button">
+            <span id="roAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="ro-ex"><button class="linkbtn" id="roEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="roLab">Return on investment</div>
+          <div class="res-big"><span id="roBig">—</span></div>
+          <div class="res-sub" id="roSub">Type what you invested and what you got back (or the gain or the ROI).</div>
+        </div>
+        <div id="roBody" style="display:none">
+          <p class="res-tip adv-tip" id="roTip"></p>
+          <div id="roInvRes">
+          <div id="roBarWrap">
+            <p class="bm-h">Your money in and out</p>
+            <div id="roBar"></div>
+            <p class="cb-note" id="roBarKey"></p>
+          </div>
+          <div id="roNumWrap">
+            <p class="bm-h">Your numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="roNumT"></table></div>
+          </div>
+          <div id="roSpreadWrap">
+            <p class="bm-h">The same ROI over different times</p>
+            <div id="roSpread"></div>
+            <p class="cb-note" id="roSpreadKey"></p>
+          </div>
+          <div id="roTargetWrap">
+            <p class="bm-h">What it takes</p>
+            <div class="cc-tbl"><table class="dtable" id="roTargetT"></table></div>
+          </div>
+          <div id="roCmpWrap">
+            <p class="bm-h">Comparing your investments</p>
+            <div id="roCmpBar"></div>
+            <div class="cc-tbl"><table class="dtable" id="roCmpT"></table></div>
+            <p class="cb-note" id="roCmpKey"></p>
+          </div>
+          </div>
+          <div id="rtRes" style="display:none">
+          <div id="rtWrap">
+            <p class="bm-h">Your rental property</p>
+            <div class="cc-tbl"><table class="dtable" id="rtT"></table></div>
+            <p class="cb-note" id="rtKey"></p>
+          </div>
+          </div>
+          <div id="mkRes" style="display:none">
+          <div id="mkWrap">
+            <p class="bm-h">Your campaign</p>
+            <div class="cc-tbl"><table class="dtable" id="mkT"></table></div>
+            <p class="cb-note" id="mkKey"></p>
+          </div>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="roCopyTxt">Copy result</button></div>
+          <div id="roCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="roHow"></ol>
+        </div>
+        <div class="ro-embedw">
+          <p class="ro-ex"><button class="linkbtn" id="roEmbedBtn" type="button" aria-expanded="false">Embed this calculator on your site</button></p>
+          <div id="roEmbed" style="display:none">
+            <p class="av-note">Copy this code into your page. The calculator shows inside the frame and links back to CalcThis.</p>
+            <pre class="ro-code" id="roEmbedTxt"></pre>
+            <div class="cc-tools"><button class="linkbtn" type="button" data-copy="roEmbedTxt">Copy code</button></div>
+          </div>
+        </div>
+        <p class="ro-pow" id="roPow" style="display:none">ROI calculator by <a href="https://calcthis.co/roi-calculator/" target="_blank" rel="noopener">CalcThis</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="roMLab">Return on investment</span>
+    <div class="mbar-vals"><b id="roMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/profit-margin-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Profit Margin Calculator
+      </a>
+      <a class="pill" href="/percentage-change-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8"/></svg>
+        Percentage Change Calculator
+      </a>
+      <a class="pill" href="/roth-ira-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Roth IRA Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the ROI calculator</h2>
+        <p>Type the amount you invested and what it is worth now. The calculator shows the ROI, the gain or loss and, if you type how long you held it, the annualized ROI. You can type the gain or the ROI instead of the final value, and if you leave out the amount invested, any two of the other three are enough.</p>
+        <p>Under <strong>Go advanced</strong> you can use two dates instead of a length of time, subtract fees and tax or add income, add money along the way (weekly to yearly), find out what return you needed, and compare up to three investments on one chart. The <strong>Rental property</strong> and <strong>Marketing</strong> tabs work out the cap rate and cash-on-cash ROI of a rental and the ROI of a campaign.</p>
+
+        <h2 id="roFormula">The ROI formula</h2>
+        <div class="formula">
+          ROI = (final value − amount invested) ÷ amount invested × 100
+          <small>Annualized ROI = ((final value ÷ amount invested)^(1 ÷ years) − 1) × 100</small>
+        </div>
+
+        <h2 id="roExample">Worked example: $1,000 becomes $2,000 in 4 years</h2>
+        <table class="dtable ro-ex-t">
+          <thead><tr><th>Step</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Amount invested</td><td>$1,000.00</td></tr>
+            <tr><td>Final value</td><td>$2,000.00</td></tr>
+            <tr><td>Gain</td><td>$1,000.00</td></tr>
+            <tr><td>ROI</td><td>100.00%</td></tr>
+            <tr><td>Time</td><td>4 years</td></tr>
+            <tr><td>Annualized ROI</td><td>18.92%</td></tr>
+            <tr><td>Same ROI in 2 years</td><td>41.42% a year</td></tr>
+          </tbody>
+        </table>
+        <p>A loss works the same way: $1,000 that ends at $800 is an ROI of −20.00%, or −10.56% a year over 2 years.</p>
+
+        <h2 id="roCompare">Comparing investments: use the annualized ROI</h2>
+        <table class="dtable ro-ex-t">
+          <thead><tr><th>Investment</th><th>ROI</th><th>Per year</th></tr></thead>
+          <tbody>
+            <tr><td>$1,000 to $1,150 in 1 year</td><td>15.00%</td><td>15.00%</td></tr>
+            <tr><td>$600 to $800 in 3 years</td><td>33.33%</td><td>10.06%</td></tr>
+          </tbody>
+        </table>
+        <p>The second investment has the bigger total ROI but the smaller yearly rate. The yearly rate is the fair comparison because it removes the effect of time.</p>
+
+        <h2 id="roCosts">Fees, income, tax and added money</h2>
+        <p>A simple ROI uses the amount you put in and the final value. Real investments also pay income, cost fees and are taxed. For $10,000 that grows to $13,000 with $200 of dividends, $150 of fees and 15% tax on the gain, the final value after costs and tax is $12,592.50, an ROI of 25.92% instead of 30.00%. Write down what you included: the Wikipedia article on ROI points out that the simple formula leaves that choice to the user.</p>
+        <p>If you add money along the way, the total put in is the starting amount plus every payment. $1,000 plus $100 a month for 5 years that ends at $9,000 puts in $7,000, an ROI of 28.57% and a yearly rate of 8.95%. To reach 10% a year on $10,000 over 5 years you would need to end with $16,105.10.</p>
+      </div>
+
+      <div>
+        <h2 id="roRent">Rental property ROI</h2>
+        <p>Two measures are common. The <strong>cap rate</strong> is the net operating income (rent after vacancy and expenses, before any loan) divided by the price. <strong>Cash-on-cash ROI</strong> is the yearly cash flow after the loan payments divided by the cash you put in, which is the down payment (or the whole price) plus closing costs and repairs.</p>
+        <table class="dtable ro-ex-t">
+          <thead><tr><th>$250,000 property, $1,800 rent a month</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Rent a year after 5% empty</td><td>$20,520</td></tr>
+            <tr><td>Expenses a year ($600 a month)</td><td>$7,200</td></tr>
+            <tr><td>Net operating income</td><td>$13,320</td></tr>
+            <tr><td>Cap rate</td><td>5.33%</td></tr>
+            <tr><td>Loan of $200,000 at 6.5% for 30 years</td><td>$1,264 a month</td></tr>
+            <tr><td>Cash flow after the loan</td><td>−$1,850</td></tr>
+            <tr><td>Cash you put in ($50,000 plus $8,000)</td><td>$58,000</td></tr>
+            <tr><td>Cash-on-cash ROI</td><td>−3.19%</td></tr>
+          </tbody>
+        </table>
+        <p>Paid in cash the same property has a cash-on-cash ROI of 5.16% on $258,000. The loan raises or lowers the return depending on whether the property earns more than the loan costs.</p>
+
+        <h2 id="roMarketing">Marketing ROI</h2>
+        <p>Marketing ROI is the profit a campaign made after its cost, divided by the cost. With $5,000 spent, $20,000 of revenue and a 40% margin the profit is $3,000 and the ROI is 60.00%. <strong>ROAS</strong>, revenue divided by spend, is 4.00 for the same campaign: it ignores the margin, so a campaign can have a good ROAS and a poor ROI. The campaign breaks even at $12,500 of revenue.</p>
+
+        <h2 id="roExcel">ROI in Excel and Google Sheets</h2>
+        <div class="formula">
+          =(B2-A2)/A2
+          <small>A2 = amount invested, B2 = final value, format the cell as a percentage</small>
+        </div>
+        <div class="formula">
+          =(B2/A2)^(1/C2)-1
+          <small>C2 = years; =RRI(C2,A2,B2) returns the same yearly rate</small>
+        </div>
+
+        <h2 id="roLimits">What ROI does not tell you</h2>
+        <p>ROI has no time in it, so always look at the annualized ROI too. It says nothing about risk, and it depends on what you count as cost and income. Two people can get different ROIs for the same investment. For money added or taken out at different dates use the yearly rate with payments, and for a long-term plan the <a href="/compound-interest-calculator/">compound interest calculator</a> shows how a return grows.</p>
+
+        <h2>Related tools</h2>
+        <p>To turn a percentage change into a value use the <a href="/percentage-change-calculator/">percentage change calculator</a>; for the margin on a sale the <a href="/profit-margin-calculator/">profit margin calculator</a>; for retirement savings the <a href="/roth-ira-calculator/">Roth IRA calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Wikipedia, “Return on investment”: ROI is the ratio between net income or profit and the cost of the investment; it is not time-adjusted, and the simplicity of the formula lets users choose which costs and income to include (read 2026-12-03).</li>
+          <li>Wikipedia, “Compound annual growth rate”: CAGR = (end value ÷ start value)^(1 ÷ years) − 1, and Excel’s RRI(nper, pv, fv) function returns the same rate (read 2026-12-03). The annualized ROI on this page uses the same formula.</li>
+          <li>Wikipedia, “Capitalization rate”: the cap rate is annual net operating income divided by the property’s current value or price, and definitions vary in what counts as income and costs (read 2026-12-03).</li>
+          <li>The feature set was compared with the ROI calculators of calculator.net, Omnicalculator, CalculatorSoup and GigaCalculator, opened on 2026-12-03. Investopedia, NerdWallet and Bankrate were not opened.</li>
+        </ul>
+        <p><small>An estimate for planning, not tax or investment advice. Past returns do not predict future returns. Rental figures ignore appreciation, loan principal paid down, depreciation and income tax; the yearly rate is calculated with 365.25 days a year.</small></p>
+      </div>
+    </div>
+
+    <h2 id="roFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do you calculate ROI?</summary><p>ROI = (final value − amount invested) ÷ amount invested, shown as a percentage. Putting in $1,000 and getting back $2,000 gives (2,000 − 1,000) ÷ 1,000 = 100.00%. A negative result is a loss: $1,000 that ends at $800 is −20.00%.</p></details>
+    <details class="faq"><summary>What is annualized ROI?</summary><p>It restates the total ROI as a yearly rate so that a short and a long investment can be compared: (1 + ROI)^(1 ÷ years) − 1. A 100.00% ROI over 4 years is 18.92% a year; the same ROI over 2 years would be 41.42% a year.</p></details>
+    <details class="faq"><summary>What is a good ROI?</summary><p>It depends on the risk and the time. A total ROI means little without the time: compare the annualized ROI of the options, and compare it with what a low-risk alternative would have paid over the same period. No single number is good for every investment.</p></details>
+    <details class="faq"><summary>Can I find the ROI from the gain or the final value?</summary><p>Yes. Type any two of the amount invested, the final value, the gain and the ROI and the calculator works out the rest. With the amount invested typed, the final value is used first, then the gain, then the ROI. Without it, two of the other three are enough.</p></details>
+    <details class="faq"><summary>How do fees, income and tax change the ROI?</summary><p>Under Go advanced you can add income you received (dividends, rent), fees and costs, and the tax rate on the gain. For $10,000 that grows to $13,000 with $200 of dividends, $150 of fees and 15% tax on the gain, the final value after costs and tax is $12,592.50 and the ROI is 25.92%, not 30.00%.</p></details>
+    <details class="faq"><summary>How do I compare two investments?</summary><p>Compare the annualized ROI, not the total. $1,000 that becomes $1,150 in 1 year is 15.00% (15.00% a year); $600 that becomes $800 in 3 years is 33.33% (10.06% a year). The first is the better yearly return even though its total ROI is lower. Under Go advanced add up to two more investments and the calculator ranks them.</p></details>
+    <details class="faq"><summary>How is ROI worked out when I add money along the way?</summary><p>Add the amount and how often (weekly to yearly) under Go advanced. The total put in is the starting amount plus every payment, and the yearly rate is the one that makes each payment grow to the final value from the day it went in. $1,000 plus $100 a month for 5 years that ends at $9,000 puts in $7,000 and has an ROI of 28.57%, a yearly rate of 8.95%.</p></details>
+    <details class="faq"><summary>What is rental property ROI?</summary><p>Two numbers are common. The cap rate is the net operating income (rent after vacancy and expenses, before the loan) divided by the price. Cash-on-cash ROI is the yearly cash flow after the loan payments divided by the cash you put in. For a $250,000 property that rents for $1,800 a month with $600 of monthly expenses and 5% vacancy, the cap rate is 5.33%; with a $50,000 down payment on a 6.5% 30-year loan and $8,000 of closing costs the cash-on-cash ROI is −3.19%.</p></details>
+    <details class="faq"><summary>What is marketing ROI?</summary><p>It is the profit a campaign made after its cost, divided by the cost. $5,000 of spend that brought in $20,000 of revenue at a 40% margin made $3,000 of profit, an ROI of 60.00%. ROAS, revenue divided by spend, is 4.00 for the same campaign.</p></details>
+    <details class="faq"><summary>How do I calculate ROI in Excel or Google Sheets?</summary><p>With the amount invested in A2 and the final value in B2, type =(B2-A2)/A2 and format the cell as a percentage. For the yearly rate over C2 years use =(B2/A2)^(1/C2)-1, or =RRI(C2,A2,B2), which returns the same value.</p></details>
+    <details class="faq"><summary>What is the difference between ROI and rate of return?</summary><p>The two are often used for the same thing. ROI is usually the total gain on the cost, with no time attached; a rate of return is stated per period, such as a year. The annualized ROI on this page is the rate per year.</p></details>
+    <details class="faq"><summary>What does ROI leave out?</summary><p>Time (unless you annualize it), risk, and anything you do not count: different people include different costs and income, which is why two ROI figures for the same investment can differ. Write down what you included. For money added or taken out at different dates, use the yearly rate with payments under Go advanced.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-03">December 3, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/datepicker.min.js"></script>
+<script src="/assets/app.js?v=373"></script>
+<script>CalcThis.initRoiCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

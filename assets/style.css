@@ -4379,3 +4379,38 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .ri-embed .p-ri header,.ri-embed .p-ri .hero,.ri-embed .p-ri .related-calcs,.ri-embed .p-ri .content,.ri-embed .p-ri .site-footer,.ri-embed .p-ri .mbar,.ri-embed .p-ri .ri-embedw{display:none!important}
 @media print{.p-ri header,.p-ri .hero,.p-ri .related-calcs,.p-ri .content,.p-ri .site-footer,.p-ri .mbar,.p-ri .ri-embedw,.p-ri .cc-tools,.p-ri #fbBtn{display:none!important}.p-ri .grid{display:block}.p-ri .grid > .card:first-child{display:none}}
 /* ROTHIRA:CSS END */
+
+/* ROI:CSS ---- roi calculator (page class p-ro, also p-cc) ---- */
+.p-ro .av-note:empty{display:none}
+.p-ro .ro-ex{margin:10px 0 0;text-align:center}
+.p-ro .av-note,.p-ro .cb-note{margin-bottom:15px}
+.p-ro #roBody > div{min-width:0}
+.p-ro .ro-bar{position:relative;display:block;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 10px}
+.p-ro .ro-seg{position:absolute;top:0;bottom:0;display:block}
+.p-ro .ro-keep,.p-ro .ro-sw.ro-keep{background:#37503F}
+.p-ro .ro-gain,.p-ro .ro-sw.ro-gain{background:#D4AC6C}
+.p-ro .ro-loss,.p-ro .ro-sw.ro-loss{background:#B5503F}
+.p-ro .ro-sw.ro-tickw{background:#1f1a14;width:3px;border-radius:1px}
+.p-ro .ro-tick{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#1f1a14}
+.p-ro .ro-bar-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:0 0 8px}
+.p-ro .ro-bar-k span{display:inline-flex;align-items:center;gap:6px}
+.p-ro .ro-sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.p-ro #roBody .dtable{width:100%}
+.p-ro #roBody .dtable td:nth-child(n+2),.p-ro #roBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-ro #roBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-ro #roBody tr.ro-sum td{font-weight:700;color:var(--ink)}
+.p-ro #roBody table.ro-tight{table-layout:fixed}
+.p-ro #roBody table.ro-tight td,.p-ro #roBody table.ro-tight th{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-ro .ro-ex-t td:nth-child(n+2),.p-ro .ro-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-ro .ro-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-ro .ro-cmp-r{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.p-ro .ro-cmp-n{color:var(--ink)}
+.p-ro .ro-cmp-n b{font-size:12px;color:#7A4E10;background:#F6E7C8;border-radius:6px;padding:1px 6px;margin-left:4px}
+.p-ro .ro-cmp-t{display:block;height:12px;border-radius:6px;background:#F1EADD;overflow:hidden}
+.p-ro .ro-cmp-t i{display:block;height:100%}
+.p-ro .ro-cmp-v{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);text-align:right;min-width:72px}
+.p-ro .ro-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-ro .ro-embedw{margin-top:18px}
+.p-ro .ro-pow{text-align:center;font-size:14px;margin:12px 0 0}
+.ro-embed .p-ro header,.ro-embed .p-ro .hero,.ro-embed .p-ro .related-calcs,.ro-embed .p-ro .content,.ro-embed .p-ro .site-footer,.ro-embed .p-ro .mbar,.ro-embed .p-ro .ro-embedw{display:none!important}
+/* ROI:CSS END */

@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "5955a477fbe7a01a",
+  "hash": "3a8ec06df5c3d750",
   "date": "2026-12-03"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "fb811347e5fc4031",
+  "hash": "a18c38d6c53ba70d",
   "date": "2026-12-03"
  },
  "/contact/": {
@@ -1017,6 +1017,10 @@
  },
  "/roth-ira-calculator/": {
   "hash": "d72b07b2e5047413",
+  "date": "2026-12-03"
+ },
+ "/roi-calculator/": {
+  "hash": "1910f526b8fb7258",
   "date": "2026-12-03"
  }
 }

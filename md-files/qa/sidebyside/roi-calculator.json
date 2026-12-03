@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-03",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/roi-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "calculatorsoup.com", "url": "https://www.calculatorsoup.com/calculators/financial/return-on-investment-roi-calculator.php", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "gigacalculator.com", "url": "https://www.gigacalculator.com/calculators/roi-calculator.php", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/roi", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a money bar with the amount put in marked, the gain or loss to scale, and a chart that shows the same total ROI as a different yearly rate over different times with the user's own time as a dot (calculator.net has a plain 50/50 pie, Omnicalculator draws nothing)",
+  "Functional: any two of amount invested, final value, gain and ROI solve the rest, where both competitors only go one way",
+  "Functional: fees, income and tax on the gain, money added along the way (weekly to yearly) with a yearly rate that counts when each payment went in, two dates or a length, and the return needed for a target yearly rate, in one page",
+  "Functional: compare up to three investments ranked by yearly rate with bars, rental property mode (cap rate, cash-on-cash ROI, loan) and marketing ROI mode (ROAS, break-even revenue), embed code",
+  "Same example as calculator.net ($1,000 to $2,000 over 4.077 years) gives the same 18.53% annualized ROI"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "embed inside a real third-party page",
+  "Copy button with a real clipboard",
+  "Investopedia, NerdWallet and Bankrate ROI calculators (not opened)",
+  "year length of 365.25 days is a convention (calculator.net shows 4.077 years for the same dates)",
+  "currency picker dropped with his sign-off",
+  "date picker popup in a real browser"
+ ]
+}

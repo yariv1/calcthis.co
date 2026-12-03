@@ -34725,3 +34725,415 @@ CalcThis.initRothIraCalc = function () {
   render();
 };
 /* ROTHIRA:END */
+
+/* ROI:BEGIN */
+/* ROI-ENGINE:START */
+CalcThis.roEngine = (function () {
+  var PER = { none: 0, weekly: 52, biweekly: 26, monthly: 12, semi: 2, annual: 1 };
+  /* any two of amount invested, final value, gain, ROI % (the money-in amount is pinned: with it, final value > gain > ROI % is used) */
+  function solve(o) {
+    var inv = o.inv, ret = o.ret, gain = o.gain, pct = o.pct, used;
+    if (inv !== null) {
+      if (ret !== null) { used = ['inv', 'ret']; }
+      else if (gain !== null) { used = ['inv', 'gain']; ret = inv + gain; }
+      else if (pct !== null) { used = ['inv', 'pct']; ret = inv + inv * pct / 100; }
+      else return { err: 'few' };
+    } else {
+      if (ret !== null && gain !== null) { used = ['ret', 'gain']; inv = ret - gain; }
+      else if (ret !== null && pct !== null) { if (pct <= -100) return { err: 'pct' }; used = ['ret', 'pct']; inv = ret / (1 + pct / 100); }
+      else if (gain !== null && pct !== null) { if (pct === 0) return { err: 'zero' }; used = ['gain', 'pct']; inv = gain / (pct / 100); ret = inv + gain; }
+      else return { err: 'few' };
+    }
+    if (!(inv > 0)) return { err: 'inv' };
+    if (ret < -1e-9) return { err: 'ret' };
+    if (ret < 0) ret = 0;
+    return { inv: inv, ret: ret, gain: ret - inv, pct: (ret - inv) / inv * 100, used: used };
+  }
+  function yearsOf(t, unit) { return unit === 'months' ? t / 12 : unit === 'days' ? t / 365.25 : t; }
+  function ann(r, y) { if (!(y > 0)) return null; if (r <= -1) return -100; return (Math.pow(1 + r, 1 / y) - 1) * 100; }
+  function flows(inv, add, freq, years) {
+    var p = PER[freq] || 0, n = (add > 0 && p > 0 && years > 0) ? Math.floor(years * p + 1e-9) : 0, f = [{ t: 0, c: inv }], k;
+    for (k = 1; k <= n; k++) f.push({ t: k / p, c: add });
+    return { f: f, n: n, total: inv + add * n };
+  }
+  /* money-weighted yearly rate: the deposits are made at k/p years, the final value arrives at T */
+  function irr(f, ret, T) {
+    function g(x) { var s = ret, i; for (i = 0; i < f.length; i++) s -= f[i].c * Math.exp((T - f[i].t) * x); return s; }
+    var lo = -30, hi = 30, i, mid;
+    if (g(lo) <= 0) return -100;
+    for (i = 0; i < 200; i++) { mid = (lo + hi) / 2; if (g(mid) > 0) lo = mid; else hi = mid; }
+    return (Math.exp((lo + hi) / 2) - 1) * 100;
+  }
+  function net(ret, inc, cost, tax, total) { var r = ret + inc - cost; if (tax > 0 && r > total) r -= (r - total) * tax / 100; return r; }
+  function pmt(loan, ratePct, years) { var n = years * 12, r = ratePct / 1200; if (!(n > 0)) return 0; return r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n)); }
+  function rental(o) {
+    var gross = o.rent * 12, eff = gross * (1 - o.vac / 100), noi = eff - o.exp * 12, loan = o.loan > 0 ? o.loan : 0;
+    var pay = loan > 0 ? pmt(loan, o.rate, o.term) : 0, cashIn = (o.price - loan) + o.cost, flow = noi - pay * 12;
+    return { gross: gross, eff: eff, noi: noi, cap: noi / o.price * 100, yld: gross / o.price * 100, loan: loan, pay: pay, cashIn: cashIn, flow: flow, coc: cashIn > 0 ? flow / cashIn * 100 : null, payback: (flow > 0 && cashIn > 0) ? cashIn / flow : null };
+  }
+  function marketing(o) {
+    var m = o.margin / 100, profit = o.rev * m - o.spend;
+    return { profit: profit, roi: profit / o.spend * 100, roas: o.rev / o.spend, be: o.spend / m, need: o.target === null ? null : o.spend * (1 + o.target / 100) / m };
+  }
+  return { PER: PER, solve: solve, yearsOf: yearsOf, ann: ann, flows: flows, irr: irr, net: net, pmt: pmt, rental: rental, marketing: marketing };
+})();
+/* ROI-ENGINE:END */
+
+CalcThis.initRoiCalc = function () {
+  var E = CalcThis.roEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('roMode')) return;
+  var st = { mode: 'inv', tu: 'years', adv: false };
+  var H = $('roHint');
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function grp(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function m2(x) { if (!isFinite(x)) return '$0.00'; var neg = x < -0.004; return (neg ? '−$' : '$') + grp(Math.abs(x), 2); }
+  function pf(x) { if (x === null || x === undefined) return '—'; if (!isFinite(x) || Math.abs(x) >= 1e6) return x > 0 ? 'over 1,000,000%' : 'under −1,000,000%'; var neg = Math.round(x * 100) < 0; return (neg ? '−' : '') + grp(Math.abs(Math.round(x * 100) / 100), 2) + '%'; }
+  function yf(y) { return (Math.round(y * 1000) / 1000) + (Math.abs(y - 1) < 0.0005 ? ' year' : ' years'); }
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e12 : o.max;
+    if (v < 0 && !o.neg) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (v > max) return { msg: (o.name || 'This box') + ' must be ' + (o.maxText || 'no more than 1,000,000,000,000') + '.' };
+    if (o.min !== undefined && v < o.min) return { msg: (o.name || 'This box') + ' must be ' + (o.minText || 'at least ' + o.min) + '.' };
+    return { v: v };
+  }
+  var SPEC = {
+    roInv: { name: 'The amount invested', ex: '1000' }, roRet: { name: 'The final value', ex: '2000' },
+    roGain: { name: 'The gain', ex: '500', neg: true, min: -1e12 }, roPct: { name: 'The ROI', ex: '25', pc: true, neg: true, max: 1e9, maxText: 'no more than 1,000,000,000%' },
+    roT: { name: 'The time', ex: '4', max: 100000, maxText: 'no more than 100,000' },
+    roInc: { name: 'The income', ex: '50' }, roCost: { name: 'The costs', ex: '25' }, roTax: { name: 'The tax rate', ex: '15', pc: true, max: 100, maxText: 'no more than 100%' },
+    roAdd: { name: 'The amount added', ex: '100' }, roTarget: { name: 'The target', ex: '10', pc: true, max: 1000, maxText: 'no more than 1,000%' },
+    roBI: { name: 'The amount invested', ex: '1000' }, roBR: { name: 'The final value', ex: '1500' }, roBT: { name: 'The years', ex: '3', max: 200, maxText: 'no more than 200' },
+    roCI: { name: 'The amount invested', ex: '1000' }, roCR: { name: 'The final value', ex: '1500' }, roCT: { name: 'The years', ex: '3', max: 200, maxText: 'no more than 200' },
+    rtPrice: { name: 'The price', ex: '250000' }, rtRent: { name: 'The rent', ex: '1800' }, rtCost: { name: 'The costs', ex: '8000' }, rtExp: { name: 'The expenses', ex: '600' },
+    rtVac: { name: 'The vacancy', ex: '5', pc: true, max: 100, maxText: 'no more than 100%' }, rtDown: { name: 'The down payment', ex: '50000' },
+    rtRate: { name: 'The loan rate', ex: '6.5', pc: true, max: 50, maxText: 'no more than 50%' }, rtTerm: { name: 'The loan term', ex: '30', max: 60, maxText: 'no more than 60 years', min: 1, minText: 'at least 1 year' },
+    mkSpend: { name: 'The spend', ex: '5000' }, mkRev: { name: 'The revenue', ex: '20000' }, mkMargin: { name: 'The margin', ex: '40', pc: true, max: 100, min: 0.01, maxText: 'no more than 100%', minText: 'above 0%' },
+    mkTarget: { name: 'The target ROI', ex: '100', pc: true, neg: false, max: 100000, maxText: 'no more than 100,000%' }
+  };
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function pDate(raw) {
+    var t = String(raw || '').trim(), m, d, mo, y, i;
+    if ((m = /^(\d{1,2})\s+([A-Za-z]+)\.?,?\s+(\d{4})$/.exec(t))) { d = +m[1]; y = +m[3]; mo = -1; for (i = 0; i < 12; i++) if (m[2].length >= 3 && MONF[i].toLowerCase().indexOf(m[2].toLowerCase()) === 0) mo = i; }
+    else if ((m = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(t))) { d = +m[2]; y = +m[3]; mo = -1; for (i = 0; i < 12; i++) if (m[1].length >= 3 && MONF[i].toLowerCase().indexOf(m[1].toLowerCase()) === 0) mo = i; }
+    else if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
+    else if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t))) { mo = +m[1] - 1; d = +m[2]; y = +m[3]; }
+    else return null;
+    if (mo < 0 || mo > 11 || d < 1 || d > 31 || y < 1900 || y > 2200) return null;
+    var r = Date.UTC(y, mo, d), q = new Date(r);
+    return (q.getUTCFullYear() === y && q.getUTCMonth() === mo && q.getUTCDate() === d) ? r / 864e5 : null;
+  }
+  function plural(n, w) { return grp(n, 0) + ' ' + w + (n === 1 ? '' : 's'); }
+
+  /* ---------- pictures ---------- */
+  function drawBar(tot, fin) {
+    var top = Math.max(tot, fin, 1e-9), base = Math.min(tot, fin), w1 = base / top * 100, w2 = Math.abs(fin - tot) / top * 100, tick = tot / top * 100, gainCls = fin >= tot ? 'ro-gain' : 'ro-loss';
+    var h = '<div class="ro-bar"><span class="ro-seg ro-keep" style="left:0;width:' + w1.toFixed(3) + '%"></span><span class="ro-seg ' + gainCls + '" style="left:' + w1.toFixed(3) + '%;width:' + w2.toFixed(3) + '%"></span><i class="ro-tick" style="left:' + Math.min(99.6, Math.max(0.4, tick)).toFixed(3) + '%"></i></div>';
+    h += '<div class="ro-bar-k"><span><b class="ro-sw ro-keep"></b>Money you kept</span>' + (fin >= tot ? '<span><b class="ro-sw ro-gain"></b>Gain</span>' : '<span><b class="ro-sw ro-loss"></b>Loss</span>') + '<span><b class="ro-sw ro-tickw"></b>What you put in</span></div>';
+    $('roBar').innerHTML = h;
+  }
+  function shortY(x) { var a = Math.abs(x), s = x < 0 ? '−' : ''; if (a >= 1e6) return s + Math.round(a / 1e5) / 10 + 'M%'; if (a >= 1e4) return s + Math.round(a / 1e3) + 'K%'; if (a >= 100) return s + Math.round(a) + '%'; return s + (Math.round(a * 10) / 10) + '%'; }
+  function drawSpread(roi, Y) {
+    var xmin = Math.max(Y / 4, 0.25), xmax = Math.max(Y * 2.5, 2), N = 40, pts = [], i, ymin = 0, ymax = 0;
+    for (i = 0; i <= N; i++) { var x = xmin + (xmax - xmin) * i / N, y = Math.min(E.ann(roi, x), 1e7); pts.push([x, y]); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
+    var ya = E.ann(roi, Y); ymin = Math.min(ymin, ya); ymax = Math.max(ymax, ya); if (ymax - ymin < 1e-9) { ymax = ymin + 1; }
+    var W = 340, Ht = 230, L = 56, R = 12, T = 12, B = 36, pw = W - L - R, ph = Ht - T - B;
+    function X(x) { return L + (x - xmin) / (xmax - xmin) * pw; }
+    function Yp(y) { return T + ph - (y - ymin) / (ymax - ymin) * ph; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Yearly rate against the time it took" class="ro-svg">';
+    [ymin, (ymin + ymax) / 2, ymax].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Yp(v).toFixed(1) + '" y2="' + Yp(v).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Yp(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + shortY(v) + '</text>'; });
+    if (ymin < 0 && ymax > 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Yp(0).toFixed(1) + '" y2="' + Yp(0).toFixed(1) + '" stroke="#8A8F99" stroke-width="1.5"/>';
+    s += '<text x="' + L + '" y="' + (Ht - 10) + '" text-anchor="start" font-size="14" fill="#6B5F52">' + (Math.round(xmin * 10) / 10) + ' yr</text><text x="' + (W - R) + '" y="' + (Ht - 10) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + (Math.round(xmax * 10) / 10) + ' yr</text>';
+    s += '<polyline fill="none" stroke="#B5761F" stroke-width="2.6" stroke-linejoin="round" points="' + pts.map(function (q) { return X(q[0]).toFixed(1) + ',' + Yp(q[1]).toFixed(1); }).join(' ') + '"/>';
+    s += '<line x1="' + X(Y).toFixed(1) + '" x2="' + X(Y).toFixed(1) + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#8A8F99" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    s += '<circle cx="' + X(Y).toFixed(1) + '" cy="' + Yp(ya).toFixed(1) + '" r="5.5" fill="#B5761F" stroke="#fff" stroke-width="2"/></svg>';
+    $('roSpread').innerHTML = s;
+  }
+  function drawCmp(list) {
+    var key = list.every(function (q) { return q.ann !== null; }) ? 'ann' : 'pct', mx = 0, h = '';
+    list.forEach(function (q) { mx = Math.max(mx, Math.abs(q[key])); });
+    mx = mx || 1;
+    list.slice().sort(function (a, b) { return b[key] - a[key]; }).forEach(function (q, i) {
+      var w = Math.max(1.5, Math.abs(q[key]) / mx * 100);
+      h += '<div class="ro-cmp-r"><span class="ro-cmp-n">' + esc(q.name) + (i === 0 ? ' <b>best</b>' : '') + '</span><span class="ro-cmp-t"><i class="' + (q[key] >= 0 ? 'ro-gain' : 'ro-loss') + '" style="width:' + w.toFixed(2) + '%"></i></span><span class="ro-cmp-v">' + pf(q[key]) + '</span></div>';
+    });
+    $('roCmpBar').innerHTML = h; return key;
+  }
+
+  /* ---------- investment mode ---------- */
+  var KEYS = [['roInv', 'inv'], ['roRet', 'ret'], ['roGain', 'gain'], ['roPct', 'pct']];
+  function renderInv() {
+    var o = { inv: null, ret: null, gain: null, pct: null }, soft = null, partial = null, typed = {}, i;
+    KEYS.forEach(function (k) {
+      var r = read(k[0], SPEC[k[0]]);
+      if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: k[0] };
+      if (r.partial && !partial) partial = k[0];
+      if (r.v !== undefined) { o[k[1]] = r.v; typed[k[0]] = true; }
+    });
+    /* time */
+    var years = null, tMsg = null, dayCount = null;
+    var rt = read('roT', SPEC.roT);
+    if (rt.msg) { if (!soft) soft = { msg: rt.msg + ' It is left out for now.', at: 'roT' }; }
+    else if (rt.v !== undefined) { if (rt.v > 0) years = E.yearsOf(rt.v, st.tu); else tMsg = 'zero'; }
+    var d1raw = $('roD1').value.trim(), d2raw = $('roD2').value.trim(), d1 = d1raw ? pDate(d1raw) : null, d2 = d2raw ? pDate(d2raw) : null;
+    if (d1raw && d1 === null && !soft) soft = { msg: 'The start date needs a form like 15 March 2021, 2021-03-15 or 3/15/2021. It is left out for now.', at: 'roD1' };
+    if (d2raw && d2 === null && !soft) soft = { msg: 'The end date needs a form like 15 March 2025, 2025-03-15 or 3/15/2025. It is left out for now.', at: 'roD2' };
+    if (d1 !== null && d2 !== null) {
+      if (d2 > d1) { dayCount = d2 - d1; years = dayCount / 365.25; }
+      else if (!soft) soft = { msg: 'The end date must be after the start date. The dates are left out for now.', at: 'roD2' };
+    }
+    /* optional extras */
+    var inc = 0, cost = 0, tax = 0, add = 0, tg = null, rd;
+    [['roInc', 'inc'], ['roCost', 'cost'], ['roTax', 'tax'], ['roAdd', 'add'], ['roTarget', 'tg']].forEach(function (k) {
+      var r = read(k[0], SPEC[k[0]]);
+      if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: k[0] };
+      if (r.v !== undefined) { if (k[1] === 'inc') inc = r.v; else if (k[1] === 'cost') cost = r.v; else if (k[1] === 'tax') tax = r.v; else if (k[1] === 'add') add = r.v; else tg = r.v; }
+    });
+    var freq = $('roAddF').value || 'none';
+    var fl = E.flows(0, add, freq, years || 0), addTot = add * fl.n;
+    /* solve on the TOTAL amount put in */
+    var inp = { inv: o.inv === null ? null : o.inv + addTot, ret: o.ret, gain: o.gain, pct: o.pct };
+    var adjusted = false, adjAsked = inc > 0 || cost > 0 || tax > 0;
+    if (inp.inv !== null && inp.ret !== null) { var nr = E.net(inp.ret, inc, cost, tax, inp.inv); if (adjAsked) adjusted = true; inp.ret = nr < 0 ? 0 : nr; }
+    var S = E.solve(inp), res = null;
+    var notes = { roInv: '', roRet: '', roGain: '', roPct: '' };
+    var needTxt = 'Type the amount you invested and what you got back (or the gain or the ROI).';
+    var count = (o.inv !== null ? 1 : 0) + (o.ret !== null ? 1 : 0) + (o.gain !== null ? 1 : 0) + (o.pct !== null ? 1 : 0);
+    var empty = null;
+    if (S.err) {
+      if (partial) empty = 'Finish typing the number.';
+      else if (S.err === 'few') empty = count === 0 ? needTxt : 'Type one more value: the final value, the gain or the ROI' + (o.inv === null ? ', or the amount you invested' : '') + '.';
+      else if (S.err === 'inv') empty = 'The amount invested must be above zero.';
+      else if (S.err === 'ret') empty = 'You cannot lose more than you invested: the final value would be below zero.';
+      else if (S.err === 'pct') empty = 'An ROI of −100% or less means everything was lost. Type the final value instead.';
+      else empty = 'An ROI of 0% with a gain does not work. Check the numbers.';
+    } else {
+      var initial = S.inv - addTot;
+      if (initial <= 0) empty = 'The amount added over the time is already more than the total put in. Lower it or raise the amount invested.';
+      else res = { S: S, initial: initial, tot: S.inv, fin: S.ret };
+    }
+    /* field notes */
+    var fillNote = function (id, k, label, fmt) {
+      var raw = $(id).value.trim();
+      if (!raw) { notes[id] = (res || {}).S ? 'Worked out from the others: ' + fmt(res.S[k]) + '.' : ''; return; }
+      if (!typed[id]) { notes[id] = ''; return; }
+      if (!res) { notes[id] = id === 'roInv' ? 'Got it. Now type the final value, the gain or the ROI.' : 'Got it. Type the amount invested too, or one more of these boxes.'; return; }
+      notes[id] = res.S.used.indexOf(k) >= 0 ? 'Used: ' + label + ' ' + fmt(res.S[k]) + '.' : 'Not used: the other values you typed already give the answer. Clear one of them to use this box.';
+    };
+    fillNote('roInv', 'inv', 'amount invested', function (v) { return m2(addTot > 0 ? v - addTot : v); });
+    fillNote('roRet', 'ret', 'final value', m2);
+    fillNote('roGain', 'gain', 'gain', m2);
+    fillNote('roPct', 'pct', 'ROI', pf);
+    if (!res) { ['roInv', 'roRet', 'roGain', 'roPct'].forEach(function (id) { if (!$(id).value.trim()) notes[id] = id === 'roInv' ? 'The money you put in. Needed unless you type two of the other boxes.' : 'Type this or another value to find the result.'; }); }
+    Object.keys(notes).forEach(function (id) { setNote(id + 'Note', notes[id]); });
+    /* time notes */
+    setNote('roTNote', rt.v !== undefined && rt.v > 0 ? (st.tu === 'years' ? plural(rt.v, 'year') + ' = ' + grp(Math.round(rt.v * 365.25), 0) + ' days.' : st.tu === 'months' ? plural(rt.v, 'month') + ' = ' + yf(rt.v / 12) + '.' : plural(rt.v, 'day') + ' = ' + yf(rt.v / 365.25) + '.') : rt.v === 0 ? 'The time must be above zero to find the yearly rate.' : 'Optional. Type how long you held it to see the yearly rate.');
+    var d1raw = $('roD1').value.trim(), d2raw = $('roD2').value.trim();
+    setNote('roD1Note', d1 !== null ? '' : d1raw ? 'Not read as a date yet. Try 15 March 2021, 2021-03-15 or 3/15/2021.' : 'Optional. Type the day you invested; with an end date it replaces the time above.');
+    setNote('roD2Note', d2raw && d2 === null ? 'Not read as a date yet. Try 15 March 2025, 2025-03-15 or 3/15/2025.' : d1 !== null && d2 !== null && d2 > d1 ? plural(dayCount, 'day') + ' = ' + yf(dayCount / 365.25) + ' between the two dates. They replace the time above.' : d2 !== null && d1 === null ? 'Type the start date too.' : 'Optional. Type the day you cashed out.');
+    var haveBase = !!res;
+    setNote('roIncNote', inc > 0 ? (haveBase && inp.inv !== null && o.ret !== null ? 'Added to the final value: ' + m2(inc) + '.' : 'Used only with the amount invested and the final value. Type both to use it.') : 'Optional. Dividends, rent or interest you received while you held it.');
+    setNote('roCostNote', cost > 0 ? (haveBase && inp.inv !== null && o.ret !== null ? 'Taken off the final value: ' + m2(cost) + '.' : 'Used only with the amount invested and the final value. Type both to use it.') : 'Optional. Commissions, fees and other costs of buying, holding or selling.');
+    setNote('roTaxNote', tax > 0 ? (haveBase && inp.inv !== null && o.ret !== null ? (res.fin > res.tot ? 'Taken off the gain: ' + pf(tax) + '.' : 'There is no gain to tax, so nothing is taken off.') : 'Used only with the amount invested and the final value. Type both to use it.') : 'Optional. The tax you pay on the gain.');
+    var freqOn = freq !== 'none', addOn = add > 0;
+    setNote('roAddNote', addOn ? (!freqOn ? 'Pick how often you add it (below).' : years === null ? 'Type how long you held it first.' : fl.n === 0 ? 'Not even one payment fits in that time, so nothing is added.' : plural(fl.n, 'payment') + ' of ' + m2(add) + ' = ' + m2(addTot) + ' added.') : (freqOn ? 'Type the amount you add each time.' : 'Optional. Money you add during the time, such as a monthly deposit.'));
+    var tgNote = '';
+    /* result */
+    var kind = $('roBody');
+    if (!res) {
+      $('roLab').textContent = 'Return on investment'; $('roBig').textContent = '—'; $('roBig').parentNode.classList.remove('cc-long'); $('roSub').textContent = empty || needTxt; kind.style.display = 'none';
+      $('roMLab').textContent = 'Return on investment'; $('roMVal').textContent = '—';
+      var zh = !partial && S.err && S.err !== 'few' ? empty : ''; setHint(soft ? soft.msg : (partial ? 'Finish the number.' : zh), soft ? soft.at : (partial || (zh ? (S.err === 'ret' ? 'roRet' : S.err === 'pct' || S.err === 'zero' ? 'roPct' : o.inv !== null ? 'roInv' : 'roRet') : null)));
+      setNote('roTargetNote', tg !== null ? 'Type the amount invested, the final value and the time first.' : 'Optional. The yearly return you want: shows what you needed or how long it takes.');
+      cmpNotes(null, false); return;
+    }
+    var S2 = res.S, tot = res.tot, fin = res.fin, roi = S2.pct / 100, gain = S2.gain, annV = null;
+    var hasAdds = fl.n > 0;
+    if (years !== null) annV = hasAdds ? E.irr(fl.f.map(function (q) { return { t: q.t, c: q.t === 0 ? res.initial : q.c }; }), fin, years) : E.ann(roi, years);
+    $('roLab').textContent = 'Return on investment';
+    var big = pf(S2.pct); $('roBig').textContent = big; $('roBig').parentNode.classList.toggle('cc-long', big.length > 14);
+    $('roSub').textContent = (gain >= 0 ? 'Gain of ' : 'Loss of ') + m2(Math.abs(gain)) + ' on ' + m2(tot) + ' put in' + (annV !== null ? ' · ' + pf(annV) + ' a year over ' + yf(years) : '');
+    kind.style.display = ''; $('roMLab').textContent = 'Return on investment'; $('roMVal').textContent = big;
+    $('roTip').textContent = (gain >= 0 ? 'You turned ' : 'You put in ') + m2(tot) + (gain >= 0 ? ' into ' + m2(fin) + ': a gain of ' + m2(gain) : ' and ended with ' + m2(fin) + ': a loss of ' + m2(-gain)) + ' and an ROI of ' + pf(S2.pct) + '.' + (annV !== null ? ' Over ' + yf(years) + ' that is ' + pf(annV) + ' a year' + (hasAdds ? ', counting when each payment went in.' : '.') : ' Type how long you held it to see the yearly rate.');
+    $('roTip').style.display = '';
+    setHint(soft ? soft.msg : '', soft ? soft.at : null);
+    drawBar(tot, fin);
+    setNote('roBarKey', gain > 0 ? 'The tick marks what you put in. Everything to its right is gain.' : gain < 0 ? 'The tick marks what you put in. The red part is what you lost.' : 'You ended with exactly what you put in.');
+    var rows = [], cls = [];
+    if (hasAdds) { rows.push(['Amount you started with', m2(res.initial)]); rows.push(['Added over the time (' + plural(fl.n, 'payment') + ')', m2(addTot)]); }
+    rows.push(['Total you put in', m2(tot)]); cls.push('', '', '');
+    if (adjusted) { rows.push(['Final value you typed', m2(o.ret)]); cls.push(''); if (inc > 0) { rows.push(['Income received', m2(inc)]); cls.push(''); } if (cost > 0) { rows.push(['Fees and costs', '−' + m2(cost)]); cls.push(''); } }
+    rows.push([adjusted ? 'Final value after costs' + (tax > 0 ? ' and tax' : '') : 'Final value', m2(fin)]); cls.push('');
+    rows.push([gain >= 0 ? 'Gain' : 'Loss', m2(gain)]); cls.push('');
+    rows.push(['ROI', pf(S2.pct)]); cls.push('ro-sum');
+    rows.push(['Money multiple', (Math.round(fin / tot * 100) / 100).toFixed(2) + ' ×']); cls.push('');
+    if (years !== null) { rows.push([dayCount !== null ? 'Time (' + plural(dayCount, 'day') + ')' : 'Time', yf(years)]); cls.push(''); rows.push([hasAdds ? 'Yearly rate (counting when money went in)' : 'Annualized ROI', pf(annV)]); cls.push('ro-sum'); }
+    tbl('roNumT', ['Item', 'Amount'], rows, cls);
+    if (years !== null) { var spOk = roi > -1 && isFinite(E.ann(roi, years)) && E.ann(roi, years) < 1e6; show('roSpreadWrap', spOk); if (spOk) { drawSpread(roi, years); setNote('roSpreadKey', 'The same ' + pf(S2.pct) + ' total ROI is a different yearly rate depending on the time it took. The dot is your ' + yf(years) + ' (' + pf(E.ann(roi, years)) + ' a year).'); } } else show('roSpreadWrap', false);
+    /* target */
+    if (tg !== null && years !== null) {
+      var need = tot * Math.pow(1 + tg / 100, years), trows = [['Yearly return you want', pf(tg)], ['You would need to end with', m2(need)], [fin >= need ? 'You are ahead by' : 'You are short by', m2(Math.abs(fin - need))]];
+      if (fin > tot && tg > 0) trows.push(['Time at that pace to reach ' + m2(fin), yf(Math.log(fin / tot) / Math.log(1 + tg / 100))]);
+      tbl('roTargetT', ['What it takes', ''], trows); show('roTargetWrap', true);
+      setNote('roTargetNote', 'Over ' + yf(years) + ' a yearly ' + pf(tg) + ' means ending with ' + m2(need) + '.'); tgNote = 1;
+    } else if (tg !== null) { show('roTargetWrap', false); setNote('roTargetNote', years === null ? 'Type how long you held it first.' : ''); }
+    else { show('roTargetWrap', false); setNote('roTargetNote', 'Optional. The yearly return you want: shows what you needed to end with.'); }
+    /* compare */
+    cmpNotes({ name: 'Your investment', pct: S2.pct, ann: annV, years: years, inv: tot, ret: fin }, true);
+    $('roCopyTxt').textContent = 'ROI: ' + m2(tot) + ' put in, ' + m2(fin) + ' at the end = ' + (gain >= 0 ? 'gain ' : 'loss ') + m2(Math.abs(gain)) + ', ROI ' + pf(S2.pct) + (annV !== null ? ', ' + pf(annV) + ' a year over ' + yf(years) : '') + '. Estimate from calcthis.co/roi-calculator/';
+    var how = ['ROI = (final value − amount invested) ÷ amount invested = (' + m2(fin) + ' − ' + m2(tot) + ') ÷ ' + m2(tot) + ' = ' + pf(S2.pct) + '.'];
+    if (annV !== null) how.push(hasAdds ? 'Because money was added along the way the yearly rate is the one that makes every payment grow to ' + m2(fin) + ' in ' + yf(years) + ': ' + pf(annV) + '.' : 'Annualized ROI = (1 + ROI)^(1 ÷ years) − 1 = (1 + ' + (Math.round(roi * 10000) / 10000) + ')^(1 ÷ ' + (Math.round(years * 1000) / 1000) + ') − 1 = ' + pf(annV) + '.');
+    $('roHow').innerHTML = how.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    fitTables();
+  }
+  function cmpNotes(A, haveA) {
+    var list = A ? [A] : [], any = false, soft = null;
+    [['roBI', 'roBR', 'roBT', 'Investment B'], ['roCI', 'roCR', 'roCT', 'Investment C']].forEach(function (g) {
+      var ri = read(g[0], SPEC[g[0]]), rr = read(g[1], SPEC[g[1]]), rt = read(g[2], SPEC[g[2]]);
+      var tI = $(g[0]).value.trim(), tR = $(g[1]).value.trim(), tT = $(g[2]).value.trim();
+      [[ri, g[0]], [rr, g[1]], [rt, g[2]]].forEach(function (q) { if (q[0].msg && !soft) soft = { msg: q[0].msg + ' It is left out for now.', at: q[1] }; });
+      var ok = ri.v !== undefined && rr.v !== undefined && ri.v > 0;
+      if (ok) { any = true; var roi = (rr.v - ri.v) / ri.v; list.push({ name: g[3], pct: roi * 100, ann: rt.v !== undefined && rt.v > 0 ? E.ann(roi, rt.v) : null, years: rt.v !== undefined && rt.v > 0 ? rt.v : null, inv: ri.v, ret: rr.v }); }
+      setNote(g[0] + 'Note', ri.v !== undefined ? (ri.v > 0 ? (rr.v !== undefined ? 'Compared below.' : 'Type its final value too.') : 'The amount invested must be above zero.') : 'Optional. The amount put in ' + g[3] + ', to compare.');
+      setNote(g[1] + 'Note', rr.v !== undefined ? (ri.v !== undefined && ri.v > 0 ? 'ROI ' + pf((rr.v - ri.v) / ri.v * 100) + '.' : 'Type its amount invested too.') : '');
+      setNote(g[2] + 'Note', rt.v !== undefined ? (rt.v > 0 ? (ok ? 'Yearly rate ' + pf(E.ann((rr.v - ri.v) / ri.v, rt.v)) + '.' : 'Type the amount invested and final value too.') : 'The years must be above zero.') : (ok ? 'Without the years it is ranked by total ROI.' : ''));
+    });
+    if (soft && !$('roHint').textContent) setHint(soft.msg, soft.at);
+    if (any && haveA) {
+      var key = drawCmp(list);
+      tbl('roCmpT', ['', 'ROI', 'Years', 'Per year'], list.map(function (q) { return [q.name, pf(q.pct), q.years === null ? '—' : String(Math.round(q.years * 1000) / 1000), q.ann === null ? '—' : pf(q.ann)]; }));
+      setNote('roCmpKey', key === 'ann' ? 'Ranked by the yearly rate, so a short investment and a long one can be compared fairly.' : 'Ranked by total ROI because at least one investment has no years typed.');
+      show('roCmpWrap', true);
+    } else show('roCmpWrap', false);
+  }
+
+  /* ---------- rental mode ---------- */
+  function renderRent() {
+    var g = {}, soft = null, partial = null, ids = ['rtPrice', 'rtRent', 'rtCost', 'rtExp', 'rtVac', 'rtDown', 'rtRate', 'rtTerm'];
+    ids.forEach(function (id) { var r = read(id, SPEC[id]); if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: id }; if (r.partial && !partial) partial = id; if (r.v !== undefined) g[id] = r.v; });
+    var ok = g.rtPrice > 0 && g.rtRent !== undefined;
+    var down = g.rtDown, loanOk = down !== undefined && g.rtPrice > 0 && down < g.rtPrice && g.rtRate !== undefined && g.rtTerm !== undefined;
+    if (down !== undefined && g.rtPrice > 0 && down > g.rtPrice) { if (!soft) soft = { msg: 'The down payment cannot be more than the price. It is left out for now.', at: 'rtDown' }; down = undefined; loanOk = false; }
+    var rc = g.rtPrice !== undefined && !(g.rtPrice > 0);
+    setNote('rtPriceNote', g.rtPrice > 0 ? 'The purchase price: ' + m2(g.rtPrice) + '.' : rc ? 'The price must be above zero.' : 'The price you pay for the property.');
+    setNote('rtRentNote', g.rtRent !== undefined ? m2(g.rtRent) + ' a month = ' + m2(g.rtRent * 12) + ' a year' + (g.rtPrice > 0 ? ' (' + pf(g.rtRent * 12 / g.rtPrice * 100) + ' of the price).' : '. Type the price to see the yield.') : 'The rent you collect each month when it is let.');
+    setNote('rtCostNote', g.rtCost !== undefined ? m2(g.rtCost) + ' of closing costs and repairs is added to the cash you put in.' : 'Optional. Closing costs and repairs paid when you buy. Empty counts as $0.');
+    setNote('rtExpNote', g.rtExp !== undefined ? m2(g.rtExp) + ' a month = ' + m2(g.rtExp * 12) + ' a year of taxes, insurance and upkeep.' : 'Optional. Property tax, insurance, upkeep and management each month. Empty counts as $0. Do not include the loan payment.');
+    setNote('rtVacNote', g.rtVac !== undefined ? pf(g.rtVac) + ' of the year empty = ' + (Math.round(g.rtVac * 365 / 100 * 10) / 10) + ' days.' : 'Optional. The share of the year the property sits empty. Empty counts as 0%.');
+    setNote('rtDownNote', down !== undefined ? (loanOk ? 'Loan of ' + m2(g.rtPrice - down) + ' (' + pf((g.rtPrice - down) / g.rtPrice * 100) + ' of the price).' : down >= g.rtPrice && g.rtPrice > 0 ? 'The whole price is paid in cash: no loan.' : 'Type the loan rate and term too to use the loan.') : 'Optional. Cash you put down. Empty means you pay the whole price in cash.');
+    setNote('rtRateNote', g.rtRate !== undefined ? (loanOk ? 'The loan costs ' + pf(g.rtRate) + ' a year.' : 'Used only with a down payment below the price and a loan term.') : 'Optional. The yearly interest rate of the loan.');
+    setNote('rtTermNote', g.rtTerm !== undefined ? (loanOk ? plural(g.rtTerm, 'year') + ' = ' + plural(g.rtTerm * 12, 'payment') + '.' : 'Used only with a down payment below the price and a loan rate.') : 'Optional. The length of the loan in years.');
+    if (!ok) {
+      $('roLab').textContent = 'Cash-on-cash ROI'; $('roBig').textContent = '—'; $('roBig').parentNode.classList.remove('cc-long'); $('roSub').textContent = partial ? 'Finish typing the number.' : 'Type the price and the monthly rent to see the return.'; $('roBody').style.display = 'none';
+      $('roMLab').textContent = 'Cash-on-cash ROI'; $('roMVal').textContent = '—'; var zr = !partial && g.rtPrice === 0 ? 'The price must be above zero.' : ''; setHint(soft ? soft.msg : (partial ? 'Finish the number.' : zr), soft ? soft.at : (partial || (zr ? 'rtPrice' : null))); return;
+    }
+    var o = { price: g.rtPrice, rent: g.rtRent, cost: g.rtCost || 0, exp: g.rtExp || 0, vac: g.rtVac || 0, loan: loanOk ? g.rtPrice - down : 0, rate: g.rtRate || 0, term: g.rtTerm || 0 };
+    if (!loanOk && down !== undefined && down < g.rtPrice) o.loan = 0;
+    var R = E.rental(Object.assign({}, o, { loan: o.loan })), cashIn = down !== undefined && !loanOk ? o.price + o.cost : R.cashIn;
+    if (down !== undefined && !loanOk) R = E.rental(Object.assign({}, o, { loan: 0 })), cashIn = R.cashIn;
+    var coc = R.coc, big = coc === null ? pf(R.cap) : pf(coc);
+    $('roLab').textContent = coc === null ? 'Cap rate' : 'Cash-on-cash ROI'; $('roBig').textContent = big; $('roBig').parentNode.classList.toggle('cc-long', big.length > 14);
+    $('roSub').textContent = (R.flow >= 0 ? 'Cash flow of ' : 'Cash flow of ') + m2(R.flow) + ' a year on ' + m2(R.cashIn) + ' of your cash' + ' · cap rate ' + pf(R.cap);
+    $('roBody').style.display = ''; $('roMLab').textContent = $('roLab').textContent; $('roMVal').textContent = big;
+    $('roTip').textContent = 'The property earns ' + m2(R.noi) + ' a year after expenses (cap rate ' + pf(R.cap) + ')' + (R.loan > 0 ? ', ' + m2(R.flow) + ' after the loan payments of ' + m2(R.pay) + ' a month' : '') + (coc !== null ? ', which is ' + pf(coc) + ' on the ' + m2(R.cashIn) + ' you put in.' : '.') + (R.payback !== null ? ' The cash you put in comes back in ' + yf(R.payback) + '.' : R.flow <= 0 ? ' The cash flow is not positive, so the cash does not come back.' : '');
+    $('roTip').style.display = '';
+    setHint(soft ? soft.msg : '', soft ? soft.at : null);
+    var rows = [['Rent a year', m2(R.gross)], ['Rent after vacancy', m2(R.eff)], ['Expenses a year', '−' + m2(o.exp * 12)], ['Net operating income', m2(R.noi)], ['Cap rate (net income ÷ price)', pf(R.cap)], ['Gross yield (rent ÷ price)', pf(R.yld)]];
+    var cls = ['', '', '', 'ro-sum', '', ''];
+    if (R.loan > 0) { rows.push(['Loan of ' + m2(R.loan), m2(R.pay) + ' a month']); rows.push(['Cash flow after the loan', m2(R.flow)]); cls.push('', ''); } else { rows.push(['Cash flow (no loan)', m2(R.flow)]); cls.push(''); }
+    rows.push(['Cash you put in', m2(R.cashIn)]); cls.push('');
+    rows.push(['Cash-on-cash ROI', coc === null ? '—' : pf(coc)]); cls.push('ro-sum');
+    rows.push(['Years to get the cash back', R.payback === null ? '—' : yf(R.payback)]); cls.push('');
+    tbl('rtT', ['Rental property', 'Per year'], rows, cls);
+    setNote('rtKey', 'Net operating income leaves out the loan. Cash-on-cash ROI is the cash flow after the loan divided by the cash you put in (the down payment or the price, plus the costs).');
+    $('roCopyTxt').textContent = 'Rental ROI: price ' + m2(o.price) + ', rent ' + m2(o.rent) + ' a month: cap rate ' + pf(R.cap) + (coc !== null ? ', cash-on-cash ROI ' + pf(coc) : '') + '. Estimate from calcthis.co/roi-calculator/';
+    $('roHow').innerHTML = ['Rent after vacancy = ' + m2(o.rent) + ' × 12 × (1 − ' + pf(o.vac) + ') = ' + m2(R.eff) + '.', 'Net operating income = ' + m2(R.eff) + ' − ' + m2(o.exp * 12) + ' = ' + m2(R.noi) + '; cap rate = ' + m2(R.noi) + ' ÷ ' + m2(o.price) + ' = ' + pf(R.cap) + '.'].concat(coc !== null ? ['Cash-on-cash ROI = ' + m2(R.flow) + ' ÷ ' + m2(R.cashIn) + ' = ' + pf(coc) + '.'] : []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    fitTables();
+  }
+
+  /* ---------- marketing mode ---------- */
+  function renderMkt() {
+    var g = {}, soft = null, partial = null;
+    ['mkSpend', 'mkRev', 'mkMargin', 'mkTarget'].forEach(function (id) { var r = read(id, SPEC[id]); if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: id }; if (r.partial && !partial) partial = id; if (r.v !== undefined) g[id] = r.v; });
+    var ok = g.mkSpend > 0 && g.mkRev !== undefined;
+    setNote('mkSpendNote', g.mkSpend > 0 ? 'The campaign cost: ' + m2(g.mkSpend) + '.' : g.mkSpend === 0 ? 'The spend must be above zero.' : 'What the campaign or channel cost you.');
+    setNote('mkRevNote', g.mkRev !== undefined ? (g.mkSpend > 0 ? 'Every ' + m2(1) + ' spent brought in ' + m2(g.mkRev / g.mkSpend) + ' of revenue.' : 'Type the spend too.') : 'The sales the campaign brought in.');
+    setNote('mkMarginNote', g.mkMargin !== undefined ? 'Only ' + pf(g.mkMargin) + ' of each sale is profit, so the profit is ' + pf(g.mkMargin) + ' of the revenue.' : 'Optional. The share of revenue that is profit before the spend. Empty counts every dollar of revenue as profit (100%).');
+    setNote('mkTargetNote', g.mkTarget !== undefined ? (ok ? 'To reach ' + pf(g.mkTarget) + ' ROI you need ' + m2(E.marketing({ spend: g.mkSpend, rev: g.mkRev, margin: g.mkMargin === undefined ? 100 : g.mkMargin, target: g.mkTarget }).need) + ' of revenue.' : 'Type the spend and revenue first.') : 'Optional. The ROI you want: shows the revenue needed.');
+    if (!ok) {
+      $('roLab').textContent = 'Marketing ROI'; $('roBig').textContent = '—'; $('roBig').parentNode.classList.remove('cc-long'); $('roSub').textContent = partial ? 'Finish typing the number.' : 'Type what you spent and the revenue it brought in.'; $('roBody').style.display = 'none';
+      $('roMLab').textContent = 'Marketing ROI'; $('roMVal').textContent = '—'; var zm = !partial && g.mkSpend === 0 ? 'The spend must be above zero.' : ''; setHint(soft ? soft.msg : (partial ? 'Finish the number.' : zm), soft ? soft.at : (partial || (zm ? 'mkSpend' : null))); return;
+    }
+    var o = { spend: g.mkSpend, rev: g.mkRev, margin: g.mkMargin === undefined ? 100 : g.mkMargin, target: g.mkTarget === undefined ? null : g.mkTarget }, M = E.marketing(o), big = pf(M.roi);
+    $('roLab').textContent = 'Marketing ROI'; $('roBig').textContent = big; $('roBig').parentNode.classList.toggle('cc-long', big.length > 14);
+    $('roSub').textContent = (M.profit >= 0 ? 'Profit of ' : 'Loss of ') + m2(Math.abs(M.profit)) + ' on ' + m2(o.spend) + ' spent · ' + (Math.round(M.roas * 100) / 100).toFixed(2) + ' revenue per $1';
+    $('roBody').style.display = ''; $('roMLab').textContent = 'Marketing ROI'; $('roMVal').textContent = big;
+    $('roTip').textContent = 'You spent ' + m2(o.spend) + ' and got ' + m2(o.rev) + ' of revenue' + (o.margin < 100 ? ', ' + m2(o.rev * o.margin / 100) + ' of it profit' : '') + ': ' + (M.profit >= 0 ? 'a profit of ' + m2(M.profit) : 'a loss of ' + m2(-M.profit)) + ' and an ROI of ' + big + '. The campaign breaks even at ' + m2(M.be) + ' of revenue.'; $('roTip').style.display = '';
+    setHint(soft ? soft.msg : '', soft ? soft.at : null);
+    var rows = [['Revenue', m2(o.rev)], ['Profit before the spend (' + pf(o.margin) + ')', m2(o.rev * o.margin / 100)], ['Spend', '−' + m2(o.spend)], [M.profit >= 0 ? 'Profit' : 'Loss', m2(M.profit)], ['Marketing ROI', big], ['Revenue per $1 spent (ROAS)', (Math.round(M.roas * 100) / 100).toFixed(2)], ['Break-even revenue', m2(M.be)]];
+    var cls = ['', '', '', '', 'ro-sum', '', ''];
+    if (M.need !== null) { rows.push(['Revenue needed for ' + pf(o.target) + ' ROI', m2(M.need)]); cls.push(''); }
+    tbl('mkT', ['Marketing return', ''], rows, cls);
+    setNote('mkKey', 'ROI here is profit after the spend divided by the spend. ROAS is revenue divided by spend, before any margin.');
+    $('roCopyTxt').textContent = 'Marketing ROI: spent ' + m2(o.spend) + ', revenue ' + m2(o.rev) + (o.margin < 100 ? ' at ' + pf(o.margin) + ' margin' : '') + ' = ROI ' + big + '. Estimate from calcthis.co/roi-calculator/';
+    $('roHow').innerHTML = ['Profit = revenue × margin − spend = ' + m2(o.rev) + ' × ' + pf(o.margin) + ' − ' + m2(o.spend) + ' = ' + m2(M.profit) + '.', 'ROI = profit ÷ spend = ' + m2(M.profit) + ' ÷ ' + m2(o.spend) + ' = ' + big + '.'].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    fitTables();
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#roBody table'), function (t) { t.classList.remove('ro-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('ro-tight'); }); }
+
+  function render() {
+    show('roInvIn', st.mode === 'inv'); show('rtIn', st.mode === 'rent'); show('mkIn', st.mode === 'mkt');
+    show('roAdvInv', st.adv && st.mode === 'inv'); show('rtAdv', st.adv && st.mode === 'rent'); show('mkAdv', st.adv && st.mode === 'mkt');
+    ['roInvRes', 'rtRes', 'mkRes'].forEach(function (id) { show(id, (id === 'roInvRes' && st.mode === 'inv') || (id === 'rtRes' && st.mode === 'rent') || (id === 'mkRes' && st.mode === 'mkt')); });
+    if (st.mode === 'inv') renderInv(); else if (st.mode === 'rent') { show('roSpreadWrap', false); renderRent(); } else { renderMkt(); }
+  }
+
+  /* ---------- controls ---------- */
+  function segOf(id, setter) { [].forEach.call($(id).children, function (b) { b.addEventListener('click', function () { setter(b.getAttribute('data-v')); render(); }); }); }
+  function markSeg(id, v) { [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  function setMode(v) { st.mode = v; markSeg('roMode', v); }
+  function setTU(v) { st.tu = v; markSeg('roTU', v); }
+  segOf('roMode', setMode); segOf('roTU', setTU);
+  $('roMode').closest('.card').addEventListener('input', function () { render(); });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  $('roAddF').addEventListener('change', render);
+  var ALL = ['roInv', 'roRet', 'roGain', 'roPct', 'roT', 'roD1', 'roD2', 'roInc', 'roCost', 'roTax', 'roAdd', 'roTarget', 'roBI', 'roBR', 'roBT', 'roCI', 'roCR', 'roCT', 'rtPrice', 'rtRent', 'rtCost', 'rtExp', 'rtVac', 'rtDown', 'rtRate', 'rtTerm', 'mkSpend', 'mkRev', 'mkMargin', 'mkTarget'];
+  var dps = [];
+  if (typeof Datepicker !== 'undefined') { ['roD1', 'roD2'].forEach(function (id) { try { dps.push(new Datepicker($(id), { format: 'd MM yyyy', autohide: true, weekStart: 0, todayHighlight: true })); $(id).addEventListener('changeDate', render); } catch (e) { /* typed dates still work */ } }); }
+  $('roEx').addEventListener('click', function () {
+    if (st.mode === 'inv') { $('roInv').value = '1,000'; $('roRet').value = '2,000'; $('roT').value = '4'; }
+    else if (st.mode === 'rent') { $('rtPrice').value = '250,000'; $('rtRent').value = '1,800'; $('rtExp').value = '600'; $('rtVac').value = '5'; }
+    else { $('mkSpend').value = '5,000'; $('mkRev').value = '20,000'; $('mkMargin').value = '40'; }
+    render();
+  });
+  $('roClear').addEventListener('click', function () {
+    ALL.forEach(function (id) { $(id).value = ''; }); setTU('years'); pickFirst('roAddF', 'none'); render();
+  });
+  $('roAdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('roAdvBtn').classList.toggle('open', st.adv); $('roAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced';
+    if (!st.adv) { ['roD1', 'roD2', 'roInc', 'roCost', 'roTax', 'roAdd', 'roTarget', 'roBI', 'roBR', 'roBT', 'roCI', 'roCR', 'roCT', 'rtDown', 'rtRate', 'rtTerm', 'mkTarget'].forEach(function (id) { $(id).value = ''; }); pickFirst('roAddF', 'none'); }
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('ro-embed'); window.__fbWidget = true; show('roPow', true); }
+  $('roEmbedTxt').textContent = '<iframe src="https://calcthis.co/roi-calculator/?embed=1" title="ROI Calculator" width="100%" height="1400" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>ROI calculator by <a href="https://calcthis.co/roi-calculator/">CalcThis</a></p>';
+  $('roEmbedBtn').addEventListener('click', function () { var on = $('roEmbed').style.display === 'none'; show('roEmbed', on); $('roEmbedBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); });
+  render();
+};
+/* ROI:END */

@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/roi-calculator/": {
+    "t": "ROI Calculator: Return on Investment and Annualized ROI",
+    "d": "ROI calculator: your return on investment, annualized ROI, rental ROI and marketing ROI. Type any two of amount, return, gain or ROI. Free."
+  },
   "/roth-ira-calculator/": {
     "t": "Roth IRA Calculator: 2026 Limits and Growth",
     "d": "Roth IRA calculator: your 2026 contribution limit from income, the balance at retirement, tax-free withdrawals and Roth vs traditional. Free."

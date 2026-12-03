@@ -21,5 +21,6 @@
  "income-tax-calculator/california",
  "income-tax-calculator/texas",
  "no-tax-on-tips-calculator",
- "roth-ira-calculator"
+ "roth-ira-calculator",
+ "roi-calculator"
 ]
