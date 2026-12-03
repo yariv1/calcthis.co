@@ -245,7 +245,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v372 (live; Roth IRA calculator 2026-12-03, 255 pages)
+- **Asset version:** v373 (live; ROI calculator 2026-12-03, 256 pages)
 - **Total pages:** 255 stamped at v372
 - **Model:** Sonnet 5
 
@@ -350,7 +350,7 @@ Total live calculators: **89** (v322, + max heart rate, v321, + weight loss perc
 
 ---
 
-## Last session addendum 59 (2026-12-03, BUILT + GATED, NOT DEPLOYED): ROI `/roi-calculator/` (#12 money roadmap, second of §13e)
+## Last session addendum 59 (2026-12-03, DEPLOYED v373 f88f8e21, Pages built, URL 200; Bing submit + GSC pending): ROI `/roi-calculator/` (#12 money roadmap, second of §13e)
 Research `md-files/calcthis-roi-research.md` (calculator.net, Omnicalculator, CalculatorSoup, GigaCalculator opened live; "Approve all"). Engine `ROI-ENGINE` (`CalcThis.roEngine`: any two of invested / final / gain / ROI % solve, annualized, money-weighted yearly rate with added payments, rental cap rate + cash-on-cash, marketing ROI + ROAS), init `CalcThis.initRoiCalc` (ids `ro*` `rt*` `mk*`, block `ROI:BEGIN/END` at end of app.js), css `ROI:CSS` (`p-ro`), generator `md-files/gen-roi-page.js` (chains after roth-ira-calculator, menu 'ROI'). Modes Investment | Rental property | Marketing; Go advanced = dates, fees/income/tax, added money, target return, compare up to 3. Embed `?embed=1` (class `ro-embed`). Currency picker dropped (his sign-off). Gates PASS: run.js (344 oracle runs), viewed 12/12, final 36/70/54, parity, preflight (dup 0.4%). Fixture lists all mode-primary fields as required (harness types junk only in non-required). Not verified: real phone, other browsers, print, embed in a real third-party page, Copy in a real clipboard, Investopedia / NerdWallet / Bankrate unopened, 365.25-day year convention. NEXT: his preview, then "Deploy" (add What's New entry at the top, real build, Bing submit, GSC on his word); after that #3 future value calculator (§13e).
 
 ## Last session addendum 58 (2026-12-03, DEPLOYED v372 d6d1c1d0, Pages built, URL 200; Bing submit + GSC pending): ROTH IRA `/roth-ira-calculator/` (#11 money roadmap, first of §13e)
