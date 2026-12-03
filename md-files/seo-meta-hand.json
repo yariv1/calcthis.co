@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/future-value-calculator/": {
+    "t": "Future Value Calculator: What Your Money Will Be Worth",
+    "d": "Future value calculator: what a starting amount and regular payments will be worth. Solve for any one of FV, PV, payment, time or rate. Free."
+  },
   "/roi-calculator/": {
     "t": "ROI Calculator: Return on Investment and Annualized ROI",
     "d": "ROI calculator: your return on investment, annualized ROI, rental ROI and marketing ROI. Type any two of amount, return, gain or ROI. Free."

@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "3a8ec06df5c3d750",
+  "hash": "304beaf6e2964c2d",
   "date": "2026-12-03"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "a18c38d6c53ba70d",
+  "hash": "654b4a18d4201a0e",
   "date": "2026-12-03"
  },
  "/contact/": {
@@ -1021,6 +1021,10 @@
  },
  "/roi-calculator/": {
   "hash": "1910f526b8fb7258",
+  "date": "2026-12-03"
+ },
+ "/future-value-calculator/": {
+  "hash": "aedf85fb1124bb65",
   "date": "2026-12-03"
  }
 }

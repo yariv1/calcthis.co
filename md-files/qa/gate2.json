@@ -22,5 +22,6 @@
  "income-tax-calculator/texas",
  "no-tax-on-tips-calculator",
  "roth-ira-calculator",
- "roi-calculator"
+ "roi-calculator",
+ "future-value-calculator"
 ]

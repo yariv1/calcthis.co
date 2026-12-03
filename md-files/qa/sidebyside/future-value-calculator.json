@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-04",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/future-value-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "calculatorsoup.com", "url": "https://www.calculatorsoup.com/calculators/financial/future-value-calculator.php", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "gigacalculator.com", "url": "https://www.gigacalculator.com/calculators/future-value-calculator.php", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/future-value", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a stacked yearly growth chart (money you put in against interest) with an optional dashed line for the balance in today's money; calculator.net has a pie and a plain chart, the others draw nothing",
+  "Functional: solve for any one of future value, starting amount, payment, time or rate from the others; the competitors only compute the future value",
+  "Functional: deposits or withdrawals with a warning when the money runs out, payments that rise each year, start or end of period, seven compounding options including continuous, result in today's money after inflation, all in one page",
+  "Same example as calculator.net ($1,000 at 6% for 10 years with $100 a year at the end) gives the same $3,108.93 to the cent"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "Investor.gov calculator (address returned an error, not read)",
+  "Omnicalculator was only partly read (page text truncated before its worked examples)",
+  "currency picker dropped with his sign-off",
+  "periods in days, half-years or quarters are not offered (years and months only)"
+ ]
+}

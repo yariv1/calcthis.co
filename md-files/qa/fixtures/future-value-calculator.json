@@ -1,0 +1,222 @@
+{
+ "slug": "future-value-calculator",
+ "bodyClass": "p-fv",
+ "blocks": [
+  "FV"
+ ],
+ "result": {
+  "big": "fvBig",
+  "body": "fvBody",
+  "hint": "fvHint"
+ },
+ "required": [
+  "fvPV",
+  "fvRate",
+  "fvT",
+  "fvPmt",
+  "fvFV"
+ ],
+ "fill": [
+  [
+   "click",
+   "fvClear"
+  ],
+  [
+   "set",
+   "fvTU",
+   "years"
+  ],
+  [
+   "seg",
+   "fvDir",
+   "d"
+  ],
+  [
+   "seg",
+   "fvWhen",
+   "end"
+  ],
+  [
+   "set",
+   "fvFind",
+   "fv"
+  ],
+  [
+   "set",
+   "fvPmtF",
+   "monthly"
+  ],
+  [
+   "set",
+   "fvPV",
+   "1000"
+  ],
+  [
+   "set",
+   "fvRate",
+   "6"
+  ],
+  [
+   "set",
+   "fvT",
+   "10"
+  ],
+  [
+   "set",
+   "fvPmt",
+   "100"
+  ]
+ ],
+ "optionalSamples": {
+  "fvInc": [
+   "3",
+   "0"
+  ],
+  "fvInfl": [
+   "2.5",
+   "0"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "set",
+    "fvTU",
+    "months"
+   ],
+   [
+    "set",
+    "fvT",
+    "30"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "fvDir",
+    "w"
+   ],
+   [
+    "set",
+    "fvPV",
+    "50000"
+   ],
+   [
+    "set",
+    "fvPmt",
+    "1"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "fvWhen",
+    "start"
+   ]
+  ],
+  [
+   [
+    "set",
+    "fvFind",
+    "pv"
+   ],
+   [
+    "set",
+    "fvFV",
+    "20000"
+   ],
+   [
+    "set",
+    "fvPmt",
+    ""
+   ]
+  ],
+  [
+   [
+    "set",
+    "fvFind",
+    "pmt"
+   ],
+   [
+    "set",
+    "fvFV",
+    "20000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "fvFind",
+    "n"
+   ],
+   [
+    "set",
+    "fvFV",
+    "20000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "fvFind",
+    "rate"
+   ],
+   [
+    "set",
+    "fvFV",
+    "20000"
+   ]
+  ]
+ ],
+ "scrollTo": "fvBody",
+ "errorState": [
+  [
+   "set",
+   "fvInc",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "fvPV": [
+   "0",
+   "1",
+   "1000",
+   "250000",
+   "99999999"
+  ],
+  "fvRate": [
+   "0",
+   "0.5",
+   "6",
+   "20",
+   "100"
+  ],
+  "fvT": [
+   "0.5",
+   "4",
+   "40",
+   "100"
+  ],
+  "fvPmt": [
+   "0",
+   "100",
+   "5000"
+  ],
+  "fvFV": [
+   "0",
+   "500",
+   "10000",
+   "1000000"
+  ],
+  "fvInc": [
+   "0",
+   "3",
+   "50"
+  ],
+  "fvInfl": [
+   "0",
+   "2.5",
+   "20"
+  ]
+ }
+}

@@ -35137,3 +35137,214 @@ CalcThis.initRoiCalc = function () {
   render();
 };
 /* ROI:END */
+
+/* FV:BEGIN */
+/* =========================================================
+   FUTURE VALUE calculator (/future-value-calculator/). Competitors opened live (2026-12-04): calculator.net (N, PV, I/Y, PMT, begin/end, schedule + pie), CalculatorSoup (compounding incl. continuous,
+   deposits or withdrawals, payment growth, payments per period, start/end), GigaCalculator (periods in years..days, 5 compounding options, net cash flow, effective rate), Omnicalculator (currency, schedule,
+   breakdown, solves PV / periods / rate in its text). Notes: md-files/calcthis-futurevalue-research.md.
+   Model (same as the compound interest page, CalcThis.icEngine): FV = PV x growth + payments; payments at the END of each period (or the start); payments can rise by a yearly percentage;
+   a withdrawal is a negative payment; real value = FV / (1 + inflation)^years. Any one of FV, PV, payment, time or rate can be solved from the others.
+   ========================================================= */
+/* FV-ENGINE:START */
+CalcThis.fvEngine = (function () {
+  var IC = CalcThis.icEngine;
+  var PER = { none: 0, weekly: 52, biweekly: 26, monthly: 12, quarterly: 4, annual: 1 };
+  var DEP = { weekly: 'weekly', biweekly: 'biweekly', monthly: 'monthly', quarterly: 'quarterly', annual: 'yearly', none: 'monthly' };
+  /* o: pv, pmt (positive), dir ('d' deposit | 'w' withdrawal), freq, begin, inc (decimal), rate (decimal a year), comp, months */
+  function base(o) { return { P: o.pv || 0, D: (o.freq === 'none' ? 0 : (o.dir === 'w' ? -1 : 1) * (o.pmt || 0)), rate: o.rate || 0, comp: o.comp || 'annual', dep: DEP[o.freq || 'none'], begin: !!o.begin, inc: o.inc || 0, months: o.months || 0, tax: 0 }; }
+  function run(o) { return IC.calc(base(o)); }
+  function real(bal, infl, years) { return infl > 0 ? bal / Math.pow(1 + infl, years) : bal; }
+  function solvePV(o, goal) { return IC.solveP(base(o), goal, 'bal'); }
+  function solvePmt(o, goal) { return IC.solveD(base(o), goal, 'bal'); }
+  function solveMonths(o, goal) { var s = run(Object.assign({}, o, { months: 0 })); if (s.bal >= goal) return 0; return IC.solveMonths(base(o), goal, 'bal'); }
+  function solveRate(o, goal) { return IC.solveRate(base(o), goal, 'bal'); }
+  function apy(rate, comp) { return IC.apy(rate, comp || 'annual'); }
+  return { PER: PER, base: base, run: run, real: real, solvePV: solvePV, solvePmt: solvePmt, solveMonths: solveMonths, solveRate: solveRate, apy: apy };
+})();
+/* FV-ENGINE:END */
+
+CalcThis.initFvCalc = function () {
+  var E = CalcThis.fvEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('fvFind')) return;
+  var st = { tu: 'years', dir: 'd', when: 'end', adv: false };
+  var TUM = { years: 12, half: 6, quarters: 3, months: 1, days: 12 / 365.25 }, TUW = { years: 'year', half: 'half-year', quarters: 'quarter', months: 'month', days: 'day' };
+  var H = $('fvHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function grp(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function m2(x) { if (!isFinite(x)) return '$0.00'; var neg = x < -0.004; return (neg ? '−$' : '$') + grp(Math.abs(x), 2); }
+  function m0(x) { if (!isFinite(x)) return '$0'; var neg = x < -0.5; return (neg ? '−$' : '$') + grp(Math.abs(Math.round(x)), 0); }
+  function mY(x) { var a = Math.abs(x), sg = x < -0.5 ? '−$' : '$'; if (a >= 1e12) return sg + Math.round(a / 1e11) / 10 + 'T'; if (a >= 1e9) return sg + Math.round(a / 1e8) / 10 + 'B'; if (a >= 1e7) return sg + Math.round(a / 1e5) / 10 + 'M'; return sg + grp(Math.round(a), 0); }
+  function pf(x) { if (x === null || x === undefined || !isFinite(x)) return '—'; var neg = Math.round(x * 100) < 0; return (neg ? '−' : '') + grp(Math.abs(Math.round(x * 100) / 100), 2) + '%'; }
+  function plural(n, w) { return grp(n, 0) + ' ' + w + (n === 1 ? '' : 's'); }
+  function span(mo) { var y = Math.floor(mo / 12 + 1e-9), m = Math.round(mo - y * 12); if (m === 12) { y++; m = 0; } return (y ? plural(y, 'year') : '') + (y && m ? ' ' : '') + (m || !y ? plural(m, 'month') : ''); }
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e12 : o.max;
+    if (v < 0 && !o.neg) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (v > max) return { msg: (o.name || 'This box') + ' must be ' + (o.maxText || 'no more than 1,000,000,000,000') + '.' };
+    return { v: v };
+  }
+  var SPEC = {
+    fvPV: { name: 'The starting amount', ex: '1000' }, fvRate: { name: 'The interest rate', ex: '6', pc: true, max: 100, maxText: 'no more than 100%' },
+    fvT: { name: 'The time', ex: '10', max: 100, maxText: 'no more than 100 years' }, fvPmt: { name: 'The payment', ex: '100' }, fvFV: { name: 'The future value', ex: '10000' },
+    fvInc: { name: 'The yearly rise', ex: '3', pc: true, max: 100, maxText: 'no more than 100%' }, fvInfl: { name: 'The inflation rate', ex: '2.5', pc: true, max: 100, maxText: 'no more than 100%' }
+  };
+  var FREQ = { none: '', weekly: 'week', biweekly: 'two weeks', monthly: 'month', quarterly: 'quarter', annual: 'year' };
+  var COMPN = { annual: 'once a year', semi: 'twice a year', quarterly: 'quarterly', monthly: 'monthly', weekly: 'weekly', daily: 'daily', cont: 'continuously' };
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function shortM(x) { var a = Math.abs(x), s = x < 0 ? '−$' : '$'; if (a >= 1e9) return s + Math.round(a / 1e8) / 10 + 'B'; if (a >= 1e6) return s + Math.round(a / 1e5) / 10 + 'M'; if (a >= 1e4) return s + Math.round(a / 1e3) + 'K'; if (a >= 1e3) return s + Math.round(a / 100) / 10 + 'K'; return s + Math.round(a); }
+
+  /* ---------- picture: stacked yearly balance ---------- */
+  function drawChart(r, infl, T) {
+    var pts = [{ y: 0, bal: r.snaps[0].bal, put: r.snaps[0].put }].concat(r.yrs.map(function (q) { return { y: q.y, bal: q.bal, put: q.put }; })), step = Math.ceil(pts.length / 40), use = [], i;
+    for (i = 0; i < pts.length; i++) if (i % step === 0 || i === pts.length - 1) use.push(pts[i]);
+    var top = 0; use.forEach(function (q) { top = Math.max(top, q.bal); }); top = top || 1;
+    var W = 340, Ht = 240, L = 58, Rr = 10, Tp = 12, B = 34, pw = W - L - Rr, ph = Ht - Tp - B, bw = Math.max(2, pw / use.length * 0.7);
+    function X(k) { return L + (k + 0.5) / use.length * pw; }
+    function Y(v) { return Tp + ph - v / top * ph; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Balance by year, split into money put in and interest" class="fv-svg">';
+    [0, top / 2, top].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + shortM(v) + '</text>'; });
+    use.forEach(function (q, k) {
+      var keep = Math.max(0, Math.min(q.put, q.bal)), x = X(k) - bw / 2;
+      s += '<rect x="' + x.toFixed(1) + '" y="' + Y(keep).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, keep / top * ph).toFixed(1) + '" fill="#37503F"/>';
+      s += '<rect x="' + x.toFixed(1) + '" y="' + Y(q.bal).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, (q.bal - keep) / top * ph).toFixed(1) + '" fill="#D4AC6C"/>';
+    });
+    if (infl > 0) s += '<polyline fill="none" stroke="#B5503F" stroke-width="2.4" stroke-dasharray="5 3" points="' + use.map(function (q, k) { return X(k).toFixed(1) + ',' + Y(E.real(q.bal, infl, q.y)).toFixed(1); }).join(' ') + '"/>';
+    s += '<text x="' + L + '" y="' + (Ht - 10) + '" text-anchor="start" font-size="14" fill="#6B5F52">Year 0</text><text x="' + (W - Rr) + '" y="' + (Ht - 10) + '" text-anchor="end" font-size="14" fill="#6B5F52">Year ' + (Math.round(T * 100) / 100) + '</text></svg>';
+    var k = '<div class="fv-bar-k"><span><b class="fv-sw fv-keep"></b>Money you put in</span><span><b class="fv-sw fv-gain"></b>Interest</span>' + (infl > 0 ? '<span><b class="fv-sw fv-real"></b>Worth in today\'s money</span>' : '') + '</div>';
+    $('fvChart').innerHTML = s + k;
+  }
+
+  function render() {
+    var f = $('fvFind').value || 'fv';
+    var comp = $('fvComp').value || 'annual', freq = $('fvPmtF').value || 'monthly';
+    ['fvPVw', 'fvFVw', 'fvPmtw', 'fvTw', 'fvRatew'].forEach(function (id) { show(id, true); });
+    if (f === 'pv') show('fvPVw', false); if (f === 'fv') show('fvFVw', false); if (f === 'pmt') show('fvPmtw', false); if (f === 'n') show('fvTw', false); if (f === 'rate') show('fvRatew', false);
+    show('fvAdv', st.adv);
+    var soft = null, softOpt = null, partial = null, g = {}, ids = ['fvPV', 'fvRate', 'fvT', 'fvPmt', 'fvFV', 'fvInc', 'fvInfl'];
+    ids.forEach(function (id) {
+      var r = read(id, id === 'fvT' ? { name: 'The time', ex: '10', max: Math.floor(1200 / TUM[st.tu] + 1e-9), maxText: 'no more than ' + grp(Math.floor(1200 / TUM[st.tu] + 1e-9), 0) + ' ' + TUW[st.tu] + 's (100 years)' } : SPEC[id]), opt = id === 'fvInc' || id === 'fvInfl';
+      if (r.msg) { if (opt) { if (!softOpt) softOpt = { msg: r.msg + ' It is left out for now.', at: id }; } else if (!soft) soft = { msg: r.msg + ' It is left out for now.', at: id }; }
+      if (r.partial && !opt && !partial) partial = id;
+      if (r.v !== undefined) g[id] = r.v;
+    });
+    var hidden = { pv: 'fvPV', fv: 'fvFV', pmt: 'fvPmt', n: 'fvT', rate: 'fvRate' }[f];
+    if (hidden) { delete g[hidden]; if (soft && soft.at === hidden) soft = null; if (partial === hidden) partial = null; }
+    var infl = (g.fvInfl || 0) / 100, inc = (g.fvInc || 0) / 100;
+    var months = g.fvT === undefined ? null : g.fvT * TUM[st.tu];
+    var base = { pv: g.fvPV || 0, pmt: g.fvPmt || 0, dir: st.dir, freq: freq, begin: st.when === 'start', inc: inc, rate: (g.fvRate || 0) / 100, comp: comp, months: months || 0 };
+    var payOn = freq !== 'none' && (g.fvPmt || 0) > 0;
+    /* notes */
+    var eff = g.fvRate !== undefined ? E.apy(g.fvRate / 100, comp) * 100 : null, P = E.PER[freq];
+    setNote('fvPVNote', g.fvPV !== undefined ? (g.fvPV > 0 ? 'You start with ' + m2(g.fvPV) + '.' : 'You start with nothing, so only the payments grow.') : 'Optional if you add payments below. The money you start with.');
+    setNote('fvRateNote', g.fvRate !== undefined ? pf(g.fvRate) + ' a year, added ' + COMPN[comp] + ', is an effective ' + pf(eff) + ' a year.' : 'The yearly interest rate or return you expect. Type 0 for none.');
+    setNote('fvTNote', g.fvT !== undefined ? (g.fvT > 0 ? (st.tu === 'years' ? plural(g.fvT, 'year') + ' = ' + grp(Math.round(g.fvT * 12), 0) + ' months.' : plural(g.fvT, TUW[st.tu]) + ' = ' + (Math.round(g.fvT * TUM[st.tu] / 12 * 1000) / 1000) + ' years.') : 'The time must be above zero.') : 'How long the money grows.');
+    setNote('fvPmtNote', g.fvPmt !== undefined ? (freq === 'none' ? 'Pick how often you ' + (st.dir === 'w' ? 'withdraw' : 'deposit') + ' it (below).' : (months === null ? 'Type the time first to see how many payments fit.' : (function () { var n = Math.floor(months / 12 * P + 1e-9); return n ? plural(n, 'payment') + ' of ' + m2(g.fvPmt) + (inc > 0 ? ' (rising ' + pf(inc * 100) + ' a year)' : ' = ' + m2(n * g.fvPmt)) + ' over the time.' : 'Not even one payment fits in that time, so nothing is ' + (st.dir === 'w' ? 'withdrawn' : 'added') + '.'; })())) : 'Optional. The amount ' + (st.dir === 'w' ? 'you take out' : 'you add') + ' each time. Pick how often below.');
+    setNote('fvFVNote', g.fvFV !== undefined ? (g.fvFV > 0 ? 'You want ' + m2(g.fvFV) + ' at the end.' : 'The future value must be above zero.') : 'The amount you want to have at the end. Needed to solve for the other boxes.');
+    setNote('fvIncNote', g.fvInc !== undefined ? (payOn ? 'Each year the payment rises ' + pf(g.fvInc) + ': from ' + m2(g.fvPmt) + ' to ' + m2(g.fvPmt * (1 + inc)) + ' in year 2.' : 'Used only with payments. Type a payment and how often first.') : 'Optional. How much the payment goes up each year, such as with a pay rise.');
+    var needTxt = { fv: 'Type the starting amount (or a payment), the rate and the time.', pv: 'Type the future value you want, the rate and the time.', pmt: 'Type the future value you want, the rate and the time.', n: 'Type the starting amount, a payment, the future value you want and the rate.', rate: 'Type the starting amount (or a payment), the time and the future value you want.' }[f];
+    var LAB = { fv: 'Future value', pv: 'Starting amount needed', pmt: 'Payment needed each period', n: 'Time needed', rate: 'Interest rate needed' }[f];
+    function none(msg, at) {
+      $('fvLab').textContent = LAB; $('fvBig').textContent = '—'; $('fvBig').parentNode.classList.remove('cc-long'); $('fvSub').textContent = msg || needTxt; $('fvBody').style.display = 'none';
+      $('fvMLab').textContent = ({ fv: 'Future value', pv: 'Start needed', pmt: 'Payment needed', n: 'Time needed', rate: 'Rate needed' })[f]; $('fvMVal').textContent = '—';
+      setNote('fvInflNote', g.fvInfl !== undefined ? 'Shows what the result is worth in today\'s money. Type the other boxes first.' : 'Optional. The yearly price rise, to show the result in today\'s money.');
+      setHint(soft ? soft.msg : (partial ? 'Finish the number.' : (at ? msg : (softOpt ? softOpt.msg : ''))), soft ? soft.at : (partial || at || (softOpt ? softOpt.at : null)));
+    }
+    if (soft || partial) { none(soft ? soft.msg : 'Finish typing the number.', null); return; }
+    /* required per mode */
+    var miss = [];
+    if (f !== 'rate' && g.fvRate === undefined) miss.push('the rate');
+    if (f !== 'n' && g.fvT === undefined) miss.push('the time');
+    if (f !== 'fv' && g.fvFV === undefined) miss.push('the future value you want');
+    if (f === 'fv' && g.fvPV === undefined && !payOn) miss.push('the starting amount or a payment');
+    if (f === 'n' && g.fvPV === undefined && !payOn) miss.push('the starting amount or a payment');
+    if (f === 'rate' && g.fvPV === undefined && !payOn) miss.push('the starting amount or a payment');
+    if (f === 'pmt' && freq === 'none') { none('Pick how often you ' + (st.dir === 'w' ? 'withdraw' : 'deposit') + ' (below) to find the payment.', null); return; }
+    if (miss.length) { none('Type ' + miss.join(', ') + '.', null); return; }
+    if (months !== null && months <= 0) { none('The time must be above zero.', 'fvT'); return; }
+    if (g.fvFV !== undefined && f !== 'fv' && g.fvFV <= 0) { none('The future value must be above zero.', 'fvFV'); return; }
+    var o = base, big, sub, solvedTxt = '', badMsg = null;
+    if (f === 'pv') { var pv = E.solvePV(o, g.fvFV); if (pv === null || pv <= 0) badMsg = 'The payments alone already reach ' + m2(g.fvFV) + ', so no starting amount is needed.'; else o.pv = pv; }
+    if (f === 'pmt') { var pm = E.solvePmt(o, g.fvFV); if (pm === null) badMsg = 'No payment changes the result with these numbers. Check the rate and the time.'; else { o.dir = pm < 0 ? 'w' : 'd'; o.pmt = Math.abs(pm); } }
+    if (f === 'n') { var mo = E.solveMonths(o, g.fvFV); if (mo === null) badMsg = 'With these numbers the goal of ' + m2(g.fvFV) + ' is not reached in 100 years.'; else if (mo === 0) badMsg = 'You already have ' + m2(o.pv) + ', which is the goal or more.'; else o.months = mo; }
+    if (f === 'rate') { var rt = E.solveRate(o, g.fvFV); if (rt === null) badMsg = 'Even at 100% a year the goal of ' + m2(g.fvFV) + ' is not reached in that time.'; else o.rate = rt; }
+    if (badMsg) { none(badMsg, null); return; }
+    var r = E.run(o), T = o.months / 12, minBal = r.bal;
+    r.yrs.forEach(function (q) { minBal = Math.min(minBal, q.bal); });
+    if (minBal < -0.005) { none('The withdrawals use up the money before the time is over. Lower the withdrawal or start with more.', f === 'fv' ? 'fvPmt' : null); return; }
+    if (!isFinite(r.bal) || r.bal >= 1e15) { none('The result is above $1,000 trillion. Lower the amount, the rate or the time.', null); return; }
+    var bal = Math.max(0, r.bal), realV = E.real(bal, infl, T), putIn = r.put, interest = bal - putIn;
+    if (f === 'fv') { big = m2(bal); sub = 'From ' + m2(o.pv) + (payOn ? ' ' + (o.dir === 'w' ? 'with withdrawals of ' : 'with deposits of ') + m2(o.pmt) + ' every ' + FREQ[freq] : '') + ' over ' + span(o.months) + ' at ' + pf(o.rate * 100); }
+    else if (f === 'pv') { big = m2(o.pv); sub = 'To reach ' + m2(g.fvFV) + ' in ' + span(o.months) + ' at ' + pf(o.rate * 100); }
+    else if (f === 'pmt') { big = m2(o.pmt); sub = (o.dir === 'w' ? 'Withdraw ' : 'Deposit ') + 'every ' + FREQ[freq] + ' to reach ' + m2(g.fvFV) + ' in ' + span(o.months); }
+    else if (f === 'n') { big = span(o.months); sub = 'To reach ' + m2(g.fvFV) + ' at ' + pf(o.rate * 100) + ' a year'; }
+    else { big = pf(o.rate * 100); sub = 'A year, added ' + COMPN[comp] + ', to reach ' + m2(g.fvFV) + ' in ' + span(o.months); }
+    $('fvLab').textContent = LAB; $('fvBig').textContent = big; $('fvBig').parentNode.classList.toggle('cc-long', big.length > 14); $('fvSub').textContent = sub;
+    $('fvBody').style.display = ''; $('fvMLab').textContent = ({ fv: 'Future value', pv: 'Start needed', pmt: 'Payment needed', n: 'Time needed', rate: 'Rate needed' })[f]; var mv = f === 'fv' ? bal : f === 'pv' ? o.pv : f === 'pmt' ? o.pmt : null; $('fvMVal').textContent = mv !== null && mv >= 1e9 ? '$' + (mv >= 1e12 ? Math.round(mv / 1e11) / 10 + 'T' : Math.round(mv / 1e8) / 10 + 'B') : big;
+    $('fvTip').textContent = (f === 'fv' ? 'After ' + span(o.months) + ' you would have ' + m2(bal) : 'You would end with ' + m2(bal) + ' after ' + span(o.months)) + ': ' + m2(putIn) + ' of it money you put in and ' + m2(interest) + ' interest' + (infl > 0 ? '. In today\'s money, after ' + pf(infl * 100) + ' a year of inflation, that is ' + m2(realV) : '') + '.';
+    setNote('fvInflNote', g.fvInfl !== undefined ? (g.fvInfl > 0 ? 'In today\'s money the ' + m2(bal) + ' is worth ' + m2(realV) + '.' : 'No inflation, so today\'s money and future money are the same.') : 'Optional. The yearly price rise, to show the result in today\'s money.');
+    setHint(softOpt ? softOpt.msg : '', softOpt ? softOpt.at : null);
+    drawChart(r, infl, T);
+    setNote('fvChartKey', 'Each bar is the balance at the end of a year. The dark part is what you put in; the gold part is interest' + (infl > 0 ? '; the dashed line is the same balance in today\'s money' : '') + '.');
+    var rows = [['Starting amount', m2(o.pv)]], cls = [''];
+    if (payOn || f === 'pmt') { rows.push([(o.dir === 'w' ? 'Withdrawals' : 'Deposits') + ' (' + plural(Math.floor(o.months / 12 * P + 1e-9), 'payment') + ')', m2(Math.abs(r.dep))]); cls.push(''); }
+    rows.push(['Total you put in', m2(putIn)]); cls.push('');
+    rows.push(['Interest earned', m2(interest)]); cls.push('');
+    rows.push(['Future value', m2(bal)]); cls.push('fv-sum');
+    if (infl > 0) { rows.push(['Worth in today\'s money', m2(realV)]); cls.push(''); }
+    rows.push(['Time', span(o.months)]); cls.push('');
+    rows.push(['Rate', pf(o.rate * 100) + ' a year']); cls.push(''); rows.push(['Effective rate', pf(E.apy(o.rate, comp) * 100) + ' a year']); cls.push('');
+    if (putIn > 0) { rows.push(['Money multiple', (Math.round(bal / putIn * 100) / 100).toFixed(2) + ' ×']); cls.push(''); }
+    tbl('fvNumT', ['Item', 'Amount'], rows, cls);
+    var yr = r.yrs.slice(0, 40), yrows = yr.map(function (q) { return [(Math.round(q.y * 100) / 100) + '', mY(q.dep), mY(q.int), mY(q.bal)]; });
+    tbl('fvYearT', ['Year', 'Payments', 'Interest', 'Balance'], yrows, null);
+    setNote('fvYearKey', r.yrs.length > 40 ? 'The first 40 years are shown, in whole dollars.' : 'Payments and interest are for that year; the balance is at the end of it. Whole dollars.');
+    $('fvCopyTxt').textContent = 'Future value: ' + big + ' (' + sub + '). Total put in ' + m2(putIn) + ', interest ' + m2(interest) + ', future value ' + m2(bal) + '. Estimate from calcthis.co/future-value-calculator/';
+    var how = ['Rate: ' + pf(o.rate * 100) + ' a year, added ' + COMPN[comp] + ' = effective ' + pf(E.apy(o.rate, comp) * 100) + ' a year.', 'The starting amount grows to ' + m2(o.pv) + ' × ' + (Math.round(Math.pow(1 + E.apy(o.rate, comp), T) * 1e6) / 1e6) + ' = ' + m2(o.pv * Math.pow(1 + E.apy(o.rate, comp), T)) + '.'];
+    if (payOn || f === 'pmt') how.push('Each ' + (o.dir === 'w' ? 'withdrawal' : 'deposit') + ' of ' + m2(o.pmt) + ' is made at the ' + (st.when === 'start' ? 'start' : 'end') + ' of every ' + FREQ[freq] + ' and grows until the end; together they add up to ' + m2(bal - o.pv * Math.pow(1 + E.apy(o.rate, comp), T)) + '.');
+    how.push('Future value = ' + m2(bal) + (infl > 0 ? '; divided by (1 + ' + pf(infl * 100) + ')^' + (Math.round(T * 100) / 100) + ' it is ' + m2(realV) + ' in today\'s money.' : '.'));
+    $('fvHow').innerHTML = how.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    fitTables();
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#fvBody table'), function (t) { t.classList.remove('fv-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('fv-tight'); }); }
+
+  function segOf(id, setter) { [].forEach.call($(id).children, function (b) { b.addEventListener('click', function () { setter(b.getAttribute('data-v')); render(); }); }); }
+  function markSeg(id, v) { [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  $('fvTU').addEventListener('change', function () { st.tu = $('fvTU').value || 'years'; render(); });
+  segOf('fvDir', function (v) { st.dir = v; markSeg('fvDir', v); });
+  segOf('fvWhen', function (v) { st.when = v; markSeg('fvWhen', v); });
+  $('fvFind').closest('.card').addEventListener('input', function () { render(); });
+  ['fvFind', 'fvPmtF', 'fvComp'].forEach(function (id) { $(id).addEventListener('change', render); });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  var ALL = ['fvPV', 'fvRate', 'fvT', 'fvPmt', 'fvFV', 'fvInc', 'fvInfl'];
+  $('fvEx').addEventListener('click', function () {
+    pickFirst('fvFind', 'fv'); $('fvPV').value = '1,000'; $('fvRate').value = '6'; $('fvT').value = '10'; $('fvPmt').value = '100'; pickFirst('fvPmtF', 'annual'); render();
+  });
+  $('fvClear').addEventListener('click', function () {
+    ALL.forEach(function (id) { $(id).value = ''; }); st.dir = 'd'; st.when = 'end'; pickFirst('fvTU', 'years'); markSeg('fvDir', 'd'); markSeg('fvWhen', 'end'); pickFirst('fvFind', 'fv'); pickFirst('fvPmtF', 'monthly'); pickFirst('fvComp', 'annual'); render();
+  });
+  $('fvAdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('fvAdvBtn').classList.toggle('open', st.adv); $('fvAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced';
+    if (!st.adv) { $('fvInc').value = ''; $('fvInfl').value = ''; pickFirst('fvComp', 'annual'); }
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  render();
+};
+/* FV:END */

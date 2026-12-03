@@ -1,0 +1,105 @@
+{
+ "slug": "future-value-calculator",
+ "research": "md-files/calcthis-futurevalue-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/future-value-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-04",
+   "inputs": [
+    "number of periods",
+    "starting amount",
+    "interest rate",
+    "periodic deposit",
+    "payment at beginning or end of each period",
+    "result: future value",
+    "result: present value",
+    "result: total periodic deposits",
+    "result: total interest",
+    "pie chart of start, deposits, interest",
+    "growth chart",
+    "schedule table by period",
+    "text: future value and time value of money"
+   ]
+  },
+  {
+   "name": "calculatorsoup.com",
+   "url": "https://www.calculatorsoup.com/calculators/financial/future-value-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-04",
+   "inputs": [
+    "present value",
+    "number of periods",
+    "interest rate per period",
+    "compounding frequency including continuous",
+    "deposits or withdrawals",
+    "payment amount",
+    "payment growth percent",
+    "number of payments per period",
+    "payments at start or end",
+    "result: future value of the lump sum",
+    "result: total interest",
+    "text: formula and variable explanations"
+   ]
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/future-value-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-04",
+   "inputs": [
+    "initial value",
+    "number of periods with unit years, half-years, quarters, months, days",
+    "interest rate",
+    "compound frequency",
+    "net cash flow per period",
+    "cash flow at start or end",
+    "result: final value",
+    "result: present value",
+    "result: total interest, effective rate, capital growth",
+    "text: formula, example, inflation caution"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/future-value",
+   "openedLive": true,
+   "date": "2026-12-04",
+   "inputs": [
+    "present value",
+    "number of periods",
+    "interest rate",
+    "periodic deposits or withdrawals",
+    "currency picker (21 currencies)",
+    "result: future value",
+    "result: total interest",
+    "show schedule",
+    "show final amount breakdown",
+    "show amount by period",
+    "share result button",
+    "reload and clear buttons",
+    "text: solving for present value, periods and rate",
+    "text: rule of 72"
+   ]
+  }
+ ],
+ "features": [
+  { "covers": ["calculator.net: starting amount", "calculatorsoup.com: present value", "gigacalculator.com: initial value", "omnicalculator.com: present value"], "status": "match", "ids": ["fvPV"] },
+  { "covers": ["calculator.net: interest rate", "calculatorsoup.com: interest rate per period", "gigacalculator.com: interest rate", "omnicalculator.com: interest rate"], "status": "match", "ids": ["fvRate", "fvRateNote"] },
+  { "covers": ["calculator.net: number of periods", "calculatorsoup.com: number of periods", "gigacalculator.com: number of periods with unit years, half-years, quarters, months, days", "omnicalculator.com: number of periods"], "status": "match", "ids": ["fvT", "fvTU"] },
+  { "covers": ["calculator.net: periodic deposit", "calculatorsoup.com: payment amount", "gigacalculator.com: net cash flow per period", "omnicalculator.com: periodic deposits or withdrawals", "calculatorsoup.com: deposits or withdrawals", "calculatorsoup.com: number of payments per period"], "status": "exceed", "ids": ["fvPmt", "fvPmtF", "fvDir"] },
+  { "covers": ["calculator.net: payment at beginning or end of each period", "calculatorsoup.com: payments at start or end", "gigacalculator.com: cash flow at start or end"], "status": "match", "ids": ["fvWhen"] },
+  { "covers": ["calculatorsoup.com: compounding frequency including continuous", "gigacalculator.com: compound frequency"], "status": "exceed", "ids": ["fvComp", "fvRateNote"] },
+  { "covers": ["calculatorsoup.com: payment growth percent"], "status": "match", "ids": ["fvInc", "fvIncNote"] },
+  { "covers": ["calculator.net: result: future value", "calculatorsoup.com: result: future value of the lump sum", "gigacalculator.com: result: final value", "omnicalculator.com: result: future value"], "status": "exceed", "ids": ["fvBig", "fvFind", "fvFV"] },
+  { "covers": ["calculator.net: result: total periodic deposits", "calculator.net: result: total interest", "calculatorsoup.com: result: total interest", "gigacalculator.com: result: total interest, effective rate, capital growth", "omnicalculator.com: result: total interest", "omnicalculator.com: show final amount breakdown"], "status": "exceed", "ids": ["fvNumT", "fvTip"] },
+  { "covers": ["calculator.net: result: present value", "gigacalculator.com: result: present value", "omnicalculator.com: text: solving for present value, periods and rate"], "status": "exceed", "ids": ["fvFind", "fvFV", "fvSolve"] },
+  { "covers": ["calculator.net: pie chart of start, deposits, interest", "calculator.net: growth chart", "omnicalculator.com: show amount by period"], "status": "exceed", "ids": ["fvChart", "fvChartKey"] },
+  { "covers": ["calculator.net: schedule table by period", "omnicalculator.com: show schedule"], "status": "match", "ids": ["fvYearT", "fvYearKey"] },
+  { "covers": ["omnicalculator.com: share result button"], "status": "match", "ids": ["fvCopyTxt"] },
+  { "covers": ["omnicalculator.com: reload and clear buttons"], "status": "match", "ids": ["fvClear"] },
+  { "covers": ["omnicalculator.com: currency picker (21 currencies)"], "status": "dropped", "signoff": { "quote": "if currency picker is not needed here, than drop it, if it has value to the users, than add it", "date": "2026-12-03" } },
+  { "covers": ["calculator.net: text: future value and time value of money", "calculatorsoup.com: text: formula and variable explanations", "gigacalculator.com: text: formula, example, inflation caution", "omnicalculator.com: text: rule of 72"], "status": "exceed", "ids": ["fvFormula", "fvExample", "fvInflation", "fvLimits", "fvFaq"] }
+ ]
+}

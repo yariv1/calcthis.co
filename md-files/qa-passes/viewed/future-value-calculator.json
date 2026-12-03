@@ -1,0 +1,19 @@
+{
+ "slug": "future-value-calculator",
+ "hash": "e9746be82f976a00",
+ "shots": [
+  "future-value-calculator-1-empty-mobile.png",
+  "future-value-calculator-2-filled-mobile.png",
+  "future-value-calculator-3-result-mobile.png",
+  "future-value-calculator-4-advanced-mobile.png",
+  "future-value-calculator-5-error-mobile.png",
+  "future-value-calculator-6-after-chaos-mobile.png",
+  "future-value-calculator-1-empty-desktop.png",
+  "future-value-calculator-2-filled-desktop.png",
+  "future-value-calculator-3-result-desktop.png",
+  "future-value-calculator-4-advanced-desktop.png",
+  "future-value-calculator-5-error-desktop.png",
+  "future-value-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-03T22:49:42.736Z"
+}
