@@ -222,7 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-11-28, end of session #19; full detail in `HANDOFF.md` §000000000000002j, read it in full before replying)
 
-**NEWEST (2026-11-28, session #20): INCOME TAX CALCULATOR DEPLOYED v369: `/income-tax-calculator/` + `/texas/` + `/california/`, 253 pages. DEPLOYED v369 (commit cb194362, Pages built, 3 URLs 200, IndexNow 253 URLs HTTP 200). Bing manual submit DONE 2026-11-28 (the 3 URLs listed as submitted). GSC requested 2026-11-28. He said "Deploy" after the list of cases not computed. NEXT: wait for his request; later states "as we go"; add the California 2026 tables when the FTB publishes them (late December). Do not send the old first-reply sync line.**
+**NEWEST (2026-12-03, END OF SESSION #21): LIVE v370 (no tax on tips deployed, Bing + 8 GSC requests done). Money & Finance is the most visited topic in GA (~715 of 3,279 views in 90 days), so the next calculators are the MONEY & FINANCE ROADMAP v3 in `md-files/calcthis-roadmap-2026-11.md` §13-§13e (his Ahrefs groups: savings, debt, retirement, taxes, work and pay, other; §13e = the merged build order, easiest and highest volume first, across groups). NEXT JOB = the ROTH IRA CALCULATOR RESEARCH REPORT (`/roth-ira-calculator/`, >100K Easy): competitors opened live, IRS 2026 limits + MAGI phase-outs read from the primary source, visual + functional differentiator named, short report, wait for "Approve all". First reply = the ONE sync line in `HANDOFF.md` §000000000000002k, then work silently. Read that section in full (it also lists what is NOT important now). Memory: `calcthis-session21-money-roadmap`. Nothing else is pending except GSC "Start queue" on his word (order in the tracker; intermittent-fasting, bulking, weight-loss next).**
+
+- (older, session #20) **INCOME TAX CALCULATOR DEPLOYED v369: `/income-tax-calculator/` + `/texas/` + `/california/`, 253 pages. DEPLOYED v369 (commit cb194362, Pages built, 3 URLs 200, IndexNow 253 URLs HTTP 200). Bing manual submit DONE 2026-11-28 (the 3 URLs listed as submitted). GSC requested 2026-11-28. He said "Deploy" after the list of cases not computed. NEXT: wait for his request; later states "as we go"; add the California 2026 tables when the FTB publishes them (late December). Do not send the old first-reply sync line.**
 
 - The build in short: tax years 2025 and 2026; alternative minimum tax computed; "+ Add an expense or tax" searchable list, each item computed by its rule and showing what it saves; currency picker, month-by-month entry and 15px spacing from the start; all QA gates per page (subfolder note in §2j section 4); preview http://localhost:8200/ ; deploy only on "Deploy".
 - Next generator chains after `self-employment-tax-calculator` (menu 'Self-Employment Tax').
@@ -243,8 +245,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v369 (live; income tax calculator 2026-11-28, 253 pages)
-- **Total pages:** 253 stamped at v369
+- **Asset version:** v370 (live; no tax on tips calculator 2026-12-03, 254 pages)
+- **Total pages:** 254 stamped at v370
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -347,6 +349,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 57 (2026-12-03, no code changed, docs only): MONEY & FINANCE ROADMAP v3 + GA READ
+He asked "check in GA - which is the most visited topic?": GA property calcthis.co (`548625916`), 90 days Sep 4 - Dec 2 2026 = 3,279 views / 430 users; Money & Finance ~715 views (about 800 with tip pages), Health ~585, Construction ~415 (one mulch post = 166), Math/school ~405, converters ~150. He then ran Ahrefs on my phrase list group by group (savings, debt, retirement, taxes, work and pay, other) and sent screenshots; all of it is in `md-files/calcthis-roadmap-2026-11.md` §13 / 13b / 13c / 13d, with the merged order in **§13e** (his rule: "start with the easy and most searched/high volume ones - cross groups"). Order: 1 roth ira (>100K Easy), 2 roi, 3 future value, 4 capital gains tax (all >10K Easy), 5 401k (>100K Medium; solo 401k own page?), 6 cagr, 7 simple interest, 8 credit card payoff, 9 loan payoff, 10 net worth, then refinance Easy ones, rule of 72, raise, break even, property tax, overtime tax refund, mortgage payoff, present value, niche. NEVER (all Hard): savings, inflation, retirement head, social security, tax refund head, tax bracket head, VAT, rent vs buy, apy head. He said "start", then asked for a handoff: next session begins the Roth IRA research report (see HANDOFF.md §000000000000002k). Not verified: GA totals were summed by hand from the page list (approximate).
 
 ## Last session addendum 56 (2026-12-03, DEPLOYED v370 03963e19, Pages built, URL 200; Bing + GSC pending): NO TAX ON TIPS `/no-tax-on-tips-calculator/` (#10)
 Research `md-files/calcthis-notaxontips-research.md` ("Approve all"). Engine `NOTIPS-ENGINE` (`CalcThis.ntEngine`, 71 IRS jobs, checks, on `itEngine`), init `CalcThis.initNoTipsCalc` (ids `nt*`, block `NOTIPS:BEGIN/END`), css `NOTIPS:CSS` (`p-nt`), generator `md-files/gen-notaxontips-page.js`. All gates PASS (run 310 oracle runs, viewed 12/12, final 29/40/56, parity, preflight dup 0.1%). Dropped (his Approve all): CSV, share, login save, alerts, tipped vs non-tipped table, state table; overtime / 65+ / car loan / itemized inputs not on page (links to income tax + overtime pages). Lesson: never use a global string replace over app.js by a function name that exists in several blocks (it silently changed pvalue and others; fixed). Not verified: real phone, other browsers, print, clipboard copy, thefinancebuff / ustax.tools. NEXT: Bing manual submit, GSC queue (calories-burned-walking-calculator next).

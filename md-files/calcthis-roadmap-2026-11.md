@@ -108,3 +108,71 @@ Reading: SALES CLUSTER = markup (>10K EASY, best number of all batches) + discou
 | 13 | income tax calculator | >100K Hard; Nevada >1000 Easy, Texas >1000 Medium | later, reuse paycheck engine + IRS tables |
 SKIP: bmi for kids (<100), time zone (Hard), amps to watts (>100), house affordability (>1000 Hard, variants <100), sale price (>100 Hard), retirement head (Hard; ramsey brand; FERS >1000 Easy niche needs OPM sources).
 Build order logic: items 1-6 = ONE shared sales engine (no YMYL, standard formulas, no source risk, cross-linked cluster, adjacent to sales tax + tip + percentage change); items 7-9 = ONE stats engine; each page still gets its own research report (competitors opened live, visual + functional differentiator) + approval + QA gate.
+
+## 13. MONEY & FINANCE ROADMAP v3 (his Ahrefs screenshots 2026-12-03, group "Savings and growth"; GA 2026-12-03: Money & Finance is the most visited topic, ~715 views of 90 days; NOT started, waiting for his next groups)
+| # | Page | Numbers (his screenshots) | Notes |
+|---|---|---|---|
+| 1 | roi calculator | >10K EASY | + rental roi Medium >100, marketing/seo roi Easy >100, roi excel Easy >100; one page, modes simple / annualised / rental |
+| 2 | future value calculator | >10K EASY | with withdrawals Easy >100, 529 Easy <100; shares the compound-interest engine (check SERP: separate intent from compound interest) |
+| 3 | cagr calculator | >10K Medium | reverse cagr Easy >100, excel Easy >100; shares the growth maths |
+| 4 | rule of 72 calculator | >1000 EASY | small page; links to compound interest |
+| 5 | simple interest calculator | >10K Medium | monthly Medium >100, days Medium <100, daily Easy <100; one page, time in days / months / years |
+| 6 | present value calculator | >1000 Medium | net present value >1000 Medium: check whether one page covers both or two |
+| 7 | cd calculator (via apy) | cd apy calculator >1000 EASY | apy calculator head >10K Hard, savings apy Hard: build only the CD angle if its SERP differs |
+SKIP (all Hard): savings calculator head and its variants (retirement/high yield/simple/monthly/with interest/apy savings all Hard); inflation calculator (>100K Hard, every variant Hard). Later candidate: college savings calculator >1000 Medium.
+Groups still to check by him: debt, retirement, taxes, work and pay, other (list in chat 2026-12-03).
+
+### 13b. Debt group (his Ahrefs screenshots 2026-12-03; NOT started)
+| # | Page | Numbers (his screenshots) | Notes |
+|---|---|---|---|
+| D1 | credit card payoff calculator | >10K Medium | multiple cards Medium >100, snowball Medium >100, with extra payments Easy <100, with amortization Medium >100; multi-card + snowball/avalanche is the differentiator |
+| D2 | loan payoff calculator | >10K Medium | car/auto loan payoff Easy >1000 each, early loan payoff Medium >1000, home loan payoff Medium >1000, remaining car loan Medium >1000, student loan Hard >1000, mortgage loan payoff Hard >1000; ONE hub on loanEngine with a loan-type picker; check if car/auto payoff needs its own page (Easy, SERP) |
+| D3 | mortgage payoff calculator | >10K Medium | early mortgage / ramsey / with extra payments all Hard >1000; overlaps our mortgage + amortization pages, so check the SERP before building; maybe fold into D2 |
+| D4 | refinance calculator | head + mortgage refinance Hard >10K; cash-out refinance >1000 EASY, auto refinance / car refinance / car loan refinance / auto loan refinance all >1000 EASY, home refinance >1000 Medium | build the Easy ones: one auto-loan refinance page and one cash-out refinance page (check SERP for one page vs two); skip the Hard head |
+SKIP: inflation calculator (re-sent 2026-12-03, still all Hard, >100K head).
+
+### 13c. Retirement + Taxes groups (his Ahrefs screenshots 2026-12-03; NOT started)
+| # | Page | Numbers (his screenshots) | Notes |
+|---|---|---|---|
+| R1 | roth ira calculator | >100K EASY (!) | over time Easy >100, by age Easy >100, 2025/2026/fidelity Medium >100; biggest Easy head of all groups; needs IRS limits + income phase-outs from primary source (2026 figures) |
+| R2 | 401k calculator | >100K Medium | roth 401k Medium >1000, solo 401k EASY >1000, roth vs traditional EASY >100, with match Hard >1000, ramsey variants; ONE hub (match, roth vs traditional, contribution limits) + check whether solo 401k needs its own page (Easy, own intent) |
+| R3 | capital gains tax calculator | >10K EASY | on sale of property Easy >1000, real estate Easy >1000, short term Medium >1000, long-term Medium/Easy >100, rental property Easy >100, california Easy >100; reuse income tax engine (federal brackets, NIIT); home-sale exclusion needs IRS source |
+| R4 | property tax calculator | >1000 EASY | texas / california / florida state variants Medium or N/A >100; check SERP, maybe state pages later |
+| R5 | overtime tax refund calculator | >1000 EASY | inside tax refund group; ties to our overtime + no-tax-on-tips + income tax pages; check whether it is own page or a mode of the income tax page |
+| R6 | california tax bracket calculator | >100 EASY | niche; income tax /california/ page exists, check if it already covers it |
+| R7 | fers retirement calculator | >1000 EASY | niche, needs OPM sources (earlier flagged) |
+SKIP (all Hard): retirement calculator head (>100K Hard, every variant Hard), social security calculator (>10K Hard, all Hard), tax refund calculator head (>10K Hard, 2025/2026 Hard), tax bracket calculator head (>1000 Hard), VAT calculator (>1000 Hard, uk Easy only <100).
+Groups still to check by him: work and pay, other.
+
+### 13d. Work and pay + Other groups (his Ahrefs screenshots 2026-12-03; NOT started)
+| # | Page | Numbers (his screenshots) | Notes |
+|---|---|---|---|
+| W1 | raise calculator (pay raise / salary raise) | raise >1000 EASY, salary raise >1000 EASY, pay raise >1000 Medium, percent raise >100 Easy, annual raise >100 Easy, over time Easy <100 | ONE page; ties to salary page (raise inside Go advanced already); over-time (compound yearly raises) is the visual |
+| W2 | break even calculator | >1000 EASY | refinance break even Easy >100 (fold into the refinance page), mortgage break even Easy >100, social security break even Medium >1000 (needs SSA sources, skip); business break even = units / revenue |
+| O1 | net worth calculator | >10K Medium | future net worth Easy >100, ramsey Easy >100, liquid Medium >100; assets + debts lists, no YMYL source risk |
+SKIP (Hard): hourly to salary calculator (>10K Hard; texas/florida/ohio/washington Easy but <100 or >100 only; our salary page already converts hourly to salary, check later if a state-variant page is worth it), rent vs buy calculator (>10K Hard, all variants Hard or N/A).
+
+## 13e. MASTER BUILD ORDER, MONEY & FINANCE (his rule 2026-12-03: start with the EASY and most searched, across groups; all groups above merged; each page still needs research report -> "Approve all" -> build -> gates)
+| Order | Page | Numbers |
+|---|---|---|
+| 1 | roth ira calculator | >100K EASY |
+| 2 | roi calculator | >10K EASY |
+| 3 | future value calculator | >10K EASY |
+| 4 | capital gains tax calculator | >10K EASY |
+| 5 | 401k calculator (+ check solo 401k >1000 Easy as own page) | >100K Medium |
+| 6 | cagr calculator | >10K Medium |
+| 7 | simple interest calculator | >10K Medium |
+| 8 | credit card payoff calculator | >10K Medium |
+| 9 | loan payoff calculator (car/auto payoff Easy >1000: check own page) | >10K Medium |
+| 10 | net worth calculator | >10K Medium |
+| 11 | refinance calculators: cash-out + auto/car loan (Easy) | >1000 EASY each |
+| 12 | rule of 72 calculator | >1000 EASY |
+| 13 | raise calculator | >1000 EASY |
+| 14 | break even calculator | >1000 EASY |
+| 15 | property tax calculator | >1000 EASY |
+| 16 | overtime tax refund calculator | >1000 EASY |
+| 17 | mortgage payoff calculator | >10K Medium, variants Hard; check overlap with mortgage + amortization |
+| 18 | present value / net present value calculator | >1000 Medium |
+| 19 | niche Easy: cd calculator (cd apy >1000), fers retirement (>1000, OPM sources), california tax bracket (>100) | |
+Later: college savings (>1000 Medium), solo 401k if separate. NEVER (all Hard): savings, inflation, retirement head, social security, tax refund head, tax bracket head, VAT, rent vs buy, apy head.
+Reminder: any tax / retirement limit needs the primary IRS source read first (same method as overtime, income tax, no tax on tips).
