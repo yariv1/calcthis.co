@@ -1,0 +1,50 @@
+{
+ "slug": "no-tax-on-tips-calculator",
+ "bodyClass": "p-nt",
+ "blocks": ["NOTIPS"],
+ "result": { "big": "ntBig", "body": "ntBody", "hint": "ntHint" },
+ "required": ["ntTips"],
+ "fill": [
+  ["click", "ntClear"],
+  ["seg", "ntYear", "2026"],
+  ["seg", "ntWork", "emp"],
+  ["seg", "ntRep", "yes"],
+  ["seg", "ntSstb", "no"],
+  ["seg", "ntSsn", "yes"],
+  ["set", "ntStatus", "single"],
+  ["set", "ntTips", "12000"],
+  ["set", "ntOther", "30000"]
+ ],
+ "optionalSamples": {
+  "ntOther": ["30,000", "$150000"],
+  "ntBiz": ["20000", "5000"],
+  "ntSvc": ["800", "99999"],
+  "ntKids": ["2", "2.5"],
+  "ntStRate": ["4.5", "25"],
+  "ntOccIn": ["serv", "hair"],
+  "ntStateIn": ["Ohio", "Tex"]
+ },
+ "variants": [
+  [["seg", "ntWork", "self"], ["set", "ntBiz", "20000"]],
+  [["seg", "ntWork", "self"]],
+  [["seg", "ntYear", "2025"]],
+  [["set", "ntStatus", "mfs"]],
+  [["set", "ntStatus", "mfj"], ["set", "ntOther", "320000"]],
+  [["set", "ntOcc", "101"]],
+  [["set", "ntOcc", "none"]],
+  [["set", "ntState", "CA"]],
+  [["set", "ntState", "OH"], ["set", "ntStRate", "3"]],
+  [["seg", "ntRep", "no"]],
+  [["seg", "ntSstb", "yes"]],
+  [["seg", "ntSsn", "no"]]
+ ],
+ "scrollTo": "ntBody",
+ "errorState": [["set", "ntKids", "2.5"]],
+ "pools": {
+  "ntTips": ["300", "12000", "25000", "40000", "999999999"],
+  "ntOther": ["0", "30000", "150000", "400000"],
+  "ntBiz": ["0", "9000", "60000"],
+  "ntOccIn": ["serv", "hair", "zzz"],
+  "ntStateIn": ["Ohio", "zzz"]
+ }
+}

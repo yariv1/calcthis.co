@@ -1,0 +1,12 @@
+{
+ "slug": "no-tax-on-tips-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "7b510b53e976c236",
+ "at": "2026-12-03T14:57:21.517Z",
+ "results": {
+  "silent": "ok   no-tax-on-tips-calculator  fields 5",
+  "duplicate": "most overlap 0.1% with /chi-square-calculator/ (limit 12%)",
+  "registration": "sitemap urls 254 | no-tax-on-tips-calculator cards 1 inbound 253 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

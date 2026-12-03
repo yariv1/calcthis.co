@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-03",
+ "competitors": [
+  { "name": "davemanuel.com", "url": "https://www.davemanuel.com/no-tax-on-tips-and-overtime-calculator.php", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "taxbracketcalc.com", "url": "https://taxbracketcalc.com/paycheck/no-tax-on-tips-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "yourincomecalculator.com", "url": "https://yourincomecalculator.com/us/calculators/no-tax-on-tips", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: one bar picture from tips received through what does not count, the deduction, the federal tax saved and the Social Security / Medicare still due, plus a curve of tax saved against tips with the $25,000 limit marked (none of the three draws anything)",
+  "Functional: searchable list of the 71 official IRS jobs with code and examples, and a checklist of the final-regulation rules (service charges, W-2 / 1099 / 4137, specified service business, Social Security number, married filing jointly) that removes what does not count and says why",
+  "Functional: self-employed mode limited to business income, what one more $1,000 of tips saves, 2025 and 2026, the exact bracket-by-bracket federal saving with credits and alternative minimum tax from the income tax engine",
+  "Same example gives the same federal saving as all three ($1,800 for $15,000 of tips and $40,000 of other pay, single, 2026)"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print",
+  "Copy button with a real clipboard",
+  "thefinancebuff.com and ustax.tools (Cloudflare bot check, not opened)",
+  "state tax rules (typed rate only, no table of states)",
+  "overtime, 65-and-older and car-loan-interest inputs of davemanuel.com are not on this page (dropped with his Approve all; the page links to the income tax and overtime calculators)",
+  "itemized deductions input not on this page"
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "slug": "no-tax-on-tips-calculator",
+ "research": "md-files/calcthis-notaxontips-research.md",
+ "competitors": [
+  {
+   "openedLive": true,
+   "date": "2026-12-03",
+   "name": "davemanuel.com",
+   "url": "https://www.davemanuel.com/no-tax-on-tips-and-overtime-calculator.php",
+   "inputs": [
+    "filing status: single, married jointly, head of household, married separately",
+    "total income for 2026",
+    "pay from work",
+    "state (51 choices)",
+    "children under 17",
+    "itemized deductions",
+    "tips received",
+    "my job is on the IRS list checkbox",
+    "overtime pay (three ways to enter it)",
+    "age 65 or older, self and spouse",
+    "interest on a new-car loan",
+    "result: federal tax saved",
+    "result: state tax saved",
+    "result: table per deduction with the cap and phase-out",
+    "result: federal tax after and before",
+    "does your state follow table",
+    "copy a link to these numbers",
+    "download the breakdown as CSV",
+    "reset button"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-03",
+   "name": "taxbracketcalc.com",
+   "url": "https://taxbracketcalc.com/paycheck/no-tax-on-tips-calculator/",
+   "inputs": [
+    "filing status: single, married joint, married separate, head of household",
+    "annual W-2 base wages",
+    "annual tip income",
+    "state income tax rate typed",
+    "other income",
+    "common tip amounts chips",
+    "result: total tax savings",
+    "result: deductible amount",
+    "result: federal tax saved",
+    "result: state tax saved",
+    "result: with and without table",
+    "result: effective rate on tips",
+    "tip income optimizer table at different tip levels",
+    "tipped against non-tipped worker comparison",
+    "formula and worked example text",
+    "who qualifies text",
+    "copy link and share buttons"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-03",
+   "name": "yourincomecalculator.com",
+   "url": "https://yourincomecalculator.com/us/calculators/no-tax-on-tips",
+   "inputs": [
+    "annual tip income",
+    "annual wages",
+    "state (51 choices)",
+    "filing status: single, married jointly, married separately, head of household",
+    "reset to defaults",
+    "result: tip deduction",
+    "result: federal savings",
+    "result: state savings",
+    "result: total tax savings",
+    "result: tax comparison breakdown before and after",
+    "result: FICA on tips still applies",
+    "result: effective rate before and after",
+    "cap, phase-out and qualification explanations",
+    "save calculation with login",
+    "email me when rates change"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "davemanuel.com: filing status: single, married jointly, head of household, married separately",
+    "taxbracketcalc.com: filing status: single, married joint, married separate, head of household",
+    "yourincomecalculator.com: filing status: single, married jointly, married separately, head of household"
+   ],
+   "status": "match",
+   "ids": [
+    "ntStatus"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: total income for 2026",
+    "davemanuel.com: pay from work",
+    "taxbracketcalc.com: annual W-2 base wages",
+    "taxbracketcalc.com: other income",
+    "yourincomecalculator.com: annual wages"
+   ],
+   "status": "match",
+   "ids": [
+    "ntOther",
+    "ntBiz"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: tips received",
+    "taxbracketcalc.com: annual tip income",
+    "yourincomecalculator.com: annual tip income"
+   ],
+   "status": "match",
+   "ids": [
+    "ntTips"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: state (51 choices)",
+    "yourincomecalculator.com: state (51 choices)",
+    "taxbracketcalc.com: state income tax rate typed"
+   ],
+   "status": "match",
+   "ids": [
+    "ntState",
+    "ntStRate"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: children under 17"
+   ],
+   "status": "match",
+   "ids": [
+    "ntKids"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: my job is on the IRS list checkbox"
+   ],
+   "status": "exceed",
+   "ids": [
+    "ntOcc",
+    "ntOccIn",
+    "ntOccList",
+    "ntChk"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: reset button",
+    "yourincomecalculator.com: reset to defaults"
+   ],
+   "status": "match",
+   "ids": [
+    "ntClear"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: common tip amounts chips"
+   ],
+   "status": "match",
+   "ids": [
+    "ntEx",
+    "ntTab"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: result: federal tax saved",
+    "taxbracketcalc.com: result: federal tax saved",
+    "yourincomecalculator.com: result: federal savings",
+    "taxbracketcalc.com: result: total tax savings",
+    "yourincomecalculator.com: result: total tax savings"
+   ],
+   "status": "exceed",
+   "ids": [
+    "ntBig",
+    "ntSub",
+    "ntFlow",
+    "ntRet"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: result: state tax saved",
+    "taxbracketcalc.com: result: state tax saved",
+    "yourincomecalculator.com: result: state savings"
+   ],
+   "status": "match",
+   "ids": [
+    "ntFlow",
+    "ntStRate"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: result: deductible amount",
+    "yourincomecalculator.com: result: tip deduction",
+    "davemanuel.com: result: table per deduction with the cap and phase-out"
+   ],
+   "status": "exceed",
+   "ids": [
+    "ntFlow",
+    "ntChk",
+    "ntRet"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: result: federal tax after and before",
+    "taxbracketcalc.com: result: with and without table",
+    "yourincomecalculator.com: result: tax comparison breakdown before and after"
+   ],
+   "status": "match",
+   "ids": [
+    "ntRet"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: result: effective rate on tips",
+    "yourincomecalculator.com: result: effective rate before and after"
+   ],
+   "status": "match",
+   "ids": [
+    "ntRet"
+   ]
+  },
+  {
+   "covers": [
+    "yourincomecalculator.com: result: FICA on tips still applies"
+   ],
+   "status": "exceed",
+   "ids": [
+    "ntFlow"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: tip income optimizer table at different tip levels"
+   ],
+   "status": "exceed",
+   "ids": [
+    "ntTab",
+    "ntCurve",
+    "ntNext"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: formula and worked example text",
+    "taxbracketcalc.com: who qualifies text",
+    "yourincomecalculator.com: cap, phase-out and qualification explanations"
+   ],
+   "status": "match",
+   "ids": [
+    "ntHow",
+    "ntExample"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: copy a link to these numbers",
+    "taxbracketcalc.com: copy link and share buttons"
+   ],
+   "status": "match",
+   "ids": [
+    "ntCopyTxt"
+   ]
+  },
+  {
+   "covers": [
+    "davemanuel.com: download the breakdown as CSV",
+    "taxbracketcalc.com: copy link and share buttons",
+    "yourincomecalculator.com: save calculation with login",
+    "yourincomecalculator.com: email me when rates change",
+    "taxbracketcalc.com: tipped against non-tipped worker comparison"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all (his reply on 2026-12-03 to the research report md-files/calcthis-notaxontips-research.md) | drops named: CSV download, share buttons, save with login, email alerts, the separate tipped against non-tipped table (answer: \"Approve all\")",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "covers": [
+    "davemanuel.com: does your state follow table"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all (his reply on 2026-12-03 to the research report md-files/calcthis-notaxontips-research.md) | decision 1: no table of states, a typed state rate box plus California and the no-tax states (answer: \"Approve all\")",
+    "date": "2026-12-03"
+   }
+  },
+  {
+   "covers": [
+    "davemanuel.com: itemized deductions",
+    "davemanuel.com: overtime pay (three ways to enter it)",
+    "davemanuel.com: age 65 or older, self and spouse",
+    "davemanuel.com: interest on a new-car loan"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all (his reply on 2026-12-03 to the research report md-files/calcthis-notaxontips-research.md) | these four are other deductions, not tips; the page links to the income tax and overtime calculators for them (answer: \"Approve all\")",
+    "date": "2026-12-03"
+   }
+  }
+ ]
+}

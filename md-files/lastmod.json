@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "7ee4c18304a3df1b",
-  "date": "2026-11-28"
+  "hash": "8e9ae3a1ecb71efa",
+  "date": "2026-12-03"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -1010,5 +1010,9 @@
  "/income-tax-calculator/texas/": {
   "hash": "41a6639ef8bc802f",
   "date": "2026-11-28"
+ },
+ "/no-tax-on-tips-calculator/": {
+  "hash": "46193a6a1141392a",
+  "date": "2026-12-03"
  }
 }

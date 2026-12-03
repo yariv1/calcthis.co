@@ -1,0 +1,19 @@
+{
+ "slug": "no-tax-on-tips-calculator",
+ "hash": "7b510b53e976c236",
+ "shots": [
+  "no-tax-on-tips-calculator-1-empty-mobile.png",
+  "no-tax-on-tips-calculator-2-filled-mobile.png",
+  "no-tax-on-tips-calculator-3-result-mobile.png",
+  "no-tax-on-tips-calculator-4-advanced-mobile.png",
+  "no-tax-on-tips-calculator-5-error-mobile.png",
+  "no-tax-on-tips-calculator-6-after-chaos-mobile.png",
+  "no-tax-on-tips-calculator-1-empty-desktop.png",
+  "no-tax-on-tips-calculator-2-filled-desktop.png",
+  "no-tax-on-tips-calculator-3-result-desktop.png",
+  "no-tax-on-tips-calculator-4-advanced-desktop.png",
+  "no-tax-on-tips-calculator-5-error-desktop.png",
+  "no-tax-on-tips-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-03T14:54:57.073Z"
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "no-tax-on-tips-calculator",
+ "pass": true,
+ "at": "2026-12-03T14:55:01.146Z",
+ "passHash": "7b510b53e976c236",
+ "scriptHash": "1109ba1ac7a70e8a",
+ "cats": {
+  "textVsTool": 29,
+  "extremes": 40,
+  "visual": 56
+ },
+ "runs": 54,
+ "fails": []
+}

@@ -4294,3 +4294,57 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-it .it-mlink2 .linkbtn{margin:0;padding:0}
 .p-it #itStates td:first-child{white-space:normal}
 /* ITAX:CSS END */
+/* NOTIPS:CSS ---- no tax on tips calculator (page class p-nt, also p-cc) ---- */
+.p-nt .av-note:empty{display:none}
+.p-nt .nt-ex{margin:10px 0 0;text-align:center}
+.p-nt .av-note,.p-nt .cb-note{margin-bottom:15px}
+.p-nt .st-ta{position:relative}
+.p-nt .st-ta-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;max-height:320px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:7px;scrollbar-color:var(--amber) transparent;scrollbar-width:thin}
+.p-nt .st-ta-opt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink-soft);background:none;border:0;border-radius:8px;padding:9px 11px;cursor:pointer;transition:.12s}
+.p-nt .st-ta-opt b{flex:none;font-weight:700;color:var(--ink)}
+.p-nt .st-ta-opt:hover,.p-nt .st-ta-opt.on{background:#F5EFE4;color:var(--ink)}
+.p-nt .st-ta-none{font-size:13.5px;color:var(--muted);padding:9px 11px;line-height:1.45}
+.p-nt .st-ta-opt{align-items:center}
+.p-nt .st-ta-opt b{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.p-nt .st-ta-opt.on{background:#F3EADA;color:var(--ink);font-weight:600}
+.p-nt .st-ta-opt.kb{background:#F5EFE4;color:var(--ink)}
+.p-nt #ntBody > div{min-width:0}
+.p-nt .nt-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline;margin:0 0 9px}
+.p-nt .nt-k{font-size:14px;color:var(--ink-soft);line-height:1.35}
+.p-nt .nt-v{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.p-nt .nt-track{grid-column:1/-1;position:relative;display:block;height:10px;background:#F1EADD;border-radius:5px;overflow:hidden}
+.p-nt .nt-track i{position:absolute;top:0;bottom:0;display:block;min-width:2px}
+.p-nt i.nt-in{background:#37503F}
+.p-nt .nt-end{border-top:1px solid var(--line);padding-top:9px}
+.p-nt .nt-end .nt-k,.p-nt .nt-end .nt-v{font-size:16px;font-weight:700;color:var(--ink)}
+.p-nt #ntBody .dtable{width:100%}
+.p-nt #ntBody .dtable td:nth-child(n+2),.p-nt #ntBody .dtable th:nth-child(n+2){text-align:right}
+.p-nt #ntBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-nt #ntBody #ntChk.dtable td:nth-child(n+2){white-space:normal;word-break:break-word}
+.p-nt #ntBody tr.cc-flag td{background:#FBF1DC}
+.p-nt #ntBody table.nt-tight{table-layout:fixed}
+.p-nt #ntBody table.nt-tight td,.p-nt #ntBody table.nt-tight th,.p-nt #ntBody table.nt-tight td:first-child{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-nt .nt-ex-t td:nth-child(n+2),.p-nt .nt-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-nt i.nt-no{background:#A4795A}
+.p-nt i.nt-cap{background:#8A8F99}
+.p-nt i.nt-ph{background:#D4AC6C}
+.p-nt i.nt-ded{background:#37503F}
+.p-nt i.nt-tax{background:#B5761F}
+.p-nt i.nt-st{background:#5F6F96}
+.p-nt i.nt-fica{background:#7A4E10}
+.p-nt #ntBody .dtable{width:100%}
+.p-nt #ntBody .dtable td:nth-child(n+2),.p-nt #ntBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-nt #ntBody tr.cc-flag td{background:#FBF1DC}
+.p-nt #ntRet tr.nt-sum td{font-weight:700;color:var(--ink)}
+.p-nt #ntChk td{font-size:14px}
+.p-nt #ntBody table.nt-tight{table-layout:fixed}
+.p-nt #ntBody table.nt-tight td,.p-nt #ntBody table.nt-tight th{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-nt .nt-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-nt #ntNext{color:var(--ink);font-weight:600}
+.p-nt .st-ta-opt span{min-width:0}
+.p-nt .nt-ex{margin:10px 0 0;text-align:center}
+.p-nt .av-note,.p-nt .cb-note{margin-bottom:15px}
+.p-nt .av-note:empty{display:none}
+.p-nt .nt-occ td,.p-nt .nt-occ th{text-align:left!important;white-space:normal!important;font-size:14px;vertical-align:top}
+.p-nt .nt-occ td:first-child{white-space:nowrap!important;width:1%}
+/* NOTIPS:CSS END */

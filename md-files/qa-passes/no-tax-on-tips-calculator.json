@@ -1,0 +1,36 @@
+{
+ "slug": "no-tax-on-tips-calculator",
+ "pass": true,
+ "at": "2026-12-03T14:54:01.726Z",
+ "hash": "7b510b53e976c236",
+ "viewports": {
+  "mobile": {
+   "steps": 2527,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 2527,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 310,
+  "fails": [],
+  "compared": 8755
+ },
+ "shots": [
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/no-tax-on-tips-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}
