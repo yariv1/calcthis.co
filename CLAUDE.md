@@ -222,7 +222,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-11-28, end of session #19; full detail in `HANDOFF.md` §000000000000002j, read it in full before replying)
 
-**NEWEST (2026-12-04): LIVE v374. Roth IRA (v372), ROI (v373) and FUTURE VALUE (v374, `/future-value-calculator/`) are deployed and Pages built (200). Bing manual submit for all three still pending (needs his sign-in, never enter credentials); GSC on his "Start queue" (next: weight-loss-percentage-calculator). NEXT = #4 CAPITAL GAINS TAX CALCULATOR (>10K Easy, `md-files/calcthis-roadmap-2026-11.md` §13e): research report (competitors opened live, IRS figures from primary source), wait for "Approve all". Work silently; one sync line first.**
+**NEWEST (2026-12-04): LIVE v375 (ROI + Future Value got the currency picker `roCur`/`fvCur`, allowed in build.js `checkPickerDesign`; FV time + unit side by side; preflight for both must run in ONE command). Roth IRA (v372), ROI (v373) and FUTURE VALUE (v374, `/future-value-calculator/`) are deployed and Pages built (200). Bing manual submit for all three still pending (needs his sign-in, never enter credentials); GSC on his "Start queue" (next: weight-loss-percentage-calculator). NEXT = #4 CAPITAL GAINS TAX CALCULATOR (>10K Easy, `md-files/calcthis-roadmap-2026-11.md` §13e): research report (competitors opened live, IRS figures from primary source), wait for "Approve all". Work silently; one sync line first.**
 
 - (older, session #20) **INCOME TAX CALCULATOR DEPLOYED v369: `/income-tax-calculator/` + `/texas/` + `/california/`, 253 pages. DEPLOYED v369 (commit cb194362, Pages built, 3 URLs 200, IndexNow 253 URLs HTTP 200). Bing manual submit DONE 2026-11-28 (the 3 URLs listed as submitted). GSC requested 2026-11-28. He said "Deploy" after the list of cases not computed. NEXT: wait for his request; later states "as we go"; add the California 2026 tables when the FTB publishes them (late December). Do not send the old first-reply sync line.**
 
@@ -245,7 +245,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v374 (live; Future Value calculator 2026-12-04, 257 pages)
+- **Asset version:** v375 (live; currency picker on ROI + Future Value 2026-12-04, 257 pages)
 - **Total pages:** 255 stamped at v372
 - **Model:** Sonnet 5
 
