@@ -1,14 +1,14 @@
 {
  "slug": "future-value-calculator",
  "pass": true,
- "at": "2026-12-03T22:50:08.904Z",
- "passHash": "e9746be82f976a00",
- "scriptHash": "ce210ac39e27380c",
+ "at": "2026-12-03T23:49:17.728Z",
+ "passHash": "88fe132c3928dcb9",
+ "scriptHash": "345ead55152fb388",
  "cats": {
   "textVsTool": 58,
   "extremes": 28,
-  "visual": 34
+  "visual": 40
  },
- "runs": 62,
+ "runs": 64,
  "fails": []
 }

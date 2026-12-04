@@ -4450,3 +4450,12 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-fv .fv-sw.fv-real{background:#B5503F}
 .p-fv .fv-svg{max-width:460px}
 /* FV:CSS END */
+/* CURRENCY HEAD + FV TIME ROW (2026-12-04) */
+.p-fv .sl-head,.p-ro .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-fv .sl-head .card-h2,.p-ro .sl-head .card-h2{margin:0}
+.p-fv .sl-cur,.p-ro .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-fv .sl-cur .csel-panel,.p-ro .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-fv .fv-tr{display:flex;align-items:flex-start;gap:13px}
+.p-fv .fv-tr>.fld:first-child{flex:1 1 auto;min-width:0}
+.p-fv .fv-tr>.fld+.fld{flex:0 0 150px;min-width:0}
+.p-fv .fv-tr + .av-note{margin-top:-6px}

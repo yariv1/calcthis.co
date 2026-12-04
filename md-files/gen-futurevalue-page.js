@@ -68,6 +68,7 @@ const PG = {
 };
 
 const tfld = (id, label, unit, ph, note, mode) => `<div class="fld"><label class="lab" for="${id}">${label}${unit ? ' <span class="unit">' + unit + '</span>' : ''}</label><div class="inp"><input id="${id}" type="text" inputmode="${mode || 'decimal'}" autocomplete="off" placeholder="${ph}"></div></div>${note ? `<p class="av-note" id="${note}" style="display:none"></p>` : ''}`;
+const curSel = `<div class="csel sl-cur" id="fvCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span>${chev}</button><div class="csel-panel" role="listbox"></div></div>`;
 const note = (id) => `<p class="av-note" id="${id}" style="display:none"></p>`;
 const mkSeg = (id, label, opts, def) => `<div class="fld"><span class="lab">${label}</span><div class="seg cc-seg" id="${id}" role="group" aria-label="${label}">${opts.map((o) => `<button type="button" data-v="${o[0]}"${String(o[0]) === String(def) ? ' class="on"' : ''}>${o[1]}</button>`).join('')}</div></div>`;
 const csel = (id, label, opts) => `<div class="fld"><span class="lab">${label}</span><div class="csel" id="${id}" data-value="${opts[0][0]}"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}"><span class="csel-val">${opts[0][1]}</span>${chev}</button><div class="csel-panel" role="listbox">${opts.map((o, i) => `<button type="button" class="csel-opt${i ? '' : ' on'}" role="option" aria-selected="${i ? 'false' : 'true'}" data-value="${o[0]}">${o[1]}</button>`).join('')}</div></div></div>`;
@@ -97,12 +98,12 @@ function build() {
   const ld = [jsonApp, jsonFaq, crumbs].map((j) => '<script type="application/ld+json">\n' + JSON.stringify(j, null, 2) + '\n</script>\n').join('');
 
   const input = `
-        <h2 class="card-h2">Your savings</h2>
+        <div class="sl-head"><h2 class="card-h2">Your savings</h2>${curSel}</div>
         ${csel('fvFind', 'What do you want to find?', [['fv', 'Future value'], ['pv', 'Starting amount needed'], ['pmt', 'Payment needed'], ['n', 'Time needed'], ['rate', 'Interest rate needed']])}
         <div id="fvPVw">${tfld('fvPV', 'Starting amount', '$', 'e.g. 1,000', 'fvPVNote')}</div>
         <div id="fvFVw" style="display:none">${tfld('fvFV', 'Future value you want', '$', 'e.g. 10,000', 'fvFVNote')}</div>
         <div id="fvRatew">${tfld('fvRate', 'Interest rate a year', '%', 'e.g. 6', 'fvRateNote')}</div>
-        <div id="fvTw">${tfld('fvT', 'How long it grows', '', 'e.g. 10', 'fvTNote')}${csel('fvTU', 'In', [['years', 'Years'], ['half', 'Half-years'], ['quarters', 'Quarters'], ['months', 'Months'], ['days', 'Days']])}</div>
+        <div id="fvTw"><div class="fv-tr">${tfld('fvT', 'How long it grows', '', 'e.g. 10', '')}${csel('fvTU', 'In', [['years', 'Years'], ['half', 'Half-years'], ['quarters', 'Quarters'], ['months', 'Months'], ['days', 'Days']])}</div><p class="av-note" id="fvTNote" style="display:none"></p></div>
         <div id="fvPmtw">${tfld('fvPmt', 'Payment each time', '$', 'e.g. 100', 'fvPmtNote')}</div>
         ${mkSeg('fvDir', 'The payments are', [['d', 'Deposits'], ['w', 'Withdrawals']], 'd')}
         ${csel('fvPmtF', 'How often', [['monthly', 'Every month'], ['none', 'No payments'], ['weekly', 'Every week'], ['biweekly', 'Every 2 weeks'], ['quarterly', 'Every 3 months'], ['annual', 'Every year']])}

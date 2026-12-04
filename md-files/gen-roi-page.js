@@ -67,6 +67,7 @@ const PG = {
   pills: [['/compound-interest-calculator/', 'Compound Interest Calculator', '<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>'], ['/profit-margin-calculator/', 'Profit Margin Calculator', '<path d="M4 6h16v12H4zM4 10h16"/>'], ['/percentage-change-calculator/', 'Percentage Change Calculator', '<path d="M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8"/>'], ['/roth-ira-calculator/', 'Roth IRA Calculator', '<path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/>']]
 };
 
+const curSel = `<div class="csel sl-cur" id="roCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span>${chev}</button><div class="csel-panel" role="listbox"></div></div>`;
 const tfld = (id, label, unit, ph, note, mode) => `<div class="fld"><label class="lab" for="${id}">${label}${unit ? ' <span class="unit">' + unit + '</span>' : ''}</label><div class="inp"><input id="${id}" type="text" inputmode="${mode || 'decimal'}" autocomplete="off" placeholder="${ph}"></div></div>${note ? `<p class="av-note" id="${note}" style="display:none"></p>` : ''}`;
 const note = (id) => `<p class="av-note" id="${id}" style="display:none"></p>`;
 const mkSeg = (id, label, opts, def) => `<div class="fld"><span class="lab">${label}</span><div class="seg cc-seg" id="${id}" role="group" aria-label="${label}">${opts.map((o) => `<button type="button" data-v="${o[0]}"${String(o[0]) === String(def) ? ' class="on"' : ''}>${o[1]}</button>`).join('')}</div></div>`;
@@ -97,7 +98,7 @@ function build() {
   const ld = [jsonApp, jsonFaq, crumbs].map((j) => '<script type="application/ld+json">\n' + JSON.stringify(j, null, 2) + '\n</script>\n').join('');
 
   const input = `
-        <h2 class="card-h2">Your return</h2>
+        <div class="sl-head"><h2 class="card-h2">Your return</h2>${curSel}</div>
         ${mkSeg('roMode', 'What do you want to work out?', [['inv', 'Investment'], ['rent', 'Rental property'], ['mkt', 'Marketing']], 'inv')}
         <div id="roInvIn">
           ${tfld('roInv', 'Amount you invested', '$', 'e.g. 1,000', 'roInvNote')}

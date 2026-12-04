@@ -2,11 +2,11 @@
  "slug": "roi-calculator",
  "pass": true,
  "failed": [],
- "hash": "04b056c5d2762d00",
- "at": "2026-12-03T21:32:20.333Z",
+ "hash": "7a5d2ace1743d5ad",
+ "at": "2026-12-03T23:57:16.564Z",
  "results": {
   "silent": "ok   roi-calculator  fields 18",
   "duplicate": "most overlap 0.4% with /roth-ira-calculator/ (limit 12%)",
-  "registration": "sitemap urls 256 | roi-calculator cards 1 inbound 255 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+  "registration": "sitemap urls 257 | future-value-calculator cards 1 inbound 256 ld WebApplication,FAQPage,BreadcrumbList | roi-calculator cards 1 inbound 256 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
  }
 }

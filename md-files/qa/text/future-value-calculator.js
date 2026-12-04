@@ -73,6 +73,10 @@ module.exports = async function (ctx) {
   const ys = await ctx.eval('document.querySelectorAll("#fvYearT tbody tr").length'); ok('visual', ys === 40, 'year table stops at 40 rows for 60 years: ' + ys);
   const hide = await ctx.eval('(function(){var a=document.getElementById("fvFind");return [document.getElementById("fvPVw").style.display,document.getElementById("fvFVw").style.display]})()'); ok('visual', JSON.stringify(hide) === JSON.stringify(['', 'none']), 'future-value mode hides the goal box: ' + JSON.stringify(hide));
   await go({ find: 'pv', fvFV: 10000, fvRate: 6, fvT: 10 }); const h2 = await ctx.eval('JSON.stringify([document.getElementById("fvPVw").style.display,document.getElementById("fvFVw").style.display])'); ok('visual', h2 === JSON.stringify(['none', '']), 'starting-amount mode hides the starting box and shows the goal: ' + h2);
+  /* currency picker: every money figure follows it, no stray dollar sign */
+  await go({ fvPV: 1000, fvRate: 6, fvT: 10, fvPmt: 100, freq: 'monthly' });
+  await ctx.eval('__qa.set("fvCur","EUR")'); const cE = await read(); ok('visual', /€/.test(cE.big) && !/\$/.test(cE.big + cE.sub + cE.tip + cE.mval), 'euro headline has no dollar sign: ' + cE.big + ' | ' + cE.sub); ok('visual', cE.num.every((r) => !/\$/.test(r.join(' '))), 'numbers table has no dollar sign in euro mode'); ok('visual', !/\$/.test(await ctx.eval('document.getElementById("fvCopyTxt").textContent')), 'copy text has no dollar sign in euro mode');
+  await ctx.eval('__qa.set("fvCur","USD")');
   await ctx.fill();
   return { fails, cats, runs };
 };

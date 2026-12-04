@@ -1,15 +1,15 @@
 {
  "slug": "future-value-calculator",
  "pass": true,
- "at": "2026-12-03T22:48:33.890Z",
- "hash": "e9746be82f976a00",
+ "at": "2026-12-03T23:48:10.102Z",
+ "hash": "88fe132c3928dcb9",
  "viewports": {
   "mobile": {
-   "steps": 1037,
+   "steps": 1203,
    "fails": []
   },
   "desktop": {
-   "steps": 1037,
+   "steps": 1203,
    "fails": []
   }
  },

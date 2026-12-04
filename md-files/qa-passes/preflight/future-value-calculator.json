@@ -2,11 +2,11 @@
  "slug": "future-value-calculator",
  "pass": true,
  "failed": [],
- "hash": "e9746be82f976a00",
- "at": "2026-12-03T22:50:58.955Z",
+ "hash": "88fe132c3928dcb9",
+ "at": "2026-12-03T23:55:35.174Z",
  "results": {
   "silent": "ok   future-value-calculator  fields 6",
-  "duplicate": "most overlap 0.1% with /roi-calculator/ (limit 12%)",
-  "registration": "sitemap urls 257 | future-value-calculator cards 1 inbound 256 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+  "duplicate": "most overlap 0.1% with /whats-new/ (limit 12%)",
+  "registration": "sitemap urls 257 | future-value-calculator cards 1 inbound 256 ld WebApplication,FAQPage,BreadcrumbList | roi-calculator cards 1 inbound 256 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
  }
 }

@@ -102,5 +102,9 @@ module.exports = async function (ctx) {
     const mk = await go({ mode: 'mkt', mkSpend: 5000, mkRev: 20000, mkMargin: 40 }); near('visual', pct(mk.mval), pct(mk.big), 0.0051, 'marketing sticky bar equals the headline');
     const mw = await ctx.eval('document.documentElement.scrollWidth - document.documentElement.clientWidth'); ok('visual', mw <= 0, 'no horizontal scroll in marketing mode (' + mw + 'px)');
   }
+  /* currency picker: every money figure follows it, no stray dollar sign */
+  await go({ mode: 'inv', roInv: 1000, roRet: 1500 });
+  await ctx.eval('__qa.set("roCur","EUR")'); const cE = await read(); ok('visual', /€/.test(cE.big + cE.sub + cE.tip) && !/\$/.test(cE.big + cE.sub + cE.tip + cE.mval), 'euro result has no dollar sign: ' + cE.sub + ' | ' + cE.tip);
+  await ctx.eval('__qa.set("roCur","USD")');
   return { fails, cats, runs };
 };

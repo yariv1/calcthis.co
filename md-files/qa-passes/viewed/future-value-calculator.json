@@ -1,6 +1,6 @@
 {
  "slug": "future-value-calculator",
- "hash": "e9746be82f976a00",
+ "hash": "88fe132c3928dcb9",
  "shots": [
   "future-value-calculator-1-empty-mobile.png",
   "future-value-calculator-2-filled-mobile.png",
@@ -15,5 +15,5 @@
   "future-value-calculator-5-error-desktop.png",
   "future-value-calculator-6-after-chaos-desktop.png"
  ],
- "at": "2026-12-03T22:49:42.736Z"
+ "at": "2026-12-03T23:49:14.026Z"
 }

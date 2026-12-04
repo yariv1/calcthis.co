@@ -1,14 +1,14 @@
 {
  "slug": "roi-calculator",
  "pass": true,
- "at": "2026-12-03T21:30:10.066Z",
- "passHash": "04b056c5d2762d00",
- "scriptHash": "78a8f08177f03f34",
+ "at": "2026-12-03T23:49:27.314Z",
+ "passHash": "7a5d2ace1743d5ad",
+ "scriptHash": "afeceb7842fe012e",
  "cats": {
   "textVsTool": 36,
   "extremes": 70,
-  "visual": 54
+  "visual": 56
  },
- "runs": 67,
+ "runs": 69,
  "fails": []
 }

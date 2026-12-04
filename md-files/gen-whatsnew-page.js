@@ -5,6 +5,9 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-04', 'December 4, 2026', [
+    'Updated: the ' + A('roi-calculator', 'ROI Calculator') + ' and the ' + A('future-value-calculator', 'Future Value Calculator') + ' now have a currency picker, and the Future Value Calculator shows the time and its unit side by side.',
+  ]],
+  ['2026-12-04', 'December 4, 2026', [
     'New: ' + A('future-value-calculator', 'Future Value Calculator') + ' — what a starting amount and regular deposits or withdrawals grow to, with payments that rise each year, seven compounding options, the result in today\'s money after inflation, and a solver for the starting amount, payment, time or rate you need to reach a goal.',
   ]],
   ['2026-12-03', 'December 3, 2026', [

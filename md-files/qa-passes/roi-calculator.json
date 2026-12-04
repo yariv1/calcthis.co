@@ -1,15 +1,15 @@
 {
  "slug": "roi-calculator",
  "pass": true,
- "at": "2026-12-03T21:29:25.795Z",
- "hash": "04b056c5d2762d00",
+ "at": "2026-12-03T23:48:24.793Z",
+ "hash": "7a5d2ace1743d5ad",
  "viewports": {
   "mobile": {
-   "steps": 3124,
+   "steps": 3290,
    "fails": []
   },
   "desktop": {
-   "steps": 3124,
+   "steps": 3290,
    "fails": []
   }
  },

@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "654b4a18d4201a0e",
-  "date": "2026-12-03"
+  "hash": "98d9f6c8bd5ef655",
+  "date": "2026-12-04"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1020,11 +1020,11 @@
   "date": "2026-12-03"
  },
  "/roi-calculator/": {
-  "hash": "1910f526b8fb7258",
-  "date": "2026-12-03"
+  "hash": "7908dae297a080fb",
+  "date": "2026-12-04"
  },
  "/future-value-calculator/": {
-  "hash": "aedf85fb1124bb65",
-  "date": "2026-12-03"
+  "hash": "b8c1e1be944ef415",
+  "date": "2026-12-04"
  }
 }

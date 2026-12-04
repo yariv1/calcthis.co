@@ -34783,7 +34783,20 @@ CalcThis.initRoiCalc = function () {
   var E = CalcThis.roEngine;
   var $ = function (id) { return document.getElementById(id); };
   if (!$('roMode')) return;
-  var st = { mode: 'inv', tu: 'years', adv: false };
+  var st = { mode: 'inv', tu: 'years', adv: false, cur: 'USD', dec: 2 };
+  var SE = CalcThis.salaryEngine, NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  var CN = { SLE: 'Sierra Leonean Leone' };
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function cf(x, d) {
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function cpk(numStr) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: numStr }]; }, format: function () { return numStr; } }, st.cur, 0); }
+  function money(x, d, tol) { if (!isFinite(x)) x = 0; var neg = x < -tol; return (neg ? '\u2212' : '') + cf(neg ? -x : (Math.abs(x) < tol ? 0 : x), d); }
   var H = $('roHint');
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -34794,14 +34807,14 @@ CalcThis.initRoiCalc = function () {
     if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
   }
   function grp(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function m2(x) { if (!isFinite(x)) return '$0.00'; var neg = x < -0.004; return (neg ? '−$' : '$') + grp(Math.abs(x), 2); }
+  function m2(x) { return money(x, st.dec, Math.pow(10, -st.dec) / 2); }
   function pf(x) { if (x === null || x === undefined) return '—'; if (!isFinite(x) || Math.abs(x) >= 1e6) return x > 0 ? 'over 1,000,000%' : 'under −1,000,000%'; var neg = Math.round(x * 100) < 0; return (neg ? '−' : '') + grp(Math.abs(Math.round(x * 100) / 100), 2) + '%'; }
   function yf(y) { return (Math.round(y * 1000) / 1000) + (Math.abs(y - 1) < 0.0005 ? ' year' : ' years'); }
   function read(id, o) {
     o = o || {};
     var el = $(id), s = el ? el.value.trim() : '';
     if (!s) return { e: true };
-    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    var t = s.replace(/[$€£¥₹,\s]/g, '').replace(/^−/, '-');
     if (o.pc) t = t.replace(/%$/, '');
     if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
     if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
@@ -35033,7 +35046,7 @@ CalcThis.initRoiCalc = function () {
     var rc = g.rtPrice !== undefined && !(g.rtPrice > 0);
     setNote('rtPriceNote', g.rtPrice > 0 ? 'The purchase price: ' + m2(g.rtPrice) + '.' : rc ? 'The price must be above zero.' : 'The price you pay for the property.');
     setNote('rtRentNote', g.rtRent !== undefined ? m2(g.rtRent) + ' a month = ' + m2(g.rtRent * 12) + ' a year' + (g.rtPrice > 0 ? ' (' + pf(g.rtRent * 12 / g.rtPrice * 100) + ' of the price).' : '. Type the price to see the yield.') : 'The rent you collect each month when it is let.');
-    setNote('rtCostNote', g.rtCost !== undefined ? m2(g.rtCost) + ' of closing costs and repairs is added to the cash you put in.' : 'Optional. Closing costs and repairs paid when you buy. Empty counts as $0.');
+    setNote('rtCostNote', g.rtCost !== undefined ? m2(g.rtCost) + ' of closing costs and repairs is added to the cash you put in.' : 'Optional. Closing costs and repairs paid when you buy. Empty counts as ' + cpk('0') + '.');
     setNote('rtExpNote', g.rtExp !== undefined ? m2(g.rtExp) + ' a month = ' + m2(g.rtExp * 12) + ' a year of taxes, insurance and upkeep.' : 'Optional. Property tax, insurance, upkeep and management each month. Empty counts as $0. Do not include the loan payment.');
     setNote('rtVacNote', g.rtVac !== undefined ? pf(g.rtVac) + ' of the year empty = ' + (Math.round(g.rtVac * 365 / 100 * 10) / 10) + ' days.' : 'Optional. The share of the year the property sits empty. Empty counts as 0%.');
     setNote('rtDownNote', down !== undefined ? (loanOk ? 'Loan of ' + m2(g.rtPrice - down) + ' (' + pf((g.rtPrice - down) / g.rtPrice * 100) + ' of the price).' : down >= g.rtPrice && g.rtPrice > 0 ? 'The whole price is paid in cash: no loan.' : 'Type the loan rate and term too to use the loan.') : 'Optional. Cash you put down. Empty means you pay the whole price in cash.');
@@ -35082,7 +35095,7 @@ CalcThis.initRoiCalc = function () {
     }
     var o = { spend: g.mkSpend, rev: g.mkRev, margin: g.mkMargin === undefined ? 100 : g.mkMargin, target: g.mkTarget === undefined ? null : g.mkTarget }, M = E.marketing(o), big = pf(M.roi);
     $('roLab').textContent = 'Marketing ROI'; $('roBig').textContent = big; $('roBig').parentNode.classList.toggle('cc-long', big.length > 14);
-    $('roSub').textContent = (M.profit >= 0 ? 'Profit of ' : 'Loss of ') + m2(Math.abs(M.profit)) + ' on ' + m2(o.spend) + ' spent · ' + (Math.round(M.roas * 100) / 100).toFixed(2) + ' revenue per $1';
+    $('roSub').textContent = (M.profit >= 0 ? 'Profit of ' : 'Loss of ') + m2(Math.abs(M.profit)) + ' on ' + m2(o.spend) + ' spent · ' + (Math.round(M.roas * 100) / 100).toFixed(2) + ' revenue per ' + cpk('1');
     $('roBody').style.display = ''; $('roMLab').textContent = 'Marketing ROI'; $('roMVal').textContent = big;
     $('roTip').textContent = 'You spent ' + m2(o.spend) + ' and got ' + m2(o.rev) + ' of revenue' + (o.margin < 100 ? ', ' + m2(o.rev * o.margin / 100) + ' of it profit' : '') + ': ' + (M.profit >= 0 ? 'a profit of ' + m2(M.profit) : 'a loss of ' + m2(-M.profit)) + ' and an ROI of ' + big + '. The campaign breaks even at ' + m2(M.be) + ' of revenue.'; $('roTip').style.display = '';
     setHint(soft ? soft.msg : '', soft ? soft.at : null);
@@ -35131,7 +35144,16 @@ CalcThis.initRoiCalc = function () {
     render();
   });
   window.addEventListener('resize', fitTables);
-  if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('ro-embed'); window.__fbWidget = true; show('roPow', true); }
+    (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('roCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('roCur'));
+    $('roCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  $('roCur').addEventListener('change', function () { st.cur = $('roCur').value || 'USD'; st.dec = decOf(st.cur); $('roCur').querySelector('.csel-val').textContent = st.cur; render(); });
+if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('ro-embed'); window.__fbWidget = true; show('roPow', true); }
   $('roEmbedTxt').textContent = '<iframe src="https://calcthis.co/roi-calculator/?embed=1" title="ROI Calculator" width="100%" height="1400" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>ROI calculator by <a href="https://calcthis.co/roi-calculator/">CalcThis</a></p>';
   $('roEmbedBtn').addEventListener('click', function () { var on = $('roEmbed').style.display === 'none'; show('roEmbed', on); $('roEmbedBtn').setAttribute('aria-expanded', on ? 'true' : 'false'); });
   render();
@@ -35168,7 +35190,20 @@ CalcThis.initFvCalc = function () {
   var E = CalcThis.fvEngine;
   var $ = function (id) { return document.getElementById(id); };
   if (!$('fvFind')) return;
-  var st = { tu: 'years', dir: 'd', when: 'end', adv: false };
+  var st = { tu: 'years', dir: 'd', when: 'end', adv: false , cur: 'USD', dec: 2};
+  var SE = CalcThis.salaryEngine, NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  var CN = { SLE: 'Sierra Leonean Leone' };
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function cf(x, d) {
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function cpk(numStr) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: numStr }]; }, format: function () { return numStr; } }, st.cur, 0); }
+  function money(x, d, tol) { if (!isFinite(x)) x = 0; var neg = x < -tol; return (neg ? '\u2212' : '') + cf(neg ? -x : (Math.abs(x) < tol ? 0 : x), d); }
   var TUM = { years: 12, half: 6, quarters: 3, months: 1, days: 12 / 365.25 }, TUW = { years: 'year', half: 'half-year', quarters: 'quarter', months: 'month', days: 'day' };
   var H = $('fvHint');
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -35179,9 +35214,9 @@ CalcThis.initFvCalc = function () {
     if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
   }
   function grp(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function m2(x) { if (!isFinite(x)) return '$0.00'; var neg = x < -0.004; return (neg ? '−$' : '$') + grp(Math.abs(x), 2); }
-  function m0(x) { if (!isFinite(x)) return '$0'; var neg = x < -0.5; return (neg ? '−$' : '$') + grp(Math.abs(Math.round(x)), 0); }
-  function mY(x) { var a = Math.abs(x), sg = x < -0.5 ? '−$' : '$'; if (a >= 1e12) return sg + Math.round(a / 1e11) / 10 + 'T'; if (a >= 1e9) return sg + Math.round(a / 1e8) / 10 + 'B'; if (a >= 1e7) return sg + Math.round(a / 1e5) / 10 + 'M'; return sg + grp(Math.round(a), 0); }
+  function m2(x) { return money(x, st.dec, Math.pow(10, -st.dec) / 2); }
+  function m0(x) { return money(x, 0, 0.5); }
+  function mY(x) { var a = Math.abs(x), sg = x < -0.5 ? '\u2212' : ''; if (a >= 1e12) return sg + cpk(Math.round(a / 1e11) / 10 + 'T'); if (a >= 1e9) return sg + cpk(Math.round(a / 1e8) / 10 + 'B'); if (a >= 1e7) return sg + cpk(Math.round(a / 1e5) / 10 + 'M'); return sg + cpk(grp(Math.round(a), 0)); }
   function pf(x) { if (x === null || x === undefined || !isFinite(x)) return '—'; var neg = Math.round(x * 100) < 0; return (neg ? '−' : '') + grp(Math.abs(Math.round(x * 100) / 100), 2) + '%'; }
   function plural(n, w) { return grp(n, 0) + ' ' + w + (n === 1 ? '' : 's'); }
   function span(mo) { var y = Math.floor(mo / 12 + 1e-9), m = Math.round(mo - y * 12); if (m === 12) { y++; m = 0; } return (y ? plural(y, 'year') : '') + (y && m ? ' ' : '') + (m || !y ? plural(m, 'month') : ''); }
@@ -35189,7 +35224,7 @@ CalcThis.initFvCalc = function () {
     o = o || {};
     var el = $(id), s = el ? el.value.trim() : '';
     if (!s) return { e: true };
-    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    var t = s.replace(/[$€£¥₹,\s]/g, '').replace(/^−/, '-');
     if (o.pc) t = t.replace(/%$/, '');
     if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
     if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
@@ -35208,14 +35243,14 @@ CalcThis.initFvCalc = function () {
   function tbl(id, head, rows, cls) {
     $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
   }
-  function shortM(x) { var a = Math.abs(x), s = x < 0 ? '−$' : '$'; if (a >= 1e9) return s + Math.round(a / 1e8) / 10 + 'B'; if (a >= 1e6) return s + Math.round(a / 1e5) / 10 + 'M'; if (a >= 1e4) return s + Math.round(a / 1e3) + 'K'; if (a >= 1e3) return s + Math.round(a / 100) / 10 + 'K'; return s + Math.round(a); }
+  function shortM(x) { var a = Math.abs(x), s = x < 0 ? '\u2212' : ''; if (a >= 1e9) return s + cpk(Math.round(a / 1e8) / 10 + 'B'); if (a >= 1e6) return s + cpk(Math.round(a / 1e5) / 10 + 'M'); if (a >= 1e4) return s + cpk(Math.round(a / 1e3) + 'K'); if (a >= 1e3) return s + cpk(Math.round(a / 100) / 10 + 'K'); return s + cpk(String(Math.round(a))); }
 
   /* ---------- picture: stacked yearly balance ---------- */
   function drawChart(r, infl, T) {
     var pts = [{ y: 0, bal: r.snaps[0].bal, put: r.snaps[0].put }].concat(r.yrs.map(function (q) { return { y: q.y, bal: q.bal, put: q.put }; })), step = Math.ceil(pts.length / 40), use = [], i;
     for (i = 0; i < pts.length; i++) if (i % step === 0 || i === pts.length - 1) use.push(pts[i]);
     var top = 0; use.forEach(function (q) { top = Math.max(top, q.bal); }); top = top || 1;
-    var W = 340, Ht = 240, L = 58, Rr = 10, Tp = 12, B = 34, pw = W - L - Rr, ph = Ht - Tp - B, bw = Math.max(2, pw / use.length * 0.7);
+    var W = 340, Ht = 240, L = Math.max(58, shortM(top).length * 8.5 + 8), Rr = 10, Tp = 12, B = 34, pw = W - L - Rr, ph = Ht - Tp - B, bw = Math.max(2, pw / use.length * 0.7);
     function X(k) { return L + (k + 0.5) / use.length * pw; }
     function Y(v) { return Tp + ph - v / top * ph; }
     var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Balance by year, split into money put in and interest" class="fv-svg">';
@@ -35288,7 +35323,7 @@ CalcThis.initFvCalc = function () {
     var r = E.run(o), T = o.months / 12, minBal = r.bal;
     r.yrs.forEach(function (q) { minBal = Math.min(minBal, q.bal); });
     if (minBal < -0.005) { none('The withdrawals use up the money before the time is over. Lower the withdrawal or start with more.', f === 'fv' ? 'fvPmt' : null); return; }
-    if (!isFinite(r.bal) || r.bal >= 1e15) { none('The result is above $1,000 trillion. Lower the amount, the rate or the time.', null); return; }
+    if (!isFinite(r.bal) || r.bal >= 1e15) { none('The result is above ' + cpk('1,000') + ' trillion. Lower the amount, the rate or the time.', null); return; }
     var bal = Math.max(0, r.bal), realV = E.real(bal, infl, T), putIn = r.put, interest = bal - putIn;
     if (f === 'fv') { big = m2(bal); sub = 'From ' + m2(o.pv) + (payOn ? ' ' + (o.dir === 'w' ? 'with withdrawals of ' : 'with deposits of ') + m2(o.pmt) + ' every ' + FREQ[freq] : '') + ' over ' + span(o.months) + ' at ' + pf(o.rate * 100); }
     else if (f === 'pv') { big = m2(o.pv); sub = 'To reach ' + m2(g.fvFV) + ' in ' + span(o.months) + ' at ' + pf(o.rate * 100); }
@@ -35345,6 +35380,15 @@ CalcThis.initFvCalc = function () {
     render();
   });
   window.addEventListener('resize', fitTables);
+  (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('fvCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('fvCur'));
+    $('fvCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  $('fvCur').addEventListener('change', function () { st.cur = $('fvCur').value || 'USD'; st.dec = decOf(st.cur); $('fvCur').querySelector('.csel-val').textContent = st.cur; render(); });
   render();
 };
 /* FV:END */
