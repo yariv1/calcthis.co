@@ -134,6 +134,7 @@
         { "@type": "WebApplication", "name": "Roth IRA Calculator", "url": "https://calcthis.co/roth-ira-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "ROI Calculator", "url": "https://calcthis.co/roi-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Future Value Calculator", "url": "https://calcthis.co/future-value-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "Capital Gains Tax Calculator", "url": "https://calcthis.co/capital-gains-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Car Sales Tax Calculator", "url": "https://calcthis.co/car-sales-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Salary Calculator", "url": "https://calcthis.co/salary-calculator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Markup Calculator", "url": "https://calcthis.co/markup-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -170,7 +171,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=375">
+<link rel="stylesheet" href="/assets/style.css?v=376">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -343,6 +344,7 @@
           <a href="/roth-ira-calculator/">Roth IRA</a>
           <a href="/roi-calculator/">ROI</a>
           <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
           <a href="/salary-calculator/">Salary</a>
           <a href="/markup-calculator/">Markup</a>
           <a href="/profit-margin-calculator/">Profit Margin</a>
@@ -2150,6 +2152,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/capital-gains-tax-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><rect x="6" y="14" width="5" height="13" rx="1" fill="#37503F"/><rect x="13.5" y="8" width="5" height="19" rx="1" fill="#B5761F"/><rect x="21" y="4" width="5" height="23" rx="1" fill="#8F5C13"/></svg>
+      </span>
+      <h3>Capital Gains Tax Calculator</h3>
+      <p>Tax on stocks, crypto or a home sale, short or long-term, with the home exclusion and state tax.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/future-value-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><rect x="6" y="6" width="5" height="21" rx="1" fill="#37503F"/><rect x="13.5" y="12" width="5" height="9" rx="1" fill="#B5761F"/><rect x="21" y="17" width="5" height="10" rx="1" fill="#8F5C13"/></svg>
@@ -2469,6 +2482,7 @@
           <li><a href="/roth-ira-calculator/">Roth IRA</a><span> — your 2026 limit from income, the balance at retirement and tax-free withdrawals</span></li>
           <li><a href="/roi-calculator/">ROI</a><span> — your return on investment, annualized ROI, rental and marketing ROI</span></li>
           <li><a href="/future-value-calculator/">Future Value</a><span> — what money and regular payments will be worth, or what you need to reach a goal</span></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax</a><span> — the tax on selling stocks, crypto or a home, short or long-term</span></li>
           <li><a href="/car-sales-tax-calculator/">Car Sales Tax</a><span> — tax with your state’s trade-in, rebate and fee rules</span></li>
           <li><a href="/salary-calculator/">Salary</a><span> — hourly to yearly, monthly and take-home</span></li>
           <li><a href="/markup-calculator/">Markup</a><span> — cost, price, profit, markup and margin: type any two, get the rest</span></li>
@@ -2583,6 +2597,7 @@
           <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
           <li><a href="/roi-calculator/">ROI Calculator</a></li>
           <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
           <li><a href="/salary-calculator/">Salary Calculator</a></li>
           <li><a href="/markup-calculator/">Markup Calculator</a></li>
           <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
@@ -2815,7 +2830,7 @@
       <span aria-hidden="true">·</span>
       <a href="/privacy-policy/">Privacy policy</a>
     </nav>
-    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-03">December 3, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-06">December 6, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
   </footer>
 <!--FOOTER:END-->
 
@@ -2835,7 +2850,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=375"></script>
+<script src="/assets/app.js?v=376"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

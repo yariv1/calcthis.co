@@ -35392,3 +35392,503 @@ CalcThis.initFvCalc = function () {
   render();
 };
 /* FV:END */
+/* CG:BEGIN */
+/* =========================================================
+   CAPITAL GAINS TAX calculator (/capital-gains-tax-calculator/). Competitors opened live (2026-12-06): SmartAsset (one sale, federal / state / local split, hold-a-year comparison),
+   TakeHomeTax (2025 / 2026, NIIT, state, save by holding one more year), thecalcs.com (home / rental / second home / flip, Section 121 exclusion, 25% recapture, NIIT, state, mortgage payoff, cash to you),
+   nationalmortgagecenter.com (reduced exclusion, bracket split). Notes: md-files/calcthis-capitalgains-research.md.
+   Sources READ: IRS Topic 409, 701, 559, Rev. Proc. 2025-32 section 3.03 (2026 thresholds), Publication 523 (2025), Instructions for Schedule D (2025) Schedule D Tax Worksheet.
+   Model: the tax on the sale = the whole return (CalcThis.itEngine: ordinary brackets, qualified-gains worksheet, NIIT, state) worked out with the sale minus the same return without it;
+   25% (unrecaptured section 1250) and 28% (collectibles) groups use the Schedule D Tax Worksheet. All amounts US dollars.
+   ========================================================= */
+/* CG-ENGINE:START */
+CalcThis.cgEngine = (function () {
+  var IT = CalcThis.itEngine;
+  function n(v) { v = +v; return isFinite(v) ? v : 0; }
+  /* CG: single-filer income tax brackets for states without a paycheck formula: [threshold, rate %]; Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (data as of January 1, 2026), read 2026-12-06 */
+  var BRK = {
+    CT: [[0, 2], [10000, 4.5], [50000, 5.5], [100000, 6], [200000, 6.5], [250000, 6.9], [500000, 6.99]],
+    DE: [[2000, 2.2], [5000, 3.9], [10000, 4.8], [20000, 5.2], [25000, 5.55], [60000, 6.6]],
+    DC: [[0, 4], [10000, 6], [40000, 6.5], [60000, 8.5], [250000, 9.25], [500000, 9.75], [1000000, 10.75]],
+    ID: [[4811, 5.3]],
+    KS: [[0, 5.2], [23000, 5.58]],
+    ME: [[0, 5.8], [27399, 6.75], [64849, 7.15]],
+    MS: [[10000, 4]],
+    NM: [[0, 1.5], [5500, 3.2], [16500, 4.3], [33500, 4.7], [66500, 4.9], [210000, 5.9]],
+    ND: [[48475, 1.95], [244825, 2.5]],
+    RI: [[0, 3.75], [82050, 4.75], [186450, 5.99]],
+    SC: [[3640, 3], [18230, 6]],
+    VT: [[0, 3.35], [49400, 6.6], [119700, 7.6], [249700, 8.75]],
+    WV: [[0, 2.22], [10000, 2.96], [25000, 3.33], [40000, 4.44], [60000, 4.82]]
+  };
+  function stateOwn(o, f) {
+    var code = o.state || '', c = code === 'NYC' ? 'NY' : code, P = CalcThis.payEngine, S = P && P.STATES[c], agi = Math.max(0, f.agi);
+    if (!code || code === 'CA' || IT.NOTAX[code] || n(o.stRate) > 0) return null;
+    var live = !!(S && S.method !== 'pending'), t = 0;
+    if (live) {
+      var status = f.status === 'mfj' || f.status === 'qss' ? 'married' : f.status === 'hoh' ? 'hoh' : 'single';
+      var r = agi > 0 ? P.stateTax(c, { wages: agi / 12, ppy: 12, status: status, fedTax: Math.max(0, f.incomeTaxAfter) / 12, fica: Math.max(0, f.half) / 12, county: '' }) : { tax: 0 };
+      t = (Math.max(0, n(r && r.tax)) + Math.max(0, n(r && r.county))) * 12;
+      if (code === 'NYC' && agi > 0) t += Math.max(0, P.nycTax(agi / 12, 12, status, 0)) * 12;
+    } else if (BRK[c]) {
+      var mul = f.status === 'mfj' || f.status === 'qss' ? 2 : 1, b = BRK[c];
+      for (var k = 0; k < b.length; k++) { var lo = b[k][0] * mul, hi = k + 1 < b.length ? b[k + 1][0] * mul : Infinity; if (agi > lo) t += (Math.min(agi, hi) - lo) * b[k][1] / 100; }
+    } else return null;
+    return { code: code, tax: t, net: t, known: true, est: true };
+  }
+  /* Schedule D Tax Worksheet (instructions for Schedule D, 2025): line numbers in the comments */
+  function sched(year, st, T, ltPref, g28in, g25in) {
+    var Yq = IT.Y[year], i = IT.idx(st), c = Yq.cg[i], t24 = Yq.tops[i][3];
+    T = Math.max(0, T); ltPref = Math.max(0, Math.min(ltPref, T));
+    var g28 = Math.min(Math.max(0, g28in), ltPref), g25 = Math.min(Math.max(0, g25in), ltPref - g28);
+    var l9 = ltPref, l10 = ltPref, l11 = g28 + g25, l12 = Math.min(l9, l11), l13 = l10 - l12, l14 = Math.max(0, T - l13);
+    var l16 = Math.min(T, c[0]), l17 = Math.min(l14, l16), l18 = Math.max(0, T - l10), l19 = Math.min(T, t24), l20 = Math.min(l14, l19), l21 = Math.max(l18, l20), l22 = l16 - l17;
+    var l23 = Math.min(T, l13), l25 = Math.max(0, l23 - l22), l27 = Math.min(T, c[1]), l28 = l21 + l22, l29 = Math.max(0, l27 - l28), l30 = Math.min(l25, l29), l31 = 0.15 * l30;
+    var l32 = l22 + l30, l33 = Math.max(0, l23 - l32), l34 = 0.2 * l33;
+    var l35 = Math.min(l9, g25), l36 = l10 + l21, l38 = Math.max(0, l36 - T), l39 = Math.max(0, l35 - l38), l40 = 0.25 * l39;
+    var l41 = l21 + l22 + l30 + l33 + l39, l42 = Math.max(0, T - l41), l43 = 0.28 * l42, l44 = IT.ordTax(year, st, l21);
+    var tax = l31 + l34 + l40 + l43 + l44, plain = IT.ordTax(year, st, T);
+    if (plain <= tax) return { tax: plain, plain: true, ord: T, rest: 0, tRest: 0, z: 0, f15: 0, f20: 0, a25: 0, a28: 0, t25: 0, t28: 0, g28: g28, g25: g25, c: c };
+    return { tax: tax, plain: false, ord: l18, rest: Math.max(0, l21 - l18), tRest: Math.max(0, l44 - IT.ordTax(year, st, l18)), z: l22, f15: l30, f20: l33, a25: l39, a28: l42, t25: l40, t28: l43, g28: g28, g25: g25, c: c };
+  }
+  /* o: year, status, income, adj, otherST, otherLT, carryST, carryLT (positive = loss carried in), sST, sLT (gains of the sale, may be negative), c28 (collectible gain of the sale), u25 (unrecaptured 1250 gain), state, stRate, age, spAge */
+  function calc(o) {
+    var yr = o.year === 2025 ? 2025 : 2026, st = /^(single|mfj|mfs|hoh|qss)$/.test(o.status) ? o.status : 'single';
+    var inc = Math.max(0, n(o.income) - Math.max(0, n(o.adj)));
+    var oST = n(o.otherST) - Math.max(0, n(o.carryST)), oLT = n(o.otherLT) - Math.max(0, n(o.carryLT));
+    var gST = oST + n(o.sST), gLT = oLT + n(o.sLT);
+    function inp(a, b) { return { year: yr, status: st, wages: inc, gainST: a, gainLT: b, state: o.state || '', stRate: n(o.stRate), age: o.age || undefined, spAge: o.spAge || undefined }; }
+    var A = IT.all(inp(gST, gLT)), B = IT.all(inp(oST, oLT)), f = A.f, g = B.f;
+    var sA = stateOwn(o, f), sB = stateOwn(o, g);
+    if (sA && sB) { A.s = sA; B.s = sB; }
+    var loss = Math.max(0, -gST), c28 = n(o.c28), g28 = Math.max(0, c28 - loss), loss2 = Math.max(0, loss - Math.max(0, c28)), g25 = Math.max(0, n(o.u25) - loss2);
+    var S = sched(yr, st, f.taxable, f.ltPref, g28, g25), corr = 0;
+    if (S.g28 > 0 || S.g25 > 0) corr = S.tax - f.reg.tax;
+    var layers = S;
+    if (!(S.g28 > 0 || S.g25 > 0)) layers = sched(yr, st, f.taxable, f.ltPref, 0, 0);
+    var fed = (f.incomeTaxAfter + corr) - g.incomeTaxAfter, niit = f.niit - g.niit;
+    var stA = A.s.known ? A.s.net : 0, stB = B.s.known ? B.s.net : 0, state = stA - stB;
+    var capUsed = f.capInc < 0 ? -f.capInc : 0, carryNext = f.netCap < 0 ? Math.max(0, -f.netCap - capUsed) : 0;
+    return { year: yr, status: st, A: A, B: B, f: f, g: g, gST: gST, gLT: gLT, T: f.taxable, T0: g.taxable, c: IT.Y[yr].cg[IT.idx(st)], g28: S.g28, g25: S.g25, layers: layers, corr: corr,
+      fed: fed, niit: niit, state: state, total: fed + niit + state, stateKnown: !!A.s.known, stateEst: !!A.s.est, stateCode: A.s.code, capUsed: capUsed, carryNext: carryNext, magi: f.agi, niitThr: st === 'mfj' || st === 'qss' ? 250000 : st === 'mfs' ? 125000 : 200000 };
+  }
+  function bump(o, d) { var t = JSON.parse(JSON.stringify(o)); if (n(o.sLT) > 0 || n(o.sST) <= 0) t.sLT = n(o.sLT) + d; else t.sST = n(o.sST) + d; return t; }
+  function marginal(o, base) { return calc(bump(o, 1000)).total - base; }
+  /* the same sale if the short-term part were held past one year */
+  function ifLong(o) { if (!(n(o.sST) > 0)) return null; var t = JSON.parse(JSON.stringify(o)); t.sLT = n(o.sLT) + n(o.sST); t.sST = 0; return calc(t); }
+  /* a home or property sale: gain, Section 121 exclusion, recapture. h: type main|second|rental, status, sale, sellCost, buy, buyCost, imp, dep, ownY, useY (years), look (used the exclusion on another home in the last 2 years), both (joint: both lived there), why (job, health or unforeseen event) */
+  function home(h) {
+    var realized = n(h.sale) - n(h.sellCost), dep = Math.max(0, n(h.dep)), basis = n(h.buy) + n(h.buyCost) + n(h.imp) - dep, gain = realized - basis;
+    var own = Math.round(n(h.ownY) * 12), use = Math.min(60, Math.round(n(h.useY) * 12)), long = own > 12, joint = h.status === 'mfj' || h.status === 'qss';
+    var out = { realized: realized, basis: basis, gain: gain, own: own, use: use, long: long, dep: dep, limit: 0, excl: 0, taxable: Math.max(0, gain), u25: 0, kind: 'none', frac: 0, loss: gain < 0 };
+    if (!(gain > 0)) return out;
+    if (h.type === 'main') {
+      var full = joint ? (h.both === false ? 250000 : 500000) : 250000;
+      if (own >= 24 && use >= 24 && !h.look) { out.limit = full; out.kind = 'full'; }
+      else if (!h.look && h.why && own > 0 && use > 0) { out.frac = Math.min(1, Math.min(own, use) / 24); out.limit = (joint && h.both !== false ? 500000 : 250000) * out.frac; out.kind = 'reduced'; }
+      out.excl = Math.min(out.limit, Math.max(0, gain - dep));
+    }
+    out.taxable = gain - out.excl;
+    if (long && dep > 0) out.u25 = Math.min(dep, out.taxable);
+    return out;
+  }
+  return { sched: sched, calc: calc, marginal: marginal, ifLong: ifLong, home: home, bump: bump };
+})();
+/* CG-ENGINE:END */
+
+CalcThis.initCgCalc = function () {
+  var E = CalcThis.cgEngine, IT = CalcThis.itEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('cgMode')) return;
+  var st = { mode: 'inv', how: 'profit', year: 2026, adv: false, lots: [], seq: 0, held: {}, tot: 0 };
+  var H = $('cgHint');
+  var NAMES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.parentNode && f.parentNode.classList && f.parentNode.classList.contains('cg-pair')) f = f.parentNode; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function grp(x, d) { return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function m0(x) { if (!isFinite(x)) x = 0; var r = Math.round(x); return (r < 0 ? '−$' : '$') + grp(Math.abs(r), 0); }
+  function m2(x) { if (!isFinite(x)) x = 0; var r = Math.round(x * 100) / 100; return (r < 0 ? '−$' : '$') + grp(Math.abs(r), 2); }
+  function pf(x) { var r = Math.round(x * 10) / 10; return (r < 0 ? '−' : '') + grp(Math.abs(r), r % 1 ? 1 : 0) + '%'; }
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e12 : o.max;
+    if (v < 0 && !o.neg) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (v > max) return { msg: (o.name || 'This box') + ' must be ' + (o.maxText || 'no more than 1,000,000,000,000') + '.' };
+    return { v: v };
+  }
+  function parseDate(s) {
+    s = (s || '').trim(); var m, y, mo, d;
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/.exec(s))) { mo = +m[1]; d = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
+    else return null;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d || y < 1900 || y > 2200) return null;
+    return dt;
+  }
+  function longDate(dt) { var y = dt.getUTCFullYear() + 1, mo = dt.getUTCMonth(), d = dt.getUTCDate(); if (mo === 1 && d === 29) d = 28; var x = new Date(Date.UTC(y, mo, d + 1)); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear(); }
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  var SPEC = {
+    cgInc: { name: 'Your other income', ex: '60000' }, cgAdj: { name: 'The deductions', ex: '5000' },
+    cgQS: { name: 'The short-term profit', ex: '4000', neg: true }, cgQL: { name: 'The long-term profit', ex: '12000', neg: true }, cgOST: { name: 'Other short-term gains', ex: '2000', neg: true }, cgOLT: { name: 'Other long-term gains', ex: '3000', neg: true }, cgCST: { name: 'The short-term loss carried over', ex: '1500' }, cgCLT: { name: 'The long-term loss carried over', ex: '4000' },
+    cgAge: { name: 'Your age', ex: '40', max: 120, maxText: 'a real age' }, cgSpAge: { name: 'Your spouse’s age', ex: '40', max: 120, maxText: 'a real age' }, cgStRate: { name: 'The state rate', ex: '5', max: 20, maxText: 'no more than 20%' },
+    cgSale: { name: 'The sale price', ex: '650000' }, cgSellC: { name: 'The selling costs', ex: '39000' }, cgBuy: { name: 'The purchase price', ex: '250000' }, cgBuyC: { name: 'The buying costs', ex: '5000' }, cgImp: { name: 'The improvements', ex: '40000' },
+    cgDep: { name: 'The depreciation', ex: '30000' }, cgLand: { name: 'The land value', ex: '60000' }, cgMort: { name: 'The mortgage balance', ex: '200000' }, cgOwn: { name: 'The time you owned it', ex: '12', max: 100, maxText: 'no more than 100 years' }, cgUse: { name: 'The time you lived there', ex: '10', max: 100, maxText: 'no more than 100 years' }
+  };
+  var STATUS = { single: 'single', mfj: 'married filing jointly', mfs: 'married filing separately', hoh: 'head of household', qss: 'a surviving spouse' };
+
+  /* ---------- sales list ---------- */
+  var chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  function lotHtml(id, num) {
+    return '<div class="cg-lot" id="cgL' + id + '"><div class="cg-lh"><span class="lab">Sale ' + num + '</span><button type="button" class="cg-x" data-id="' + id + '" aria-label="Remove sale ' + num + '">Remove</button></div>' +
+      '<div class="cg-pair cb-two"><div class="fld"><label class="lab" for="cgS' + id + '">Sold for <span class="unit">$</span></label><div class="inp"><input id="cgS' + id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25,000"></div></div>' +
+      '<div class="fld"><label class="lab" for="cgP' + id + '">You paid <span class="unit">$</span></label><div class="inp"><input id="cgP' + id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div></div></div>' +
+      '<p class="av-note" id="cgN' + id + '" style="display:none"></p>' +
+      '<div class="fld"><span class="lab">You held it</span><div class="seg cc-seg" id="cgH' + id + '" role="group" aria-label="How long you held it"><button type="button" data-v="short">One year or less</button><button type="button" data-v="long" class="on">More than a year</button></div></div>' +
+      '<div id="cgDw' + id + '" style="display:none"><div class="fld"><label class="lab" for="cgD' + id + '">Bought on <span class="unit">optional</span></label><div class="inp"><input id="cgD' + id + '" type="text" inputmode="numeric" autocomplete="off" placeholder="mm/dd/yyyy"></div></div><p class="av-note" id="cgDn' + id + '" style="display:none"></p></div>' +
+      '<div class="cg-ty" id="cgTw' + id + '" style="display:none"><div class="fld"><span class="lab">What it is</span><div class="csel" id="cgT' + id + '" data-value="std"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="What it is"><span class="csel-val">Stocks, crypto, funds</span>' + chev + '</button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="std">Stocks, crypto, funds</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="coll">Collectibles (coins, art)</button></div></div></div></div></div>';
+  }
+  function addLot() {
+    var id = ++st.seq, box = $('cgLots'), wrap = document.createElement('div'); wrap.innerHTML = lotHtml(id, st.lots.length + 1);
+    var node = wrap.firstChild; box.appendChild(node); st.lots.push(id); st.held[id] = 'long';
+    CalcThis.initCsel($('cgT' + id)); $('cgT' + id).addEventListener('change', render);
+    [].forEach.call($('cgH' + id).children, function (b) { b.addEventListener('click', function () { st.held[id] = b.getAttribute('data-v'); [].forEach.call($('cgH' + id).children, function (x) { x.classList.toggle('on', x === b); }); render(); }); });
+    node.querySelector('.cg-x').addEventListener('click', function () { removeLot(id); });
+    renumber();
+  }
+  function removeLot(id) {
+    if (st.lots.length <= 1) { ['cgS', 'cgP', 'cgD'].forEach(function (p) { $(p + id).value = ''; }); st.held[id] = 'long'; [].forEach.call($('cgH' + id).children, function (x) { x.classList.toggle('on', x.getAttribute('data-v') === 'long'); }); var o = document.querySelector('#cgT' + id + ' .csel-opt[data-value="std"]'); if (o && $('cgT' + id).value !== 'std') o.click(); render(); return; }
+    var k = st.lots.indexOf(id); if (k < 0) return; st.lots.splice(k, 1); var nd = $('cgL' + id); if (nd && nd.parentNode) nd.parentNode.removeChild(nd); renumber(); render();
+  }
+  function renumber() {
+    st.lots.forEach(function (id, i) { var l = document.querySelector('#cgL' + id + ' .cg-lh .lab'); if (l) l.textContent = 'Sale ' + (i + 1); var x = document.querySelector('#cgL' + id + ' .cg-x'); if (x) { x.setAttribute('aria-label', 'Remove sale ' + (i + 1)); x.style.display = st.lots.length > 1 ? '' : 'none'; } });
+    $('cgAddLot').style.display = st.lots.length >= 12 ? 'none' : '';
+  }
+
+  /* ---------- state picker (same behaviour as the paycheck and income tax State field) ---------- */
+  function typeahead(hidId, inId, listId, opts, label, onPick, none) {
+    var el = $(hidId), input = $(inId), box = $(listId), val = '', hits = [], act = -1;
+    Object.defineProperty(el, 'value', { configurable: true, get: function () { return val; }, set: function (v) { val = v || ''; input.value = label(val); } });
+    function rank(o, q) { if (o.label.toLowerCase().indexOf(q) === 0) return 0; if ((' ' + o.s).indexOf(' ' + q) >= 0) return 1; return o.s.indexOf(q) >= 0 ? 2 : -1; }
+    function close() { box.style.display = 'none'; input.setAttribute('aria-expanded', 'false'); act = -1; }
+    function open(full) {
+      var q = full ? '' : input.value.trim().toLowerCase(), found = [];
+      opts().forEach(function (o, i) { var rk = q ? rank(o, q) : 0; if (rk >= 0) found.push({ o: o, r: rk, i: i }); });
+      found.sort(function (x, y) { return x.r - y.r || x.i - y.i; });
+      hits = found.map(function (h) { return h.o; });
+      act = q && hits.length ? 0 : -1;
+      box.innerHTML = hits.length ? hits.map(function (o, i) { return '<button type="button" class="st-ta-opt' + (!q && o.v === val ? ' on' : '') + (q && i === act ? ' kb' : '') + '" role="option" data-i="' + i + '"><span>' + o.label + '</span>' + (o.typed ? '<b>type a rate</b>' : '') + '</button>'; }).join('') : '<div class="st-ta-none">' + none + ' “' + esc(input.value) + '”.</div>';
+      box.style.display = 'block'; input.setAttribute('aria-expanded', 'true');
+      var cur = box.querySelector('.st-ta-opt.on'); box.scrollTop = cur && !q ? Math.max(0, cur.offsetTop - 60) : 0;
+    }
+    function pick(o) { if (!o) return; var changed = o.v !== val; close(); el.value = o.v; input.blur(); if (changed) onPick(); }
+    input.addEventListener('focus', function () { input.select(); open(true); });
+    input.addEventListener('input', function (e) { e.stopPropagation(); if (!input.value.trim() && val) { val = ''; onPick(); } open(!input.value.trim()); });
+    input.addEventListener('blur', function () { setTimeout(function () { close(); input.value = label(val); }, 150); });
+    input.addEventListener('keydown', function (e) {
+      var os = box.querySelectorAll('.st-ta-opt');
+      if (e.key === 'Escape') { close(); input.value = label(val); return; }
+      if (!os.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = e.key === 'ArrowDown' ? Math.min(os.length - 1, act + 1) : Math.max(0, act - 1); [].forEach.call(os, function (o, i) { o.classList.toggle('kb', i === act); }); os[act].scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(hits[act >= 0 ? act : 0]); }
+    });
+    box.addEventListener('mousedown', function (e) { e.preventDefault(); var bt = e.target.closest('.st-ta-opt'); if (bt) pick(hits[+bt.getAttribute('data-i')]); });
+  }
+  var PE = CalcThis.payEngine;
+  function needRate(code, year) { return !!st.adv && !!code && code !== 'CA' && !IT.NOTAX[code]; }
+  var ST_OPTS = [{ v: '', label: 'Federal taxes only', s: 'federal taxes only no state' }];
+  Object.keys(NAMES).sort(function (x, y) { return NAMES[x] < NAMES[y] ? -1 : 1; }).forEach(function (cd) {
+    var s = PE && PE.STATES[cd], ok = cd === 'CA' || IT.NOTAX[cd] || (s && s.method !== 'pending');
+    ST_OPTS.push({ v: cd, label: NAMES[cd], s: (NAMES[cd] + ' ' + cd).toLowerCase(), typed: false });
+    if (cd === 'NY') ST_OPTS.push({ v: 'NYC', label: 'New York City', s: 'new york city nyc manhattan brooklyn queens bronx staten island' });
+  });
+  typeahead('cgState', 'cgStateIn', 'cgStateList', function () { return ST_OPTS; }, function (v) { if (!v) return ''; for (var i = 0; i < ST_OPTS.length; i++) if (ST_OPTS[i].v === v) return ST_OPTS[i].label; return ''; }, function () { render(); }, 'No state matches');
+
+  /* ---------- picture: the income stack ---------- */
+  function drawStack(R) {
+    var L = R.layers, T = R.T, c = R.c;
+    var seg = [], oth = L.ord, stP = Math.max(0, Math.min(R.stGain, oth)), other = oth - stP;
+    var restSeg = L.rest > 0.5 ? ['cg-c-rest', L.rest, 'Gain taxed at your ordinary rate'] : null;
+    if (other > 0.5) seg.push(['cg-c-oth', other, 'Your other income, after deductions']);
+    if (stP > 0.5) seg.push(['cg-c-st', stP, 'Short-term gain, taxed like income']);
+    if (restSeg) seg.push(restSeg);
+    if (L.z > 0.5) seg.push(['cg-c-z', L.z, 'Long-term gain taxed at 0%']);
+    if (L.f15 > 0.5) seg.push(['cg-c-15', L.f15, 'Long-term gain taxed at 15%']);
+    if (L.f20 > 0.5) seg.push(['cg-c-20', L.f20, 'Long-term gain taxed at 20%']);
+    if (L.a25 > 0.5) seg.push(['cg-c-25', L.a25, 'Gain from depreciation, taxed at up to 25%']);
+    if (L.a28 > 0.5) seg.push(['cg-c-28', L.a28, 'Collectibles gain, taxed at up to 28%']);
+    var scale = Math.max(T, c[0], 1) * 1.04, x = 0, h = '<div class="cg-bar" role="img" aria-label="Your taxable income with the gain stacked on top, coloured by tax rate">';
+    seg.forEach(function (s) { var w = s[1] / scale * 100; h += '<span class="cg-seg ' + s[0] + '" style="left:' + x.toFixed(2) + '%;width:' + w.toFixed(2) + '%"></span>'; x += w; });
+    [[c[0], 'The 0% band ends'], [c[1], 'The 15% band ends']].forEach(function (t) { if (t[0] <= scale) h += '<span class="cg-tick" style="left:' + (t[0] / scale * 100).toFixed(2) + '%"></span>'; });
+    h += '</div><div class="cg-bar-k">' + seg.map(function (s) { return '<span><b class="cg-sw ' + s[0] + '"></b>' + s[2] + ' ' + m0(s[1]) + '</span>'; }).join('') + '<span><b class="cg-sw cg-tickw"></b>Where the 0% band ends: ' + m0(c[0]) + '</span></div>';
+    $('cgStack').innerHTML = h;
+  }
+
+  function render() {
+    var inv = st.mode === 'inv';
+    show('cgInvW', inv); show('cgProfW', inv && st.how === 'profit'); show('cgLotsW', inv && st.how !== 'profit'); show('cgHomeW', !inv); show('cgAdv', st.adv);
+    var year = st.year, status = $('cgStatus').value || 'single', joint = status === 'mfj' || status === 'qss';
+    var code = $('cgState').value || '', typed = needRate(code, year);
+    show('cgStRateW', typed); show('cgSpAgeW', joint);
+    var ptype = $('cgPType').value || 'main', main = ptype === 'main';
+    var soft = null, partial = null;
+    function pull(id) {
+      var r = read(id, SPEC[id]); if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: id }; if (r.partial && !partial) partial = id; return r.v;
+    }
+    var income = pull('cgInc'), adj = st.adv ? pull('cgAdj') : undefined, oST = st.adv ? pull('cgOST') : undefined, oLT = st.adv ? pull('cgOLT') : undefined, cST = st.adv ? pull('cgCST') : undefined, cLT = st.adv ? pull('cgCLT') : undefined;
+    var age = st.adv ? pull('cgAge') : undefined, spAge = st.adv && joint ? pull('cgSpAge') : undefined, stRate = typed ? pull('cgStRate') : undefined;
+    setNote('cgIncNote', income === undefined ? 'Wages and other income for the year, before deductions. Leave it empty to count $0.' : (income > 0 ? m0(income) + ' of other income. The standard deduction for ' + year + ' (' + m0(IT.Y[year].std[IT.idx(status)]) + ' for ' + STATUS[status] + ') comes off it.' : 'No other income, so the gain is the only income.'));
+    setNote('cgStNote', !code ? 'Pick your state to add its tax. With no state picked, only federal tax is counted.' : code === 'CA' ? 'California taxes gains like other income; worked out from the Franchise Tax Board rules.' : code === 'WA' ? 'Washington has no income tax, but it has a separate tax on large long-term gains that is not included here.' : IT.NOTAX[code] ? NAMES[code] + ' has no state tax on wages or gains.' : 'Built in: an estimate of ' + NAMES[code === 'NYC' ? 'NY' : code] + ' tax on your income including the gain, from the state’s ' + ((PE && PE.STATES[code === 'NYC' ? 'NY' : code] && PE.STATES[code === 'NYC' ? 'NY' : code].method !== 'pending') ? '2026 withholding rules' : '2026 income tax brackets') + (year !== 2026 ? ' (also used for 2025)' : '') + '. Most states tax gains like other income.');
+    if (typed) setNote('cgStRateNote', stRate !== undefined ? 'Your own rate replaces the built-in estimate: the state tax is ' + pf(stRate) + ' of your income including the gain.' : 'Optional. Only if you know your exact rate. Leave it empty to use the built-in estimate.');
+    if (st.adv) {
+      setNote('cgAdjNote', adj !== undefined ? 'Takes ' + m0(adj) + ' off your other income (401(k), IRA, or itemized deductions above the standard deduction).' : 'Optional. 401(k), IRA or itemized deductions above the standard deduction.');
+      setNote('cgOSTNote', oST !== undefined ? (oST >= 0 ? 'Other short-term gains of ' + m0(oST) + ' are added.' : 'Other short-term losses of ' + m0(-oST) + ' offset the gains.') : 'Optional. Gains or losses from other sales this year held a year or less (a loss as −2000).');
+      setNote('cgOLTNote', oLT !== undefined ? (oLT >= 0 ? 'Other long-term gains of ' + m0(oLT) + ' are added.' : 'Other long-term losses of ' + m0(-oLT) + ' offset the gains.') : 'Optional. Gains or losses from other sales this year held more than a year.');
+      setNote('cgCSTNote', cST !== undefined ? 'A short-term loss of ' + m0(cST) + ' from earlier years offsets this year’s gains.' : 'Optional. An unused short-term loss carried from earlier years.');
+      setNote('cgCLTNote', cLT !== undefined ? 'A long-term loss of ' + m0(cLT) + ' from earlier years offsets this year’s gains.' : 'Optional. An unused long-term loss carried from earlier years.');
+      setNote('cgAgeNote', age !== undefined ? (age >= 65 ? 'Age 65 or older: the larger standard deduction and the senior deduction apply.' : 'Under 65: the regular standard deduction.') : 'Optional. Under 65 is assumed when empty.');
+      if (joint) setNote('cgSpAgeNote', spAge !== undefined ? (spAge >= 65 ? 'Your spouse is 65 or older: the extra deductions apply.' : 'Your spouse is under 65.') : 'Optional. Under 65 is assumed when empty.');
+    }
+    var needTxt = inv ? (st.how === 'profit' ? 'Type your profit from the stocks you sold in one of the two boxes to see the tax.' : 'Type “Sold for” and “You paid” in Sale 1 to see the tax.') : 'Type the sale price, the purchase price and how long you owned it' + (main ? ' and lived there.' : '.');
+    function none(msg, at) {
+      $('cgLab').textContent = (po ? 'Tax on this income' : 'Tax on this sale'); $('cgBig').textContent = '—'; $('cgBig').parentNode.classList.remove('cc-long'); $('cgSub').textContent = msg || needTxt; $('cgBody').style.display = 'none';
+      $('cgMLab').textContent = (po ? 'Tax on this income' : 'Tax on this sale'); $('cgMVal').textContent = '—';
+      setHint(soft ? soft.msg : (partial ? 'Finish the number.' : ''), soft ? soft.at : partial);
+    }
+    /* ----- the sale itself ----- */
+    var o = { year: year, status: status, income: income || 0, adj: adj || 0, otherST: oST || 0, otherLT: oLT || 0, carryST: cST || 0, carryLT: cLT || 0, sST: 0, sLT: 0, c28: 0, u25: 0, state: code, stRate: stRate || 0, age: age, spAge: spAge };
+    var detail = null, lotInfo = [], heldDates = [], proceeds = 0, paidTot = 0;
+    var po = inv && st.how === 'profit';
+    if (po) {
+      var qs = pull('cgQS'), ql = pull('cgQL');
+      setNote('cgQSNote', qs !== undefined ? (qs >= 0 ? 'A short-term profit of ' + m0(qs) + ', taxed like your other income.' : 'A short-term loss of ' + m0(-qs) + ', it offsets other gains.') : 'Profit or loss on stocks, crypto or funds you held a year or less. Leave it empty if none. A loss as −2000.');
+      setNote('cgQLNote', ql !== undefined ? (ql >= 0 ? 'A long-term profit of ' + m0(ql) + ', taxed at 0%, 15% or 20%.' : 'A long-term loss of ' + m0(-ql) + ', it offsets other gains.') : 'Profit or loss on what you held more than a year. Leave it empty if none. A loss as −2000. Your broker’s 1099-B shows both totals.');
+      if (qs === undefined && ql === undefined) { none(needTxt); return; }
+      o.sST = qs || 0; o.sLT = ql || 0;
+      if (qs !== undefined) lotInfo.push({ n: 1, gain: qs, long: false, coll: false, sold: 0, paid: 0 });
+      if (ql !== undefined) lotInfo.push({ n: 2, gain: ql, long: true, coll: false, sold: 0, paid: 0 });
+    } else if (inv) {
+      var done = 0, firstBad = null;
+      st.lots.forEach(function (id, k) {
+        var a = read('cgS' + id, { name: 'The sale price', ex: '25000' }), b = read('cgP' + id, { name: 'What you paid', ex: '10000' }), held = st.held[id];
+        show('cgDw' + id, held === 'short'); show('cgTw' + id, st.adv);
+        var dn = '';
+        if (held === 'short') {
+          var dv = $('cgD' + id).value.trim();
+          if (dv) { var dt = parseDate(dv); dn = dt ? 'It turns long-term for a sale on ' + longDate(dt) + ' or later (more than one year after you got it).' : 'Type the date as mm/dd/yyyy, for example 03/15/2026.'; if (dt) heldDates.push({ n: k + 1, d: longDate(dt) }); }
+          else dn = 'Optional. Type the day you bought it to see the date it turns long-term.';
+        }
+        setNote('cgDn' + id, dn);
+        var msg = '';
+        if (a.msg || b.msg) { msg = (a.msg || b.msg); if (!soft) soft = { msg: msg + ' This sale is left out for now.', at: a.msg ? 'cgS' + id : 'cgP' + id }; }
+        else if (a.partial || b.partial) { msg = 'Finish the number.'; if (!partial) partial = a.partial ? 'cgS' + id : 'cgP' + id; }
+        else if (a.e && b.e) msg = '';
+        else if (a.e) msg = 'Type what it sold for too.';
+        else if (b.e) msg = 'Type what you paid for it too.';
+        else {
+          var gain = a.v - b.v, kind = st.adv && $('cgT' + id).value === 'coll' ? 'coll' : 'std', isLong = held === 'long';
+          if (isLong) { o.sLT += gain; if (kind === 'coll') o.c28 += gain; } else o.sST += gain;
+          proceeds += a.v; paidTot += b.v; done++;
+          lotInfo.push({ n: k + 1, gain: gain, long: isLong, coll: kind === 'coll', sold: a.v, paid: b.v });
+          msg = (gain >= 0 ? 'Gain of ' + m0(gain) : 'Loss of ' + m0(-gain)) + ', ' + (isLong ? 'long-term' : 'short-term') + (kind === 'coll' && !isLong ? ' (collectibles held a year or less are taxed like income)' : '') + '.';
+        }
+        setNote('cgN' + id, msg);
+      });
+      if (done === 0) { none(needTxt); return; }
+      o.sold = proceeds; o.paid = paidTot;
+    } else {
+      show('cgUseW', main); show('cgLookW', main); show('cgBothW', main && joint); show('cgDepW', !main || st.adv); show('cgLandW', !main); show('cgWhyW', main);
+      var g = {}, bad = false;
+      ['cgSale', 'cgSellC', 'cgBuy', 'cgBuyC', 'cgImp', 'cgOwn', 'cgMort'].concat(main ? ['cgUse'] : []).concat(!main || st.adv ? ['cgDep'] : []).concat(!main ? ['cgLand'] : []).forEach(function (id) { var v = pull(id); if (v !== undefined) g[id] = v; });
+      var landEst = null;
+      var look = (st.look === 'yes'), both = !(st.both === 'no'), why = st.why === 'yes';
+      var ownM = g.cgOwn === undefined ? null : Math.round(g.cgOwn * 12), useM = g.cgUse === undefined ? null : Math.round(Math.min(5, g.cgUse) * 12);
+      setNote('cgSaleNote', g.cgSale !== undefined ? 'The home or property sold for ' + m0(g.cgSale) + '.' : 'What the buyer paid, before any costs.');
+      setNote('cgSellCNote', g.cgSellC !== undefined ? (g.cgSale > 0 ? m0(g.cgSellC) + ' is ' + pf(g.cgSellC / g.cgSale * 100) + ' of the sale price. It lowers the gain.' : 'It lowers the gain.') : 'Optional. Agent fees, title and transfer taxes, about 6% of the price.');
+      setNote('cgBuyNote', g.cgBuy !== undefined ? 'You paid ' + m0(g.cgBuy) + ' for it.' : 'What you paid for it (the price on the purchase contract).');
+      setNote('cgBuyCNote', g.cgBuyC !== undefined ? 'Closing costs of ' + m0(g.cgBuyC) + ' when you bought raise your basis.' : 'Optional. Closing costs you paid when you bought it.');
+      setNote('cgImpNote', g.cgImp !== undefined ? m0(g.cgImp) + ' of improvements raises your basis. Repairs do not count.' : 'Optional. Additions, a new roof, a remodel (not repairs).');
+      if (!main || st.adv) setNote('cgDepNote', g.cgDep !== undefined ? (g.cgDep > 0 ? m0(g.cgDep) + ' of depreciation lowers your basis and is taxed at up to 25% when you sell.' : 'No depreciation.') : (main ? 'Optional. Depreciation you claimed for a home office or rental use.' : 'Optional. Depreciation you claimed on the property (check your past returns).'));
+      if (!main) {
+        if (g.cgDep === undefined && g.cgLand !== undefined && g.cgBuy !== undefined && g.cgOwn !== undefined) {
+          var bld = Math.max(0, g.cgBuy + (g.cgBuyC || 0) - g.cgLand); landEst = Math.round(Math.min(bld, bld / 27.5 * g.cgOwn));
+          g.cgDep = landEst; setNote('cgDepNote', 'Estimated ' + m0(landEst) + ': the building (' + m0(bld) + ') over 27.5 years, for ' + g.cgOwn + (g.cgOwn === 1 ? ' year' : ' years') + '. Type your real figure to replace it.');
+        }
+        setNote('cgLandNote', g.cgLand !== undefined ? (g.cgDep !== undefined && landEst === null ? 'Not used: you typed the depreciation yourself.' : 'Land is not depreciable. Used with the years owned to estimate the depreciation when you leave it empty.') : 'Optional. The part of the price that was land (see the property tax bill). Leave empty if you know the depreciation.');
+      }
+      setNote('cgMortNote', g.cgMort !== undefined ? 'You pay the lender ' + m0(g.cgMort) + ' at closing; the cash you keep subtracts it.' : 'Optional. The loan balance paid off at closing, to see the cash you keep.');
+      setNote('cgOwnNote', g.cgOwn !== undefined ? (ownM > 12 ? 'Owned ' + ownM + ' months: more than a year, so the gain is long-term.' : 'Owned ' + ownM + ' months: a year or less, so the gain is short-term and taxed like income.') : 'How long you owned it, in years (3.5 for three and a half).');
+      if (main) setNote('cgUseNote', g.cgUse !== undefined ? (g.cgUse > 5 ? 'Only the last 5 years count, so 5 years is used.' : useM >= 24 ? 'Lived there ' + useM + ' months of the last 5 years: the use test is met.' : 'Lived there ' + useM + ' months: under the 24 months the use test needs.') : 'How long it was your main home in the last 5 years, in years.');
+      if (g.cgOwn === undefined || g.cgSale === undefined || g.cgBuy === undefined || (main && g.cgUse === undefined)) {
+        if (!soft && !partial) { var miss = []; if (g.cgSale === undefined) miss.push('the sale price'); if (g.cgBuy === undefined) miss.push('the purchase price'); if (g.cgOwn === undefined) miss.push('how long you owned it'); if (main && g.cgUse === undefined) miss.push('how long you lived there'); none('Type ' + miss.join(', ') + '.'); return; }
+        none(); return;
+      }
+      detail = E.home({ type: ptype, status: status, sale: g.cgSale, sellCost: g.cgSellC || 0, buy: g.cgBuy, buyCost: g.cgBuyC || 0, imp: g.cgImp || 0, dep: g.cgDep || 0, ownY: g.cgOwn, useY: Math.min(5, g.cgUse || 0), look: look, both: both, why: why });
+      detail.mort = g.cgMort || 0; detail.sale = g.cgSale; detail.sellCost = g.cgSellC || 0;
+      var tests = main && !look && ownM >= 24 && useM >= 24;
+      show('cgWhyW', main && !tests);
+      if (main) setNote('cgLookNote', look ? 'You used the exclusion on another home sale in the last 2 years, so the full exclusion is not available.' : 'You did not use it in the last 2 years.');
+      if (main && joint) setNote('cgBothNote', both ? 'Both of you meet the use test: up to $500,000 is excluded.' : 'Only one of you meets the use test: up to $250,000 is excluded.');
+      if (main && !tests) setNote('cgWhyNote', why ? 'A reduced exclusion is worked out: your time divided by 24 months, times the limit.' : 'Moved for work (50+ miles farther), health or an unforeseen event? Answer Yes for a reduced exclusion.');
+      if (detail.long) o.sLT = detail.taxable; else o.sST = detail.taxable;
+      o.u25 = detail.u25; proceeds = detail.realized; paidTot = detail.basis;
+      if (detail.loss || detail.gain === 0) {
+        var msgL = detail.gain === 0 ? 'The sale brought in exactly what you paid, so there is no gain and no tax.' : (ptype === 'rental' ? 'A loss on a rental property is generally an ordinary loss on Form 4797, not a capital loss; it is not worked out here and adds no tax.' : 'A loss of ' + m0(-detail.gain) + '. A loss on a personal home or second home is not deductible, and there is no tax.');
+        detail.noTax = true;
+        $('cgLab').textContent = (po ? 'Tax on this income' : 'Tax on this sale'); $('cgBig').textContent = '—'; $('cgBig').parentNode.classList.remove('cc-long'); $('cgSub').textContent = msgL; $('cgBody').style.display = 'none';
+        $('cgMLab').textContent = (po ? 'Tax on this income' : 'Tax on this sale'); $('cgMVal').textContent = '—';
+        setHint(soft ? soft.msg : '', soft ? soft.at : null);
+        return;
+      }
+    }
+    /* ----- the tax ----- */
+    var R = E.calc(o);
+    R.stGain = Math.max(0, Math.min(R.gST, R.f.netCap));
+    var ok = isFinite(R.total);
+    if (!ok) { none('These numbers are too large to work out.'); return; }
+    var fedPlusNiit = R.fed + R.niit, total = R.total;
+    var gainShown = inv ? lotInfo.reduce(function (a, l) { return a + l.gain; }, 0) : detail.taxable;
+    var netFlow = proceeds - total;
+    $('cgLab').textContent = total < -0.5 ? 'Tax saved by this sale' : (po ? 'Tax on this income' : 'Tax on this sale');
+    var big = m0(Math.abs(total) < 0.5 ? 0 : Math.abs(total)); $('cgBig').textContent = big; $('cgBig').parentNode.classList.toggle('cc-long', big.length > 14);
+    var parts = [];
+    parts.push('Federal ' + m0(R.fed));
+    if (R.niit > 0.5) parts.push('investment income tax ' + m0(R.niit));
+    if (code) parts.push((R.stateKnown ? 'state ' + m0(R.state) : 'state: type your rate'));
+    $('cgSub').textContent = (total < -0.5 ? 'The loss lowers your tax: ' : '') + parts.join(', ') + (gainShown > 0 ? ' on ' + (inv ? 'a net gain of ' : 'a taxable gain of ') + m0(gainShown) : '');
+    $('cgBody').style.display = ''; $('cgMLab').textContent = total < -0.5 ? 'Tax saved' : (po ? 'Tax on this income' : 'Tax on this sale'); $('cgMVal').textContent = big;
+    var effOnGain = gainShown > 0 ? total / gainShown * 100 : 0;
+    var tip;
+    if (R.f.netCap < 0) tip = 'This year’s sales end in a net loss of ' + m0(-R.f.netCap) + '. Up to ' + m0(status === 'mfs' ? 1500 : 3000) + ' of it lowers your income' + (R.carryNext > 0.5 ? ', and ' + m0(R.carryNext) + ' carries to next year.' : '.');
+    else tip = 'On a gain of ' + m0(gainShown) + ' you owe ' + m0(Math.max(0, total)) + ' in tax, ' + pf(Math.max(0, effOnGain)) + ' of the gain' + (R.niit > 0.5 ? ', including the 3.8% investment income tax' : '') + '. ' + (inv ? (po ? 'You keep ' + m0(gainShown - Math.max(0, total)) + ' of the ' + m0(gainShown) + ' profit after this tax.' : 'You keep ' + m0(proceeds - Math.max(0, total)) + ' of the ' + m0(proceeds) + ' you sold for.') : 'After selling costs, the mortgage and tax, you keep ' + m0(detail.realized - detail.mort - Math.max(0, total)) + '.');
+    $('cgTip').textContent = tip;
+    /* picture */
+    var showStack = R.T > 0 && (R.f.ltPref > 0 || R.stGain > 0 || R.layers.ord > 0);
+    show('cgStackWrap', showStack);
+    if (showStack) {
+      drawStack(R);
+      var bits = [];
+      bits.push('The bar is your taxable income for ' + year + ' (' + m0(R.T) + ' after the standard deduction), with the gain stacked on top of your other income.');
+      if (R.f.ltPref > 0) bits.push('A long-term gain is taxed at 0% up to ' + m0(R.c[0]) + ' of taxable income, 15% up to ' + m0(R.c[1]) + ' and 20% above that (' + STATUS[status] + ', IRS Rev. Proc. 2025-32 for 2026).');
+      setNote('cgStackKey', bits.join(' '));
+    }
+    /* sell now or wait */
+    var lg = E.ifLong(o), waitOn = !!lg && R.gST > 0 && o.sST > 0;
+    show('cgWaitWrap', waitOn);
+    if (waitOn) {
+      var tNow = Math.max(0, total), tLong = Math.max(0, lg.total), top = Math.max(tNow, tLong, 1), save = tNow - tLong;
+      $('cgWait').innerHTML = '<div class="cg-cmp-r"><span class="cg-cmp-n">Sell now (short-term)</span><span class="cg-cmp-t"><i style="width:' + (tNow / top * 100).toFixed(1) + '%;background:#B5503F"></i></span><span class="cg-cmp-v">' + m0(tNow) + '</span></div>' +
+        '<div class="cg-cmp-r"><span class="cg-cmp-n">Hold past one year<b>long-term</b></span><span class="cg-cmp-t"><i style="width:' + (tLong / top * 100).toFixed(1) + '%;background:#37503F"></i></span><span class="cg-cmp-v">' + m0(tLong) + '</span></div>';
+      setNote('cgWaitNote', save > 0.5 ? 'Holding the short-term part past one year would save about ' + m0(save) + ' if the price did not change.' + (heldDates.length ? ' ' + heldDates.map(function (h) { return 'Sale ' + h.n + ' turns long-term for a sale on ' + h.d + ' or later.'; }).join(' ') : '') : 'Holding it longer would not change the tax here.');
+    }
+    /* what would it take */
+    var take = [], room0 = Math.max(0, R.c[0] - R.T0), roomNow = Math.max(0, R.c[0] - R.T);
+    var mg = E.marginal(o, total);
+    if (R.f.netCap > 0) take.push('Each extra $1,000 of ' + (o.sLT > 0 || o.sST <= 0 ? 'long-term' : 'short-term') + ' gain would add about ' + m0(mg) + ' of tax (' + pf(mg / 10) + ').');
+    if (R.T0 < R.c[0]) take.push('Before this sale you had ' + m0(room0) + ' of room where long-term gains are taxed at 0%' + (roomNow > 0.5 ? '; ' + m0(roomNow) + ' is still free.' : '; the sale used all of it.'));
+    else take.push('Your other income already fills the 0% band (' + m0(R.c[0]) + '), so long-term gains start at 15%.');
+    if (R.T < R.c[1] && R.f.ltPref > 0) take.push('You could add ' + m0(R.c[1] - R.T) + ' more taxable income before the 20% rate applies.');
+    var niitRoom = R.niitThr - R.magi;
+    if (R.f.netCap > 0) take.push(R.niit > 0.5 ? 'Your income is ' + m0(R.magi - R.niitThr) + ' above the ' + m0(R.niitThr) + ' limit, so 3.8% applies to ' + m0(Math.min(R.f.capInc + 0, R.magi - R.niitThr)) + ' of gain.' : 'The 3.8% investment income tax starts above an income of ' + m0(R.niitThr) + ' (yours is ' + m0(R.magi) + '): you are ' + m0(Math.max(0, niitRoom)) + ' below it.');
+    if (R.carryNext > 0.5) take.push('A loss of ' + m0(R.carryNext) + ' carries forward to next year.');
+    if (take.length) $('cgTake').innerHTML = take.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    show('cgTakeWrap', take.length > 0);
+    /* numbers */
+    var rows = [], cls = [];
+    function add(a, b, c) { rows.push([a, b]); cls.push(c || ''); }
+    if (inv) { if (!po) { add('Sold for', m0(proceeds)); add('You paid', m0(paidTot)); } add('Net gain or loss of the sales', m0(gainShown)); }
+    else { add('Sale price', m0(detail.sale)); add('Selling costs', '−' + m0(detail.sellCost).replace('−', '')); add('Your cost basis', m0(detail.basis)); add('Gain', m0(detail.gain)); if (detail.excl > 0) add('Home sale exclusion', '−' + m0(detail.excl)); add('Taxable gain', m0(detail.taxable)); }
+    add('Federal income tax on the gain', m0(R.fed));
+    if (R.niit > 0.5) add('Net investment income tax (3.8%)', m0(R.niit));
+    if (code) add('State tax' + (R.stateKnown && R.A.s.est ? ' (estimate)' : ''), R.stateKnown ? m0(R.state) : 'type a rate');
+    add('Total tax on the sale', m0(total), 'cg-sum');
+    add('Tax as a share of the gain', gainShown > 0 ? pf(effOnGain) : '—');
+    if (inv) add(po ? 'You keep from the profit' : 'You keep from the sales', po ? m0(gainShown - Math.max(0, total)) : m0(proceeds - Math.max(0, total))); else add('Cash to you after the mortgage and tax', m0(detail.realized - detail.mort - Math.max(0, total)), 'cg-sum');
+    tbl('cgNumT', ['Item', 'Amount'], rows, cls);
+    /* the layers */
+    var L = R.layers, lr = [];
+    function lay(name, amt, rate, tax) { if (amt > 0.5) lr.push([name, m0(amt), rate, m0(tax)]); }
+    var ordSt = Math.max(0, Math.min(R.stGain, L.ord));
+    var ordTaxTotal = IT.ordTax(year, status, L.ord);
+    lr.push(['Your income after deductions (before the gain)', m0(R.T0), 'bracket', m0(IT.ordTax(year, status, R.T0))]);
+    if (ordSt > 0.5) lr.push(['Short-term gain, taxed like income', m0(ordSt), 'your bracket', m0(Math.max(0, ordTaxTotal - IT.ordTax(year, status, Math.max(0, L.ord - ordSt))))]);
+    lay('Long-term gain at 0%', L.z, '0%', 0); lay('Long-term gain at 15%', L.f15, '15%', 0.15 * L.f15); lay('Long-term gain at 20%', L.f20, '20%', 0.2 * L.f20);
+    if (L.rest > 0.5) lr.push(['Depreciation or collectibles gain in a lower bracket', m0(L.rest), 'your bracket', m0(L.tRest)]);
+    lay('Gain from depreciation', L.a25, '25%', L.t25); lay('Collectibles gain', L.a28, '28%', L.t28);
+    if (R.niit > 0.5) lr.push(['Net investment income tax', m0(Math.min(R.f.capInc, R.magi - R.niitThr)), '3.8%', m0(R.niit)]);
+    tbl('cgLayerT', ['Part', 'Amount', 'Rate', 'Tax'], lr, null);
+    setNote('cgLayerKey', 'Tax on your income before the gain is shown for comparison; the totals above are the difference the sale makes. Whole dollars.');
+    /* the home */
+    show('cgHomeWrap', !inv);
+    if (!inv) {
+      var hr = [['Sale price', m0(detail.sale)], ['Selling costs', '−' + m0(detail.sellCost).replace('−', '')], ['Amount you got', m0(detail.realized)], ['Purchase price + buying costs + improvements', m0(detail.basis + detail.dep)]];
+      if (detail.dep > 0) hr.push(['Depreciation claimed', '−' + m0(detail.dep)]);
+      hr.push(['Adjusted basis', m0(detail.basis)], ['Gain', m0(detail.gain)]);
+      if (main) hr.push(['Exclusion allowed', detail.kind === 'none' ? '$0' : m0(detail.limit) + (detail.kind === 'reduced' ? ' (reduced)' : '')], ['Excluded from tax', '−' + m0(detail.excl)]);
+      hr.push(['Taxable gain', m0(detail.taxable)]);
+      if (detail.u25 > 0) hr.push(['Of it, from depreciation (up to 25%)', m0(detail.u25)]);
+      tbl('cgHomeT', ['Step', 'Amount'], hr, null);
+      var why2 = !main ? (ptype === 'second' ? 'A second home gets no exclusion: the whole gain is taxable.' : 'A rental property gets no home sale exclusion: the whole gain is taxable, and depreciation you claimed is taxed at up to 25%.') : detail.kind === 'full' ? 'You meet the ownership, use and look-back tests, so up to ' + m0(detail.limit) + ' of gain is excluded' + (detail.dep > 0 ? ', but not the part from depreciation.' : '.') : detail.kind === 'reduced' ? 'You did not meet the tests but moved for a qualifying reason, so the exclusion is ' + m0(detail.limit) + ' (' + Math.round(detail.frac * 24) + ' of 24 months).' : (look ? 'You used the exclusion on another sale in the last 2 years, so none applies. A partial exclusion may still apply in some cases; it is not worked out here.' : 'You do not meet the 2-of-5-year tests, so there is no exclusion. If you moved for work, health or an unforeseen event, answer Yes above.');
+      setNote('cgHomeKey', why2 + ' A rental period before you lived there can reduce the exclusion (Publication 523, Worksheet 3); that is not worked out here.');
+    }
+    var jar = $('cgCopyTxt'); jar.textContent = 'Capital gains tax: ' + big + ' (' + $('cgSub').textContent + '). ' + (inv ? 'Net gain ' + m0(gainShown) : 'Taxable gain ' + m0(detail.taxable)) + ', tax year ' + year + ', ' + STATUS[status] + '. Estimate from calcthis.co/capital-gains-tax-calculator/';
+    var how = ['Gain = what it sold for minus what you paid' + (inv ? '' : ' (plus buying costs and improvements, minus selling costs and depreciation)') + '. Held more than a year = long-term; a year or less = short-term, taxed like income.'];
+    if (o.otherST || o.otherLT || o.carryST || o.carryLT) how.push('Gains and losses of the same kind are netted first, then a net loss of up to ' + m0(status === 'mfs' ? 1500 : 3000) + ' lowers your income and the rest carries forward.');
+    how.push('The gain is added to your income (' + m0(Math.max(0, o.income - o.adj)) + ' minus the ' + m0(IT.Y[year].std[IT.idx(status)]) + ' standard deduction = ' + m0(R.T0) + ' taxable) so the tax is worked out for the whole year with and without the sale; the difference is ' + m0(total) + '.');
+    if (R.f.ltPref > 0) how.push('Long-term gains are layered on top of your income: 0% up to ' + m0(R.c[0]) + ' of taxable income, 15% up to ' + m0(R.c[1]) + ', 20% above (IRS Rev. Proc. 2025-32).');
+    if (R.niit > 0.5) how.push('3.8% applies to the smaller of the investment income or the amount your income is over ' + m0(R.niitThr) + ' (IRS Topic 559).');
+    $('cgHow').innerHTML = how.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    setHint(soft ? soft.msg : '', soft ? soft.at : null);
+    fitTables();
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#cgBody table'), function (t) { t.classList.remove('cg-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('cg-tight'); }); }
+
+  function segOf(id, setter) { [].forEach.call($(id).children, function (b) { b.addEventListener('click', function () { setter(b.getAttribute('data-v')); [].forEach.call($(id).children, function (x) { x.classList.toggle('on', x === b); }); render(); }); }); }
+  function markSeg(id, v) { [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === String(v)); }); }
+  segOf('cgMode', function (v) { st.mode = v; });
+  segOf('cgYear', function (v) { st.year = +v; });
+  segOf('cgWay', function (v) { st.how = v; });
+  segOf('cgLook', function (v) { st.look = v; });
+  segOf('cgBoth', function (v) { st.both = v; });
+  segOf('cgWhy', function (v) { st.why = v; });
+  $('cgStatus').closest('.card').addEventListener('input', function () { render(); });
+  ['cgStatus', 'cgPType'].forEach(function (id) { $(id).addEventListener('change', render); });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  var ALL = ['cgQS', 'cgQL', 'cgLand', 'cgInc', 'cgAdj', 'cgOST', 'cgOLT', 'cgCST', 'cgCLT', 'cgAge', 'cgSpAge', 'cgStRate', 'cgSale', 'cgSellC', 'cgBuy', 'cgBuyC', 'cgImp', 'cgDep', 'cgMort', 'cgOwn', 'cgUse'];
+  $('cgAddLot').addEventListener('click', function () { addLot(); render(); });
+  $('cgEx').addEventListener('click', function () {
+    if (st.mode === 'inv' && st.how === 'profit') { $('cgQS').value = ''; $('cgQL').value = '15,000'; }
+    else if (st.mode === 'inv') { var id = st.lots[0]; $('cgS' + id).value = '25,000'; $('cgP' + id).value = '10,000'; }
+    else { pickFirst('cgPType', 'main'); $('cgSale').value = '650,000'; $('cgSellC').value = '39,000'; $('cgBuy').value = '250,000'; $('cgImp').value = '40,000'; $('cgOwn').value = '12'; $('cgUse').value = '12'; }
+    $('cgInc').value = '85,000'; render();
+  });
+  $('cgClear').addEventListener('click', function () {
+    ALL.forEach(function (id) { $(id).value = ''; });
+    st.lots.slice(1).forEach(function (id) { removeLot(id); });
+    var id0 = st.lots[0]; ['cgS', 'cgP', 'cgD'].forEach(function (p) { $(p + id0).value = ''; }); st.held[id0] = 'long'; markSeg('cgH' + id0, 'long'); pickFirst('cgT' + id0, 'std');
+    st.how = 'profit'; markSeg('cgWay', 'profit'); st.mode = 'inv'; st.year = 2026; st.look = 'no'; st.both = 'yes'; st.why = 'no'; markSeg('cgMode', 'inv'); markSeg('cgYear', '2026'); markSeg('cgLook', 'no'); markSeg('cgBoth', 'yes'); markSeg('cgWhy', 'no');
+    pickFirst('cgStatus', 'single'); pickFirst('cgPType', 'main'); $('cgState').value = ''; render();
+  });
+  $('cgAdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('cgAdvBtn').classList.toggle('open', st.adv); $('cgAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced';
+    if (!st.adv) { ['cgAdj', 'cgOST', 'cgOLT', 'cgCST', 'cgCLT', 'cgAge', 'cgSpAge'].forEach(function (id) { $(id).value = ''; }); $('cgDep').value = $('cgPType').value === 'main' ? '' : $('cgDep').value; st.lots.forEach(function (id) { pickFirst('cgT' + id, 'std'); }); }
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  st.look = 'no'; st.both = 'yes'; st.why = 'no';
+  addLot();
+  render();
+};
+/* CG:END */

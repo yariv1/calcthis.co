@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-06",
+ "competitors": [
+  {
+   "name": "smartasset.com",
+   "url": "https://smartasset.com/investing/capital-gains-tax-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "takehometax.com",
+   "url": "https://www.takehometax.com/tools/capital-gains-tax-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "taxbracketcalc.com",
+   "url": "https://taxbracketcalc.com/capital-gains/real-estate-capital-gains-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "nationaltaxtools.com",
+   "url": "https://nationaltaxtools.com/calculators/home-sale-capital-gains-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: the income bar stacks the gain on top of your other income and colours each slice by the rate it is taxed at (0 / 15 / 20 %, short-term, 25 % depreciation), with the 0 % band edge marked; SmartAsset only draws two bars, the others draw nothing",
+  "Functional: the tax is the whole return worked out with and without the sale, so the NIIT, the 0 % band and your bracket come out exactly instead of a flat rate guess",
+  "Functional: several sales at once with losses netted and the 3,000 limit and carryover; a 'what would it take' block (cost of the next 1,000, room left at 0 %, distance to the NIIT); sell-now against hold-past-a-year with the date it turns long-term; home exclusion with the ownership, use and look-back tests, reduced exclusion, depreciation (typed or estimated from the land value), mortgage payoff and cash kept"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "thecalcs.com and nationalmortgagecenter.com from the research were not reopened (addresses lost; replaced by taxbracketcalc.com and nationaltaxtools.com)",
+  "state tax outside California is an estimate from the paycheck formula",
+  "AMT interplay with the 25% and 28% groups not modelled",
+  "nonqualified-use reduction of the home exclusion not modelled"
+ ]
+}

@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Gains Tax Calculator: Federal, State and Home Sale</title>
+<meta name="description" content="Capital gains tax calculator: tax on stocks, crypto or a home sale for 2025 and 2026, short or long-term, with NIIT, state tax and the home exclusion. Free.">
+<link rel="canonical" href="https://calcthis.co/capital-gains-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Capital Gains Tax Calculator: Federal, State and Home Sale">
+<meta property="og:description" content="Capital gains tax calculator: tax on stocks, crypto or a home sale for 2025 and 2026, short or long-term, with NIIT, state tax and the home exclusion. Free.">
+<meta property="og:url" content="https://calcthis.co/capital-gains-tax-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=376">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Capital Gains Tax Calculator",
+  "url": "https://calcthis.co/capital-gains-tax-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free capital gains tax calculator: federal tax on stocks, crypto, a home or a rental property for 2025 and 2026, short-term and long-term gains, several sales with losses, net investment income tax, state tax, the home sale exclusion and depreciation."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate capital gains tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract what you paid (your basis) from what you sold for to get the gain. If you held the asset more than a year the gain is long-term and taxed at 0%, 15% or 20% depending on your taxable income; a year or less is short-term and taxed like ordinary income. A $15,000 long-term gain on top of $60,000 of other income (single, 2026) costs $1,418; the same gain held a year or less costs $2,650."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the capital gains tax rates for 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Long-term gains are taxed at 0% up to a taxable income of $49,450 for single filers ($98,900 married filing jointly, $66,200 head of household), 15% up to $545,500 ($613,700 joint, $579,600 head of household) and 20% above that (IRS Revenue Procedure 2025-32). Short-term gains use the ordinary brackets of 10% to 37%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between short-term and long-term capital gains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Short-term means you held the asset one year or less; long-term means more than one year, counted from the day after you got it. Long-term gains get the lower 0% / 15% / 20% rates. On $15,000 of gain with $60,000 of other income, holding past a year lowers the tax from $2,650 to $1,418. Type the day you bought it and the calculator shows the date it turns long-term."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay capital gains tax when I sell my house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often not on a main home. If you owned it and lived in it for at least 2 of the last 5 years, you can exclude up to $250,000 of gain ($500,000 married filing jointly). A single owner who sells for $650,000, paid $250,000 and spent $40,000 on improvements, with $39,000 of selling costs, has a gain of $321,000, excludes $250,000 and pays $10,650 on the remaining $71,000 (with $85,000 of other income)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I do not meet the 2-year test for my home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you moved because of a job change, health or an unforeseen event, you may still exclude part of the gain: the shorter of the time you owned it and the time you lived there, divided by 24 months, times $250,000 ($500,000 joint). With 12 months of both, the exclusion is $125,000. Without a qualifying reason there is no exclusion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are rental property and depreciation taxed when I sell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The whole gain is taxable, with no home sale exclusion. The part of the gain that comes from depreciation you claimed (\"unrecaptured section 1250 gain\") is taxed at up to 25%, and the rest at 0%, 15% or 20%. A married couple selling a rental for $450,000 after 8 years, with $80,000 of depreciation and $120,000 of other income, pays about $37,524."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 3.8% net investment income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 3.8% tax on the smaller of your net investment income (which includes capital gains) or the amount your modified adjusted gross income is over $200,000 single / head of household, $250,000 joint or $125,000 separate. These limits are not adjusted for inflation. A $100,000 gain on top of $300,000 of income (single) adds $3,800 of this tax to $15,000 of income tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I sell at a loss?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capital losses first offset capital gains. If losses are larger than gains, up to $3,000 ($1,500 married filing separately) lowers your other income, and the rest carries forward to later years. A $10,000 net loss saves $360 at a 12% bracket this year and carries $7,000 to next year. Losses on a personal home or car are not deductible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is capital gains tax in California?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "California taxes capital gains as ordinary income at 1% to 12.3% (plus 1% over $1 million), on top of federal tax, with no lower rate for long-term gains. Pick California in the state box to add it, worked out from the Franchise Tax Board rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I lower my capital gains tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common ways are holding an asset more than a year, selling losing assets to offset gains, spreading sales across years to use the 0% band ($49,450 of taxable income for a single filer in 2026), and using the home sale exclusion. With $20,000 of other income, a $15,000 long-term gain costs $0. The calculator shows how much room you have at 0% and what the next $1,000 of gain would cost. This is general information, not tax advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Capital Gains Tax Calculator",
+      "item": "https://calcthis.co/capital-gains-tax-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Capital Gains Tax Calculator: Federal, State and Home Sale">
+<meta name="twitter:description" content="Capital gains tax calculator: tax on stocks, crypto or a home sale for 2025 and 2026, short or long-term, with NIIT, state tax and the home exclusion. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-cg">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/" class="current">Capital Gains Tax</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">capital gains · short-term · long-term · home sale</div>
+    <h1>Capital Gains Tax Calculator</h1>
+    <p>Type your profit from selling stocks (or what you sold for and what you paid), and see the <strong>capital gains tax</strong> on it: stock bought for $10,000 and sold for $25,000 after more than a year, with $60,000 of other income, costs <strong>$1,418</strong> in 2026; held a year or less, the same sale costs $2,650. Add several sales, let losses offset gains, and switch to a home or rental property for the $250,000 / $500,000 home sale exclusion and depreciation.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <h2 class="card-h2">Your sale</h2>
+        <div class="fld"><span class="lab">What did you sell?</span><div class="seg cc-seg" id="cgMode" role="group" aria-label="What did you sell?"><button type="button" data-v="inv" class="on">Stocks, crypto, funds</button><button type="button" data-v="home">A home or property</button></div></div>
+        <div class="fld"><span class="lab">Tax year of the sale</span><div class="seg cc-seg" id="cgYear" role="group" aria-label="Tax year of the sale"><button type="button" data-v="2026" class="on">2026</button><button type="button" data-v="2025">2025</button></div></div>
+        <div id="cgInvW">
+          <div class="fld"><span class="lab">How do you want to enter it?</span><div class="seg cc-seg" id="cgWay" role="group" aria-label="How do you want to enter it?"><button type="button" data-v="profit" class="on">My total profit</button><button type="button" data-v="lots">Sale by sale</button></div></div>
+          <div id="cgProfW">
+            <div class="fld"><label class="lab" for="cgQS">Profit or loss on what you held a year or less <span class="unit">$</span></label><div class="inp"><input id="cgQS" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4,000"></div></div><p class="av-note" id="cgQSNote" style="display:none"></p>
+            <div class="fld"><label class="lab" for="cgQL">Profit or loss on what you held more than a year <span class="unit">$</span></label><div class="inp"><input id="cgQL" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,000"></div></div><p class="av-note" id="cgQLNote" style="display:none"></p>
+          </div>
+          <div id="cgLotsW" style="display:none">
+            <div id="cgLots"></div>
+            <div class="cg-add"><button class="linkbtn" id="cgAddLot" type="button">+ Add another sale</button></div>
+          </div>
+        </div>
+        <div id="cgHomeW" style="display:none">
+          <div class="fld"><span class="lab">What kind of property?</span><div class="csel" id="cgPType" data-value="main"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="What kind of property?"><span class="csel-val">My main home</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="main">My main home</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="second">A second or vacation home</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="rental">A rental or investment property</button></div></div></div>
+          <div class="fld"><label class="lab" for="cgSale">What it sold for <span class="unit">$</span></label><div class="inp"><input id="cgSale" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 650,000"></div></div><p class="av-note" id="cgSaleNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgSellC">Selling costs <span class="unit">$</span></label><div class="inp"><input id="cgSellC" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 39,000"></div></div><p class="av-note" id="cgSellCNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgBuy">What you paid for it <span class="unit">$</span></label><div class="inp"><input id="cgBuy" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250,000"></div></div><p class="av-note" id="cgBuyNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgBuyC">Closing costs when you bought it <span class="unit">$</span></label><div class="inp"><input id="cgBuyC" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"></div></div><p class="av-note" id="cgBuyCNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgImp">Improvements you made <span class="unit">$</span></label><div class="inp"><input id="cgImp" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40,000"></div></div><p class="av-note" id="cgImpNote" style="display:none"></p>
+          <div id="cgDepW" style="display:none"><div class="fld"><label class="lab" for="cgDep">Depreciation you claimed <span class="unit">$</span></label><div class="inp"><input id="cgDep" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30,000"></div></div><p class="av-note" id="cgDepNote" style="display:none"></p></div>
+          <div id="cgLandW" style="display:none"><div class="fld"><label class="lab" for="cgLand">Value of the land <span class="unit">$</span></label><div class="inp"><input id="cgLand" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 60,000"></div></div><p class="av-note" id="cgLandNote" style="display:none"></p></div>
+          <div class="fld"><label class="lab" for="cgMort">Mortgage paid off at closing <span class="unit">$</span></label><div class="inp"><input id="cgMort" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 200,000"></div></div><p class="av-note" id="cgMortNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgOwn">How long you owned it <span class="unit">years</span></label><div class="inp"><input id="cgOwn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12"></div></div><p class="av-note" id="cgOwnNote" style="display:none"></p>
+          <div id="cgUseW"><div class="fld"><label class="lab" for="cgUse">How long it was your main home in the last 5 years <span class="unit">years</span></label><div class="inp"><input id="cgUse" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="cgUseNote" style="display:none"></p></div>
+          <div id="cgLookW"><div class="fld"><span class="lab">Did you use the home sale exclusion on another home in the last 2 years?</span><div class="seg cc-seg" id="cgLook" role="group" aria-label="Did you use the home sale exclusion on another home in the last 2 years?"><button type="button" data-v="no" class="on">No</button><button type="button" data-v="yes">Yes</button></div></div><p class="av-note" id="cgLookNote" style="display:none"></p></div>
+          <div id="cgBothW" style="display:none"><div class="fld"><span class="lab">Did you both live there for 2 of the last 5 years?</span><div class="seg cc-seg" id="cgBoth" role="group" aria-label="Did you both live there for 2 of the last 5 years?"><button type="button" data-v="yes" class="on">Yes</button><button type="button" data-v="no">No</button></div></div><p class="av-note" id="cgBothNote" style="display:none"></p></div>
+          <div id="cgWhyW" style="display:none"><div class="fld"><span class="lab">Did you move for work, health or an unforeseen event?</span><div class="seg cc-seg" id="cgWhy" role="group" aria-label="Did you move for work, health or an unforeseen event?"><button type="button" data-v="no" class="on">No</button><button type="button" data-v="yes">Yes</button></div></div><p class="av-note" id="cgWhyNote" style="display:none"></p></div>
+        </div>
+        <div class="res-hint" id="cgHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div class="proj-sep"></div>
+        <div class="fld"><span class="lab">Filing status</span><div class="csel" id="cgStatus" data-value="single"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filing status"><span class="csel-val">Single</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="single">Single</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="mfj">Married filing jointly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="hoh">Head of household</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="mfs">Married filing separately</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="qss">Surviving spouse</button></div></div></div>
+        <div class="fld"><label class="lab" for="cgInc">Your other income this year (job, business: not this sale) <span class="unit">$</span></label><div class="inp"><input id="cgInc" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 60,000"></div></div><p class="av-note" id="cgIncNote" style="display:none"></p>
+        <div class="fld"><span class="lab">State</span><div class="st-ta"><div class="inp"><input id="cgStateIn" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="cgStateList" aria-label="State" placeholder="Type your state"><input id="cgState" type="hidden" value=""></div><div class="st-ta-list" id="cgStateList" role="listbox" style="display:none"></div></div></div>
+        <p class="av-note" id="cgStNote" style="display:none"></p>
+        <div id="cgStRateW" style="display:none"><div class="fld"><label class="lab" for="cgStRate">Your state tax rate <span class="unit">%</span></label><div class="inp"><input id="cgStRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="cgStRateNote" style="display:none"></p></div>
+        <div id="cgAdv" style="display:none">
+          <div class="proj-sep"></div>
+          <div class="fld"><label class="lab" for="cgAdj">Deductions: 401(k), IRA, itemized above standard <span class="unit">$</span></label><div class="inp"><input id="cgAdj" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"></div></div><p class="av-note" id="cgAdjNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgOST">Other short-term gains or losses this year <span class="unit">$</span></label><div class="inp"><input id="cgOST" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,000"></div></div><p class="av-note" id="cgOSTNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgOLT">Other long-term gains or losses this year <span class="unit">$</span></label><div class="inp"><input id="cgOLT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,000"></div></div><p class="av-note" id="cgOLTNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgCST">Short-term loss carried over from earlier years <span class="unit">$</span></label><div class="inp"><input id="cgCST" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,500"></div></div><p class="av-note" id="cgCSTNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgCLT">Long-term loss carried over from earlier years <span class="unit">$</span></label><div class="inp"><input id="cgCLT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4,000"></div></div><p class="av-note" id="cgCLTNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cgAge">Your age <span class="unit">years</span></label><div class="inp"><input id="cgAge" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40"></div></div><p class="av-note" id="cgAgeNote" style="display:none"></p>
+          <div id="cgSpAgeW" style="display:none"><div class="fld"><label class="lab" for="cgSpAge">Your spouse’s age <span class="unit">years</span></label><div class="inp"><input id="cgSpAge" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40"></div></div><p class="av-note" id="cgSpAgeNote" style="display:none"></p></div>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="cgClear" type="button">Clear fields</button>
+          <button class="advbtn" id="cgAdvBtn" type="button">
+            <span id="cgAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="cg-ex"><button class="linkbtn" id="cgEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="cgLab">Tax on this income</div>
+          <div class="res-big"><span id="cgBig">—</span></div>
+          <div class="res-sub" id="cgSub">Type your profit from the stocks you sold in one of the two boxes to see the tax.</div>
+        </div>
+        <div id="cgBody" style="display:none">
+          <p class="res-tip adv-tip" id="cgTip"></p>
+          <div id="cgStackWrap">
+            <p class="bm-h">Where each dollar of the gain is taxed</p>
+            <div id="cgStack"></div>
+            <p class="cb-note" id="cgStackKey"></p>
+          </div>
+          <div id="cgWaitWrap">
+            <p class="bm-h">Sell now or hold past a year?</p>
+            <div id="cgWait"></div>
+            <p class="cb-note" id="cgWaitNote"></p>
+          </div>
+          <div id="cgTakeWrap">
+            <p class="bm-h">What would it take</p>
+            <ul class="cg-take" id="cgTake"></ul>
+          </div>
+          <div id="cgNumWrap">
+            <p class="bm-h">Your numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="cgNumT"></table></div>
+          </div>
+          <div id="cgHomeWrap">
+            <p class="bm-h">How the gain was worked out</p>
+            <div class="cc-tbl"><table class="dtable" id="cgHomeT"></table></div>
+            <p class="cb-note" id="cgHomeKey"></p>
+          </div>
+          <div id="cgLayerWrap">
+            <p class="bm-h">The tax layer by layer</p>
+            <div class="cc-tbl"><table class="dtable" id="cgLayerT"></table></div>
+            <p class="cb-note" id="cgLayerKey"></p>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="cgCopyTxt">Copy result</button></div>
+          <div id="cgCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="cgHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="cgMLab">Tax on this income</span>
+    <div class="mbar-vals"><b id="cgMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/income-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>
+        Income Tax Calculator
+      </a>
+      <a class="pill" href="/roi-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        ROI Calculator
+      </a>
+      <a class="pill" href="/self-employment-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Self-Employment Tax Calculator
+      </a>
+      <a class="pill" href="/mortgage-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg>
+        Mortgage Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the capital gains tax calculator</h2>
+        <p>Pick what you sold. For stocks, crypto or funds, type what each sale <strong>sold for</strong> and what you <strong>paid</strong>, and say whether you held it more than a year. Add your other income for the year and your filing status, and optionally a state. The calculator adds the gain to your income, works out the whole year's tax with and without the sale, and shows the difference: federal tax, the 3.8% net investment income tax and the state estimate.</p>
+        <p>For a house or rental, switch to <strong>A home or property</strong> and type the sale price, selling costs, what you paid, improvements and how long you owned it and lived there. Under <strong>Go advanced</strong> you can add other gains and losses, losses carried over from earlier years, deductions and your age.</p>
+
+        <h2 id="cgRates">Long-term capital gains tax rates</h2>
+        <table class="dtable cg-ex-t">
+          <thead><tr><th>Filing status</th><th>2026: 0% up to / 15% up to</th></tr></thead>
+          <tbody>
+            <tr><td>Single</td><td>$49,450 / $545,500</td></tr>
+            <tr><td>Married filing jointly (and surviving spouse)</td><td>$98,900 / $613,700</td></tr>
+            <tr><td>Head of household</td><td>$66,200 / $579,600</td></tr>
+            <tr><td>Married filing separately</td><td>$49,450 / $306,850</td></tr>
+          </tbody>
+        </table>
+        <table class="dtable cg-ex-t" style="margin-top:14px">
+          <thead><tr><th>Filing status</th><th>2025: 0% up to / 15% up to</th></tr></thead>
+          <tbody>
+            <tr><td>Single</td><td>$48,350 / $533,400</td></tr>
+            <tr><td>Married filing jointly (and surviving spouse)</td><td>$96,700 / $600,050</td></tr>
+            <tr><td>Head of household</td><td>$64,750 / $566,700</td></tr>
+            <tr><td>Married filing separately</td><td>$48,350 / $300,000</td></tr>
+          </tbody>
+        </table>
+        <p>The amounts are taxable income (after the standard deduction), and the gain is stacked on top of your other income: a large gain can fall partly in the 0% band, partly at 15% and partly at 20%. Short-term gains use the ordinary brackets of 10% to 37%. The 2026 figures come from IRS Revenue Procedure 2025-32.</p>
+
+        <h2 id="cgExample">Worked examples (single, 2026)</h2>
+        <table class="dtable cg-ex-t">
+          <thead><tr><th>Case</th><th>Tax on the sale</th></tr></thead>
+          <tbody>
+            <tr><td>$15,000 long-term gain, $60,000 other income</td><td>$1,418</td></tr>
+            <tr><td>The same gain held a year or less</td><td>$2,650</td></tr>
+            <tr><td>$15,000 long-term gain, $20,000 other income (inside the 0% band)</td><td>$0</td></tr>
+            <tr><td>$100,000 long-term gain, $300,000 other income (includes $3,800 investment income tax)</td><td>$18,800</td></tr>
+            <tr><td>$10,000 net loss, $60,000 other income</td><td>−$360 (a saving), $7,000 carried over</td></tr>
+          </tbody>
+        </table>
+        <p>The first row is stock bought for $10,000 and sold for $25,000. With $60,000 of other income and the $16,100 standard deduction, your taxable income is $43,900; the first $5,550 of the gain falls in the 0% band and the rest is taxed at 15%.</p>
+      </div>
+
+      <div>
+        <h2 id="cgHome">Selling your home</h2>
+        <p>If you owned and lived in your main home for at least 2 of the last 5 years, you can exclude up to <strong>$250,000</strong> of gain, or <strong>$500,000</strong> if you file jointly and both of you meet the use test, as long as you did not use the exclusion on another home sale in the last 2 years. A single owner who sells for $650,000 after paying $250,000, spending $40,000 on improvements and $39,000 on selling costs has a gain of $321,000, excludes $250,000 and pays $10,650 on the remaining $71,000 with $85,000 of other income.</p>
+        <p>A married couple selling for $1,200,000 after paying $420,000 and adding $80,000 of improvements has a gain of $628,000, excludes $500,000 and pays $20,264 on $128,000. If you fall short of 2 years because of a job change, health or an unforeseen event, a reduced exclusion applies: the shorter of the time owned and lived there, divided by 24 months, times the limit. Depreciation from a home office or rental use cannot be excluded.</p>
+
+        <h2 id="cgRental">Rental property and depreciation</h2>
+        <p>A rental or second home gets no home sale exclusion. The part of the gain that comes from depreciation you claimed is taxed at up to 25%, and the rest of a long-term gain at 0%, 15% or 20%. A married couple selling a rental for $450,000 after 8 years with $80,000 of depreciation and $120,000 of other income has a taxable gain of $203,000 and pays about $37,524. A loss on a rental is generally an ordinary loss, which this page does not work out.</p>
+
+        <h2 id="cgNiit">The 3.8% net investment income tax</h2>
+        <p>Capital gains count as investment income for the 3.8% tax, which applies to the smaller of your net investment income or the amount your income is over $200,000 (single or head of household), $250,000 (joint) or $125,000 (separate). These limits are not adjusted for inflation. The tax on the excluded part of a home sale is zero. The calculator shows how far you are from the limit.</p>
+
+        <h2 id="cgLosses">Capital losses</h2>
+        <p>Losses offset gains of the same kind first, then the other kind. A net loss can lower your other income by up to $3,000 ($1,500 if married filing separately) each year, and the rest carries forward. Type a loss as a sale where you paid more than it sold for, or carry-over amounts under Go advanced.</p>
+
+        <h2 id="cgStates">State capital gains tax</h2>
+        <p>Most states tax capital gains as ordinary income. California adds 1% to 12.3% with no lower rate for long-term gains. Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Wyoming and Washington have no tax on wages or gains (Washington has a separate tax on large long-term gains that is not included here). The calculator works out California from its own rules and estimates every other state for you, for 2025 and 2026: states with a paycheck formula use it, and the rest use their published income tax brackets (Tax Foundation, 2026 rates as of January 1, 2026). You never need to know your state rate; under Go advanced you can type your own rate if you do.</p>
+
+        <h2>Related tools</h2>
+        <p>For your whole tax bill use the <a href="/income-tax-calculator/">income tax calculator</a>; for the return on an investment the <a href="/roi-calculator/">ROI calculator</a>; for a house payment the <a href="/mortgage-calculator/">mortgage calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>IRS Topic no. 409, Capital gains and losses: short-term and long-term, the 0%, 15% and 20% rates, the 25% and 28% groups, the $3,000 loss limit and the carryover (read 2026-12-06).</li>
+          <li>IRS Revenue Procedure 2025-32, section 3.03: the tax year 2026 zero-rate and 15%-rate amounts. The 2025 amounts are in IRS Topic no. 409 and the 2025 Schedule D Tax Worksheet (read 2026-12-06).</li>
+          <li>IRS Topic no. 701, Sale of your home, and Publication 523 (2025): the $250,000 / $500,000 exclusion, the ownership, use and look-back tests, the reduced exclusion, depreciation and the nonqualified use rule (read 2026-12-06).</li>
+          <li>IRS Topic no. 559, Net investment income tax: 3.8% over $200,000 single or head of household, $250,000 joint and $125,000 separate (read 2026-12-06).</li>
+          <li>Instructions for Schedule D (2025), Schedule D Tax Worksheet: the layering of gains on top of income, used for the 25% and 28% groups (read 2026-12-06).</li>
+          <li>The feature set was compared with the capital gains calculators of SmartAsset, TakeHomeTax, thecalcs.com and nationalmortgagecenter.com, opened on 2026-12-06. Calculator.net, Omnicalculator, NerdWallet and TurboTax did not have a page at the addresses tried; Bankrate asked for a bot check and was not read.</li>
+        </ul>
+        <p><small>An estimate for planning, not tax advice. The sale is added to your income as a whole year and the tax with and without it is compared. State tax is a built-in estimate from the state's 2026 rules, also used for 2025 (California from its own rules); it ignores the state's own deductions where they are not in the formula. It does not model wash sales, the net rental-period reduction of the home exclusion, installment sales, Section 1202 stock, AMT interplay with the 25% and 28% groups, or a state's separate tax on gains.</small></p>
+      </div>
+    </div>
+
+    <h2 id="cgFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do I calculate capital gains tax?</summary><p>Subtract what you paid (your basis) from what you sold for to get the gain. If you held the asset more than a year the gain is long-term and taxed at 0%, 15% or 20% depending on your taxable income; a year or less is short-term and taxed like ordinary income. A $15,000 long-term gain on top of $60,000 of other income (single, 2026) costs $1,418; the same gain held a year or less costs $2,650.</p></details>
+    <details class="faq"><summary>What are the capital gains tax rates for 2026?</summary><p>Long-term gains are taxed at 0% up to a taxable income of $49,450 for single filers ($98,900 married filing jointly, $66,200 head of household), 15% up to $545,500 ($613,700 joint, $579,600 head of household) and 20% above that (IRS Revenue Procedure 2025-32). Short-term gains use the ordinary brackets of 10% to 37%.</p></details>
+    <details class="faq"><summary>What is the difference between short-term and long-term capital gains?</summary><p>Short-term means you held the asset one year or less; long-term means more than one year, counted from the day after you got it. Long-term gains get the lower 0% / 15% / 20% rates. On $15,000 of gain with $60,000 of other income, holding past a year lowers the tax from $2,650 to $1,418. Type the day you bought it and the calculator shows the date it turns long-term.</p></details>
+    <details class="faq"><summary>Do I pay capital gains tax when I sell my house?</summary><p>Often not on a main home. If you owned it and lived in it for at least 2 of the last 5 years, you can exclude up to $250,000 of gain ($500,000 married filing jointly). A single owner who sells for $650,000, paid $250,000 and spent $40,000 on improvements, with $39,000 of selling costs, has a gain of $321,000, excludes $250,000 and pays $10,650 on the remaining $71,000 (with $85,000 of other income).</p></details>
+    <details class="faq"><summary>What if I do not meet the 2-year test for my home?</summary><p>If you moved because of a job change, health or an unforeseen event, you may still exclude part of the gain: the shorter of the time you owned it and the time you lived there, divided by 24 months, times $250,000 ($500,000 joint). With 12 months of both, the exclusion is $125,000. Without a qualifying reason there is no exclusion.</p></details>
+    <details class="faq"><summary>How are rental property and depreciation taxed when I sell?</summary><p>The whole gain is taxable, with no home sale exclusion. The part of the gain that comes from depreciation you claimed ("unrecaptured section 1250 gain") is taxed at up to 25%, and the rest at 0%, 15% or 20%. A married couple selling a rental for $450,000 after 8 years, with $80,000 of depreciation and $120,000 of other income, pays about $37,524.</p></details>
+    <details class="faq"><summary>What is the 3.8% net investment income tax?</summary><p>A 3.8% tax on the smaller of your net investment income (which includes capital gains) or the amount your modified adjusted gross income is over $200,000 single / head of household, $250,000 joint or $125,000 separate. These limits are not adjusted for inflation. A $100,000 gain on top of $300,000 of income (single) adds $3,800 of this tax to $15,000 of income tax.</p></details>
+    <details class="faq"><summary>What happens if I sell at a loss?</summary><p>Capital losses first offset capital gains. If losses are larger than gains, up to $3,000 ($1,500 married filing separately) lowers your other income, and the rest carries forward to later years. A $10,000 net loss saves $360 at a 12% bracket this year and carries $7,000 to next year. Losses on a personal home or car are not deductible.</p></details>
+    <details class="faq"><summary>How much is capital gains tax in California?</summary><p>California taxes capital gains as ordinary income at 1% to 12.3% (plus 1% over $1 million), on top of federal tax, with no lower rate for long-term gains. Pick California in the state box to add it, worked out from the Franchise Tax Board rules.</p></details>
+    <details class="faq"><summary>How can I lower my capital gains tax?</summary><p>Common ways are holding an asset more than a year, selling losing assets to offset gains, spreading sales across years to use the 0% band ($49,450 of taxable income for a single filer in 2026), and using the home sale exclusion. With $20,000 of other income, a $15,000 long-term gain costs $0. The calculator shows how much room you have at 0% and what the next $1,000 of gain would cost. This is general information, not tax advice.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-06">December 6, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/datepicker.min.js"></script>
+<script src="/assets/app.js?v=376"></script>
+<script>CalcThis.initCgCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

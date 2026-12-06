@@ -1,0 +1,275 @@
+{
+ "slug": "capital-gains-tax-calculator",
+ "bodyClass": "p-cg",
+ "blocks": [
+  "CG"
+ ],
+ "result": {
+  "big": "cgBig",
+  "body": "cgBody",
+  "hint": "cgHint"
+ },
+ "required": [
+  "cgInc",
+  "cgS1",
+  "cgP1",
+  "cgSale",
+  "cgBuy",
+  "cgOwn",
+  "cgUse"
+ ],
+ "fill": [
+  [
+   "click",
+   "cgClear"
+  ],
+  [
+   "seg",
+   "cgMode",
+   "inv"
+  ],
+  [
+   "seg",
+   "cgWay",
+   "lots"
+  ],
+  [
+   "seg",
+   "cgYear",
+   "2026"
+  ],
+  [
+   "set",
+   "cgStatus",
+   "single"
+  ],
+  [
+   "set",
+   "cgInc",
+   "60000"
+  ],
+  [
+   "set",
+   "cgS1",
+   "25000"
+  ],
+  [
+   "set",
+   "cgP1",
+   "10000"
+  ],
+  [
+   "seg",
+   "cgH1",
+   "long"
+  ]
+ ],
+ "optionalSamples": {
+  "cgStateIn": [
+   "Texas",
+   "California"
+  ],
+  "cgAdj": [
+   "5000",
+   "0"
+  ],
+  "cgOST": [
+   "2000",
+   "-500"
+  ],
+  "cgOLT": [
+   "3000",
+   "-4000"
+  ],
+  "cgCST": [
+   "1500",
+   "0"
+  ],
+  "cgCLT": [
+   "4000",
+   "0"
+  ],
+  "cgAge": [
+   "40",
+   "67"
+  ],
+  "cgQS": [
+   "4000",
+   "-1500"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "cgH1",
+    "short"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cgMode",
+    "home"
+   ],
+   [
+    "set",
+    "cgSale",
+    "650000"
+   ],
+   [
+    "set",
+    "cgSellC",
+    "39000"
+   ],
+   [
+    "set",
+    "cgBuy",
+    "250000"
+   ],
+   [
+    "set",
+    "cgImp",
+    "40000"
+   ],
+   [
+    "set",
+    "cgOwn",
+    "12"
+   ],
+   [
+    "set",
+    "cgUse",
+    "12"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cgMode",
+    "home"
+   ],
+   [
+    "set",
+    "cgPType",
+    "rental"
+   ],
+   [
+    "set",
+    "cgSale",
+    "450000"
+   ],
+   [
+    "set",
+    "cgBuy",
+    "300000"
+   ],
+   [
+    "set",
+    "cgDep",
+    "80000"
+   ],
+   [
+    "set",
+    "cgOwn",
+    "8"
+   ]
+  ],
+  [
+   [
+    "set",
+    "cgStatus",
+    "mfj"
+   ],
+   [
+    "seg",
+    "cgYear",
+    "2025"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cgWay",
+    "profit"
+   ],
+   [
+    "set",
+    "cgQS",
+    "4000"
+   ],
+   [
+    "set",
+    "cgQL",
+    "12000"
+   ]
+  ]
+ ],
+ "scrollTo": "cgBody",
+ "errorState": [
+  [
+   "set",
+   "cgOST",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "cgInc": [
+   "0",
+   "20000",
+   "60000",
+   "300000",
+   "5000000"
+  ],
+  "cgS1": [
+   "0",
+   "1000",
+   "25000",
+   "1000000"
+  ],
+  "cgP1": [
+   "0",
+   "5000",
+   "10000",
+   "2000000"
+  ],
+  "cgAdj": [
+   "0",
+   "5000",
+   "100000"
+  ],
+  "cgOST": [
+   "0",
+   "2000",
+   "-3000"
+  ],
+  "cgOLT": [
+   "0",
+   "3000",
+   "-4000"
+  ],
+  "cgCST": [
+   "0",
+   "1500"
+  ],
+  "cgCLT": [
+   "0",
+   "4000"
+  ],
+  "cgAge": [
+   "30",
+   "66",
+   "90"
+  ],
+  "cgQS": [
+   "0",
+   "4000",
+   "-3000"
+  ],
+  "cgQL": [
+   "0",
+   "12000",
+   "-5000"
+  ]
+ }
+}

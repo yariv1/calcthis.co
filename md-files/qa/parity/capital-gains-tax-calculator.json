@@ -1,0 +1,334 @@
+{
+ "slug": "capital-gains-tax-calculator",
+ "research": "md-files/calcthis-capitalgains-research.md",
+ "competitors": [
+  {
+   "name": "smartasset.com",
+   "url": "https://smartasset.com/investing/capital-gains-tax-calculator",
+   "openedLive": true,
+   "date": "2026-12-06",
+   "inputs": [
+    "initial value",
+    "sale value",
+    "length of ownership short or long",
+    "location city for state and local tax",
+    "annual income",
+    "filing status",
+    "advanced: 401(k) contribution",
+    "advanced: IRA contribution",
+    "advanced: itemized deductions",
+    "advanced: number of personal exemptions",
+    "result: total tax",
+    "result: federal state local table with marginal and effective rate",
+    "chart: less than a year against more than a year",
+    "result: savings from waiting past a year"
+   ]
+  },
+  {
+   "name": "takehometax.com",
+   "url": "https://www.takehometax.com/tools/capital-gains-tax-calculator",
+   "openedLive": true,
+   "date": "2026-12-06",
+   "inputs": [
+    "tax year 2025 or 2026",
+    "cost basis",
+    "sale price",
+    "holding period short or long",
+    "filing status single or married",
+    "annual ordinary income",
+    "state",
+    "result: net proceeds after tax",
+    "result: effective rate on gain",
+    "result: federal tax",
+    "result: NIIT",
+    "result: state tax",
+    "result: save by holding one more year",
+    "result: tax breakdown table"
+   ]
+  },
+  {
+   "name": "taxbracketcalc.com",
+   "url": "https://taxbracketcalc.com/capital-gains/real-estate-capital-gains-calculator/",
+   "openedLive": true,
+   "date": "2026-12-06",
+   "inputs": [
+    "filing status single married joint separate head of household",
+    "original purchase price",
+    "sale price",
+    "capital improvements",
+    "selling costs",
+    "years owned",
+    "primary residence yes or no",
+    "other annual income",
+    "result: section 121 exclusion",
+    "result: taxable gain",
+    "result: net after-tax proceeds",
+    "rental: years rented",
+    "rental: estimated land value",
+    "rental: total depreciation override",
+    "result: depreciation recapture at 25%",
+    "result: step by step breakdown"
+   ]
+  },
+  {
+   "name": "nationaltaxtools.com",
+   "url": "https://nationaltaxtools.com/calculators/home-sale-capital-gains-calculator/",
+   "openedLive": true,
+   "date": "2026-12-06",
+   "inputs": [
+    "tax year 2026 or 2025",
+    "filing status single head of household joint separate",
+    "sale price",
+    "original purchase price",
+    "improvements",
+    "purchase closing costs",
+    "selling expenses",
+    "prior depreciation",
+    "other ordinary income",
+    "section 121 qualification full partial or not qualified"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "smartasset.com: initial value",
+    "takehometax.com: cost basis",
+    "taxbracketcalc.com: original purchase price",
+    "nationaltaxtools.com: original purchase price"
+   ],
+   "status": "match",
+   "ids": [
+    "cgLots",
+    "cgBuy"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: sale value",
+    "takehometax.com: sale price",
+    "taxbracketcalc.com: sale price",
+    "nationaltaxtools.com: sale price"
+   ],
+   "status": "match",
+   "ids": [
+    "cgLots",
+    "cgSale"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: length of ownership short or long",
+    "takehometax.com: holding period short or long",
+    "taxbracketcalc.com: years owned"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgLots",
+    "cgOwn",
+    "cgWaitNote"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: filing status",
+    "takehometax.com: filing status single or married",
+    "taxbracketcalc.com: filing status single married joint separate head of household",
+    "nationaltaxtools.com: filing status single head of household joint separate"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgStatus"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: annual income",
+    "takehometax.com: annual ordinary income",
+    "taxbracketcalc.com: other annual income",
+    "nationaltaxtools.com: other ordinary income"
+   ],
+   "status": "match",
+   "ids": [
+    "cgInc"
+   ]
+  },
+  {
+   "covers": [
+    "takehometax.com: tax year 2025 or 2026",
+    "nationaltaxtools.com: tax year 2026 or 2025"
+   ],
+   "status": "match",
+   "ids": [
+    "cgYear"
+   ]
+  },
+  {
+   "covers": [
+    "takehometax.com: state"
+   ],
+   "status": "match",
+   "ids": [
+    "cgStateIn",
+    "cgState"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: advanced: 401(k) contribution",
+    "smartasset.com: advanced: IRA contribution",
+    "smartasset.com: advanced: itemized deductions"
+   ],
+   "status": "match",
+   "ids": [
+    "cgAdj"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: capital improvements",
+    "nationaltaxtools.com: improvements"
+   ],
+   "status": "match",
+   "ids": [
+    "cgImp"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: selling costs",
+    "nationaltaxtools.com: selling expenses"
+   ],
+   "status": "match",
+   "ids": [
+    "cgSellC"
+   ]
+  },
+  {
+   "covers": [
+    "nationaltaxtools.com: purchase closing costs"
+   ],
+   "status": "match",
+   "ids": [
+    "cgBuyC"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: primary residence yes or no"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgPType",
+    "cgUse",
+    "cgLook",
+    "cgBoth"
+   ]
+  },
+  {
+   "covers": [
+    "nationaltaxtools.com: section 121 qualification full partial or not qualified"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgWhy",
+    "cgUse",
+    "cgOwn"
+   ]
+  },
+  {
+   "covers": [
+    "nationaltaxtools.com: prior depreciation",
+    "taxbracketcalc.com: rental: total depreciation override"
+   ],
+   "status": "match",
+   "ids": [
+    "cgDep"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: rental: years rented",
+    "taxbracketcalc.com: rental: estimated land value"
+   ],
+   "status": "match",
+   "ids": [
+    "cgLand",
+    "cgOwn"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: result: total tax",
+    "takehometax.com: result: federal tax",
+    "takehometax.com: result: NIIT",
+    "takehometax.com: result: state tax",
+    "takehometax.com: result: tax breakdown table",
+    "smartasset.com: result: federal state local table with marginal and effective rate"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgBig",
+    "cgNumT",
+    "cgLayerT"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: chart: less than a year against more than a year",
+    "smartasset.com: result: savings from waiting past a year",
+    "takehometax.com: result: save by holding one more year"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgWait",
+    "cgWaitNote"
+   ]
+  },
+  {
+   "covers": [
+    "takehometax.com: result: net proceeds after tax",
+    "takehometax.com: result: effective rate on gain",
+    "taxbracketcalc.com: result: net after-tax proceeds"
+   ],
+   "status": "match",
+   "ids": [
+    "cgNumT"
+   ]
+  },
+  {
+   "covers": [
+    "taxbracketcalc.com: result: section 121 exclusion",
+    "taxbracketcalc.com: result: taxable gain",
+    "taxbracketcalc.com: result: depreciation recapture at 25%",
+    "taxbracketcalc.com: result: step by step breakdown"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cgHomeT",
+    "cgHomeKey",
+    "cgHow"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: location city for state and local tax"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-06"
+   }
+  },
+  {
+   "covers": [
+    "smartasset.com: advanced: number of personal exemptions"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-06"
+   }
+  }
+ ]
+}

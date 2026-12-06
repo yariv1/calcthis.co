@@ -1,0 +1,19 @@
+{
+ "slug": "capital-gains-tax-calculator",
+ "hash": "97da73e97be95e98",
+ "shots": [
+  "capital-gains-tax-calculator-1-empty-mobile.png",
+  "capital-gains-tax-calculator-2-filled-mobile.png",
+  "capital-gains-tax-calculator-3-result-mobile.png",
+  "capital-gains-tax-calculator-4-advanced-mobile.png",
+  "capital-gains-tax-calculator-5-error-mobile.png",
+  "capital-gains-tax-calculator-6-after-chaos-mobile.png",
+  "capital-gains-tax-calculator-1-empty-desktop.png",
+  "capital-gains-tax-calculator-2-filled-desktop.png",
+  "capital-gains-tax-calculator-3-result-desktop.png",
+  "capital-gains-tax-calculator-4-advanced-desktop.png",
+  "capital-gains-tax-calculator-5-error-desktop.png",
+  "capital-gains-tax-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-06T12:58:38.613Z"
+}

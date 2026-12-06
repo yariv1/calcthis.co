@@ -1,5 +1,5 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-06",
  "competitors": [
   { "name": "calculator.net", "url": "https://www.calculator.net/roi-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
   { "name": "calculatorsoup.com", "url": "https://www.calculatorsoup.com/calculators/financial/return-on-investment-roi-calculator.php", "reopenedAfterBuild": true, "gaps": [] },

@@ -23,5 +23,6 @@
  "no-tax-on-tips-calculator",
  "roth-ira-calculator",
  "roi-calculator",
- "future-value-calculator"
+ "future-value-calculator",
+ "capital-gains-tax-calculator"
 ]

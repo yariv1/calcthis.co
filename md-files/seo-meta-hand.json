@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/capital-gains-tax-calculator/": {
+    "t": "Capital Gains Tax Calculator: Federal, State and Home Sale",
+    "d": "Capital gains tax calculator: tax on stocks, crypto or a home sale for 2025 and 2026, short or long-term, with NIIT, state tax and the home exclusion. Free."
+  },
   "/future-value-calculator/": {
     "t": "Future Value Calculator: What Your Money Will Be Worth",
     "d": "Future value calculator: what a starting amount and regular payments will be worth. Solve for any one of FV, PV, payment, time or rate. Free."

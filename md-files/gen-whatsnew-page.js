@@ -4,6 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-06', 'December 6, 2026', [
+    'New: ' + A('capital-gains-tax-calculator', 'Capital Gains Tax Calculator') + ' — type your total profit from stocks, crypto or funds (or go sale by sale) and see the federal and state tax for 2025 and 2026, with short-term and long-term gains, losses that offset gains, the 3.8% investment income tax, the home sale exclusion and depreciation on rental property.',
+  ]],
   ['2026-12-04', 'December 4, 2026', [
     'Updated: the ' + A('roi-calculator', 'ROI Calculator') + ' and the ' + A('future-value-calculator', 'Future Value Calculator') + ' now have a currency picker, and the Future Value Calculator shows the time and its unit side by side.',
   ]],

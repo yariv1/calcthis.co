@@ -4459,3 +4459,57 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-fv .fv-tr>.fld:first-child{flex:1 1 auto;min-width:0}
 .p-fv .fv-tr>.fld+.fld{flex:0 0 150px;min-width:0}
 .p-fv .fv-tr + .av-note{margin-top:-6px}
+.p-cg .st-ta{position:relative}
+.p-cg .st-ta-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;max-height:320px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:7px;scrollbar-color:var(--amber) transparent;scrollbar-width:thin}
+.p-cg .st-ta-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink-soft);background:none;border:0;border-radius:8px;padding:9px 11px;cursor:pointer;transition:.12s}
+.p-cg .st-ta-opt b{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
+.p-cg .st-ta-opt:hover,.p-cg .st-ta-opt.kb{background:#F5EFE4;color:var(--ink)}
+.p-cg .st-ta-opt.on{background:#F3EADA;color:var(--ink);font-weight:600}
+.p-cg .st-ta-none{font-size:14px;color:var(--muted);padding:9px 11px;line-height:1.45}
+/* CG:CSS ---- capital gains tax calculator (page class p-cg, also p-cc) ---- */
+.p-cg .av-note:empty{display:none}
+.p-cg .cg-ex{margin:10px 0 0;text-align:center}
+.p-cg .av-note,.p-cg .cb-note{margin-bottom:15px}
+.p-cg #cgBody > div{min-width:0}
+.p-cg .cg-lot{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-cg .cg-lh{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.p-cg .cg-lh .lab{margin:0;font-weight:700;color:var(--ink)}
+.p-cg .cg-x{background:none;border:0;padding:4px 2px;font:inherit;font-size:14px;color:var(--ink-soft);text-decoration:underline;cursor:pointer}
+.p-cg .cg-pair{display:flex;gap:13px;align-items:flex-start}
+.p-cg .cg-pair>.fld{flex:1 1 0;min-width:0}
+.p-cg .cg-pair .inp{min-width:0;width:100%}
+.p-cg .cg-pair input{min-width:0;width:100%}
+.p-cg .cg-add{margin:0 0 15px}
+.p-cg .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-cg .sl-head .card-h2{margin:0}
+.p-cg .cg-bar{position:relative;display:block;height:22px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 10px}
+.p-cg .cg-seg{position:absolute;top:0;bottom:0;display:block}
+.p-cg .cg-tick{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#1f1a14}
+.p-cg .cg-c-oth,.p-cg .cg-sw.cg-c-oth{background:#CDBFA6}
+.p-cg .cg-c-st,.p-cg .cg-sw.cg-c-st{background:#B5503F}
+.p-cg .cg-c-z,.p-cg .cg-sw.cg-c-z{background:#5C8A6A}
+.p-cg .cg-c-15,.p-cg .cg-sw.cg-c-15{background:#37503F}
+.p-cg .cg-c-20,.p-cg .cg-sw.cg-c-20{background:#1F3326}
+.p-cg .cg-c-25,.p-cg .cg-sw.cg-c-25{background:#D4AC6C}
+.p-cg .cg-c-28,.p-cg .cg-sw.cg-c-28{background:#8F5C13}
+.p-cg .cg-c-rest,.p-cg .cg-sw.cg-c-rest{background:#E8C98F}
+.p-cg .cg-sw.cg-tickw{background:#1f1a14;width:3px;border-radius:1px}
+.p-cg .cg-bar-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:0 0 8px}
+.p-cg .cg-bar-k span{display:inline-flex;align-items:center;gap:6px}
+.p-cg .cg-sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.p-cg #cgBody .dtable{width:100%}
+.p-cg #cgBody .dtable td:nth-child(n+2),.p-cg #cgBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-cg #cgBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-cg #cgBody tr.cg-sum td{font-weight:700;color:var(--ink)}
+.p-cg #cgBody table.cg-tight{table-layout:fixed}
+.p-cg #cgBody table.cg-tight td,.p-cg #cgBody table.cg-tight th{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-cg .cg-ex-t td:nth-child(n+2),.p-cg .cg-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-cg .cg-cmp-r{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.p-cg .cg-cmp-n{color:var(--ink)}
+.p-cg .cg-cmp-n b{font-size:12px;color:#7A4E10;background:#F6E7C8;border-radius:6px;padding:1px 6px;margin-left:4px}
+.p-cg .cg-cmp-t{display:block;height:12px;border-radius:6px;background:#F1EADD;overflow:hidden}
+.p-cg .cg-cmp-t i{display:block;height:100%}
+.p-cg .cg-cmp-v{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);text-align:right;min-width:72px}
+.p-cg .cg-take{margin:0 0 15px;padding-left:20px;font-size:15px;line-height:1.5;color:var(--ink)}
+.p-cg .cg-take li{margin:0 0 6px}
+/* CG:CSS END */

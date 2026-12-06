@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "304beaf6e2964c2d",
-  "date": "2026-12-03"
+  "hash": "1cadb7ebfcb3b3f7",
+  "date": "2026-12-06"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "98d9f6c8bd5ef655",
-  "date": "2026-12-04"
+  "hash": "444e3265843b751b",
+  "date": "2026-12-06"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1026,5 +1026,9 @@
  "/future-value-calculator/": {
   "hash": "b8c1e1be944ef415",
   "date": "2026-12-04"
+ },
+ "/capital-gains-tax-calculator/": {
+  "hash": "82754c25c224c895",
+  "date": "2026-12-06"
  }
 }

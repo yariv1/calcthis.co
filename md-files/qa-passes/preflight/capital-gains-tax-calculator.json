@@ -1,0 +1,12 @@
+{
+ "slug": "capital-gains-tax-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "97da73e97be95e98",
+ "at": "2026-12-06T13:00:04.111Z",
+ "results": {
+  "silent": "ok   capital-gains-tax-calculator  fields 10",
+  "duplicate": "most overlap 0.1% with /paycheck-calculator/ (limit 12%)",
+  "registration": "sitemap urls 258 | capital-gains-tax-calculator cards 1 inbound 257 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

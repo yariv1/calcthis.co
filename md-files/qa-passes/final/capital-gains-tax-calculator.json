@@ -1,0 +1,14 @@
+{
+ "slug": "capital-gains-tax-calculator",
+ "pass": true,
+ "at": "2026-12-06T12:58:44.687Z",
+ "passHash": "97da73e97be95e98",
+ "scriptHash": "233419cd1142979d",
+ "cats": {
+  "textVsTool": 38,
+  "extremes": 68,
+  "visual": 36
+ },
+ "runs": 88,
+ "fails": []
+}
