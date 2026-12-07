@@ -1,4 +1,6 @@
-**NEWEST (2026-12-07, END OF SESSION #28): v379 LIVE. Read `HANDOFF.md` §000000000000002n (first numbered section below) in full, then work. Every other banner here is history.**
+**NEWEST (2026-12-08, SESSION #29): v380 LIVE. Read `HANDOFF.md` §000000000000002o (first numbered section below). Every other banner here is history.**
+
+**(older, superseded) (2026-12-07, END OF SESSION #28): v379 LIVE. Read `HANDOFF.md` §000000000000002n (first numbered section below) in full, then work. Every other banner here is history.**
 
 **(older, superseded) NEWEST (2026-12-04): LIVE v374 (Roth IRA, ROI, Future Value deployed, Pages built). Bing manual submit for those 3 pending (his sign-in); GSC on "Start queue". NEXT = #4 CAPITAL GAINS TAX CALCULATOR research report (`md-files/calcthis-roadmap-2026-11.md` §13e), wait for "Approve all". NO narration. Older banners below are history.**
 
@@ -46,6 +48,17 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 **(older, superseded) UPDATE 2026-11-12 (later): UNIT-PAIR CONTENT FIX DEPLOYED v344 (CLAUDE.md addendum 40). Step (2) of his 'do all' is done; NEXT = (3) tip pages + sales-tax states research report; GSC queue now also includes the 18 pair pages + 4 changed state items; Bing manual submit of the 18 pair URLs pending (he must be signed in).**
 
 **(older, superseded) NEWEST (2026-11-13, END OF SESSION #10): live v351 · 108 calcs · 238 pages. Read `HANDOFF.md` §0000000000000026 in full (first section below). First reply = ONE sync line, then the #12 AMORTIZATION calculator research report (wait for "Approve all"). GSC queue = "Start queue" on his word (quota was exceeded twice on 2026-11-13); Bing submits are done for everything live. z-score v350 + compound interest v351 deployed. Re-read GSC ~2026-11-26.**
+
+## 000000000000002o. START HERE — 2026-12-08 SESSION #29: CREDIT CARD PAYOFF LIVE v380; NEXT = LOAN PAYOFF RESEARCH REPORT — AUTHORITATIVE; every section and banner below is history
+
+- First reply = exactly: "Synced: v380 live; I am starting the loan payoff calculator research report." Then work silently. Research report only; wait for "Approve all".
+- LIVE v380, 262 pages, code commit 997415fc, Pages built, URL 200, IndexNow 262 URLs HTTP 200.
+- Next job: roadmap §13e #9 loan payoff calculator (>10K Medium; car / auto payoff Easy >1000: check whether it needs its own page). Check overlap with the loan, auto loan, amortization and credit card payoff pages.
+- Build model: md-files/gen-creditcard-page.js (chain the new page after credit-card-payoff-calculator; read its seo-meta, llms and menu anchors from the generator).
+- Open, only when he asks: Bing manual submit (signed out 2026-12-08; his sign-in) for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff. Search Console on "Start queue".
+- Possible bug, not checked: other .p-cc pages with wide tables may split numbers on phones (global .p-cc .dtable overflow-wrap:anywhere); the card page overrides it.
+- Not verified on the card page: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site.
+- Build chain, deploy steps and how he wants the session run: sections 3 to 5 of §2n below still apply.
 
 ## 000000000000002n. START HERE — 2026-12-07 END OF SESSION #28: SIMPLE INTEREST LIVE v379; NEXT = CREDIT CARD PAYOFF RESEARCH REPORT — AUTHORITATIVE; every section and banner below is history
 

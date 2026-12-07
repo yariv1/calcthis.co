@@ -220,13 +220,13 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-07, end of session #28; full detail in `HANDOFF.md` §000000000000002n, read it in full before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-08, session #29; full detail in `HANDOFF.md` §000000000000002o, read it before replying)
 
-- **State:** LIVE v379, 261 pages, simple interest deployed (commit 2d747d90, Pages built, 200).
-- **Next job:** #8 `/credit-card-payoff-calculator/` RESEARCH REPORT (roadmap §13b D1 + §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
-- **First reply:** exactly "Synced: v379 live; I am starting the credit card payoff calculator research report." Then work silently.
-- **Build model:** `md-files/gen-simpleinterest-page.js` (chain the new page after `simple-interest-calculator`, menu 'Simple Interest'). Preview: launch config `calcthis-static`, http://localhost:8123/.
-- **Only when he asks:** Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest (his sign-in); Search Console on "Start queue" (queue in HANDOFF §2n section 6).
+- **State:** LIVE v380, 262 pages, credit card payoff deployed (commit 997415fc, Pages built, 200).
+- **Next job:** #9 loan payoff calculator RESEARCH REPORT (roadmap §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
+- **First reply:** exactly "Synced: v380 live; I am starting the loan payoff calculator research report." Then work silently.
+- **Build model:** `md-files/gen-creditcard-page.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
+- **Only when he asks:** Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff (his sign-in); Search Console on "Start queue".
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
@@ -243,8 +243,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v379 (live; simple interest calculator 2026-12-07, 261 pages)
-- **Total pages:** 261 stamped at v379
+- **Asset version:** v380 (live; credit card payoff calculator 2026-12-08, 262 pages)
+- **Total pages:** 262 stamped at v380
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -347,6 +347,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 65 (2026-12-08, DEPLOYED v380 997415fc, Pages built, URL 200; Bing submit + GSC pending): CREDIT CARD PAYOFF `/credit-card-payoff-calculator/` (#8 money roadmap)
+Research `md-files/calcthis-creditcard-research.md` (approved: build everything except card offers). Engine `CARD-ENGINE` (`CalcThis.cardEngine`), init `CalcThis.initCardCalc` (ids `cd*`, block `CARD:BEGIN/END` at end of app.js), css `CARD:CSS` (`p-cd`), generator `md-files/gen-creditcard-page.js`. One or several cards, payment or target date, three payoff orders, issuer minimum formulas (Chase, Citi, American Express, one agreement each), promo rates, new spending, one-offs, balance transfer and consolidation loan checks, share link (hash stripped before Google Analytics loads), CSV, print, embed. Gates PASS: run (225 oracle runs), viewed 12/12, final 102/38/48, parity, preflight (dup 1.2%). Not verified: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site. NEXT: #9 loan payoff.
 
 ## Last session addendum 64 (2026-12-07, DEPLOYED v379 2d747d90, Pages built, URL 200; Bing submit + GSC pending): SIMPLE INTEREST `/simple-interest-calculator/` (#7 money roadmap)
 Research `md-files/calcthis-simpleinterest-research.md` ("Approve all"). Engine `SINT-ENGINE` (`CalcThis.siEngine`), init `CalcThis.initSiCalc` (ids `si*`, block `SINT:BEGIN/END` at end of app.js), css `SINT:CSS` (`p-si`), generator `md-files/gen-simpleinterest-page.js` (chains after CAGR). Solves total / interest / principal / rate / time; two dates on three day counts; part payments with a statement; second offer; simple vs compound chart. Gates PASS: run (252 oracle runs), viewed 12/12, final 100/34/46, parity, preflight (dup 0.2%). Dropped under Approve all: share, embed, CSV/PDF. Not verified: real phone, other browsers, print, Copy in a real clipboard, datepicker popup by hand. Possible latent bug: other `-tight` tables (CAGR) may overflow with long currencies. NEXT: #8 credit card payoff.
