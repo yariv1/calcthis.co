@@ -45,6 +45,9 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 
 **(older, superseded) NEWEST (2026-11-13, END OF SESSION #10): live v351 · 108 calcs · 238 pages. Read `HANDOFF.md` §0000000000000026 in full (first section below). First reply = ONE sync line, then the #12 AMORTIZATION calculator research report (wait for "Approve all"). GSC queue = "Start queue" on his word (quota was exceeded twice on 2026-11-13); Bing submits are done for everything live. z-score v350 + compound interest v351 deployed. Re-read GSC ~2026-11-26.**
 
+## 000000000000002m — 2026-12-07: v379 LIVE (SIMPLE INTEREST) — START HERE
+Deployed commit 2d747d90, Pages built, URL 200, 261 pages. Bing manual submit pending (his sign-in) for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest; GSC only on his "Start queue". Next: #8 credit card payoff, research report first. Unverified possible bug: `-tight` tables on other pages with long currencies.
+
 ## 000000000000002l — 2026-12-07: v378 LIVE (CAGR)
 - `/cagr-calculator/` deployed (commit 2cb24120, Pages built, 200, IndexNow 260 URLs 200). Code map: CLAUDE.md addendum 63.
 - Bing manual submit PENDING (Webmaster Tools signed out) for roth-ira, roi, future-value, capital-gains, 401k, cagr. GSC only on his "Start queue".

@@ -222,7 +222,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-11-28, end of session #19; full detail in `HANDOFF.md` §000000000000002j, read it in full before replying)
 
-**NEWEST (2026-12-07): LIVE v378 (CAGR CALCULATOR `/cagr-calculator/`, commit 2cb24120, Pages built, 200, 260 pages, IndexNow 200). Bing manual submit PENDING (Webmaster Tools signed out) for roth-ira, roi, future-value, capital-gains, 401k, cagr; GSC on his "Start queue". NEXT = #7 simple interest calculator per `md-files/calcthis-roadmap-2026-11.md` §13e: research report first, wait for "Approve all". Work silently; one sync line first.**
+**NEWEST (2026-12-07): LIVE v379 (SIMPLE INTEREST `/simple-interest-calculator/`, commit 2d747d90, Pages built, 200, 261 pages, IndexNow 200). Bing manual submit PENDING (his sign-in) for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest; GSC on his "Start queue". NEXT = #8 credit card payoff per `md-files/calcthis-roadmap-2026-11.md` §13e: research report first, wait for "Approve all". Work silently; one sync line first.**
+- (older) **2026-12-07: LIVE v378 (CAGR CALCULATOR `/cagr-calculator/`, commit 2cb24120, Pages built, 200, 260 pages, IndexNow 200). Bing manual submit PENDING (Webmaster Tools signed out) for roth-ira, roi, future-value, capital-gains, 401k, cagr; GSC on his "Start queue". NEXT = #7 simple interest calculator per `md-files/calcthis-roadmap-2026-11.md` §13e: research report first, wait for "Approve all". Work silently; one sync line first.**
 - (older) **2026-12-07: LIVE v377 (401(k) CALCULATOR `/401k-calculator/`, deployed commit 11c1f1fb, Pages built, 200, 259 pages, IndexNow 200). Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #6 CAGR calculator per `md-files/calcthis-roadmap-2026-11.md` §13e (or solo 401k page): research report first, wait for "Approve all". Work silently; one sync line first.**
 - (older) **2026-12-06: LIVE v376 (CAPITAL GAINS TAX CALCULATOR `/capital-gains-tax-calculator/`, deployed commit f2c8cbe3, Pages built, 200, 258 pages). Bing manual submit pending for roth-ira, roi, future-value, capital-gains (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #5 401k CALCULATOR (>100K Medium, `md-files/calcthis-roadmap-2026-11.md` §13e; solo 401k own page?): research report (competitors opened live, IRS figures from primary source), wait for "Approve all". Work silently; one sync line first.**
 
@@ -247,7 +248,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v378 (live; CAGR calculator 2026-12-07, 260 pages)
+- **Asset version:** v379 (live; simple interest calculator 2026-12-07, 261 pages)
 - **Total pages:** 255 stamped at v372
 - **Model:** Sonnet 5
 
@@ -351,6 +352,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 64 (2026-12-07, DEPLOYED v379 2d747d90, Pages built, URL 200; Bing submit + GSC pending): SIMPLE INTEREST `/simple-interest-calculator/` (#7 money roadmap)
+Research `md-files/calcthis-simpleinterest-research.md` ("Approve all"). Engine `SINT-ENGINE` (`CalcThis.siEngine`), init `CalcThis.initSiCalc` (ids `si*`, block `SINT:BEGIN/END` at end of app.js), css `SINT:CSS` (`p-si`), generator `md-files/gen-simpleinterest-page.js` (chains after CAGR). Solves total / interest / principal / rate / time; two dates on three day counts; part payments with a statement; second offer; simple vs compound chart. Gates PASS: run (252 oracle runs), viewed 12/12, final 100/34/46, parity, preflight (dup 0.2%). Dropped under Approve all: share, embed, CSV/PDF. Not verified: real phone, other browsers, print, Copy in a real clipboard, datepicker popup by hand. Possible latent bug: other `-tight` tables (CAGR) may overflow with long currencies. NEXT: #8 credit card payoff.
 
 ## Last session addendum 63 (2026-12-07, DEPLOYED v378 2cb24120, Pages built, URL 200; Bing submit + GSC pending): CAGR `/cagr-calculator/` (#6 money roadmap)
 Research `md-files/calcthis-cagr-research.md` ("Approve all"). Engine `CAGR-ENGINE` (`CalcThis.cagrEngine`), init `CalcThis.initCagrCalc` (ids `cag*`, block `CAGR:BEGIN/END` at end of app.js; `cg*` belongs to capital gains), css `CAGR:CSS` (`p-cag`), generator `md-files/gen-cagr-page.js` (chains after 401k). Solves rate / end / start / time; years, months, days or two dates; list of values; fee, inflation, forecast, goal, compare up to 3. Gates PASS: run (228 oracle runs), viewed 12/12, final 90/64/48, parity, preflight (dup 0.4%). Dropped under Approve all: currency picker, CSV/PDF, embed, share link, S&P 500 comparison. Not verified: real phone, other browsers, print, Copy in a real clipboard. NEXT: #7 simple interest.
