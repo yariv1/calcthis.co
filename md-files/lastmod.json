@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "1cadb7ebfcb3b3f7",
-  "date": "2026-12-06"
+  "hash": "c2cdfe87090e787c",
+  "date": "2026-12-07"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "444e3265843b751b",
-  "date": "2026-12-06"
+  "hash": "d967726030c28733",
+  "date": "2026-12-07"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1030,5 +1030,9 @@
  "/capital-gains-tax-calculator/": {
   "hash": "82754c25c224c895",
   "date": "2026-12-06"
+ },
+ "/401k-calculator/": {
+  "hash": "c77e42a9bc61e3fb",
+  "date": "2026-12-07"
  }
 }

@@ -35892,3 +35892,454 @@ CalcThis.initCgCalc = function () {
   render();
 };
 /* CG:END */
+
+/* K401:BEGIN */
+/* K401-ENGINE:START */
+CalcThis.k4Engine = (function () {
+  /* IRS Notice 2025-67 (2026) and Notice 2026-66 (2027); 2025 from the IRS pension limits page: deferral limit 402(g), catch-up at 50+, catch-up at 60-63,
+     total annual additions 415(c), pay counted 401(a)(17), prior-year pay above which the catch-up must be Roth (from 2026) */
+  var Y = {
+    2027: { ded: 25500, catchUp: 8500, sup: 11750, total: 75000, comp: 375000, rothWage: 155000 },
+    2026: { ded: 24500, catchUp: 8000, sup: 11250, total: 72000, comp: 360000, rothWage: 150000 },
+    2025: { ded: 23500, catchUp: 7500, sup: 11250, total: 70000, comp: 350000, rothWage: null }
+  };
+  /* the most one person can defer in a year at an age (catch-up included) */
+  function defLimit(year, age) { var y = Y[year]; return y.ded + (age >= 60 && age <= 63 ? y.sup : age >= 50 ? y.catchUp : 0); }
+  function catchPart(year, age) { return age >= 60 && age <= 63 ? Y[year].sup : age >= 50 ? Y[year].catchUp : 0; }
+  /* one year of growth: b balance, c money added this year, r net yearly return (%), when end|start|mid, comp yearly|monthly */
+  function step(b, c, r, when, comp) {
+    var i, rm;
+    if (comp === 'monthly') {
+      rm = r / 1200;
+      for (i = 0; i < 12; i++) {
+        if (when === 'start') b = (b + c / 12) * (1 + rm);
+        else if (when === 'mid') b = b * (1 + rm) + c / 12 * (1 + rm / 2);
+        else b = b * (1 + rm) + c / 12;
+      }
+      return b;
+    }
+    var g = 1 + r / 100;
+    if (when === 'start') return (b + c) * g;
+    if (when === 'mid') return b * g + c * (1 + r / 200);
+    return b * g + c;
+  }
+  /* the employer money a contribution earns: tier 1 (mpct of the first mlim % of pay), tier 2 (m2pct of the next m2lim % of pay) */
+  function matchOf(emp, compPay, o) {
+    var t1 = (o.mlim || 0) / 100 * compPay, t2 = (o.m2lim || 0) / 100 * compPay;
+    var e1 = Math.min(emp, t1), e2 = Math.min(Math.max(0, emp - t1), t2);
+    return (o.mpct || 0) / 100 * e1 + (o.m2pct || 0) / 100 * e2;
+  }
+  /* o: year, age0, ret, sal, bal0, mode pct|amt, cpct, camt (a year), mpct, mlim, m2pct, m2lim, pspct, raise, rate, fee, infl, when, comp */
+  function project(o) {
+    var y = Y[o.year], n = o.ret - o.age0, net = Math.max(-50, o.rate - (o.fee || 0)), k, a, sal, compPay, req, lim, emp, empReg, mt, ps, er, addCap, addCapped, lost, full, rows = [];
+    var bal = o.bal0 || 0, ownCum = 0, empCum = 0, matchCum = 0, lostCum = 0, capYears = 0, firstCapAge = null, addYears = 0, infl = o.infl || 0;
+    for (k = 0; k < n; k++) {
+      a = o.age0 + k;
+      sal = o.sal * Math.pow(1 + (o.raise || 0) / 100, k);
+      compPay = Math.min(sal, y.comp);
+      req = o.mode === 'amt' ? (o.camt || 0) : (o.cpct || 0) / 100 * sal;
+      lim = defLimit(o.year, a);
+      emp = Math.min(req, lim, sal);
+      var capped = req > Math.min(lim, sal) + 0.005;
+      empReg = Math.min(emp, y.ded);
+      mt = matchOf(emp, compPay, o);
+      ps = (o.pspct || 0) / 100 * compPay;
+      er = mt + ps;
+      addCap = Math.min(y.total, compPay);
+      addCapped = false;
+      if (empReg + er > addCap + 0.005) { var er2 = Math.max(0, addCap - empReg); if (er > 0) { mt = mt * er2 / er; ps = ps * er2 / er; } er = er2; addCapped = true; addYears++; }
+      var fm = matchOf(Math.min(lim, sal), compPay, o);
+      lost = Math.max(0, fm - mt);
+      bal = step(bal, emp + er, net, o.when, o.comp);
+      ownCum += emp; empCum += er; matchCum += mt; lostCum += lost;
+      if (capped) { capYears++; if (firstCapAge === null) firstCapAge = a; }
+      rows.push({ age: a + 1, a: a, sal: sal, emp: emp, er: er, match: mt, ps: ps, limit: lim, catchUp: catchPart(o.year, a), bal: bal, ownCum: ownCum, empCum: empCum, real: bal / Math.pow(1 + infl / 100, k + 1), capped: capped, addCapped: addCapped, lost: lost, full: fm });
+    }
+    var out = { n: n, rows: rows, bal: bal, start: o.bal0 || 0, own: ownCum, employer: empCum, match: matchCum, lost: lostCum, net: net, capYears: capYears, firstCapAge: firstCapAge, addYears: addYears };
+    out.growth = bal - out.start - ownCum - empCum;
+    out.real = bal / Math.pow(1 + infl / 100, n);
+    return out;
+  }
+  /* the percentage of pay that earns the full match, and the most you can put in the first year */
+  function fullPct(o) { return (o.mlim || 0) + ((o.m2pct || 0) > 0 ? (o.m2lim || 0) : 0); }
+  /* money coming out in retirement. B balance, rr yearly return (%), infl (%), nm months, ny years */
+  function draw(B, rr, infl, nm) {
+    var rm = rr / 1200, ny = nm / 12, rreal = (rr - infl) / 1200;
+    var fm = Math.abs(rm) < 1e-12 ? B / nm : B * rm / (1 - Math.pow(1 + rm, -nm));
+    var fy = Math.abs(rr) < 1e-9 ? B / ny : B * (rr / 100) / (1 - Math.pow(1 + rr / 100, -ny));
+    var gm = Math.abs(rreal) < 1e-12 ? B / nm : B * rreal / (1 - Math.pow(1 + rreal, -nm));
+    return { fixedMonth: fm, fixedYear: fy, powerMonth: gm, ruleMonth: 0.04 * B / 12, ruleYear: 0.04 * B };
+  }
+  /* how many months a balance B lasts when W comes out each month at yearly return rr (%); Infinity = never runs out */
+  function lasts(B, W, rr) {
+    var rm = rr / 1200;
+    if (W <= 0) return Infinity;
+    if (Math.abs(rm) < 1e-12) return B / W;
+    if (B * rm >= W - 1e-9) return Infinity;
+    return -Math.log(1 - B * rm / W) / Math.log(1 + rm);
+  }
+  /* balance needed at retirement for P a month in today's money (buying power kept with inflation) */
+  function balNeeded(P, o, rr, nm) {
+    var n = o.ret - o.age0, infl = o.infl || 0, pn = P * Math.pow(1 + infl / 100, n), rreal = (rr - infl) / 1200;
+    return pn * (Math.abs(rreal) < 1e-12 ? nm : (1 - Math.pow(1 + rreal, -nm)) / rreal);
+  }
+  /* the percent of pay (0..100) that reaches balance target B; ok false = even the most you may put in falls short */
+  function solvePct(o, B) {
+    var base = {}, k; for (k in o) base[k] = o[k]; base.mode = 'pct';
+    var hi = base; hi.cpct = 100;
+    var top = project(hi).bal;
+    if (top < B) return { ok: false, pct: 100, bal: top };
+    var lo = 0, up = 100, i, m;
+    base.cpct = 0; if (project(base).bal >= B) return { ok: true, pct: 0, bal: project(base).bal };
+    for (i = 0; i < 60; i++) { m = (lo + up) / 2; base.cpct = m; if (project(base).bal >= B) up = m; else lo = m; }
+    base.cpct = up;
+    return { ok: true, pct: up, bal: project(base).bal };
+  }
+  /* money taken out early: a amount, fed + state tax (%), pen true = the extra 10% applies */
+  function early(a, fed, st, pen) {
+    var f = a * fed / 100, s = a * st / 100, p = pen ? a * 0.1 : 0;
+    return { fed: f, state: s, pen: p, net: a - f - s - p };
+  }
+  return { Y: Y, defLimit: defLimit, catchPart: catchPart, project: project, matchOf: matchOf, fullPct: fullPct, draw: draw, lasts: lasts, balNeeded: balNeeded, solvePct: solvePct, early: early };
+})();
+/* K401-ENGINE:END */
+
+CalcThis.initK401Calc = function () {
+  var E = CalcThis.k4Engine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('k4Age')) return;
+  var st = { mode: 'pct', when: 'mid', comp: 'yearly', pen: 'yes', adv: false };
+  var ADV = ['k4M2Pct', 'k4M2Lim', 'k4PS', 'k4RRate', 'k4TaxNow', 'k4TaxRet', 'k4Goal', 'k4Take', 'k4EAmt', 'k4EFed', 'k4ESt'];
+  var H = $('k4Hint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function mon0(x) { x = Math.round(x) || 0; return (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US'); }
+  function pct(x) { return String(Math.round(x * 100) / 100) + '%'; }
+  function pct1(x) { return String(Math.round(x * 10) / 10) + '%'; }
+  function yrs(m) { var y = Math.floor(m / 12), mm = Math.round(m - y * 12); if (mm === 12) { y++; mm = 0; } return y + (y === 1 ? ' year' : ' years') + (mm ? ' ' + mm + (mm === 1 ? ' month' : ' months') : ''); }
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e9 : o.max;
+    if (v < 0) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (v > max) return { msg: (o.name || 'This box') + ' must be ' + (o.maxText || 'no more than 1,000,000,000') + '.' };
+    if (o.int && v % 1 !== 0) return { msg: (o.name || 'This box') + ' must be a whole number.' };
+    return { v: v };
+  }
+  var SPEC = {
+    k4Age: { name: 'Your age', ex: '30', int: true, max: 100, maxText: 'a whole number up to 100' },
+    k4Ret: { name: 'Retirement age', ex: '65', int: true, max: 110, maxText: 'a whole number up to 110' },
+    k4Life: { name: 'Life expectancy', ex: '85', int: true, max: 120, maxText: 'a whole number up to 120' },
+    k4Sal: { name: 'Your pay', ex: '75000', max: 100000000, maxText: 'no more than 100,000,000' },
+    k4Bal: { name: 'The balance', ex: '35000' },
+    k4Rate: { name: 'The yearly return', ex: '6', pc: true, max: 30, maxText: 'no more than 30%' },
+    k4Fee: { name: 'The fees', ex: '0.5', pc: true, max: 10, maxText: 'no more than 10%' },
+    k4Raise: { name: 'The yearly raise', ex: '3', pc: true, max: 30, maxText: 'no more than 30%' },
+    k4Infl: { name: 'Inflation', ex: '3', pc: true, max: 30, maxText: 'no more than 30%' },
+    k4MPct: { name: 'The match', ex: '50', pc: true, max: 100, maxText: 'no more than 100%' },
+    k4MLim: { name: 'The match limit', ex: '6', pc: true, max: 100, maxText: 'no more than 100% of pay' },
+    k4M2Pct: { name: 'The second match', ex: '25', pc: true, max: 100, maxText: 'no more than 100%' },
+    k4M2Lim: { name: 'The second match limit', ex: '2', pc: true, max: 100, maxText: 'no more than 100% of pay' },
+    k4PS: { name: 'Profit sharing', ex: '3', pc: true, max: 50, maxText: 'no more than 50% of pay' },
+    k4RRate: { name: 'The return in retirement', ex: '5', pc: true, max: 30, maxText: 'no more than 30%' },
+    k4TaxNow: { name: 'The tax rate', ex: '24', pc: true, max: 60, maxText: 'no more than 60%' },
+    k4TaxRet: { name: 'The tax rate', ex: '15', pc: true, max: 60, maxText: 'no more than 60%' },
+    k4Goal: { name: 'The monthly income', ex: '5000', max: 10000000, maxText: 'no more than 10,000,000' },
+    k4Take: { name: 'The monthly amount', ex: '8000', max: 10000000, maxText: 'no more than 10,000,000' },
+    k4EAmt: { name: 'The amount', ex: '10000' },
+    k4EFed: { name: 'The federal rate', ex: '22', pc: true, max: 60, maxText: 'no more than 60%' },
+    k4ESt: { name: 'The state rate', ex: '5', pc: true, max: 30, maxText: 'no more than 30%' }
+  };
+  function yearVal() { return Number($('k4Year').value) || 2026; }
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  /* read every box; required ones end the result, optional bad ones become a hint and are ignored */
+  function readAll() {
+    var o = { year: yearVal(), mode: st.mode, when: st.when, comp: st.comp, bal0: 0, mpct: 0, mlim: 0, m2pct: 0, m2lim: 0, pspct: 0, raise: 0, fee: 0, infl: 0, cpct: 0, camt: 0 }, soft = null, req = null, empty = null, life = 85;
+    var KEY = { k4Bal: 'bal0', k4MPct: 'mpct', k4MLim: 'mlim', k4M2Pct: 'm2pct', k4M2Lim: 'm2lim', k4PS: 'pspct', k4Raise: 'raise', k4Fee: 'fee', k4Infl: 'infl' };
+    var X = { taxNow: null, taxRet: null, goal: null, take: null, rRate: null, eAmt: null, eFed: 0, eSt: 0, lifeTyped: false };
+    Object.keys(KEY).forEach(function (id) {
+      var r = read(id, SPEC[id]);
+      if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: id };
+      if (r.v !== undefined) o[KEY[id]] = r.v;
+    });
+    var KX = { k4TaxNow: 'taxNow', k4TaxRet: 'taxRet', k4Goal: 'goal', k4Take: 'take', k4RRate: 'rRate', k4EAmt: 'eAmt', k4EFed: 'eFed', k4ESt: 'eSt' };
+    Object.keys(KX).forEach(function (id) {
+      var r = read(id, SPEC[id]);
+      if (r.msg && !soft) soft = { msg: r.msg + ' It is left out for now.', at: id };
+      if (r.v !== undefined) X[KX[id]] = r.v;
+    });
+    var rl = read('k4Life', SPEC.k4Life);
+    if (rl.msg && !soft) soft = { msg: rl.msg + ' 85 is used for now.', at: 'k4Life' };
+    if (rl.v !== undefined) { life = rl.v; X.lifeTyped = true; }
+    if (X.taxNow === null) X.taxRet = null;
+    var ra = read('k4Age', SPEC.k4Age), rs = read('k4Sal', SPEC.k4Sal), rc = read('k4Amt', st.mode === 'pct' ? { name: 'The percent of pay', ex: '10', pc: true, max: 100, maxText: 'no more than 100%' } : { name: 'The monthly amount', ex: '800', max: 10000000, maxText: 'no more than 10,000,000' });
+    var rr = read('k4Ret', SPEC.k4Ret), rt = read('k4Rate', SPEC.k4Rate);
+    [[ra, 'k4Age', 'your age'], [rs, 'k4Sal', 'your pay'], [rc, 'k4Amt', 'how much you put in'], [rr, 'k4Ret', 'the age you plan to retire'], [rt, 'k4Rate', 'the yearly return']].forEach(function (q) {
+      if (empty || req) return;
+      if (q[0].msg) { empty = 'Fix ' + q[2] + ' to see the result.'; req = { msg: q[0].msg, at: q[1] }; }
+      else if (q[0].partial) { empty = 'Finish typing ' + q[2] + '.'; req = { msg: 'Finish the number.', at: q[1] }; }
+      else if (q[0].e) empty = 'Type ' + (q[1] === 'k4Age' ? 'your age, pay, what you put in, the age you plan to retire and the yearly return' : q[1] === 'k4Sal' ? 'your pay, what you put in, the age you plan to retire and the yearly return' : q[1] === 'k4Amt' ? 'what you put in, the age you plan to retire and the yearly return' : q[1] === 'k4Ret' ? 'the age you plan to retire and the yearly return' : 'the yearly return') + ' to see your balance.';
+    });
+    if (!empty) {
+      if (!(rr.v > ra.v)) { empty = 'Retirement age must be after your age.'; req = { msg: 'The age you plan to retire (' + rr.v + ') must be above your age (' + ra.v + ').', at: 'k4Ret' }; }
+      else {
+        o.age0 = ra.v; o.ret = rr.v; o.rate = rt.v; o.sal = rs.v;
+        if (st.mode === 'pct') o.cpct = rc.v; else o.camt = rc.v * 12;
+      }
+    }
+    X.life = life;
+    return { o: o, X: X, soft: soft, req: req, empty: empty, ra: ra, rs: rs, rc: rc, rr: rr, rt: rt };
+  }
+
+  function short(x) { x = Math.abs(x); if (x >= 1e9) return '$' + (Math.round(x / 1e8) / 10) + 'B'; if (x >= 1e6) return '$' + (Math.round(x / 1e5) / 10) + 'M'; if (x >= 1e3) return '$' + Math.round(x / 1e3) + 'K'; return '$' + Math.round(x); }
+
+  /* ---------- pictures ---------- */
+  function drawChart(p, o) {
+    var rows = p.rows, n = rows.length, W = 340, Ht = 250, L = 58, R = 10, T = 14, B = 36, pw = W - L - R, ph = Ht - T - B, ymax = 1;
+    rows.forEach(function (r) { ymax = Math.max(ymax, r.bal); });
+    ymax = ymax * 1.06;
+    function X(k) { return L + k / n * pw; }
+    function Y(y) { return T + ph - Math.max(0, y) / ymax * ph; }
+    var base = o.bal0 || 0, a = [[X(0), Y(base)]], b = [[X(0), Y(base)]], c = [[X(0), Y(base)]], r0 = [[X(0), Y(base)]];
+    rows.forEach(function (r, k) {
+      var s1 = base + r.ownCum, s2 = s1 + r.empCum;
+      a.push([X(k + 1), Y(s1)]); b.push([X(k + 1), Y(s2)]); c.push([X(k + 1), Y(r.bal)]); r0.push([X(k + 1), Y(r.real)]);
+    });
+    function pts(q) { return q.map(function (z) { return z[0].toFixed(1) + ',' + z[1].toFixed(1); }).join(' '); }
+    function band(top, bot) { return pts(top.concat(bot.slice().reverse())); }
+    var zero = [[X(0), Y(0)]]; rows.forEach(function (r, k) { zero.push([X(k + 1), Y(0)]); });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="401(k) balance by age" class="k4-svg">';
+    [0, 0.5, 1].forEach(function (f) { var y = ymax / 1.06 * f; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + short(y) + '</text>'; });
+    [[0, o.age0, 'start'], [n, o.ret, 'end']].forEach(function (q) { s += '<text x="' + X(q[0]).toFixed(1) + '" y="' + (Ht - 10) + '" text-anchor="' + q[2] + '" font-size="14" fill="#6B5F52">Age ' + q[1] + '</text>'; });
+    s += '<polygon fill="#37503F" points="' + band(a, zero) + '"/>';
+    s += '<polygon fill="#7C9A86" points="' + band(b, a) + '"/>';
+    s += '<polygon fill="#D4AC6C" points="' + band(c, b) + '"/>';
+    if (o.infl > 0) s += '<polyline fill="none" stroke="#1f1a14" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="' + pts(r0) + '"/>';
+    s += '<circle cx="' + X(n).toFixed(1) + '" cy="' + Y(p.bal).toFixed(1) + '" r="5.5" fill="#B5761F" stroke="#fff" stroke-width="2"/></svg>';
+    s += '<div class="k4-key"><span><b class="k4-sw k4-own"></b>You' + (base > 0 ? ' and your balance now' : '') + '</span><span><b class="k4-sw k4-emp"></b>Employer</span><span><b class="k4-sw k4-gro"></b>Growth</span>' + (o.infl > 0 ? '<span><b class="k4-sw k4-real"></b>Total in today’s money</span>' : '') + '</div>';
+    $('k4Chart').innerHTML = s;
+  }
+  function drawMeter(id, parts, total, mark) {
+    /* parts: [[width, class]] in money; total = scale */
+    var h = '<div class="k4-bar">', left = 0;
+    parts.forEach(function (q) { var w = Math.max(0, q[0]) / total * 100; h += '<span class="k4-seg ' + q[1] + '" style="left:' + left.toFixed(3) + '%;width:' + w.toFixed(3) + '%"></span>'; left += w; });
+    if (mark !== undefined && mark !== null) h += '<i class="k4-dot" style="left:' + Math.min(99.2, Math.max(0.8, mark / total * 100)).toFixed(3) + '%"></i>';
+    $(id).innerHTML = h + '</div>';
+  }
+
+  function notes(A, r, p) {
+    var o = A.o, X = A.X, y = E.Y[o.year], age = A.ra.v !== undefined ? A.ra.v : 0;
+    setNote('k4AgeNote', A.ra.v === undefined ? 'Catch-up: ' + mon0(y.catchUp) + ' more a year at 50 and over, ' + mon0(y.sup) + ' at ages 60 to 63 (' + o.year + ' limits).' : age >= 60 && age <= 63 ? 'At ' + age + ' you can defer up to ' + mon0(E.defLimit(o.year, age)) + ' (' + mon0(y.ded) + ' plus the ' + mon0(y.sup) + ' catch-up for ages 60 to 63).' : age >= 50 ? 'At ' + age + ' you can defer up to ' + mon0(E.defLimit(o.year, age)) + ' (' + mon0(y.ded) + ' plus the ' + mon0(y.catchUp) + ' catch-up).' : 'Under 50 you can defer up to ' + mon0(y.ded) + ' a year. The catch-up starts at 50.');
+    setNote('k4SalNote', A.rs.v === undefined ? 'Before tax. Your contribution and your match are worked out from it.' : A.rs.v > y.comp ? 'Your plan counts pay up to ' + mon0(y.comp) + ' when it works out the match (' + o.year + ' limit).' : mon0(A.rs.v / 12) + ' a month before tax.');
+    setNote('k4BalNote', $('k4Bal').value.trim() ? (o.bal0 > 0 ? mon0(o.bal0) + ' is already in your 401(k): it grows with the rest.' : read('k4Bal', SPEC.k4Bal).v === 0 ? 'You start from $0.' : '') : 'Optional. Empty: you start from $0.');
+    var rc = A.rc;
+    if (rc.v === undefined) setNote('k4AmtNote', st.mode === 'pct' ? 'The share of each paycheck you put in, such as 10.' : 'What you put in each month, such as 800. It stays the same every year.');
+    else if (st.mode === 'pct') setNote('k4AmtNote', A.rs.v !== undefined ? pct(rc.v) + ' of ' + mon0(A.rs.v) + ' is ' + mon0(rc.v / 100 * A.rs.v) + ' a year, ' + mon0(rc.v / 100 * A.rs.v / 12) + ' a month.' + (rc.v / 100 * A.rs.v > E.defLimit(o.year, age) + 0.5 ? ' That is above your limit of ' + mon0(E.defLimit(o.year, age)) + ': the limit is used.' : '') : 'Type your pay to see it in dollars.');
+    else setNote('k4AmtNote', A.rs.v !== undefined && A.rs.v > 0 ? mon0(rc.v) + ' a month is ' + mon0(rc.v * 12) + ' a year, ' + pct(rc.v * 12 / A.rs.v * 100) + ' of your pay.' + (rc.v * 12 > E.defLimit(o.year, age) + 0.5 ? ' That is above your limit of ' + mon0(E.defLimit(o.year, age)) + ': the limit is used.' : '') : mon0(rc.v) + ' a month is ' + mon0(rc.v * 12) + ' a year. Type your pay to see it as a share.');
+    var mp = $('k4MPct').value.trim(), ml = $('k4MLim').value.trim();
+    if (!mp && !ml) setNote('k4MNote', 'Optional. Your employer match, for example 50 and 6 for “50% of the first 6% of pay”. Empty: no match.');
+    else if (o.mpct > 0 && o.mlim <= 0) setNote('k4MNote', 'A match needs a limit too: the share of your pay it covers, for example 6.');
+    else if (o.mpct <= 0 && o.mlim > 0) setNote('k4MNote', 'Type the match rate too, for example 50 for 50 cents on the dollar.');
+    else if (o.mpct > 0) setNote('k4MNote', 'You get ' + pct(o.mpct) + ' of what you put in, on up to ' + pct(o.mlim) + ' of your pay. Putting in ' + pct(E.fullPct(o)) + ' earns the full match.');
+    else setNote('k4MNote', '');
+    setNote('k4RetNote', A.rr.v !== undefined && A.ra.v !== undefined && A.rr.v > A.ra.v ? (A.rr.v - A.ra.v) + ' years of saving.' + (A.rr.v < 59.5 ? ' Before 59½ money you take out can be taxed and charged an extra 10% (an exception may apply).' : '') : (A.rr.v !== undefined && A.ra.v === undefined ? 'Retiring at ' + A.rr.v + '. Type your age to see the years of saving.' : 'The age you plan to stop working.'));
+    setNote('k4LifeNote', $('k4Life').value.trim() ? (X.lifeTyped ? (A.rr.v === undefined ? 'Type the age you plan to retire to see how many years your money has to last.' : X.life <= A.rr.v ? 'Life expectancy must be after your retirement age to spread the money over those years.' : 'Your money has to last ' + (X.life - A.rr.v) + ' years after you retire at ' + A.rr.v + '.') : '') : 'Optional. Empty: 85. The age your money has to last until.');
+    setNote('k4RaiseNote', $('k4Raise').value.trim() ? (o.raise > 0 ? (A.rs.v !== undefined && A.ra.v !== undefined && A.rr.v > A.ra.v ? 'Your pay grows to ' + mon0(A.rs.v * Math.pow(1 + o.raise / 100, A.rr.v - A.ra.v - 1)) + ' in your last working year.' : 'Your pay rises ' + pct(o.raise) + ' a year. Type the rest to see where it ends.') : read('k4Raise', SPEC.k4Raise).v === 0 ? 'Your pay stays the same.' : '') : 'Optional. Empty: your pay stays the same.');
+    setNote('k4RateNote', A.rt.v === undefined ? 'Nobody can promise a return. A diversified stock fund has averaged around 6% to 7% a year before inflation.' : A.rr.v > A.ra.v ? 'At ' + pct(A.rt.v) + (o.fee > 0 ? ' minus ' + pct(o.fee) + ' fees = ' + pct(Math.max(-50, A.rt.v - o.fee)) : '') + ' a year, money grows ' + (Math.round(Math.pow(1 + Math.max(-50, A.rt.v - o.fee) / 100, A.rr.v - A.ra.v) * 10) / 10) + ' times over ' + (A.rr.v - A.ra.v) + ' years.' : pct(A.rt.v) + ' a year.');
+    setNote('k4FeeNote', $('k4Fee').value.trim() ? (o.fee > 0 ? 'Fund and plan fees come off the return: ' + pct(o.fee) + ' a year.' : read('k4Fee', SPEC.k4Fee).v === 0 ? 'No fees come off the return.' : '') : 'Optional. Total yearly fees of your plan and funds. Empty: none.');
+    setNote('k4InflNote', $('k4Infl').value.trim() ? (r && o.infl > 0 ? 'The balance in today’s money is ' + mon0(p.real) + '.' : o.infl > 0 ? 'Type the rest to see it in today’s money.' : read('k4Infl', SPEC.k4Infl).v === 0 ? 'No inflation: nothing is adjusted to today’s money.' : '') : 'Optional. Shows the result in today’s money and keeps your buying power in retirement.');
+    setNote('k4M2Note', $('k4M2Pct').value.trim() || $('k4M2Lim').value.trim() ? (o.m2pct > 0 && o.m2lim > 0 ? 'A second tier: ' + pct(o.m2pct) + ' of what you put in on the next ' + pct(o.m2lim) + ' of your pay, after the first tier.' : o.m2pct > 0 ? 'Type the second limit too.' : o.m2lim > 0 ? 'Type the second match rate too.' : '') : 'Optional. A second tier on the next slice of pay, for example 25% on the next 2%.');
+    setNote('k4PSNote', $('k4PS').value.trim() ? (o.pspct > 0 ? 'Your employer adds ' + pct(o.pspct) + ' of your pay (up to ' + mon0(y.comp) + ') whatever you put in.' : read('k4PS', SPEC.k4PS).v === 0 ? 'No profit sharing.' : '') : 'Optional. Money your employer adds whatever you put in, as a share of pay.');
+    setNote('k4RRateNote', $('k4RRate').value.trim() ? (X.rRate !== null ? 'Used for the money you take out in retirement.' : '') : 'Optional. Empty: the same return as while saving.');
+    setNote('k4TaxNowNote', $('k4TaxNow').value.trim() ? (X.taxNow !== null ? 'Used to compare traditional and Roth: you save ' + pct(X.taxNow) + ' now on each traditional dollar.' : '') : 'Optional. Your tax rate now: unlocks traditional against Roth.');
+    setNote('k4TaxRetNote', $('k4TaxRet').value.trim() ? (X.taxNow === null ? 'Type your tax rate now first.' : X.taxRet !== null ? 'The tax on withdrawals in retirement.' : '') : (X.taxNow === null ? 'Optional. Needs your tax rate now.' : 'Empty: the same ' + pct(X.taxNow) + ' as now.'));
+    setNote('k4GoalNote', $('k4Goal').value.trim() ? (X.goal !== null ? (r ? 'See “Reaching your income goal” below.' : 'Type the rest above to see the percent you need.') : '') : 'Optional. The monthly income you want in retirement, in today’s money: shows the percent of pay that gets there.');
+    setNote('k4TakeNote', $('k4Take').value.trim() ? (X.take !== null ? (r ? 'See “How long it lasts” below.' : 'Type the rest above to see how long it lasts.') : '') : 'Optional. A monthly amount you plan to take out: shows how long the money lasts.');
+    setNote('k4EAmtNote', $('k4EAmt').value.trim() ? (X.eAmt !== null ? (!r ? 'Type the rest above to see what you keep after tax.' : X.eFed === 0 && X.eSt === 0 && st.pen === 'no' ? 'No tax and no penalty typed: you would receive all of it.' : 'See “If you take money out early” below.') : '') : 'Optional. Money taken out before 59½: shows what you keep after tax and the 10% extra tax.');
+    setNote('k4EFedNote', $('k4EFed').value.trim() ? (X.eAmt === null && X.eFed > 0 ? 'Type the amount first.' : '') : 'Optional. Your federal tax rate. Empty: 0%.');
+    setNote('k4EStNote', $('k4ESt').value.trim() ? (X.eAmt === null && X.eSt > 0 ? 'Type the amount first.' : '') : 'Optional. State and local tax rate. Empty: 0%.');
+    setNote('k4YearNote', 'Limits for ' + o.year + ': defer ' + mon0(y.ded) + ', catch-up ' + mon0(y.catchUp) + ' at 50+ or ' + mon0(y.sup) + ' at 60–63, everything added (you and employer) ' + mon0(y.total) + '. They are held at this size for every future year.');
+    setNote('k4WhenNote', st.when === 'mid' ? 'Money goes in through the year, so it earns about half a year of growth on average. Like calculator.net.' : st.when === 'start' ? 'Each year’s money goes in on 1 January and earns the whole year.' : 'Each year’s money goes in at the end of the year and earns nothing that year.');
+    setNote('k4CompNote', st.comp === 'monthly' ? 'The yearly return is split into twelve monthly steps, with your money going in each month.' : 'The return is added once a year.');
+    setNote('k4PenNote', 'An extra 10% tax usually applies to money taken out before 59½. Some exceptions exist: pick No if one applies to you.');
+  }
+
+  function render() {
+    var A = readAll(), o = A.o, X = A.X, y = E.Y[o.year];
+    if (A.empty) {
+      $('k4Lab').textContent = '401(k) balance'; $('k4Big').textContent = '—'; $('k4Big').parentNode.classList.remove('cc-long'); $('k4Sub').textContent = A.empty; $('k4Body').style.display = 'none';
+      $('k4MLab').textContent = '401(k) balance'; $('k4MVal').textContent = '—';
+      var hh = A.req || A.soft; if (hh) setHint(hh.msg, hh.at); else setHint('');
+      notes(A, false, null); return;
+    }
+    var p = E.project(o), big = mon0(p.bal), n = p.n, lab = '401(k) balance at ' + o.ret;
+    $('k4Lab').textContent = lab; $('k4Big').textContent = big; $('k4Big').parentNode.classList.toggle('cc-long', big.length > 14);
+    $('k4Sub').textContent = o.infl > 0 ? mon0(p.real) + ' in today’s money, after ' + n + ' years' : 'After ' + n + ' years of saving';
+    $('k4Body').style.display = ''; $('k4MLab').textContent = lab; $('k4MVal').textContent = big;
+    var r0 = p.rows[0], inLimit = p.capYears > 0;
+    var tip = 'Putting in ' + mon0(r0.emp) + ' in your first year' + (r0.er > 0 ? ' with ' + mon0(r0.er) + ' from your employer' : '') + ' and saving until ' + o.ret + ' grows to ' + mon0(p.bal) + ': you put in ' + mon0(p.own) + (p.employer > 0 ? ', your employer adds ' + mon0(p.employer) : '') + ' and the rest, ' + mon0(p.growth) + ', is growth.';
+    $('k4Tip').textContent = tip; $('k4Tip').style.display = '';
+    var hh2 = A.soft; if (hh2) setHint(hh2.msg, hh2.at); else setHint('');
+    /* what it is made of */
+    var tot = p.start + p.own + p.employer + p.growth;
+    var rows = [];
+    if (p.start > 0) rows.push(['Money already in your 401(k)', mon0(p.start)]);
+    rows.push(['Money you put in', mon0(p.own)], ['Money your employer adds', mon0(p.employer)], ['Growth', mon0(p.growth)], ['Balance at ' + o.ret, mon0(p.bal)]);
+    var cls = rows.map(function (q, i) { return i === rows.length - 1 ? 'k4-sum' : ''; });
+    if (o.infl > 0) { rows.push(['In today’s money (' + pct(o.infl) + ' inflation)', mon0(p.real)]); cls.push(''); }
+    tbl('k4Split', ['Your balance', ''], rows, cls);
+    drawChart(p, o);
+    setNote('k4ChartKey', 'Balance at the end of each year, split by where the money came from.' + (o.infl > 0 ? ' The dashed line is the whole balance in today’s money.' : ''));
+    /* IRS limit meter */
+    var lim1 = E.defLimit(o.year, o.age0), cu = E.catchPart(o.year, o.age0);
+    drawMeter('k4LimBar', [[r0.emp, 'k4-m-you'], [Math.max(0, Math.min(y.ded, lim1) - r0.emp), 'k4-m-room'], [Math.max(0, lim1 - Math.max(y.ded, r0.emp)), 'k4-m-room2']], Math.max(lim1, r0.emp, 1));
+    $('k4LimKey').innerHTML = '<span><b class="k4-sw k4-own"></b>What you put in</span><span><b class="k4-sw k4-room"></b>Room left under the limit</span>' + (cu > 0 ? '<span><b class="k4-sw k4-room2"></b>Room from the catch-up</span>' : '');
+    var capTxt = p.capYears > 0 ? 'You are asking for more than the limit in ' + p.capYears + ' of ' + n + ' years' + (p.firstCapAge !== null ? ', starting at age ' + p.firstCapAge : '') + ': the limit is used in those years.' : 'You stay under the limit every year.';
+    var thresholdTxt = '';
+    if (y.rothWage && A.ra.v >= 50 && A.rs.v > y.rothWage) thresholdTxt = ' Your pay is above ' + mon0(y.rothWage) + ', so in ' + o.year + ' a catch-up contribution must go in as Roth (after tax) if your plan allows catch-up.';
+    setNote('k4LimText', 'First year: ' + mon0(r0.emp) + ' of a ' + mon0(lim1) + ' limit at age ' + o.age0 + ' (' + pct1(lim1 > 0 ? r0.emp / lim1 * 100 : 0) + '). The most you may put in this year is ' + pct1(A.rs.v > 0 ? lim1 / A.rs.v * 100 : 0) + ' of your pay. ' + capTxt + thresholdTxt);
+    var addNote = p.addYears > 0 ? 'The total you and your employer add is capped at ' + mon0(Math.min(y.total, Math.min(A.rs.v, y.comp))) + (p.addYears > 0 ? ' in ' + p.addYears + ' of the years, so the employer money is cut in those years.' : '') : '';
+    tbl('k4LimT', ['Limits for ' + o.year, ''], [['You can defer', mon0(y.ded)], ['Catch-up at 50 and over', mon0(y.catchUp)], ['Catch-up at ages 60 to 63', mon0(y.sup)], ['Your limit at ' + o.age0, mon0(lim1)], ['You and your employer together', mon0(y.total)], ['Pay counted for the match', mon0(y.comp)], y.rothWage ? ['Pay above which a catch-up must be Roth', mon0(y.rothWage)] : null].filter(Boolean));
+    setNote('k4AddNote', addNote);
+    /* match left on the table */
+    var haveMatch = o.mpct > 0 && o.mlim > 0, fp = E.fullPct(o);
+    show('k4MatchWrap', haveMatch);
+    if (haveMatch) {
+      var compPay1 = Math.min(o.sal, y.comp), fullM = r0.full, got = r0.match;
+      drawMeter('k4MatchBar', [[got, 'k4-m-you'], [Math.max(0, fullM - got), 'k4-m-lost']], Math.max(fullM, got, 1));
+      var txt;
+      if (p.lost <= 0.5) txt = 'You get the full match: ' + mon0(got) + ' in your first year, ' + mon0(p.match) + ' over ' + n + ' years. Putting in ' + pct(fp) + ' of your pay is enough to earn all of it.';
+      else {
+        var o2 = {}, kk; for (kk in o) o2[kk] = o[kk]; o2.mode = 'pct'; o2.cpct = Math.max(fp, o.mode === 'pct' ? o.cpct : 0);
+        var pf = E.project(o2);
+        txt = 'You leave ' + mon0(r0.lost) + ' of free match on the table in your first year and ' + mon0(p.lost) + ' over ' + n + ' years. Putting in ' + pct(fp) + ' of your pay (' + mon0(fp / 100 * o.sal) + ' a year) earns it all and the balance at ' + o.ret + ' would be ' + mon0(pf.bal) + ', ' + mon0(pf.bal - p.bal) + ' more.';
+      }
+      $('k4MatchT').textContent = txt;
+      tbl('k4MatchTbl', ['Your match', 'First year', 'All ' + n + ' years'], [['You get', mon0(got), mon0(p.match)], ['Full match', mon0(fullM), mon0(p.match + p.lost)], ['Left on the table', mon0(r0.lost), mon0(p.lost)]], ['', '', 'k4-sum']);
+    }
+    /* retirement */
+    var nm = Math.round((X.life - o.ret) * 12), rret = X.rRate !== null ? X.rRate : p.net;
+    var okLife = nm > 0, dw = null;
+    show('k4RetWrap', okLife);
+    show('k4RetBad', !okLife);
+    if (!okLife) { $('k4RetBad').textContent = 'Life expectancy (' + X.life + ') must be after the age you retire (' + o.ret + ') to see withdrawals.'; }
+    else {
+      dw = E.draw(p.bal, rret, o.infl, nm);
+      var def = Math.pow(1 + o.infl / 100, n), hasTax = X.taxRet !== null || X.taxNow !== null, tr = X.taxRet !== null ? X.taxRet : (X.taxNow !== null ? X.taxNow : 0);
+      var head = ['How you take it', 'A month', 'A year'];
+      if (o.infl > 0) head.push('A month, today’s money');
+      if (hasTax) head.push('A month after ' + pct(tr) + ' tax');
+      var wr = [];
+      function wrow(name, perM, perY, grow) { var r = [name, mon0(perM), mon0(perY)]; if (o.infl > 0) r.push(mon0(perM / def)); if (hasTax) r.push(mon0(perM * (1 - tr / 100))); wr.push(r); }
+      if (o.infl > 0) wrow('Same buying power', dw.powerMonth, dw.powerMonth * 12);
+      wrow('Same every month', dw.fixedMonth, dw.fixedMonth * 12);
+      wrow('Same every year', dw.fixedYear / 12, dw.fixedYear);
+      wrow('4% of balance a year', dw.ruleMonth, dw.ruleYear);
+      tbl('k4Draw', head, wr);
+      setNote('k4DrawKey', 'Spread over ' + (nm / 12) + ' years, from age ' + o.ret + ' to ' + X.life + ', with a ' + pct(rret) + ' return' + (X.rRate === null ? ' (the same as while saving)' : '') + '. “Same buying power” starts at the amount shown and goes up with inflation each year; the 4% row is a common rule of thumb, not a guarantee.' + (X.lifeTyped ? '' : ' Life expectancy is set to 85.'));
+    }
+    /* how long it lasts */
+    show('k4LastWrap', X.take !== null && okLife);
+    if (X.take !== null && okLife) {
+      var mo = E.lasts(p.bal, X.take, rret);
+      var s2;
+      if (mo === Infinity) s2 = mon0(X.take) + ' a month never uses up the balance at a ' + pct(rret) + ' return: the growth alone is ' + mon0(p.bal * rret / 1200) + ' a month.';
+      else s2 = mon0(X.take) + ' a month lasts ' + yrs(mo) + ', until age ' + (Math.round((o.ret + mo / 12) * 10) / 10) + '.' + (o.ret + mo / 12 < X.life ? ' That is ' + yrs((X.life - o.ret) * 12 - mo) + ' short of age ' + X.life + '.' : ' That covers you to age ' + X.life + '.');
+      $('k4LastT').textContent = s2;
+    }
+    /* goal */
+    show('k4GoalWrap', X.goal !== null && okLife);
+    if (X.goal !== null && okLife) {
+      var need = E.balNeeded(X.goal, o, rret, nm), sv = E.solvePct(o, need);
+      var t3 = mon0(X.goal) + ' a month in today’s money (' + mon0(X.goal * Math.pow(1 + o.infl / 100, n)) + ' a month in ' + o.ret + ' money) needs ' + mon0(need) + ' at ' + o.ret + '. ';
+      if (p.bal >= need) t3 += 'Your plan already reaches it: ' + mon0(p.bal) + '.';
+      else if (!sv.ok) t3 += 'Even the most you may put in every year reaches only ' + mon0(sv.bal) + '.';
+      else t3 += 'That takes ' + pct1(sv.pct) + ' of your pay (' + mon0(sv.pct / 100 * o.sal) + ' a year, ' + mon0(sv.pct / 100 * o.sal / 12) + ' a month) with your match and raises, against ' + (o.mode === 'pct' ? pct(o.cpct) : mon0(o.camt / 12) + ' a month') + ' now.';
+      $('k4GoalT').textContent = t3;
+    }
+    /* traditional vs Roth */
+    show('k4TradWrap', X.taxNow !== null);
+    if (X.taxNow !== null) {
+      var z = {}, k2; for (k2 in o) z[k2] = o[k2];
+      z.bal0 = 0; z.mpct = 0; z.m2pct = 0; z.pspct = 0; var ownOnly = E.project(z).bal;
+      z = {}; for (k2 in o) z[k2] = o[k2]; z.mode = 'amt'; z.camt = 0; z.mpct = 0; z.m2pct = 0; z.pspct = 0; var startOnly = E.project(z).bal;
+      var emp = p.bal - startOnly - ownOnly, tN = X.taxNow / 100, tR = (X.taxRet !== null ? X.taxRet : X.taxNow) / 100;
+      var trad = p.bal * (1 - tR), roth = ownOnly * (1 - tN) + (startOnly + emp) * (1 - tR), diff = roth - trad;
+      tbl('k4TradT', ['After tax at ' + o.ret, 'Traditional', 'Roth'], [['Tax rate now → in retirement', '', pct(X.taxNow) + ' → ' + pct(tR * 100)], ['Balance at ' + o.ret, mon0(p.bal), mon0(ownOnly * (1 - tN) + startOnly + emp)], ['After tax in retirement', mon0(trad), mon0(roth)], [diff > 0.5 ? 'Roth ahead by' : diff < -0.5 ? 'Traditional ahead by' : 'Same result', mon0(Math.abs(diff)), '']], ['', '', '', 'k4-sum']);
+      setNote('k4TradKey', 'Same cost to you each paycheck: the Roth deposit is smaller because you pay tax on it now. Your match and your balance now are traditional money in both columns, taxed when you take them out. ' + (diff > 0.5 ? 'A higher tax rate in retirement than now favours the Roth.' : diff < -0.5 ? 'A lower tax rate in retirement than now favours traditional.' : 'Equal rates: the two are the same.'));
+    }
+    /* early withdrawal */
+    show('k4EarlyWrap', X.eAmt !== null);
+    if (X.eAmt !== null) {
+      var ew = E.early(X.eAmt, X.eFed, X.eSt, st.pen === 'yes');
+      tbl('k4EarlyT', ['If you take ' + mon0(X.eAmt) + ' out early', ''], [['Federal tax (' + pct(X.eFed) + ')', mon0(ew.fed)], ['State and local tax (' + pct(X.eSt) + ')', mon0(ew.state)], ['Extra 10% tax', st.pen === 'yes' ? mon0(ew.pen) : '$0 (you said it does not apply)'], ['You receive', mon0(ew.net)], ['Lost to tax and penalty', mon0(X.eAmt - ew.net) + ' (' + pct1(X.eAmt > 0 ? (X.eAmt - ew.net) / X.eAmt * 100 : 0) + ')']], ['', '', '', 'k4-sum', '']);
+      setNote('k4EarlyKey', 'Money you take out also stops growing: ' + mon0(X.eAmt) + ' left in for ' + n + ' years at ' + pct(p.net) + ' would be ' + mon0(X.eAmt * Math.pow(1 + p.net / 100, n)) + '.');
+    }
+    /* schedule */
+    var step = p.rows.length > 45 ? 2 : 1, sc = [], cl2 = [], head2 = ['Age', 'You', 'Employer', 'Balance'];
+    if (o.infl > 0) head2.push('Today’s money');
+    p.rows.forEach(function (r, i) { if (i % step === step - 1 || i === p.rows.length - 1 || r.capped && i % step === 0) { var line = [String(r.age) + (r.capped ? ' ◂' : ''), mon0(r.emp), mon0(r.er), mon0(r.bal)]; if (o.infl > 0) line.push(mon0(r.real)); sc.push(line); cl2.push(r.capped ? 'cc-flag' : ''); } });
+    tbl('k4Sched', head2, sc, cl2);
+    setNote('k4SchedKey', 'Balance at the end of the year at that age.' + (step > 1 ? ' Every second year is shown.' : '') + (p.capYears > 0 ? ' Shaded rows with ◂ are years the limit cuts what you asked for.' : '') + ' Limits are held at their ' + o.year + ' size.');
+    $('k4CopyTxt').textContent = '401(k): ' + mon0(r0.emp) + ' a year from age ' + o.age0 + ' to ' + o.ret + ' at ' + pct(o.rate) + ' a year grows to ' + mon0(p.bal) + (o.infl > 0 ? ' (' + mon0(p.real) + ' in today’s money)' : '') + ': ' + mon0(p.own) + ' from you, ' + mon0(p.employer) + ' from your employer, ' + mon0(p.growth) + ' growth. Estimate from calcthis.co/401k-calculator/.';
+    var how = ['Each year you put in ' + (o.mode === 'pct' ? pct(o.cpct) + ' of pay' : mon0(o.camt / 12) + ' a month') + ', never more than the ' + o.year + ' limit (' + mon0(y.ded) + ', plus catch-up from 50).',
+      o.mpct > 0 && o.mlim > 0 ? 'Your employer adds ' + pct(o.mpct) + ' of what you put in, on up to ' + pct(o.mlim) + ' of your pay' + (o.m2pct > 0 && o.m2lim > 0 ? ', then ' + pct(o.m2pct) + ' on the next ' + pct(o.m2lim) + ' of pay' : '') + (o.pspct > 0 ? ', plus ' + pct(o.pspct) + ' of pay as profit sharing' : '') + '.' : (o.pspct > 0 ? 'Your employer adds ' + pct(o.pspct) + ' of pay as profit sharing.' : 'No employer match is counted.'),
+      'The balance grows by ' + pct(p.net) + ' a year' + (o.fee > 0 ? ' (' + pct(o.rate) + ' minus ' + pct(o.fee) + ' fees)' : '') + (o.comp === 'monthly' ? ', in twelve monthly steps' : '') + ', with the money ' + (o.when === 'start' ? 'going in on 1 January' : o.when === 'end' ? 'going in at the end of the year' : 'going in through the year (half a year of growth on average)') + (o.raise > 0 ? ', and your pay rises ' + pct(o.raise) + ' a year' : '') + '.',
+      'After ' + n + ' years: ' + mon0(p.start) + ' already there + ' + mon0(p.own) + ' from you + ' + mon0(p.employer) + ' from your employer + ' + mon0(p.growth) + ' growth = ' + mon0(p.bal) + '.'];
+    $('k4How').innerHTML = how.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    notes(A, true, p);
+    fitTables();
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#k4Body table'), function (t) { t.classList.remove('k4-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('k4-tight'); }); }
+
+  /* ---------- controls ---------- */
+  function segSet(id, key, v) { st[key] = v; [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  [['k4Mode', 'mode'], ['k4When', 'when'], ['k4Comp', 'comp'], ['k4Pen', 'pen']].forEach(function (q) {
+    [].forEach.call($(q[0]).children, function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        if (q[1] === 'mode' && st.mode !== v) { $('k4Amt').value = ''; }
+        segSet(q[0], q[1], v);
+        if (q[1] === 'mode') { $('k4AmtLab').firstChild.nodeValue = v === 'pct' ? 'Percent of your pay you put in ' : 'Dollars a month you put in '; $('k4AmtUnit').textContent = v === 'pct' ? '%' : '$'; $('k4Amt').placeholder = v === 'pct' ? 'e.g. 10' : 'e.g. 800'; }
+        render();
+      });
+    });
+  });
+  $('k4Age').closest('.card').addEventListener('input', function () { render(); });
+  $('k4Year').addEventListener('change', render);
+  $('k4Ex').addEventListener('click', function () {
+    if (st.mode !== 'pct') $('k4Mode').children[0].click();
+    $('k4Age').value = '30'; $('k4Sal').value = '75,000'; $('k4Bal').value = '35,000'; $('k4Amt').value = '10'; $('k4MPct').value = '50'; $('k4MLim').value = '3'; $('k4Ret').value = '65'; $('k4Life').value = '85'; $('k4Raise').value = '3'; $('k4Rate').value = '6'; $('k4Infl').value = '3'; render();
+  });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  function resetAdv() {
+    ADV.forEach(function (id) { $(id).value = ''; });
+    segSet('k4When', 'when', 'mid'); segSet('k4Comp', 'comp', 'yearly'); segSet('k4Pen', 'pen', 'yes'); pickFirst('k4Year', '2026');
+  }
+  $('k4Clear').addEventListener('click', function () {
+    ['k4Age', 'k4Sal', 'k4Bal', 'k4Amt', 'k4MPct', 'k4MLim', 'k4Ret', 'k4Life', 'k4Raise', 'k4Rate', 'k4Fee', 'k4Infl'].forEach(function (id) { $(id).value = ''; });
+    if (st.mode !== 'pct') $('k4Mode').children[0].click();
+    resetAdv(); render();
+  });
+  $('k4AdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('k4AdvBtn').classList.toggle('open', st.adv); $('k4AdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced'; $('k4AdvIn').style.display = st.adv ? '' : 'none';
+    if (!st.adv) resetAdv();
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  $('k4Print').addEventListener('click', function () { window.print(); });
+  render();
+};
+/* K401:END */

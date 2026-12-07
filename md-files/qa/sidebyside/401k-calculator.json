@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-07",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/401k-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/401k", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "nerdwallet.com", "url": "https://www.nerdwallet.com/retirement/calculators/401k-calculator", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a limit meter showing your own savings, the employer money and the room left under the IRS limit for the year, a free-match bar (match received against the full match) and a stacked growth chart of money you put in, employer money and growth with a today's-money line (calculator.net has a plain graph, Omnicalculator draws nothing)",
+  "Functional: IRS limits 2025 to 2027 built in, including catch-up at 50 and the 60 to 63 catch-up, with the employer part capped by the total limit and the pay cap; years over the limit flagged in the year table",
+  "Functional: match left on the table (first year and over the career), goal solver (percent of pay needed for a target monthly income), traditional against Roth with the user's tax rates, how long the money lasts at a chosen monthly amount, three ways to draw money, early-withdrawal cost, two match tiers and profit sharing, fees, timing and compounding choices",
+  "Same example as calculator.net (age 30, pay 75,000, balance 35,000, 10%, 50% match up to 3%, retire 65, raise 3%, return 6%, inflation 3%) gives the same balance and withdrawal figures"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy buttons with a real clipboard",
+  "Bankrate, Fidelity and AARP calculators not opened",
+  "NerdWallet page text not read (widget); judged from the page title and earlier research",
+  "Omnicalculator withdrawal frequency (weekly, quarterly, semi-annual), contribution timing at the withdrawal end and the currency picker dropped with his 'Approve all' sign-off",
+  "vesting, required minimum distributions and hardship rules are described on the page, not modelled",
+  "'same buying power' row uses calculator.net's (return - inflation) / 12 approximation"
+ ]
+}

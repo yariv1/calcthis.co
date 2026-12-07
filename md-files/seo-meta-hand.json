@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/401k-calculator/": {
+    "t": "401k Calculator: Balance, Match and 2026 IRS Limits",
+    "d": "401k calculator: your balance at retirement with employer match, the 2026 and 2027 IRS limits, catch-up at 50 and 60–63, and what you can take out. Free."
+  },
   "/capital-gains-tax-calculator/": {
     "t": "Capital Gains Tax Calculator: Federal, State and Home Sale",
     "d": "Capital gains tax calculator: tax on stocks, crypto or a home sale for 2025 and 2026, short or long-term, with NIIT, state tax and the home exclusion. Free."

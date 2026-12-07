@@ -4513,3 +4513,34 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-cg .cg-take{margin:0 0 15px;padding-left:20px;font-size:15px;line-height:1.5;color:var(--ink)}
 .p-cg .cg-take li{margin:0 0 6px}
 /* CG:CSS END */
+/* K401:CSS ---- 401(k) calculator (page class p-k4, also p-cc) ---- */
+.p-k4 .av-note:empty{display:none}
+.p-k4 .k4-ex{margin:10px 0 0;text-align:center}
+.p-k4 .av-note,.p-k4 .cb-note{margin-bottom:15px}
+.p-k4 #k4Body > div{min-width:0}
+.p-k4 .k4-bar{position:relative;display:block;height:14px;border-radius:7px;overflow:hidden;background:#F1EADD;margin:6px 0 10px}
+.p-k4 .k4-seg{position:absolute;top:0;bottom:0;display:block}
+.p-k4 .k4-dot{display:none}
+.p-k4 .k4-m-you,.p-k4 .k4-sw.k4-own{background:#37503F}
+.p-k4 .k4-m-room,.p-k4 .k4-sw.k4-room{background:#CDBFA6}
+.p-k4 .k4-m-room2,.p-k4 .k4-sw.k4-room2{background:#E8C98F}
+.p-k4 .k4-m-lost,.p-k4 .k4-sw.k4-lost{background:#B5503F}
+.p-k4 .k4-sw.k4-emp{background:#7C9A86}
+.p-k4 .k4-sw.k4-gro{background:#D4AC6C}
+.p-k4 .k4-sw.k4-real{background:#1f1a14;height:3px;border-radius:1px;width:16px}
+.p-k4 .k4-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-k4 .k4-key span{display:inline-flex;align-items:center;gap:6px}
+.p-k4 .k4-sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.p-k4 #k4Body .dtable{width:100%}
+.p-k4 #k4Body .dtable td:nth-child(n+2),.p-k4 #k4Body .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-k4 #k4Body .dtable td:nth-child(n+2){white-space:nowrap}
+.p-k4 #k4Body #k4Split.dtable td:nth-child(n+2),.p-k4 #k4Body #k4TradT.dtable td:nth-child(n+2),.p-k4 #k4Body #k4EarlyT.dtable td:nth-child(n+2),.p-k4 #k4Body #k4LimT.dtable td:nth-child(n+2){white-space:normal;overflow-wrap:anywhere}
+.p-k4 #k4Body tr.cc-flag td{background:#FBF1DC}
+.p-k4 #k4Body tr.k4-sum td{font-weight:700;color:var(--ink)}
+.p-k4 #k4Body table.k4-tight{table-layout:fixed}
+.p-k4 #k4Body table.k4-tight td,.p-k4 #k4Body table.k4-tight th{font-size:13px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-k4 .k4-ex-t td:nth-child(n+2),.p-k4 .k4-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-k4 .k4-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-k4 #k4GoalT,.p-k4 #k4LastT,.p-k4 #k4MatchT{color:var(--ink);font-weight:600}
+@media print{.p-k4 header,.p-k4 .hero,.p-k4 .related-calcs,.p-k4 .content,.p-k4 .site-footer,.p-k4 .mbar,.p-k4 .cc-tools,.p-k4 #fbBtn{display:none!important}.p-k4 .grid{display:block}.p-k4 .grid > .card:first-child{display:none}}
+/* K401:CSS END */

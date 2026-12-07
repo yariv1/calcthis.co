@@ -1,0 +1,19 @@
+{
+ "slug": "401k-calculator",
+ "hash": "3a2f5be768fdcc39",
+ "shots": [
+  "401k-calculator-1-empty-mobile.png",
+  "401k-calculator-2-filled-mobile.png",
+  "401k-calculator-3-result-mobile.png",
+  "401k-calculator-4-advanced-mobile.png",
+  "401k-calculator-5-error-mobile.png",
+  "401k-calculator-6-after-chaos-mobile.png",
+  "401k-calculator-1-empty-desktop.png",
+  "401k-calculator-2-filled-desktop.png",
+  "401k-calculator-3-result-desktop.png",
+  "401k-calculator-4-advanced-desktop.png",
+  "401k-calculator-5-error-desktop.png",
+  "401k-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-07T08:38:43.753Z"
+}

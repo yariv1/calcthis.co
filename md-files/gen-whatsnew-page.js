@@ -4,6 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-07', 'December 7, 2026', [
+    'New: ' + A('401k-calculator', '401(k) Calculator') + ' — your balance at retirement from age, pay, what you put in and your employer match, checked against the 2025, 2026 and 2027 IRS limits including catch-up at 50 and at 60 to 63, with the free match you leave on the table, a goal solver, traditional against Roth, how long the money lasts and the cost of an early withdrawal.',
+  ]],
   ['2026-12-06', 'December 6, 2026', [
     'New: ' + A('capital-gains-tax-calculator', 'Capital Gains Tax Calculator') + ' — type your total profit from stocks, crypto or funds (or go sale by sale) and see the federal and state tax for 2025 and 2026, with short-term and long-term gains, losses that offset gains, the 3.8% investment income tax, the home sale exclusion and depreciation on rental property.',
   ]],

@@ -1,0 +1,14 @@
+{
+ "slug": "401k-calculator",
+ "pass": true,
+ "at": "2026-12-07T08:38:49.342Z",
+ "passHash": "3a2f5be768fdcc39",
+ "scriptHash": "38d8e2ad912044e2",
+ "cats": {
+  "textVsTool": 44,
+  "extremes": 58,
+  "visual": 36
+ },
+ "runs": 83,
+ "fails": []
+}

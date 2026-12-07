@@ -91,6 +91,7 @@ const PAGES = [
   { file: 'roi-calculator/index.html',          slug: '/roi-calculator/' },
   { file: 'future-value-calculator/index.html',          slug: '/future-value-calculator/' },
   { file: 'capital-gains-tax-calculator/index.html',          slug: '/capital-gains-tax-calculator/' },
+  { file: '401k-calculator/index.html',          slug: '/401k-calculator/' },
   { file: 'salary-calculator/index.html',      slug: '/salary-calculator/' },
   { file: 'markup-calculator/index.html',          slug: '/markup-calculator/' },
   { file: 'profit-margin-calculator/index.html',          slug: '/profit-margin-calculator/' },

@@ -1,0 +1,12 @@
+{
+ "slug": "401k-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "3a2f5be768fdcc39",
+ "at": "2026-12-07T08:41:46.536Z",
+ "results": {
+  "silent": "ok   401k-calculator  fields 23",
+  "duplicate": "most overlap 1.2% with /roth-ira-calculator/ (limit 12%)",
+  "registration": "sitemap urls 259 | 401k-calculator cards 1 inbound 258 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}
