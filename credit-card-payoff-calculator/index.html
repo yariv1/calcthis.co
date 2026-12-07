@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Payoff Calculator: One Card or Several</title>
+<meta name="description" content="Credit card payoff calculator: debt-free date and total interest for one card or several. Highest rate vs snowball, 0% promos, balance transfer. Free.">
+<link rel="canonical" href="https://calcthis.co/credit-card-payoff-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Credit Card Payoff Calculator: One Card or Several">
+<meta property="og:description" content="Credit card payoff calculator: debt-free date and total interest for one card or several. Highest rate vs snowball, 0% promos, balance transfer. Free.">
+<meta property="og:url" content="https://calcthis.co/credit-card-payoff-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=380">
+<script>if(location.hash.indexOf('#d=')===0){window.__cdHash=location.hash;history.replaceState(null,'',location.pathname+location.search)}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Credit Card Payoff Calculator",
+  "url": "https://calcthis.co/credit-card-payoff-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free credit card payoff calculator for one card or several: debt-free date, total interest, payment needed for a target time, minimum payments only, highest rate first or smallest balance first, 0% promo rates, new spending, one-off payments, a balance transfer check, a consolidation loan check and a month by month plan."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long will it take to pay off my credit card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the balance, the rate and the monthly payment. $8,000 at 18% takes 5 years 2 months at $200 a month and 2 years 11 months at $300. Interest falls from $4,308.98 to $2,293.42."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do I need to pay to clear my card in 2 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For $8,000 at 18% it is $399.39 a month, with $1,585.43 of interest. Choose “In a set time” and type 2 years for your own numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I only pay the minimum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The payment shrinks as the balance shrinks, so the debt lasts much longer. With a minimum of interest plus 1% (at least $25), $8,000 at 18% takes 22 years 5 months and costs $11,038.61 of interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to pay the highest rate or the smallest balance first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Highest rate first usually costs less interest; smallest balance first closes a card sooner. The Consumer Financial Protection Bureau describes both and says to weigh the pluses and minuses of each. In the three-card example on this page the difference is $535.10."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the snowball method?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You pay every minimum, then put all spare money on the smallest balance. When it is gone, its payment moves to the next smallest. Choose “Smallest balance first” to use it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is credit card interest worked out here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each month the balance is multiplied by the yearly rate and divided by 12: $8,000 at 18% is $120.00. Many issuers work it out daily on the average daily balance, so your statement will differ a little."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a balance transfer save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the interest saved is more than the fee. Moving $8,000 from an 18% card to 0% for 18 months with a 3% fee and paying $300 a month costs $486.40 in interest and fee, against $2,293.42 without moving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do card companies work out the minimum payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each agreement has its own rule. On a $5,000 balance at 24%, the next minimum is $151.00 under the Chase agreement read for this page, $151.00 under Citi Diamond Preferred and $150.00 under American Express Blue Cash Everyday. Check your own agreement or statement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it say my debt is never paid off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The payment is not larger than the interest and new spending added each month, or it is only barely larger. The calculator shows what a month adds and what payment would clear the debt in 3 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare a debt consolidation loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under Go advanced type the loan’s rate, its term or monthly payment, and any upfront fee. The calculator sets it beside your own plan: rate with the fee, monthly payment, months, interest and fee, and total paid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include a 0% promo rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under Go advanced each card takes a promo rate and the months left on it. After those months the normal rate applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculation runs in your browser. A share link is made only when you ask for one; it holds the numbers after a # sign, which browsers do not send to the server, and this page removes them from the address before analytics loads. Anyone you give the link to can read them."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Credit Card Payoff Calculator",
+      "item": "https://calcthis.co/credit-card-payoff-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Credit Card Payoff Calculator: One Card or Several">
+<meta name="twitter:description" content="Credit card payoff calculator: debt-free date and total interest for one card or several. Highest rate vs snowball, 0% promos, balance transfer. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-cd">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/" class="current">Credit Card Payoff</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">See your debt-free date</div>
+    <h1>Credit Card Payoff Calculator</h1>
+    <p>Type your <strong>balance</strong>, <strong>interest rate</strong> and what you can pay a month to see when the card is paid off. $8,000 at 18% with $200 a month takes <strong>5 years 2 months</strong> and costs $4,308.98 of interest. Add more cards to compare payoff orders.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div id="cdMain">
+        <div class="sl-head"><h2 class="card-h2">Your cards</h2><div class="csel sl-cur" id="cdCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div id="cdCards"></div>
+        <p class="cd-add"><button class="linkbtn" id="cdAddCard" type="button">+ Add a card</button></p>
+        <div class="proj-sep"></div>
+        <div class="fld"><span class="lab">How will you pay?</span><div class="seg cc-seg" id="cdMode" role="group" aria-label="How will you pay?"><button type="button" data-v="budget" class="on">Set amount</button><button type="button" data-v="time">In a set time</button><button type="button" data-v="min">Minimums only</button></div></div>
+        <p class="av-note" id="cdModeNote" style="display:none"></p>
+        <div id="cdBudF"><div class="fld"><label class="lab" for="cdBud">You can pay a month, all cards together <span class="unit">$</span></label><div class="inp"><input id="cdBud" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 300"></div></div><p class="av-note" id="cdBudNote" style="display:none"></p>
+          <div class="chips cd-chips" id="cdChips" style="display:none"><span>Or fill it from your balance:</span> <button type="button" data-v="1">Interest + 1%</button><button type="button" data-v="2">2%</button><button type="button" data-v="3">3%</button><button type="button" data-v="4">4%</button><button type="button" data-v="5">5%</button></div>
+        </div>
+        <div id="cdTimeF" style="display:none"><div class="cd-pair"><div class="fld"><label class="lab" for="cdYears">Years</label><div class="inp"><input id="cdYears" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 2"></div></div><div class="fld"><label class="lab" for="cdMonths">Months</label><div class="inp"><input id="cdMonths" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 6"></div></div></div><p class="av-note" id="cdTimeNote" style="display:none"></p></div>
+        <div id="cdOrderF"><div class="fld"><span class="lab">Which card gets the spare money?</span><div class="seg cc-seg" id="cdOrder" role="group" aria-label="Which card gets the spare money?"><button type="button" data-v="high" class="on">Highest rate</button><button type="button" data-v="small">Smallest balance</button><button type="button" data-v="mine" id="cdMineBtn" style="display:none">My order</button></div></div><p class="av-note" id="cdOrderNote" style="display:none"></p></div>
+        </div>
+        <div class="res-hint" id="cdHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="cdAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">One-off extra payments</p>
+          <div id="cdExtras"></div>
+          <p class="cd-add"><button class="linkbtn" id="cdAddExtra" type="button">+ Add a one-off payment</button></p>
+          <p class="zs-sech">Check a balance transfer</p>
+          <div class="fld"><label class="lab" for="cdTR">New card promo rate <span class="unit">%</span></label><div class="inp"><input id="cdTR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0"></div></div><p class="av-note" id="cdTRNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cdTM">Promo length in months</label><div class="inp"><input id="cdTM" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 18"></div></div><p class="av-note" id="cdTMNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cdTF">Transfer fee <span class="unit">%</span></label><div class="inp"><input id="cdTF" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="cdTFNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cdTA">Amount to move (optional) <span class="unit">$</span></label><div class="inp"><input id="cdTA" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"></div></div><p class="av-note" id="cdTANote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cdTAf">Rate after the promo (optional) <span class="unit">%</span></label><div class="inp"><input id="cdTAf" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22"></div></div><p class="av-note" id="cdTAfNote" style="display:none"></p>
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Check a consolidation loan</p>
+          <div class="fld"><label class="lab" for="cdLR">Loan interest rate <span class="unit">%</span></label><div class="inp"><input id="cdLR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 11"></div></div><p class="av-note" id="cdLRNote" style="display:none"></p>
+          <div class="fld"><span class="lab">What do you know about the loan?</span><div class="seg cc-seg" id="cdLK" role="group" aria-label="What do you know about the loan?"><button type="button" data-v="term" class="on">Its term</button><button type="button" data-v="pay">Its payment</button></div></div>
+          <div id="cdLTF"><div class="fld"><label class="lab" for="cdLT">Loan term in months</label><div class="inp"><input id="cdLT" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 36"></div></div><p class="av-note" id="cdLTNote" style="display:none"></p></div>
+          <div id="cdLPF" style="display:none"><div class="fld"><label class="lab" for="cdLP">Loan payment a month <span class="unit">$</span></label><div class="inp"><input id="cdLP" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 260"></div></div><p class="av-note" id="cdLPNote" style="display:none"></p></div>
+          <div class="fld"><label class="lab" for="cdLF">Upfront loan fee (optional) <span class="unit">$</span></label><div class="inp"><input id="cdLF" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 240"></div></div><p class="av-note" id="cdLFNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="cdClear" type="button">Clear fields</button>
+          <button class="advbtn" id="cdAdvBtn" type="button">
+            <span id="cdAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="cd-ex"><button class="linkbtn" id="cdEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="cdLab">Debt-free in</div>
+          <div class="res-big"><span id="cdBig">—</span></div>
+          <div class="res-sub" id="cdSub">Type the balance, the interest rate and your monthly payment.</div>
+        </div>
+        <div id="cdBody" style="display:none">
+          <p class="res-tip adv-tip" id="cdTip"></p>
+          <div class="cd-bar" id="cdBar" role="img" aria-label="Share of your payments that is interest"></div>
+          <div class="cd-key" id="cdBarKey"><span><b class="cd-sw cd-p"></b>Pays down debt</span><span><b class="cd-sw cd-i"></b>Interest</span></div>
+          <p class="cb-note" id="cdBarNote"></p>
+          <div id="cdRoadWrap">
+            <p class="bm-h">Your payoff road map</p>
+            <div id="cdRoad"></div>
+          </div>
+          <div id="cdChartWrap">
+            <p class="bm-h">What you still owe</p>
+            <div id="cdChart"></div>
+          </div>
+          <div id="cdMethWrap">
+            <p class="bm-h">Which order costs less</p>
+            <div class="cc-tbl"><table class="dtable" id="cdMethT"></table></div>
+            <p class="cb-note" id="cdMethNote" style="display:none"></p>
+          </div>
+          <div id="cdCardWrap">
+            <p class="bm-h" id="cdCardH">Your card</p>
+            <div class="cc-tbl"><table class="dtable" id="cdCardT"></table></div>
+          </div>
+          <div id="cdStepWrap">
+            <p class="bm-h">What to pay on each card</p>
+            <ul class="cd-steps" id="cdSteps"></ul>
+          </div>
+          <div id="cdTrWrap">
+            <p class="bm-h">Balance transfer check</p>
+            <div class="cc-tbl"><table class="dtable" id="cdTrT"></table></div>
+            <p class="cb-note" id="cdTrNote" style="display:none"></p>
+          </div>
+          <div id="cdLnWrap">
+            <p class="bm-h">Consolidation loan check</p>
+            <div class="cc-tbl"><table class="dtable" id="cdLnT"></table></div>
+            <p class="cb-note" id="cdLnNote" style="display:none"></p>
+          </div>
+          <div id="cdTrapWrap">
+            <p class="bm-h">Minimums against a faster plan</p>
+            <div class="cc-tbl"><table class="dtable" id="cdTrapT"></table></div>
+          </div>
+          <div id="cdMoreWrap">
+            <p class="bm-h">If you paid more</p>
+            <div class="cc-tbl"><table class="dtable" id="cdMoreT"></table></div>
+            <p class="cb-note" id="cdMoreNote" style="display:none"></p>
+          </div>
+          <div id="cdSchWrap">
+            <p class="bm-h">Month by month</p>
+            <div class="cc-tbl"><table class="dtable" id="cdSchT"></table></div>
+            <p><button class="linkbtn" id="cdAll" type="button" style="display:none">Show all months</button></p>
+          </div>
+          <div class="cc-tools cd-tools" id="cdTools"><button class="linkbtn" type="button" data-copy="cdCopyTxt">Copy result</button><button class="linkbtn" id="cdCsv" type="button">Download plan (CSV)</button><button class="linkbtn" id="cdPrint" type="button">Print or save as PDF</button></div>
+          <div id="cdCopyTxt" style="display:none;white-space:pre-line"></div>
+          <div id="cdShareP">
+          <div class="cd-panel">
+            <p class="cd-pbtn"><button class="linkbtn" id="cdShareBtn" type="button" aria-expanded="false">Share these numbers</button></p>
+            <div id="cdShare" style="display:none">
+              <p class="av-note">This link holds the numbers you typed, after a # sign that is not sent to our server. Anyone who has the link can see them.</p>
+              <pre class="cd-code" id="cdShareTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="cdShareTxt">Copy link</button></div>
+            </div>
+          </div>
+          </div>
+          <p class="bm-h" id="cdHowH">How it is worked out</p>
+          <ol class="cc-steps" id="cdHow"></ol>
+        </div>
+          <div class="cd-panel">
+            <p class="cd-pbtn"><button class="linkbtn" id="cdCiteBtn" type="button" aria-expanded="false">Cite this calculator</button></p>
+            <div id="cdCite" style="display:none">
+              <p class="av-note">A reference you can paste into your work.</p>
+              <pre class="cd-code" id="cdCiteTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="cdCiteTxt">Copy citation</button></div>
+            </div>
+          </div>
+          <div class="cd-panel">
+            <p class="cd-pbtn"><button class="linkbtn" id="cdEmbedBtn" type="button" aria-expanded="false">Embed this calculator on your site</button></p>
+            <div id="cdEmbed" style="display:none">
+              <p class="av-note">Copy this code into your page. The calculator shows inside the frame and links back to CalcThis.</p>
+              <pre class="cd-code" id="cdEmbedTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="cdEmbedTxt">Copy code</button></div>
+            </div>
+          </div>
+        <p class="cd-pow" id="cdPow" style="display:none">Credit card payoff calculator by <a href="https://calcthis.co/credit-card-payoff-calculator/" target="_blank" rel="noopener">CalcThis</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="cdMLab">Debt-free in</span>
+    <div class="mbar-vals"><b id="cdMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/loan-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Loan Calculator
+      </a>
+      <a class="pill" href="/simple-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18L20 8M4 20h16"/></svg>
+        Simple Interest Calculator
+      </a>
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/percentage-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M7 7h.01M17 17h.01"/></svg>
+        Percentage Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the credit card payoff calculator</h2>
+        <p>Type the balance and the interest rate of your card. Press <strong>Add a card</strong> for each other card. Then say how you will pay: a set amount a month, a time you want to be debt-free in, or the minimums only. Each card can use the minimum from your statement or a formula from a list. The currency at the top changes how money is shown; it does not convert it.</p>
+        <p>Under <strong>Go advanced</strong> each card takes a promo rate and new monthly spending. You can also add one-off payments, pay the cards in your own order and check a balance transfer or a consolidation loan.</p>
+
+        <h2 id="cdFormula">How credit card payoff is calculated</h2>
+        <div class="formula">
+          interest this month = balance × APR ÷ 12
+          <small>new balance = old balance + interest + new spending − payment · repeated until it reaches zero</small>
+        </div>
+
+        <h2 id="cdExample">Worked example: $8,000 at 18%</h2>
+        <table class="dtable">
+          <thead><tr><th>A month</th><th>Time</th><th>Interest</th></tr></thead>
+          <tbody>
+            <tr><td>$200</td><td>5 years 2 months</td><td>$4,308.98</td></tr>
+            <tr><td>$300</td><td>2 years 11 months</td><td>$2,293.42</td></tr>
+            <tr><td>$399.39</td><td>2 years</td><td>$1,585.43</td></tr>
+            <tr><td>$289.22</td><td>3 years</td><td>$2,411.89</td></tr>
+          </tbody>
+        </table>
+        <p>The first month’s interest is $120.00, so a $200 payment lowers the debt by only $80.00 at the start.</p>
+
+        <h2 id="cdTrap">The minimum payment trap</h2>
+        <p>A minimum that follows the balance gets smaller every month. With interest plus 1% (at least $25), $8,000 at 18% starts at $200.00 and takes 22 years 5 months, with $11,038.61 of interest. US card statements generally have to show a minimum-only estimate and the payment that clears the balance in 36 months.</p>
+
+        <h2 id="cdIssuer">Minimum payment rules from card agreements</h2>
+        <table class="dtable">
+          <thead><tr><th>Agreement</th><th>Next minimum on $5,000 at 24%</th></tr></thead>
+          <tbody>
+            <tr><td>Chase (one agreement): $40, or 1% plus interest</td><td>$151.00</td></tr>
+            <tr><td>Citi Diamond Preferred: $41, or 1% plus interest</td><td>$151.00</td></tr>
+            <tr><td>Citi Simplicity: $20, or 1% plus interest</td><td>$151.00</td></tr>
+            <tr><td>Amex Blue Cash Everyday: highest of 1% plus interest, 2%, $40</td><td>$150.00</td></tr>
+          </tbody>
+        </table>
+        <p>These are single card agreements, not rules for every card from the same company. Past-due amounts, plan payments and fees are not included.</p>
+      </div>
+
+      <div>
+        <h2 id="cdMethods">Highest rate or snowball?</h2>
+        <p>Take three cards: $1,500 at 15% (minimum $40), $6,000 at 24.99% ($150) and $4,000 at 19.99% ($100), with $500 a month for all of them.</p>
+        <table class="dtable">
+          <thead><tr><th>Order</th><th>Debt-free</th><th>Interest</th><th>First card gone</th></tr></thead>
+          <tbody>
+            <tr><td>Highest rate first</td><td>2 years 6 months</td><td>$3,353.12</td><td>Month 21</td></tr>
+            <tr><td>Smallest balance first</td><td>2 years 7 months</td><td>$3,888.22</td><td>Month 7</td></tr>
+          </tbody>
+        </table>
+        <p>Both keep the total payment at $500: when a card is gone, its money moves to the next one.</p>
+
+        <h2 id="cdTransfer">Balance transfers and 0% promos</h2>
+        <p>A transfer fee can be charged even on a 0% offer. Moving $8,000 with a 3% fee adds $240.00. At $300 a month, with 0% for 18 months and 18% after, the debt is gone in 2 years 5 months for $486.40 of interest and fee. To clear it all inside the 18 months you would need $457.78 a month.</p>
+
+        <h2 id="cdLoan">Consolidation loan or keep paying the cards?</h2>
+        <p>A consolidation loan pays the cards off and leaves one fixed payment. Compare the total of interest and fee, not only the monthly figure. A $8,000 loan at 11% for 36 months with a $240 upfront fee costs $261.91 a month and $1,668.75 of interest and fee, an APR of 13.12%. Keeping the 18% card and paying $300 a month costs $2,293.42 of interest over 2 years 11 months.</p>
+
+        <h2 id="cdTips">Ways to pay a card off faster</h2>
+        <p>Pay more than the minimum, stop new spending on the card you are clearing, send windfalls as one-off payments, and keep the same monthly total when a card is closed. On one card with several rates, the part of a payment above the minimum generally goes to the highest rate first.</p>
+
+        <h2>Related tools</h2>
+        <p>For a loan with fixed monthly payments use the <a href="/loan-calculator/">loan calculator</a> or the <a href="/amortization-calculator/">amortization calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Card agreements read on 2026-12-08: <a href="https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/chase-bank-usa_Amazon%20Visa%20Signature%20Agreement.pdf" rel="nofollow noopener">a Chase cardmember agreement</a> (Amazon Visa Signature file in the CFPB database), <a href="https://www.citi.com/CRD/PDF/CMA/cardAgreement/CMA_PID257_DiamPref.pdf" rel="nofollow noopener">Citi Diamond Preferred</a>, <a href="https://www.citi.com/CRD/PDF/CMA/cardAgreement/CMA_SimplicityADA-3.pdf" rel="nofollow noopener">Citi Simplicity</a> and <a href="https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q3-pdf-cmas/cps-lending/blue-cash-everyday-09-30-2026.pdf" rel="nofollow noopener">American Express Blue Cash Everyday</a> (as of 30 September 2026).</li>
+          <li>Consumer Financial Protection Bureau, “Debt action plan” and “Reducing debt worksheet”: paying the smallest debt first and paying the highest rate first.</li>
+          <li>Consumer Financial Protection Bureau, questions on how card interest is calculated and on balance transfer fees.</li>
+          <li>12 CFR 1026.7 and 1026.53: what a card statement must show, and how a payment above the minimum is applied.</li>
+          <li>The feature set was checked against the card and debt payoff calculators of calculator.net, Omnicalculator, Experian, CreditCards.com, ajdesigner and MagnifyMoney.</li>
+        </ul>
+        <p><small>This is an estimate from the numbers you type. Your card issuer works out interest and minimum payments from your agreement, usually day by day, and can change rates and fees. It is not financial advice.</small></p>
+      </div>
+    </div>
+
+    <h2 id="cdFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How long will it take to pay off my credit card?</summary><p>It depends on the balance, the rate and the monthly payment. $8,000 at 18% takes 5 years 2 months at $200 a month and 2 years 11 months at $300. Interest falls from $4,308.98 to $2,293.42.</p></details>
+    <details class="faq"><summary>How much do I need to pay to clear my card in 2 years?</summary><p>For $8,000 at 18% it is $399.39 a month, with $1,585.43 of interest. Choose “In a set time” and type 2 years for your own numbers.</p></details>
+    <details class="faq"><summary>What happens if I only pay the minimum?</summary><p>The payment shrinks as the balance shrinks, so the debt lasts much longer. With a minimum of interest plus 1% (at least $25), $8,000 at 18% takes 22 years 5 months and costs $11,038.61 of interest.</p></details>
+    <details class="faq"><summary>Is it better to pay the highest rate or the smallest balance first?</summary><p>Highest rate first usually costs less interest; smallest balance first closes a card sooner. The Consumer Financial Protection Bureau describes both and says to weigh the pluses and minuses of each. In the three-card example on this page the difference is $535.10.</p></details>
+    <details class="faq"><summary>What is the snowball method?</summary><p>You pay every minimum, then put all spare money on the smallest balance. When it is gone, its payment moves to the next smallest. Choose “Smallest balance first” to use it.</p></details>
+    <details class="faq"><summary>How is credit card interest worked out here?</summary><p>Each month the balance is multiplied by the yearly rate and divided by 12: $8,000 at 18% is $120.00. Many issuers work it out daily on the average daily balance, so your statement will differ a little.</p></details>
+    <details class="faq"><summary>Does a balance transfer save money?</summary><p>Only if the interest saved is more than the fee. Moving $8,000 from an 18% card to 0% for 18 months with a 3% fee and paying $300 a month costs $486.40 in interest and fee, against $2,293.42 without moving.</p></details>
+    <details class="faq"><summary>How do card companies work out the minimum payment?</summary><p>Each agreement has its own rule. On a $5,000 balance at 24%, the next minimum is $151.00 under the Chase agreement read for this page, $151.00 under Citi Diamond Preferred and $150.00 under American Express Blue Cash Everyday. Check your own agreement or statement.</p></details>
+    <details class="faq"><summary>Why does it say my debt is never paid off?</summary><p>The payment is not larger than the interest and new spending added each month, or it is only barely larger. The calculator shows what a month adds and what payment would clear the debt in 3 years.</p></details>
+    <details class="faq"><summary>Can I compare a debt consolidation loan?</summary><p>Yes. Under Go advanced type the loan’s rate, its term or monthly payment, and any upfront fee. The calculator sets it beside your own plan: rate with the fee, monthly payment, months, interest and fee, and total paid.</p></details>
+    <details class="faq"><summary>Does the calculator include a 0% promo rate?</summary><p>Yes. Under Go advanced each card takes a promo rate and the months left on it. After those months the normal rate applies.</p></details>
+    <details class="faq"><summary>Are my numbers saved or sent anywhere?</summary><p>The calculation runs in your browser. A share link is made only when you ask for one; it holds the numbers after a # sign, which browsers do not send to the server, and this page removes them from the address before analytics loads. Anyone you give the link to can read them.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-07">December 7, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=380"></script>
+<script>CalcThis.initCardCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

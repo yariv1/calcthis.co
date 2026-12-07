@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "78e7f6381cd0ed60",
+  "hash": "270e4f13e86843c3",
   "date": "2026-12-07"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "1c79d2c658106ddc",
+  "hash": "afeae86a522a3dc2",
   "date": "2026-12-07"
  },
  "/contact/": {
@@ -1041,6 +1041,10 @@
  },
  "/simple-interest-calculator/": {
   "hash": "5a50c644d76c6ed0",
+  "date": "2026-12-07"
+ },
+ "/credit-card-payoff-calculator/": {
+  "hash": "9227d02143724a26",
   "date": "2026-12-07"
  }
 }

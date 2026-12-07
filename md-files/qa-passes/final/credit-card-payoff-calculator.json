@@ -1,0 +1,14 @@
+{
+ "slug": "credit-card-payoff-calculator",
+ "pass": true,
+ "at": "2026-12-07T22:57:06.032Z",
+ "passHash": "52a7d10abb13edd8",
+ "scriptHash": "3ad05a4a4b58ad2c",
+ "cats": {
+  "textVsTool": 102,
+  "extremes": 38,
+  "visual": 48
+ },
+ "runs": 52,
+ "fails": []
+}

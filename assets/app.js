@@ -37206,3 +37206,718 @@ CalcThis.initSiCalc = function () {
   render();
 };
 /* SINT:END */
+
+/* CARD:BEGIN */
+/* =========================================================
+   CREDIT CARD PAYOFF calculator (/credit-card-payoff-calculator/). Competitors opened live and notes: md-files/calcthis-creditcard-research.md.
+   Model: each month interest = balance x rate / 12, then new charges are added, then the payment is taken. No grace period, no fees.
+   Minimum payments from card agreements read 2026-12-08: Chase, Citi Diamond Preferred, Citi Simplicity, American Express Blue Cash Everyday.
+   ========================================================= */
+/* CARD-ENGINE:START */
+CalcThis.cardEngine = (function () {
+  var MAX = 1200;
+  var MIN = {
+    int1: function (o, I) { return Math.max(25, I + 0.01 * (o - I)); },
+    p2: function (o) { return Math.max(20, 0.02 * o); },
+    p3: function (o) { return Math.max(25, 0.03 * o); },
+    p4: function (o) { return Math.max(25, 0.04 * o); },
+    p5: function (o) { return Math.max(25, 0.05 * o); },
+    chase: function (o, I) { return Math.max(40, 0.01 * o + I); },
+    citid: function (o, I) { return Math.max(41, Math.round(0.01 * o) + I); },
+    citis: function (o, I) { return Math.max(20, Math.round(0.01 * o) + I); },
+    amex: function (o, I) { return Math.max(I + 0.01 * (o - I), 0.02 * o, 40); }
+  };
+  /* card: {bal, apr, min: key or 'type', amt, promoApr, promoM, spend}; rates are fractions per year */
+  function minimum(c, owed, I) {
+    var v = c.min === 'type' ? (c.amt === null || c.amt === undefined ? MIN.int1(owed, I) : c.amt) : MIN[c.min](owed, I);
+    return Math.min(owed, v);
+  }
+  function rateAt(c, m) { return c.promoM >= m ? c.promoApr : c.apr; }
+  function priority(cards, order, m) {
+    var ix = cards.map(function (c, i) { return i; });
+    if (order === 'mine') return ix;
+    return ix.sort(function (a, b) {
+      if (order === 'small') return (cards[a].bal - cards[b].bal) || (cards[b].apr - cards[a].apr) || (a - b);
+      return (rateAt(cards[b], m) - rateAt(cards[a], m)) || (cards[a].bal - cards[b].bal) || (a - b);
+    });
+  }
+  /* o: {mode:'budget'|'min', budget, order, extras:{month:amount}, max, rows:true} */
+  function simulate(cards, o) {
+    var n = cards.length, bal = cards.map(function (c) { return c.bal; }), per = cards.map(function () { return { interest: 0, paid: 0, month: null, spare: [], first: null }; });
+    var rows = [], interest = 0, paid = 0, spent = 0, short = false, max = o.max || MAX, m, i;
+    var extras = o.extras || {};
+    for (m = 1; m <= max; m++) {
+      var I = [], owed = [], mins = [], pay = [], sumMin = 0;
+      for (i = 0; i < n; i++) {
+        var c = cards[i];
+        I[i] = bal[i] * rateAt(c, m) / 12;
+        owed[i] = bal[i] + I[i] + (c.spend || 0);
+        mins[i] = owed[i] > 0 ? minimum(c, owed[i], I[i]) : 0;
+        sumMin += mins[i]; spent += (c.spend || 0);
+        pay[i] = 0;
+      }
+      var extra = extras[m] || 0, avail = o.mode === 'min' ? sumMin + extra : o.budget + extra;
+      var pr = priority(cards, o.order || 'high', m);
+      if (o.mode !== 'min' && sumMin > avail + 0.005) short = true;
+      for (var k = 0; k < n; k++) { i = pr[k]; pay[i] = Math.min(mins[i], Math.max(0, avail)); avail -= pay[i]; }
+      for (k = 0; k < n; k++) {
+        i = pr[k];
+        var more = Math.min(owed[i] - pay[i], Math.max(0, avail));
+        if (more > 0.005) { per[i].spare.push(m); }
+        if (more > 0) { pay[i] += more; avail -= more; }
+      }
+      var tp = 0, ti = 0, tb = 0;
+      for (i = 0; i < n; i++) {
+        var left = owed[i] - pay[i]; if (left < 0.005) left = 0;
+        bal[i] = left;
+        per[i].interest += I[i]; per[i].paid += pay[i];
+        if (m === 1) per[i].first = pay[i];
+        if (left === 0 && per[i].month === null) per[i].month = m;
+        if (left > 0) per[i].month = null;
+        tp += pay[i]; ti += I[i]; tb += left;
+      }
+      interest += ti; paid += tp;
+      rows.push({ m: m, pay: pay, interest: ti, paid: tp, bal: tb, each: bal.slice() });
+      if (tb === 0) return { done: true, months: m, interest: interest, paid: paid, spent: spent, per: per, rows: rows, short: short };
+      if (!(tb < 1e13)) break;
+    }
+    return { done: false, months: null, interest: interest, paid: paid, spent: spent, per: per, rows: rows, short: short };
+  }
+  function firstMonth(cards) {
+    var min = 0, int = 0, bal = 0, spend = 0;
+    cards.forEach(function (c) {
+      var I = c.bal * rateAt(c, 1) / 12, owed = c.bal + I + (c.spend || 0);
+      int += I; bal += c.bal; spend += (c.spend || 0); min += owed > 0 ? minimum(c, owed, I) : 0;
+    });
+    return { min: min, interest: int, bal: bal, spend: spend };
+  }
+  /* smallest monthly amount that clears everything within N months */
+  function neededFor(cards, N, order, extras) {
+    var f = firstMonth(cards), lo = 0, hi = f.bal * 1.2 + f.spend + f.min + 100, i;
+    function ok(b) { var s = simulate(cards, { mode: 'budget', budget: b, order: order, extras: extras, max: N }); return s.done && !s.short; }
+    for (i = 0; i < 40 && !ok(hi); i++) hi *= 2;
+    if (!ok(hi)) return null;
+    for (i = 0; i < 70; i++) { var mid = (lo + hi) / 2; if (ok(mid)) hi = mid; else lo = mid; }
+    return hi;
+  }
+  /* move `amount` (dearest rates first) to a new card */
+  function transfer(cards, t) {
+    var out = cards.map(function (c) { var x = {}; for (var k in c) x[k] = c[k]; return x; });
+    var order = priority(cards, 'high', 1), left = t.amount, moved = 0;
+    order.forEach(function (i) { var take = Math.min(left, out[i].bal); out[i].bal -= take; left -= take; moved += take; });
+    var fee = moved * t.fee;
+    out.push({ bal: moved + fee, apr: t.after, min: 'type', amt: 0, promoApr: t.promoApr, promoM: t.promoM, spend: 0 });
+    return { cards: out, moved: moved, fee: fee };
+  }
+  /* one new loan of P: {rate (fraction a year), months or pay, fee paid upfront}; apr counts the fee */
+  function consolidate(P, t) {
+    var i = t.rate / 12, pay = t.pay;
+    if (pay === undefined) pay = i > 0 ? P * i / (1 - Math.pow(1 + i, -t.months)) : P / t.months;
+    var s = simulate([{ bal: P, apr: t.rate, min: 'type', amt: 0, promoApr: 0, promoM: 0, spend: 0 }], { mode: 'budget', budget: pay, order: 'high' });
+    if (!s.done) return { done: false, pay: pay };
+    var apr = t.rate;
+    if (t.fee > 0) {
+      var net = P - t.fee, lo = 0, hi = 1, k, mid;
+      var pv = function (j) { var v = 0, d = 1, m; for (m = 0; m < s.rows.length; m++) { d *= 1 + j; v += s.rows[m].paid / d; } return v; };
+      for (k = 0; k < 40 && pv(hi) > net; k++) hi *= 2;
+      for (k = 0; k < 90; k++) { mid = (lo + hi) / 2; if (pv(mid) > net) lo = mid; else hi = mid; }
+      apr = hi * 12;
+    }
+    return { done: true, pay: pay, months: s.months, interest: s.interest, fee: t.fee, total: s.paid + t.fee, apr: apr };
+  }
+  return { MAX: MAX, MIN: MIN, minimum: minimum, rateAt: rateAt, priority: priority, simulate: simulate, firstMonth: firstMonth, neededFor: neededFor, transfer: transfer, consolidate: consolidate };
+})();
+/* CARD-ENGINE:END */
+
+CalcThis.initCardCalc = function () {
+  var E = CalcThis.cardEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('cdCards')) return;
+  var MAXC = 20, MAXE = 10;
+  var st = { mode: 'budget', order: 'high', lk: 'term', adv: false, cur: 'USD', dec: 2, n: 0, e: 0, all: false };
+  var SE = CalcThis.salaryEngine, NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  var CN = { SLE: 'Sierra Leonean Leone' };
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function cf(x, d) {
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function cpk(s) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: s }]; }, format: function () { return s; } }, st.cur, 0); }
+  function m2(x) { if (!isFinite(x) || Math.abs(x) < Math.pow(10, -st.dec) / 2) x = 0; return (x < 0 ? '−' : '') + cf(x, st.dec); }
+  function shortM(x) { var a = Math.abs(x); if (a >= 1e12) return cpk(Math.round(a / 1e11) / 10 + 'T'); if (a >= 1e9) return cpk(Math.round(a / 1e8) / 10 + 'B'); if (a >= 1e6) return cpk(Math.round(a / 1e5) / 10 + 'M'); if (a >= 1e4) return cpk(Math.round(a / 1e3) + 'K'); if (a >= 1e3) return cpk(Math.round(a / 100) / 10 + 'K'); return cpk(String(Math.round(a))); }
+  function grp(x, d) { return x.toLocaleString('en-US', { maximumFractionDigits: d }); }
+  function pl(n, w) { return grp(n, 2) + ' ' + w + (n === 1 ? '' : 's'); }
+  function span(m) {
+    if (m === null) return 'Over 100 years';
+    var y = Math.floor(m / 12), r = m % 12, o = [];
+    if (y) o.push(pl(y, 'year')); if (r || !y) o.push(pl(r, 'month'));
+    return o.join(' ');
+  }
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var NOW = new Date();
+  function when(m) { if (m === null) return '—'; var t = NOW.getFullYear() * 12 + NOW.getMonth() + m; return MN[t % 12] + ' ' + Math.floor(t / 12); }
+  function whenS(m) { if (m === null) return '—'; var t = NOW.getFullYear() * 12 + NOW.getMonth() + m; return MN[t % 12].slice(0, 3) + ' ' + Math.floor(t / 12); }
+  var chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var FORM = [['type', 'I type the amount'], ['int1', 'Interest + 1%, at least 25'], ['p2', '2% of balance, at least 20'], ['p3', '3% of balance, at least 25'], ['p4', '4% of balance, at least 25'], ['p5', '5% of balance, at least 25'], ['chase', 'Chase agreement (see below)'], ['citid', 'Citi Diamond Preferred'], ['citis', 'Citi Simplicity'], ['amex', 'Amex Blue Cash Everyday']];
+  var FNOTE = { int1: 'The month’s interest plus 1% of the balance, at least 25.', p2: '2% of the balance, at least 20.', p3: '3% of the balance, at least 25.', p4: '4% of the balance, at least 25.', p5: '5% of the balance, at least 25.', chase: 'From one Chase agreement: 40, or 1% of the balance plus interest if more. Other Chase cards can differ.', citid: 'Citi Diamond Preferred agreement: 41, or 1% of the balance (whole number) plus interest if more.', citis: 'Citi Simplicity agreement: 20, or 1% of the balance (whole number) plus interest if more.', amex: 'Blue Cash Everyday agreement: the highest of interest plus 1%, 2% of the balance, or 40.' };
+  var ONAME = { high: 'Highest rate first', small: 'Smallest balance first', mine: 'My order' };
+  var H = $('cdHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.cd-pair') || el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+    else if (!m) parkHint(); /* a hidden hint must not sit between a field and its note (it breaks the note spacing) */
+  }
+  function parkHint() { $('cdMain').appendChild(H); }
+  function read(id, o) {
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$€£¥₹₪,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: o.name + ' needs a plain number, such as ' + o.ex + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e9 : o.max;
+    if (v < 0) return { msg: o.name + ' cannot be negative.' };
+    if (v > max) return { msg: o.name + ' must be no more than ' + grp(max, 0) + '.' };
+    if (o.int && v !== Math.floor(v)) return { msg: o.name + ' must be a whole number.' };
+    return { v: v };
+  }
+  /* a value with no space is one number or word and must never break; data-h carries the column name for the stacked layout */
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c, k) { return '<td' + (k && String(c).indexOf(' ') < 0 ? ' class="cd-n"' : '') + (k && head && head[k] ? ' data-h="' + esc(head[k]) + '"' : '') + '>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function fitTables() {
+    [].forEach.call(document.querySelectorAll('#cdBody table'), function (t) {
+      t.classList.remove('cd-tight', 'cd-stack');
+      var wd = t.parentNode.clientWidth; if (!wd) return;
+      function wide() { return t.getBoundingClientRect().width > wd + 0.5; }
+      if (wide()) { t.classList.add('cd-tight'); if (wide()) t.classList.add('cd-stack'); }
+    });
+  }
+
+  /* ---------- card rows ---------- */
+  function fld(id, label, unit, ph, mode) { return '<div class="fld"><label class="lab" for="' + id + '">' + label + (unit ? ' <span class="unit">' + unit + '</span>' : '') + '</label><div class="inp"><input id="' + id + '" type="text" inputmode="' + (mode || 'decimal') + '" autocomplete="off" placeholder="' + ph + '"></div></div>'; }
+  function nt(id) { return '<p class="av-note" id="' + id + '" style="display:none"></p>'; }
+  function cardRows() { return [].slice.call($('cdCards').children); }
+  function nums() { return cardRows().map(function (r) { return +r.getAttribute('data-n'); }); }
+  function renumber() {
+    var rows = cardRows();
+    rows.forEach(function (row, i) {
+      row.querySelector('.cd-h span').textContent = 'Card ' + (i + 1);
+      row.querySelector('.cd-rm').style.display = rows.length > 1 ? '' : 'none';
+      row.querySelector('.cd-up').style.display = (st.order === 'mine' && st.adv && i > 0) ? '' : 'none';
+    });
+    show('cdAddCard', rows.length < MAXC);
+  }
+  function addCard() {
+    if (cardRows().length >= MAXC) return null;
+    var n = ++st.n, div = document.createElement('div');
+    div.className = 'cd-card'; div.setAttribute('data-n', n);
+    div.innerHTML = '<p class="cd-h"><span></span><span class="cd-btns"><button class="linkbtn cd-up" type="button">Move up</button><button class="linkbtn cd-rm" type="button">Remove</button></span></p>' +
+      fld('cdN' + n, 'Card name (optional)', '', 'e.g. Store card', 'text') + nt('cdNN' + n) +
+      fld('cdB' + n, 'Balance you owe', '$', 'e.g. 8,000') + nt('cdBN' + n) +
+      fld('cdR' + n, 'Interest rate (APR)', '%', 'e.g. 22') + nt('cdRN' + n) +
+      '<div class="fld"><span class="lab">Minimum payment</span><div class="csel" id="cdF' + n + '" data-value="type"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Minimum payment"><span class="csel-val">' + FORM[0][1] + '</span>' + chev + '</button><div class="csel-panel" role="listbox">' + FORM.map(function (o, i) { return '<button type="button" class="csel-opt' + (i ? '' : ' on') + '" role="option" aria-selected="' + (i ? 'false' : 'true') + '" data-value="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div></div>' +
+      '<div class="cd-mw">' + fld('cdM' + n, 'Minimum a month (optional)', '$', 'e.g. 160') + '</div>' + nt('cdMN' + n) +
+      '<div class="cd-advc" style="display:none">' +
+      fld('cdPR' + n, 'Promo rate now (optional)', '%', 'e.g. 0') + nt('cdPRN' + n) +
+      fld('cdPM' + n, 'Months left on the promo', '', 'e.g. 12', 'numeric') + nt('cdPMN' + n) +
+      fld('cdS' + n, 'New spending a month (optional)', '$', 'e.g. 100') + nt('cdSN' + n) +
+      '</div>';
+    $('cdCards').appendChild(div);
+    CalcThis.initCsel($('cdF' + n));
+    $('cdF' + n).addEventListener('change', render);
+    div.querySelector('.cd-rm').addEventListener('click', function () { if (div.contains(H)) parkHint(); div.remove(); renumber(); render(); });
+    div.querySelector('.cd-up').addEventListener('click', function () { var p = div.previousElementSibling; if (p) { $('cdCards').insertBefore(div, p); renumber(); render(); } });
+    div.querySelector('.cd-advc').style.display = st.adv ? '' : 'none';
+    renumber();
+    if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+    return n;
+  }
+  function extraRows() { return [].slice.call($('cdExtras').children); }
+  function addExtra() {
+    if (extraRows().length >= MAXE) return null;
+    var n = ++st.e, div = document.createElement('div');
+    div.className = 'cd-ex1'; div.setAttribute('data-n', n);
+    div.innerHTML = '<p class="cd-h"><span>One-off payment</span><span class="cd-btns"><button class="linkbtn cd-rm" type="button">Remove</button></span></p>' + fld('cdXA' + n, 'Extra amount', '$', 'e.g. 1,000') + fld('cdXM' + n, 'In which month (1 = next payment)', '', 'e.g. 6', 'numeric') + nt('cdXN' + n);
+    $('cdExtras').appendChild(div);
+    div.querySelector('.cd-rm').addEventListener('click', function () { if (div.contains(H)) parkHint(); div.remove(); show('cdAddExtra', extraRows().length < MAXE); render(); });
+    show('cdAddExtra', extraRows().length < MAXE);
+    if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+    return n;
+  }
+
+  /* ---------- read every box ---------- */
+  function readCard(n, idx, o) {
+    var label = 'Card ' + (idx + 1);
+    var name = $('cdN' + n).value.trim().slice(0, 30);
+    var B = read('cdB' + n, { name: 'The balance', ex: '8000' });
+    var R = read('cdR' + n, { name: 'The interest rate', ex: '22', pc: true, max: 100 });
+    var form = $('cdF' + n).value || 'type';
+    var M = read('cdM' + n, { name: 'The minimum payment', ex: '160' });
+    var PR = read('cdPR' + n, { name: 'The promo rate', ex: '0', pc: true, max: 100 });
+    var PM = read('cdPM' + n, { name: 'The promo months', ex: '12', max: 120, int: true });
+    var S = read('cdS' + n, { name: 'New spending', ex: '100' });
+    var blank = !name && B.e && !B.partial && R.e && !R.partial && M.e && form === 'type' && PR.e && PM.e && S.e;
+    var c = { n: n, name: name || label, bal: B.v, apr: R.v === undefined ? undefined : R.v / 100, min: form, amt: form === 'type' && M.v !== undefined ? M.v : null, promoApr: 0, promoM: 0, spend: S.v || 0, blank: blank };
+    function soft(r, id, tail) { if (r.msg) o.soft = o.soft || { msg: r.msg + ' ' + tail, at: id }; }
+    if (form === 'type') soft(M, 'cdM' + n, 'An estimate is used for now.');
+    soft(PR, 'cdPR' + n, 'The promo is left out for now.'); soft(PM, 'cdPM' + n, 'The promo is left out for now.'); soft(S, 'cdS' + n, 'It is left out for now.');
+    if (PR.v !== undefined && PM.v > 0) { c.promoApr = PR.v / 100; c.promoM = PM.v; }
+    /* notes */
+    setNote('cdNN' + n, name ? 'Shown as “' + name + '” in the results.' : 'Helps you tell your cards apart.');
+    setNote('cdBN' + n, B.v !== undefined ? (B.v > 0 ? 'Owed today: ' + m2(B.v) + '.' : 'A balance of zero needs no payoff.') : 'The balance on your latest statement.');
+    setNote('cdRN' + n, R.v !== undefined ? 'About ' + grp(R.v / 12, 3) + '% a month' + (B.v > 0 ? ': ' + m2(B.v * R.v / 1200) + ' of interest this month at this rate.' : '.') : 'The yearly purchase rate on your statement.');
+    show('cdM' + n, true);
+    $('cdM' + n).closest('.cd-mw').style.display = form === 'type' ? '' : 'none';
+    var mn;
+    if (form !== 'type') mn = FNOTE[form] + (B.v > 0 && R.v !== undefined ? ' Next payment: ' + m2(E.firstMonth([{ bal: B.v, apr: R.v / 100, min: form, promoApr: c.promoApr, promoM: c.promoM, spend: c.spend }]).min) + '.' : '');
+    else if (M.v !== undefined) mn = m2(M.v) + ' a month is paid on this card first.';
+    else mn = 'Empty: estimated as interest plus 1%, at least 25' + (B.v > 0 && R.v !== undefined ? ' (' + m2(E.firstMonth([{ bal: B.v, apr: R.v / 100, min: 'int1', promoApr: c.promoApr, promoM: c.promoM, spend: c.spend }]).min) + ' now)' : '') + '.';
+    setNote('cdMN' + n, mn);
+    setNote('cdPRN' + n, PR.v !== undefined ? (PM.v > 0 ? grp(PR.v, 2) + '% for ' + pl(PM.v, 'month') + ', then the rate above.' : 'Type the months left on the promo too.') : 'A 0% or low rate that ends later.');
+    setNote('cdPMN' + n, PM.v !== undefined ? (PR.v === undefined ? 'Type the promo rate too.' : PM.v > 0 ? 'From month ' + (PM.v + 1) + ' the rate above applies.' : 'No promo months, so the rate above applies now.') : 'How many more payments get the promo rate.');
+    setNote('cdSN' + n, S.v !== undefined ? m2(S.v) + ' is added to this card every month.' : 'Leave empty if you stop using the card.');
+    c.B = B; c.R = R;
+    return c;
+  }
+  function readAll() {
+    var o = { cards: [], soft: null, empty: null, req: null, extras: {}, extraTotal: 0 };
+    function need(msg, text, at) { if (!o.empty) { o.empty = msg; if (text) o.req = { msg: text, at: at }; } }
+    var ids = nums();
+    var list = ids.map(function (n, i) { return readCard(n, i, o); });
+    list.forEach(function (c, i) {
+      if (c.blank && (list.length > 1)) { setNote('cdBN' + c.n, 'This card is empty, so it is not counted.'); return; }
+      var B = c.B, R = c.R, who = list.length > 1 ? ' for card ' + (i + 1) : '';
+      if (B.msg) need('Fix the balance' + who + '.', B.msg, 'cdB' + c.n);
+      else if (B.partial) need('Finish typing the balance' + who + '.', 'Finish the number.', 'cdB' + c.n);
+      else if (B.e) need('Type the balance' + who + '.');
+      else if (R.msg) need('Fix the interest rate' + who + '.', R.msg, 'cdR' + c.n);
+      else if (R.partial) need('Finish typing the interest rate' + who + '.', 'Finish the number.', 'cdR' + c.n);
+      else if (R.e) need('Type the interest rate' + who + '.');
+      else if (B.v > 0) o.cards.push(c);
+    });
+    if (!o.empty && !o.cards.length) need('Type a balance above zero.', 'The balance must be above zero.', ids.length ? 'cdB' + ids[0] : null);
+    /* one-off payments */
+    extraRows().forEach(function (row) {
+      var n = row.getAttribute('data-n'), A = read('cdXA' + n, { name: 'The extra amount', ex: '1000' }), M = read('cdXM' + n, { name: 'The month', ex: '6', max: 1200, int: true }), t;
+      if (A.msg) o.soft = o.soft || { msg: A.msg + ' This payment is left out.', at: 'cdXA' + n };
+      if (M.msg) o.soft = o.soft || { msg: M.msg + ' This payment is left out.', at: 'cdXM' + n };
+      if (st.mode === 'min' && A.v > 0 && M.v >= 1) t = m2(A.v) + ' is paid on top of the minimums in month ' + M.v + '.';
+      else if (A.v > 0 && M.v >= 1) t = m2(A.v) + ' extra in month ' + M.v + ' (' + when(M.v) + ').';
+      else if (A.v > 0) t = M.v === 0 ? 'The first payment is month 1.' : 'Type the month too.';
+      else t = M.v >= 1 ? 'Type the amount too.' : 'Type the amount and the month.';
+      if (A.v > 0 && M.v >= 1) { o.extras[M.v] = (o.extras[M.v] || 0) + A.v; o.extraTotal += A.v; }
+      setNote('cdXN' + n, t);
+    });
+    /* how to pay */
+    var Bud = read('cdBud', { name: 'The monthly payment', ex: '300' });
+    var Y = read('cdYears', { name: 'The years', ex: '2', max: 100, int: true }), Mo = read('cdMonths', { name: 'The months', ex: '6', max: 1200, int: true });
+    o.Bud = Bud; o.Y = Y; o.Mo = Mo;
+    if (o.empty) return o;
+    o.first = E.firstMonth(o.cards);
+    if (st.mode === 'budget') {
+      if (Bud.msg) need('Fix the monthly payment.', Bud.msg, 'cdBud');
+      else if (Bud.partial) need('Finish typing the monthly payment.', 'Finish the number.', 'cdBud');
+      else if (Bud.e) need('Type how much you can pay a month.');
+      else if (!(Bud.v > 0)) need('The monthly payment must be above zero.', 'The monthly payment must be above zero.', 'cdBud');
+      else if (Bud.v + 0.005 < o.first.min) {
+        /* an optional box (a typed minimum, new spending) must not end the result: leave it out and say so */
+        var relax = function (noSpend) { return o.cards.map(function (c) { var x = {}; for (var k in c) x[k] = c[k]; x.amt = null; if (noSpend) x.spend = 0; return x; }); };
+        var typed = o.cards.filter(function (c) { return c.amt !== null; })[0], spent = o.cards.filter(function (c) { return c.spend > 0; })[0], alt = null;
+        var short = 'Your minimum payments add up to ' + m2(Math.ceil(o.first.min * 100 - 1e-6) / 100) + ' next month, more than your payment.';
+        if (typed && Bud.v + 0.005 >= E.firstMonth(relax(false)).min) { alt = relax(false); o.soft = { msg: short + ' The minimum you typed is left out for now.', at: 'cdM' + typed.n }; }
+        else if (spent && Bud.v + 0.005 >= E.firstMonth(relax(true)).min) { alt = relax(true); o.soft = { msg: short + ' New spending and typed minimums are left out for now.', at: 'cdS' + spent.n }; }
+        var promo = o.cards.filter(function (c) { return c.promoM > 0; })[0];
+        if (!alt && promo) { var np = o.cards.map(function (c) { var x = {}; for (var k in c) x[k] = c[k]; x.promoM = 0; return x; }); if (Bud.v + 0.005 >= E.firstMonth(np).min) { alt = np; o.soft = { msg: short + ' The promo rate is left out for now.', at: 'cdPR' + promo.n }; } }
+        if (alt) { o.cards = alt; o.first = E.firstMonth(alt); o.budget = Bud.v; }
+        else need('The payment is below your minimums.', short + ' Type at least that.', 'cdBud');
+      } else o.budget = Bud.v;
+    } else if (st.mode === 'time') {
+      if (Y.msg) need('Fix the years.', Y.msg, 'cdYears');
+      else if (Mo.msg) need('Fix the months.', Mo.msg, 'cdMonths');
+      else if (Y.partial || Mo.partial) need('Finish typing the time.', 'Finish the number.', 'cdYears');
+      else if (Y.e && Mo.e) need('Type how soon you want to be debt-free.');
+      else {
+        o.N = (Y.v || 0) * 12 + (Mo.v || 0);
+        if (o.N < 1) need('The time must be at least 1 month.', 'The time must be at least 1 month.', 'cdMonths');
+        else if (o.N > 1200) need('The time must be 100 years or less.', 'The time must be 100 years or less.', 'cdMonths');
+      }
+    }
+    return o;
+  }
+  function modeNotes(o) {
+    var Bud = o.Bud, t = '';
+    if (Bud.v > 0 && o.first && Bud.v + 0.005 >= o.first.min) t = 'That is ' + m2(Bud.v - o.first.min) + ' above the ' + m2(o.first.min) + ' of minimums next month.';
+    else if (o.first) t = 'Your minimums are ' + m2(o.first.min) + ' next month; interest is ' + m2(o.first.interest) + '.';
+    else t = 'Everything you can put towards all the cards.';
+    setNote('cdBudNote', t);
+    var N = (o.Y.v || 0) * 12 + (o.Mo.v || 0);
+    setNote('cdTimeNote', N > 0 ? pl(N, 'month') + ': debt-free by ' + when(Math.min(N, 1200)) + '.' : 'Years, months, or both.');
+    setNote('cdModeNote', st.mode === 'budget' ? 'Minimums are paid first; the rest goes to one card at a time.' : st.mode === 'time' ? 'Finds the monthly payment that gets you there.' : 'Each card gets only its minimum, with nothing moved between cards.');
+    var multi = cardRows().length > 1;
+    setNote('cdOrderNote', !multi ? 'Add a second card to see the order matter.' : st.order === 'high' ? 'Spare money goes to the highest rate. This costs the least interest in most cases.' : st.order === 'small' ? 'Spare money goes to the smallest balance, so a card is closed sooner.' : 'Spare money goes to card 1 first, then card 2. Use “Move up” on a card.');
+  }
+
+  /* ---------- pictures ---------- */
+  var COL = ['#37503F', '#B5761F', '#6B5F52', '#B5503F', '#7C9A86', '#8F5C13'];
+  function roadmap(cards, sim) {
+    var T = sim.months || sim.rows.length;
+    var html = cards.map(function (c, i) {
+      var p = sim.per[i], end = p.month || T, w = Math.max(0.8, end / T * 100), segs = '', k = 0, a, b;
+      while (k < p.spare.length) {
+        a = p.spare[k]; b = a;
+        while (p.spare[k + 1] === b + 1) { k++; b++; }
+        segs += '<i class="cd-spare" style="left:' + ((a - 1) / T * 100).toFixed(3) + '%;width:' + ((b - a + 1) / T * 100).toFixed(3) + '%"></i>';
+        k++;
+      }
+      return '<div class="cd-road" data-end="' + (p.month || '') + '"><div class="cd-rl"><span>' + esc(c.name) + '</span><b>' + (p.month ? 'paid off ' + esc(whenS(p.month)) : 'not paid off') + '</b></div><div class="cd-track"><i class="cd-base" style="width:' + w.toFixed(3) + '%"></i>' + segs + '</div></div>';
+    }).join('');
+    html += '<div class="cd-axis"><span>Month 1</span><span>' + (sim.months ? 'Month ' + sim.months : '100 years') + '</span></div>';
+    html += '<div class="cd-key"><span><b class="cd-sw cd-sw-base"></b>Being paid</span><span><b class="cd-sw cd-sw-spare"></b>Gets the spare money</span></div>';
+    $('cdRoad').innerHTML = html;
+  }
+  function chart(series, startBal) {
+    var T = 1, top = startBal;
+    series.forEach(function (s) { T = Math.max(T, s.sim.rows.length); s.sim.rows.forEach(function (r) { top = Math.max(top, r.bal); }); });
+    var W = 340, Ht = 230, L = Math.max(58, shortM(top).length * 8.5 + 8), Rr = 12, Tp = 14, B = 32, pw = W - L - Rr, ph = Ht - Tp - B;
+    function X(m) { return L + m / T * pw; }
+    function Y(v) { return Tp + ph - v / top * ph; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Total balance owed month by month" class="cd-svg">';
+    [0, top / 2, top].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + shortM(v) + '</text>'; });
+    series.slice().reverse().forEach(function (q) {
+      var rows = q.sim.rows, step = Math.max(1, Math.floor(rows.length / 150)), pts = [[0, startBal]];
+      rows.forEach(function (r, i) { if ((i + 1) % step === 0 || i === rows.length - 1) pts.push([r.m, r.bal]); });
+      s += '<polyline class="' + q.cls + '" fill="none" stroke="' + q.col + '" stroke-width="' + q.w + '"' + (q.dash ? ' stroke-dasharray="' + q.dash + '"' : '') + ' stroke-linejoin="round" points="' + pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>';
+    });
+    s += '<text x="' + L + '" y="' + (Ht - 9) + '" font-size="14" fill="#6B5F52">Now</text><text x="' + (W - Rr) + '" y="' + (Ht - 9) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + esc(pl(Math.round(T / 12 * 10) / 10, 'year')) + '</text></svg>';
+    s += '<div class="cd-key">' + series.map(function (q) { return '<span><b class="cd-sw" style="background:' + q.col + '"></b>' + esc(q.name) + ': ' + (q.sim.done ? esc(span(q.sim.months)) : 'over 100 years') + '</span>'; }).join('') + '</div>';
+    $('cdChart').innerHTML = s;
+  }
+
+  /* ---------- result ---------- */
+  var last = null;
+  function blankResult(lab, mlab, msg) {
+    $('cdLab').textContent = lab; $('cdBig').textContent = '—'; $('cdBig').parentNode.classList.remove('cc-long'); $('cdSub').textContent = msg; $('cdBody').style.display = 'none';
+    $('cdMLab').textContent = mlab; $('cdMVal').textContent = '—'; last = null;
+  }
+  function render() {
+    show('cdBudF', st.mode === 'budget'); show('cdTimeF', st.mode === 'time'); show('cdOrderF', st.mode !== 'min');
+    renumber();
+    var LAB = st.mode === 'time' ? 'Monthly payment needed' : 'Debt-free in', MLAB = st.mode === 'time' ? 'Pay a month' : 'Debt-free in';
+    var o = readAll();
+    modeNotes(o);
+    if (o.first && st.mode === 'time') setNote('cdModeNote', 'Finds the monthly payment that gets you there.');
+    var f = o.first;
+    $('cdChips').style.display = (st.mode === 'budget' && f) ? '' : 'none';
+    if (o.empty) {
+      blankResult(LAB, MLAB, o.empty);
+      var hh = o.req || o.soft; setHint(hh ? hh.msg : '', hh ? hh.at : null); transferNotes(o, null); loanNotes(o, null); return;
+    }
+    var cards = o.cards, order = st.order, sim, budget = o.budget;
+    if (st.mode === 'time') {
+      budget = E.neededFor(cards, o.N, order, o.extras);
+      if (budget === null) { blankResult(LAB, MLAB, 'That time is too short to work out.'); setHint('Allow more months.', 'cdMonths'); return; }
+      sim = E.simulate(cards, { mode: 'budget', budget: budget, order: order, extras: o.extras });
+    } else sim = E.simulate(cards, { mode: st.mode, budget: budget, order: order, extras: o.extras });
+    var minSim = st.mode === 'min' ? sim : E.simulate(cards, { mode: 'min', order: order });
+    f = o.first;
+    var startBal = f.bal;
+    var SECTIONS = ['cdBar', 'cdBarKey', 'cdBarNote', 'cdRoadWrap', 'cdChartWrap', 'cdMethWrap', 'cdCardWrap', 'cdStepWrap', 'cdTrWrap', 'cdLnWrap', 'cdMoreWrap', 'cdSchWrap', 'cdTools', 'cdShareP', 'cdHowH', 'cdHow'];
+    SECTIONS.forEach(function (id) { show(id, true); });
+    if (!sim.done) {
+      /* never paid off */
+      var N3 = E.neededFor(cards, 36, order, o.extras);
+      $('cdLab').textContent = LAB; $('cdBig').textContent = 'Over 100 years'; $('cdBig').parentNode.classList.add('cc-long'); $('cdMLab').textContent = MLAB; $('cdMVal').textContent = '100+ years';
+      $('cdSub').textContent = 'At this payment the debt is not paid off within 100 years.'; $('cdBody').style.display = '';
+      $('cdTip').textContent = 'Next month’s interest is ' + m2(f.interest) + (f.spend ? ' and you add ' + m2(f.spend) + ' of new spending' : '') + '.' + (N3 !== null ? ' To be debt-free in 3 years, pay ' + m2(Math.ceil(N3 * 100 - 1e-6) / 100) + ' a month.' : '');
+      SECTIONS.forEach(function (id) { show(id, false); });
+      var nr = [[st.mode === 'min' ? 'Minimums only' : 'Your plan', st.mode === 'min' ? m2(sim.rows[0].paid) + ', falling' : m2(budget), 'Over 100 years', '—']];
+      if (N3 !== null) { var s3 = E.simulate(cards, { mode: 'budget', budget: N3, order: order, extras: o.extras }); nr.push(['Paid off in 3 years', m2(N3), span(s3.months), m2(s3.interest)]); }
+      tbl('cdTrapT', ['', 'A month', 'Time', 'Interest'], nr);
+      setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null); transferNotes(o, null); loanNotes(o, null); SECTIONS.forEach(function (id) { show(id, false); }); last = null; fitTables(); return;
+    }
+    var big, sub;
+    var payTxt = st.mode === 'time' ? m2(budget) : st.mode === 'budget' ? m2(budget) : m2(sim.rows[0].paid);
+    if (st.mode === 'time') { big = m2(budget); sub = 'Debt-free in ' + span(sim.months) + ' (' + when(sim.months) + '). Interest ' + m2(sim.interest) + ', total paid ' + m2(sim.paid) + '.'; }
+    else if (st.mode === 'budget') { big = span(sim.months); sub = 'Debt-free in ' + when(sim.months) + ' paying ' + payTxt + ' a month. Interest ' + m2(sim.interest) + ', total paid ' + m2(sim.paid) + '.'; }
+    else { big = span(sim.months); sub = 'Paying only the minimums, from ' + payTxt + ' next month and falling. Interest ' + m2(sim.interest) + ', total paid ' + m2(sim.paid) + '.'; }
+    $('cdLab').textContent = LAB; $('cdBig').textContent = big; $('cdBig').parentNode.classList.toggle('cc-long', big.length > 14); $('cdSub').textContent = sub; $('cdBody').style.display = '';
+    $('cdMLab').textContent = MLAB; $('cdMVal').textContent = st.mode === 'time' ? (big.length > 13 ? shortM(budget) : big) : (sim.months >= 24 ? grp(Math.round(sim.months / 1.2) / 10, 1) + ' years' : pl(sim.months, 'month'));
+    setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null);
+    /* tip */
+    var tip;
+    if (st.mode === 'min') { var n3 = E.neededFor(cards, 36, 'high', o.extras); tip = n3 !== null ? 'Paying ' + m2(n3) + ' every month instead would clear it in 3 years or less.' : ''; }
+    else if (minSim.done && minSim.months > sim.months) tip = 'Compared with paying only the minimums you finish ' + span(minSim.months - sim.months) + ' sooner and save ' + m2(minSim.interest - sim.interest) + ' of interest.';
+    else if (!minSim.done) tip = 'Paying only the minimums would not clear this within 100 years.';
+    else tip = 'This is about the same as paying only the minimums.';
+    $('cdTip').textContent = tip;
+    /* share bar */
+    var charged = startBal + sim.spent, sh = sim.paid > 0 ? sim.interest / sim.paid * 100 : 0;
+    $('cdBar').innerHTML = '<i class="cd-p" style="width:' + (100 - sh).toFixed(3) + '%"></i><i class="cd-i" style="width:' + sh.toFixed(3) + '%"></i>';
+    setNote('cdBarNote', 'Of every ' + m2(100) + ' you pay, ' + m2(sh) + ' is interest. Balances and new spending: ' + m2(charged) + '.');
+    /* road map + chart */
+    show('cdRoadWrap', true); roadmap(cards, sim);
+    var multi = cards.length > 1;
+    var other = order === 'high' ? 'small' : 'high';
+    var otherSim = null;
+    if (multi && st.mode !== 'min') otherSim = E.simulate(cards, { mode: 'budget', budget: budget, order: other, extras: o.extras });
+    var series = [{ sim: sim, name: st.mode === 'min' ? 'Minimums only' : 'Your plan', col: '#B5761F', w: 3, cls: 'cd-l-plan' }];
+    if (otherSim) series.push({ sim: otherSim, name: ONAME[other], col: '#37503F', w: 2, dash: '6 4', cls: 'cd-l-other' });
+    if (st.mode !== 'min') series.push({ sim: minSim, name: 'Minimums only', col: '#6B5F52', w: 2, dash: '2 3', cls: 'cd-l-min' });
+    chart(series, startBal);
+    /* methods */
+    show('cdMethWrap', multi && st.mode !== 'min');
+    if (multi && st.mode !== 'min') {
+      var meth = ['high', 'small']; if (order === 'mine') meth.push('mine');
+      var res = meth.map(function (k) { return { k: k, s: k === order ? sim : E.simulate(cards, { mode: 'budget', budget: budget, order: k, extras: o.extras }) }; });
+      tbl('cdMethT', ['Order', 'Debt-free', 'Interest', 'First card gone'], res.map(function (r) { var firsts = r.s.per.map(function (p) { return p.month || 1e9; }), fm = Math.min.apply(null, firsts); return [ONAME[r.k].replace(' first', ''), r.s.done ? whenS(r.s.months).replace(' ', '\u00a0') : 'Never', r.s.done ? m2(r.s.interest) : '—', fm < 1e9 ? 'Month\u00a0' + fm : '—']; }), res.map(function (r) { return r.k === order ? 'cd-sum' : ''; }));
+      var hi = res[0].s, sm = res[1].s, d = sm.interest - hi.interest;
+      setNote('cdMethNote', !hi.done || !sm.done ? '' : Math.abs(d) < 0.5 ? 'Both orders cost about the same here, so pick the one that keeps you going.' : d > 0 ? 'Highest rate first saves ' + m2(d) + ' of interest against smallest balance first.' : 'Smallest balance first costs ' + m2(-d) + ' less here, because of the promo rates or minimums you entered.');
+    }
+    /* order and per card */
+    var seq = cards.map(function (c, i) { return { c: c, p: sim.per[i] }; }).sort(function (a, b) { return (a.p.month || 1e9) - (b.p.month || 1e9); });
+    tbl('cdCardT', ['Card', 'Paid off in', 'Interest', 'Total paid'], seq.map(function (q, i) { return [(multi ? (i + 1) + '.\u00a0' : '') + q.c.name, q.p.month ? q.p.month + (q.p.month === 1 ? '\u00a0month' : '\u00a0months') : 'Never', m2(q.p.interest), m2(q.p.paid)]; }));
+    $('cdCardH').textContent = multi ? 'Payoff order, card by card' : 'Your card';
+    /* payment steps */
+    show('cdStepWrap', multi);
+    if (multi) {
+      $('cdSteps').innerHTML = cards.map(function (c, i) {
+        var steps = [], k;
+        for (k = 0; k < sim.rows.length; k++) {
+          var v = Math.round(sim.rows[k].pay[i] * 100) / 100, L = steps[steps.length - 1];
+          if (L && L.v === v) L.to = k + 1; else steps.push({ v: v, from: k + 1, to: k + 1 });
+        }
+        steps = steps.filter(function (s) { return s.v > 0; });
+        var txt = steps.length > 6 ? 'The amount changes often: first ' + m2(steps[0].v) + ', last ' + m2(steps[steps.length - 1].v) + '. See the month by month table.' : steps.map(function (s) { return (s.from === s.to ? 'month ' + s.from : 'months ' + s.from + '–' + s.to) + ': ' + m2(s.v); }).join('; ');
+        return '<li><b>' + esc(c.name) + '</b> ' + esc(txt) + '</li>';
+      }).join('');
+    }
+    /* minimum trap and 3 years */
+    var three = E.neededFor(cards, 36, order, o.extras);
+    var sim3 = three !== null ? E.simulate(cards, { mode: 'budget', budget: three, order: order, extras: o.extras }) : null;
+    var trows = [['Minimums only', m2(minSim.rows[0].paid) + ', falling', minSim.done ? span(minSim.months) : 'Over 100 years', minSim.done ? m2(minSim.interest) : '—']];
+    if (sim3) trows.push(['Paid off in 3 years', m2(three), span(sim3.months), m2(sim3.interest)]);
+    if (st.mode !== 'min') trows.push(['Your plan', m2(budget), span(sim.months), m2(sim.interest)]);
+    tbl('cdTrapT', ['', 'A month', 'Time', 'Interest'], trows, trows.map(function (r) { return r[0] === 'Your plan' ? 'cd-sum' : ''; }));
+    /* pay more */
+    show('cdMoreWrap', st.mode !== 'min');
+    if (st.mode !== 'min') {
+      var unit = Math.pow(10, Math.max(1, String(Math.round(budget)).length - 2));
+      var adds = budget < 1000 ? [25, 50, 100, 200] : [unit * 2.5, unit * 5, unit * 10, unit * 20];
+      tbl('cdMoreT', ['Pay a month', 'Time', 'Interest', 'You save'], adds.map(function (a) { var s = E.simulate(cards, { mode: 'budget', budget: budget + a, order: order, extras: o.extras }); return [m2(budget + a), span(s.months), m2(s.interest), m2(Math.max(0, sim.interest - s.interest))]; }));
+      setNote('cdMoreNote', 'Adding ' + m2(adds[0]) + ' to ' + m2(adds[3]) + ' a month on top of your ' + m2(budget) + '.');
+    }
+    transferNotes(o, { sim: sim, budget: budget, order: order });
+    loanNotes(o, { sim: sim, budget: budget, order: order });
+    /* schedule */
+    var rows = sim.rows, lim = st.all ? rows.length : Math.min(24, rows.length);
+    var srows = rows.slice(0, lim).map(function (r) { return [r.m + '. ' + whenS(r.m), m2(r.paid), m2(r.interest), m2(r.bal)]; });
+    tbl('cdSchT', ['Month', 'You pay', 'Interest', 'Still owed'], srows);
+    show('cdAll', rows.length > 24);
+    $('cdAll').textContent = st.all ? 'Show the first 24 months' : 'Show all ' + grp(rows.length, 0) + ' months';
+    /* how */
+    var c1 = cards[0], how = [
+      'Each month, interest is added to every card: balance × yearly rate ÷ 12. For ' + c1.name + ' next month: ' + m2(c1.bal) + ' × ' + grp(E.rateAt(c1, 1) * 100, 2) + '% ÷ 12 = ' + m2(c1.bal * E.rateAt(c1, 1) / 12) + '.',
+      st.mode === 'min' ? 'Each card is then paid its own minimum, which falls as a formula-based balance falls.' : 'Every card gets its minimum, then the rest of your ' + m2(budget) + ' goes to one card at a time (' + ONAME[order].toLowerCase() + ').',
+      'When a card reaches zero, the money it used moves to the next card.',
+      'This repeats until every balance is zero: ' + pl(sim.months, 'month') + ', about ' + grp(Math.round(sim.months * 365 / 12), 0) + ' days.'
+    ];
+    if (st.mode === 'min') how.splice(2, 1);
+    $('cdHow').innerHTML = how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    $('cdCopyTxt').textContent = 'Credit card payoff: ' + cards.length + (cards.length === 1 ? ' card, ' : ' cards, ') + m2(startBal) + ' owed. ' + (st.mode === 'time' ? 'Pay ' + m2(budget) + ' a month for ' + span(sim.months) : st.mode === 'min' ? 'Minimums only: ' + span(sim.months) : 'Paying ' + m2(budget) + ' a month: ' + span(sim.months)) + '. Debt-free ' + when(sim.months) + '. Interest ' + m2(sim.interest) + '. Estimate from calcthis.co/credit-card-payoff-calculator/';
+    last = { cards: cards, sim: sim };
+    fitTables();
+  }
+  function transferNotes(o, plan) {
+    var A = read('cdTA', { name: 'The amount to move', ex: '5000' }), R = read('cdTR', { name: 'The new rate', ex: '0', pc: true, max: 100 }), M = read('cdTM', { name: 'The promo months', ex: '18', max: 120, int: true }), F = read('cdTF', { name: 'The transfer fee', ex: '3', pc: true, max: 20 }), Af = read('cdTAf', { name: 'The rate afterwards', ex: '22', pc: true, max: 100 });
+    var any = [A, R, M, F, Af].some(function (x) { return !x.e || x.partial; });
+    var bad = [[A, 'cdTA'], [R, 'cdTR'], [M, 'cdTM'], [F, 'cdTF'], [Af, 'cdTAf']].filter(function (x) { return x[0].msg; })[0];
+    if (bad && !o.soft && !o.req) setHint(bad[0].msg + ' The transfer check is left out for now.', bad[1]);
+    var ready = R.v !== undefined && M.v > 0 && !bad && st.mode !== 'min';
+    var wait = st.mode === 'min' ? 'The transfer check needs a monthly payment or a payoff time.' : !(R.v !== undefined) ? 'Type the rate on the new card.' : !(M.v > 0) ? 'Type the promo months.' : !plan ? 'Fill in your cards and payment above.' : '';
+    setNote('cdTRNote', R.v !== undefined ? 'The new card charges ' + grp(R.v, 2) + '% during the promo.' + (wait && any ? ' ' + wait : '') : 'The promo rate on the new card, often 0.');
+    setNote('cdTMNote', M.v !== undefined ? pl(M.v, 'month') + ' at the promo rate.' + (R.v === undefined ? ' Type the rate on the new card.' : '') : 'How long the promo rate lasts.');
+    setNote('cdTFNote', F.v !== undefined ? grp(F.v, 2) + '% of the amount moved is added to the new card.' + (ready ? '' : ' Type the rate and the months to use it.') : 'Empty means no fee.');
+    setNote('cdTANote', A.v !== undefined ? m2(A.v) + ' would be moved, dearest rates first.' + (ready ? '' : ' Type the rate and the months to use it.') : 'Empty means everything you owe.');
+    setNote('cdTAfNote', Af.v !== undefined ? 'After the promo the new card charges ' + grp(Af.v, 2) + '%.' + (ready ? '' : ' Type the rate and the months to use it.') : 'Empty means your highest rate now.');
+    var on = !!(ready && plan);
+    show('cdTrWrap', on);
+    if (!on) return;
+    var top = Math.max.apply(null, o.cards.map(function (c) { return c.apr; }));
+    var amount = A.v !== undefined ? Math.min(A.v, o.first.bal) : o.first.bal;
+    if (!(amount > 0)) { show('cdTrWrap', false); return; }
+    var tr = E.transfer(o.cards, { amount: amount, fee: (F.v || 0) / 100, promoApr: R.v / 100, promoM: M.v, after: Af.v !== undefined ? Af.v / 100 : top });
+    var s = E.simulate(tr.cards, { mode: 'budget', budget: plan.budget, order: plan.order === 'mine' ? 'high' : plan.order, extras: o.extras });
+    if (s.short) { tbl('cdTrT', null, [['Moved', m2(tr.moved)], ['Fee', m2(tr.fee)]]); setNote('cdTrNote', 'Your monthly amount does not cover the minimums after this transfer, so it cannot be compared.'); return; }
+    var was = plan.sim.interest, now = s.interest + tr.fee, d = was - now, n = M.v, r = R.v / 1200;
+    var clear = r > 0 ? tr.cards[tr.cards.length - 1].bal * r / (1 - Math.pow(1 + r, -n)) : tr.cards[tr.cards.length - 1].bal / n;
+    tbl('cdTrT', ['', 'Keep as now', 'With transfer'], [['Interest', m2(was), s.done ? m2(s.interest) : '—'], ['Transfer fee', m2(0), m2(tr.fee)], ['Interest and fee', m2(was), s.done ? m2(now) : '—'], ['Debt-free', whenS(plan.sim.months), s.done ? whenS(s.months) : 'Never']], ['', '', 'cd-sum', '']);
+    setNote('cdTrNote', (!s.done ? 'With the transfer this payment would not clear the debt within 100 years.' : d > 0.5 ? 'The transfer saves ' + m2(d) + '.' : d < -0.5 ? 'The transfer costs ' + m2(-d) + ' more.' : 'The transfer makes no real difference.') + ' To clear the ' + m2(tr.cards[tr.cards.length - 1].bal) + ' on the new card inside the promo, pay ' + m2(clear) + ' a month on it.');
+  }
+
+  function loanNotes(o, plan) {
+    var R = read('cdLR', { name: 'The loan rate', ex: '11', pc: true, max: 100 }), T = read('cdLT', { name: 'The loan term', ex: '36', max: 600, int: true }), P = read('cdLP', { name: 'The loan payment', ex: '250' }), F = read('cdLF', { name: 'The upfront fee', ex: '200' });
+    var term = st.lk !== 'pay', K = term ? T : P, kid = term ? 'cdLT' : 'cdLP', what = term ? 'term in months' : 'monthly payment';
+    show('cdLTF', term); show('cdLPF', !term);
+    var bad = [[R, 'cdLR'], [K, kid], [F, 'cdLF']].filter(function (x) { return x[0].msg; })[0], err = bad ? { msg: bad[0].msg, at: bad[1] } : null;
+    if (!err && K.v !== undefined && !(K.v > 0)) err = { msg: term ? 'The loan term must be at least 1 month.' : 'The loan payment must be above zero.', at: kid };
+    var ready = R.v !== undefined && K.v > 0 && !err;
+    var more = ready ? '' : ' Type the loan rate and the ' + what + ' to use it.';
+    setNote('cdLRNote', R.v !== undefined ? 'The loan charges ' + grp(R.v, 2) + '% a year.' + (K.v === undefined ? ' Type the ' + what + ' too.' : '') : 'The yearly rate the lender quotes for a loan that pays off your cards.');
+    setNote('cdLTNote', T.v !== undefined ? pl(T.v, 'month') + ' of equal payments.' + (R.v === undefined ? ' Type the loan rate too.' : '') : 'How long the loan runs.');
+    setNote('cdLPNote', P.v !== undefined ? m2(P.v) + ' a month goes to the loan.' + (R.v === undefined ? ' Type the loan rate too.' : '') : 'What you would pay the lender each month.');
+    setNote('cdLFNote', F.v !== undefined ? m2(F.v) + ' is paid when the loan starts and is counted in its APR.' + more : 'Empty means no fee.');
+    var on = false;
+    if (ready && plan) {
+      var P0 = o.first.bal, fee = F.v || 0;
+      if (fee >= P0) err = { msg: 'The fee must be less than the ' + m2(P0) + ' borrowed.', at: 'cdLF' };
+      else {
+        var L = E.consolidate(P0, term ? { rate: R.v / 100, months: T.v, fee: fee } : { rate: R.v / 100, pay: P.v, fee: fee });
+        if (!L.done) err = { msg: 'That payment would not clear the loan within 100 years; its first month of interest is ' + m2(P0 * R.v / 1200) + '.', at: kid };
+        else { loanTable(o, plan, L); on = true; }
+      }
+    }
+    show('cdLnWrap', on);
+    if (err && !o.soft && !o.req && H.style.display !== 'block') setHint(err.msg + ' The loan check is left out for now.', err.at);
+  }
+  function loanTable(o, plan, L) {
+    var bare = o.cards.map(function (c) { var x = {}; for (var k in c) x[k] = c[k]; x.spend = 0; return x; });
+    var left = o.cards.some(function (c) { return c.spend > 0; }) || o.extraTotal > 0;
+    var base = !left ? plan.sim : E.simulate(bare, { mode: st.mode === 'min' ? 'min' : 'budget', budget: plan.budget, order: plan.order });
+    var avg = 0, sum = 0; o.cards.forEach(function (c) { avg += c.bal * E.rateAt(c, 1); sum += c.bal; }); avg = avg / sum;
+    var month = st.mode === 'min' ? base.rows[0].paid : plan.budget;
+    var cost = L.interest + L.fee, dm = base.done ? L.months - base.months : null, dc = base.done ? cost - base.interest : null, dt = base.done ? L.total - base.paid : null;
+    function sg(v, f) { return v === null ? '—' : Math.abs(v) < 0.005 ? f(0) : (v > 0 ? '+' : '−') + f(Math.abs(v)); }
+    tbl('cdLnT', ['', 'Your cards', 'New loan', 'Change'], [
+      ['Rate a year', grp(avg * 100, 2) + '%', grp(L.apr * 100, 2) + '%', sg((L.apr - avg) * 100, function (v) { return grp(v, 2); })],
+      ['A month', m2(month) + (st.mode === 'min' ? ', falling' : ''), m2(L.pay), sg(L.pay - month, m2)],
+      ['Months', base.done ? grp(base.months, 0) : 'Over 1,200', grp(L.months, 0), sg(dm, function (v) { return grp(v, 0); })],
+      ['Interest and fee', base.done ? m2(base.interest) : '—', m2(cost), sg(dc, m2)],
+      ['Total paid', base.done ? m2(base.paid) : '—', m2(L.total), sg(dt, m2)]
+    ], ['', '', '', 'cd-sum', '']);
+    setNote('cdLnNote', (!base.done ? 'Your current plan does not clear the cards within 100 years; the loan does in ' + span(L.months) + '.' : dc < -0.5 ? 'The loan saves ' + m2(-dc) + ' of interest and fee.' : dc > 0.5 ? 'The loan costs ' + m2(dc) + ' more in interest and fee.' : 'The loan makes no real difference.') + ' The cards’ rate is the average weighted by balance; the loan’s includes its fee.' + (left ? ' New spending and one-off payments are left out of this comparison.' : ''));
+  }
+
+  /* ---------- share, CSV, cite, embed ---------- */
+  var IDS = ['N', 'B', 'R', 'M', 'PR', 'PM', 'S'];
+  function state() {
+    var d = { m: st.mode, o: st.order, k: st.lk, a: st.adv ? 1 : 0, u: st.cur, c: [], x: [] };
+    nums().forEach(function (n) { var r = IDS.map(function (k) { return $('cd' + k + n).value; }); r.push($('cdF' + n).value); d.c.push(r); });
+    extraRows().forEach(function (row) { var n = row.getAttribute('data-n'); d.x.push([$('cdXA' + n).value, $('cdXM' + n).value]); });
+    d.f = ['cdBud', 'cdYears', 'cdMonths', 'cdTA', 'cdTR', 'cdTM', 'cdTF', 'cdTAf', 'cdLR', 'cdLT', 'cdLP', 'cdLF'].map(function (id) { return $(id).value; });
+    return d;
+  }
+  function shareLink() { return location.origin + location.pathname + '#d=' + encodeURIComponent(JSON.stringify(state())); }
+  function restore() {
+    var hash = window.__cdHash || location.hash; /* the page head moves a shared link's numbers out of the address before analytics loads */
+    if (hash.indexOf('#d=') !== 0) return false;
+    try {
+      var d = JSON.parse(decodeURIComponent(hash.slice(3)));
+      if (!d || !Array.isArray(d.c) || !d.c.length) return false;
+      var str = function (v) { return typeof v === 'string' ? v.slice(0, 40) : ''; };
+      if (d.a) setAdv(true);
+      segSet('cdMode', 'mode', ['budget', 'time', 'min'].indexOf(d.m) >= 0 ? d.m : 'budget');
+      segSet('cdOrder', 'order', ['high', 'small', 'mine'].indexOf(d.o) >= 0 ? d.o : 'high');
+      d.c.slice(0, MAXC).forEach(function (r) {
+        var n = addCard();
+        IDS.forEach(function (k, i) { $('cd' + k + n).value = str(r[i]); });
+        pickFirst('cdF' + n, FORM.some(function (q) { return q[0] === r[IDS.length]; }) ? r[IDS.length] : 'type');
+      });
+      (Array.isArray(d.x) ? d.x : []).slice(0, MAXE).forEach(function (r) { var n = addExtra(); $('cdXA' + n).value = str(r[0]); $('cdXM' + n).value = str(r[1]); });
+      segSet('cdLK', 'lk', d.k === 'pay' ? 'pay' : 'term');
+      ['cdBud', 'cdYears', 'cdMonths', 'cdTA', 'cdTR', 'cdTM', 'cdTF', 'cdTAf', 'cdLR', 'cdLT', 'cdLP', 'cdLF'].forEach(function (id, i) { $(id).value = str((d.f || [])[i]); });
+      if (SE.CURRENCIES.indexOf(d.u) >= 0) pickFirst('cdCur', d.u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function csvText() {
+    if (!last) return '';
+    function q(s) { s = String(s); if (/^[=+\-@]/.test(s)) s = '\'' + s; return '"' + s.replace(/"/g, '""') + '"'; }
+    var head = ['Month', 'Date', 'Total payment', 'Interest', 'Still owed'];
+    last.cards.forEach(function (c) { head.push(c.name + ' payment', c.name + ' balance'); });
+    var lines = [head.map(q).join(',')];
+    last.sim.rows.forEach(function (r) {
+      var row = [r.m, q(when(r.m)), r.paid.toFixed(2), r.interest.toFixed(2), r.bal.toFixed(2)];
+      last.cards.forEach(function (c, i) { row.push(r.pay[i].toFixed(2), r.each[i].toFixed(2)); });
+      lines.push(row.join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  /* ---------- controls ---------- */
+  function segSet(id, key, v) { st[key] = v; [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  [['cdMode', 'mode'], ['cdOrder', 'order'], ['cdLK', 'lk']].forEach(function (q) {
+    [].forEach.call($(q[0]).children, function (b) { b.addEventListener('click', function () { segSet(q[0], q[1], b.getAttribute('data-v')); render(); }); });
+  });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  function setAdv(on) {
+    st.adv = on; $('cdAdvBtn').classList.toggle('open', on); $('cdAdvBtnLab').textContent = on ? 'Go simple' : 'Go advanced';
+    show('cdAdvIn', on); show('cdMineBtn', on);
+    cardRows().forEach(function (r) { r.querySelector('.cd-advc').style.display = on ? '' : 'none'; });
+  }
+  function resetAdv() {
+    cardRows().forEach(function (r) { var n = r.getAttribute('data-n'); ['PR', 'PM', 'S'].forEach(function (k) { $('cd' + k + n).value = ''; }); });
+    if ($('cdExtras').contains(H) || $('cdAdvIn').contains(H)) parkHint();
+    $('cdExtras').innerHTML = ''; st.e = 0; show('cdAddExtra', true);
+    ['cdTA', 'cdTR', 'cdTM', 'cdTF', 'cdTAf', 'cdLR', 'cdLT', 'cdLP', 'cdLF'].forEach(function (id) { $(id).value = ''; });
+    segSet('cdLK', 'lk', 'term');
+    if (st.order === 'mine') segSet('cdOrder', 'order', 'high');
+  }
+  function clearAll() {
+    parkHint(); $('cdCards').innerHTML = ''; st.n = 0; st.all = false;
+    ['cdBud', 'cdYears', 'cdMonths'].forEach(function (id) { $(id).value = ''; });
+    resetAdv(); segSet('cdMode', 'mode', 'budget'); segSet('cdOrder', 'order', 'high'); addCard();
+  }
+  $('cdMain').closest('.card').addEventListener('input', function () { render(); });
+  $('cdAddCard').addEventListener('click', function () { addCard(); render(); });
+  $('cdAddExtra').addEventListener('click', function () { addExtra(); render(); });
+  [].forEach.call($('cdChips').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      var o = readAll(); if (!o.cards.length) return;
+      var k = b.getAttribute('data-v'), v = 0;
+      o.cards.forEach(function (c) { v += k === '1' ? c.bal * E.rateAt(c, 1) / 12 + 0.01 * c.bal : (+k / 100) * c.bal; });
+      $('cdBud').value = (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, ''); render();
+    });
+  });
+  $('cdEx').addEventListener('click', function () {
+    clearAll(); var a = cardRows()[0].getAttribute('data-n');
+    var data = [['Store card', '1500', '15', '40'], ['Travel card', '6000', '24.99', '150'], ['Cash card', '4000', '19.99', '100']];
+    data.forEach(function (d, i) { var n = i ? addCard() : a; $('cdN' + n).value = d[0]; $('cdB' + n).value = d[1]; $('cdR' + n).value = d[2]; $('cdM' + n).value = d[3]; });
+    $('cdBud').value = '500'; render();
+  });
+  $('cdClear').addEventListener('click', function () { clearAll(); setAdv(st.adv); render(); });
+  $('cdAdvBtn').addEventListener('click', function () { var on = !st.adv; if (!on) resetAdv(); setAdv(on); render(); });
+  $('cdAll').addEventListener('click', function () { st.all = !st.all; render(); });
+  $('cdPrint').addEventListener('click', function () { window.print(); });
+  $('cdCsv').addEventListener('click', function () {
+    var t = csvText(); if (!t) return;
+    window.__cdCsv = t;
+    try { var url = URL.createObjectURL(new Blob([t], { type: 'text/csv' })), a = document.createElement('a'); a.href = url; a.download = 'credit-card-payoff-plan.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); } catch (e) {}
+  });
+  function toggle(btn, box) { $(btn).addEventListener('click', function () { var on = $(box).style.display === 'none'; show(box, on); $(btn).setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
+  toggle('cdShareBtn', 'cdShare'); toggle('cdCiteBtn', 'cdCite'); toggle('cdEmbedBtn', 'cdEmbed');
+  $('cdShareBtn').addEventListener('click', function () { $('cdShareTxt').textContent = shareLink(); });
+  $('cdCiteTxt').textContent = 'CalcThis. (' + NOW.getFullYear() + '). Credit card payoff calculator. https://calcthis.co/credit-card-payoff-calculator/ (accessed ' + NOW.getDate() + ' ' + MN[NOW.getMonth()] + ' ' + NOW.getFullYear() + ').';
+  $('cdEmbedTxt').textContent = '<iframe src="https://calcthis.co/credit-card-payoff-calculator/?embed=1" title="Credit Card Payoff Calculator" width="100%" height="1500" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>Credit card payoff calculator by <a href="https://calcthis.co/credit-card-payoff-calculator/">CalcThis</a></p>';
+  if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('cd-embed'); window.__fbWidget = true; show('cdPow', true); }
+  window.addEventListener('resize', fitTables);
+  (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('cdCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('cdCur'));
+    $('cdCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  $('cdCur').addEventListener('change', function () { st.cur = $('cdCur').value || 'USD'; st.dec = decOf(st.cur); $('cdCur').querySelector('.csel-val').textContent = st.cur; render(); });
+  if (!restore()) addCard();
+  render();
+};
+/* CARD:END */

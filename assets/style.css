@@ -4608,3 +4608,64 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-si #siBody table.si-tight td,.p-si #siBody table.si-tight td:nth-child(n+2),.p-si #siBody table.si-tight th{font-size:13px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
 @media print{.p-si header,.p-si .hero,.p-si .related-calcs,.p-si .content,.p-si .site-footer,.p-si .mbar,.p-si .cc-tools,.p-si #fbBtn{display:none!important}.p-si .grid{display:block}.p-si .grid > .card:first-child{display:none}}
 /* SINT:CSS END */
+
+/* CARD:CSS ---- credit card payoff calculator (page class p-cd, also p-cc) ---- */
+.p-cd .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-cd .sl-head .card-h2{margin:0}
+.p-cd .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-cd .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-cd .av-note:empty,.p-cd .cb-note:empty{display:none}
+.p-cd .av-note,.p-cd .cb-note{margin-bottom:15px}
+.p-cd .cd-card,.p-cd .cd-ex1{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-cd .cd-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-cd .cd-btns{display:flex;gap:14px}
+.p-cd .cd-add{margin:0 0 15px}
+.p-cd .cd-pair{display:flex;gap:13px;align-items:flex-start}
+.p-cd .cd-pair>.fld{flex:1 1 0;min-width:0}
+.p-cd .cd-pair .inp,.p-cd .cd-pair input{min-width:0;width:100%}
+.p-cd .cd-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-cd .cd-chips > span{flex:1 0 100%}
+.p-cd .cd-ex{margin:10px 0 0;text-align:center}
+.p-cd #cdBody > div{min-width:0}
+.p-cd .cd-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-cd .cd-bar i{display:block;height:100%}
+.p-cd .cd-p{background:#37503F}
+.p-cd .cd-i{background:#D4AC6C}
+.p-cd .cd-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-cd .cd-key span{display:inline-flex;align-items:center;gap:6px}
+.p-cd .cd-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-cd .cd-sw-base{background:#E8C98F}
+.p-cd .cd-sw-spare{background:#37503F}
+.p-cd .cd-road{margin:8px 0 12px}
+.p-cd .cd-rl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);margin:0 0 4px}
+.p-cd .cd-rl span{min-width:0;overflow-wrap:anywhere}
+.p-cd .cd-rl b{white-space:nowrap;font-weight:600;color:var(--ink-soft)}
+.p-cd .cd-track{position:relative;height:16px;border-radius:8px;background:#F1EADD;overflow:hidden}
+.p-cd .cd-track i{position:absolute;top:0;bottom:0;display:block}
+.p-cd .cd-base{left:0;background:#E8C98F}
+.p-cd .cd-spare{background:#37503F}
+.p-cd .cd-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft)}
+.p-cd .cd-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-cd .cd-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-cd .cd-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-cd #cdBody .dtable{width:100%}
+.p-cd #cdBody .dtable td:nth-child(n+2),.p-cd #cdBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-cd #cdBody tr.cd-sum td{background:#FBF1DC;font-weight:700}
+.p-cd #cdBody .dtable td,.p-cd #cdBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-cd #cdBody .dtable td.cd-n{white-space:nowrap}
+.p-cd #cdBody table.cd-tight td,.p-cd #cdBody table.cd-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-cd #cdBody table.cd-stack,.p-cd #cdBody table.cd-stack tbody,.p-cd #cdBody table.cd-stack tr{display:block;width:100%}
+.p-cd #cdBody table.cd-stack thead{display:none}
+.p-cd #cdBody table.cd-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-cd #cdBody table.cd-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-cd #cdBody table.cd-stack td.cd-n{white-space:normal}
+.p-cd #cdBody table.cd-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-cd #cdBody table.cd-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-cd .cd-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-cd .cd-panel{margin-top:6px}
+.p-cd .cd-pbtn{margin:8px 0}
+.p-cd .cd-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-cd .cd-pow{text-align:center;font-size:14px;margin:12px 0 0}
+.cd-embed .p-cd header,.cd-embed .p-cd .hero,.cd-embed .p-cd .related-calcs,.cd-embed .p-cd .content,.cd-embed .p-cd .site-footer,.cd-embed .p-cd .mbar,.cd-embed .p-cd .cd-panel{display:none!important}
+@media print{.p-cd header,.p-cd .hero,.p-cd .related-calcs,.p-cd .content,.p-cd .site-footer,.p-cd .mbar,.p-cd .cc-tools,.p-cd .cd-panel,.p-cd #fbBtn{display:none!important}.p-cd .grid{display:block}.p-cd .grid > .card:first-child{display:none}}
+/* CARD:CSS END */

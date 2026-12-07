@@ -4,6 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-08', 'December 8, 2026', [
+    'New: ' + A('credit-card-payoff-calculator', 'Credit Card Payoff Calculator') + ' — when one card or several are paid off from the balance, rate and monthly payment, or the payment needed for a date, with a payoff road map card by card, highest rate against smallest balance against your own order, minimum payments, promo rates, new spending and one-off payments, and a balance transfer or consolidation loan checked against your plan.',
+  ]],
   ['2026-12-07', 'December 7, 2026', [
     'New: ' + A('simple-interest-calculator', 'Simple Interest Calculator') + ' — simple interest and the total from principal, rate and time, or the principal, rate or time worked out, with a chart against compound interest, the cost per day, week, month and year, interest between two dates on three day counts, part payments with a statement and a second offer to compare.',
     'New: ' + A('cagr-calculator', 'CAGR Calculator') + ' — the compound annual growth rate from a starting value, an ending value and the time between them, or any of those three worked out from the other three, with time in years, months, days or two dates, a list of values over time, fees and inflation, a forecast, a goal and a ranked comparison of up to three growths.',

@@ -1,0 +1,12 @@
+{
+ "slug": "credit-card-payoff-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "52a7d10abb13edd8",
+ "at": "2026-12-07T22:56:55.899Z",
+ "results": {
+  "silent": "ok   credit-card-payoff-calculator  fields 16",
+  "duplicate": "most overlap 1.2% with /simple-interest-calculator/ (limit 12%)",
+  "registration": "sitemap urls 262 | credit-card-payoff-calculator cards 1 inbound 261 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

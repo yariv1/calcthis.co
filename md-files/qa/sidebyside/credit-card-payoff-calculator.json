@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-08",
+ "competitors": [
+  { "name": "calculator.net one card", "url": "https://www.calculator.net/credit-card-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "calculator.net several cards", "url": "https://www.calculator.net/credit-card-payoff-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator card payoff", "url": "https://www.omnicalculator.com/finance/credit-card-payoff", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator debt payoff", "url": "https://www.omnicalculator.com/finance/debt-payoff", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "experian", "url": "https://www.experian.com/blogs/ask-experian/credit-card-payoff-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "creditcards.com", "url": "https://www.creditcards.com/calculators/payoff/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "ajdesigner", "url": "https://www.ajdesigner.com/debt-payoff-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "magnifymoney", "url": "https://www.magnifymoney.com/calculator/snowball-avalanche-calculator/", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a payoff road map, one bar per card, showing when each card gets the spare money and when it reaches zero",
+  "Visual: balance chart of your plan, the other order and minimums only",
+  "Functional: 0% or low promo rate per card, new spending and one-off payments",
+  "Functional: minimum payment formulas read from four card agreements",
+  "Functional: balance transfer check and consolidation loan check beside your own plan"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy buttons with a real clipboard, CSV opened in a spreadsheet, embed inside another site",
+  "creditcards.com has a slider for the payment; this page has a typed box, fill buttons and a pay-more table instead",
+  "magnifymoney results and download not run; calculator.net result pages not re-run, their numbers were checked in the research",
+  "card offers dropped with sign-off; Bankrate, NerdWallet, CalculatorSoup and Ramsey not checked"
+ ]
+}

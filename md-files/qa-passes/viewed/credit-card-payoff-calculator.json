@@ -1,0 +1,19 @@
+{
+ "slug": "credit-card-payoff-calculator",
+ "hash": "52a7d10abb13edd8",
+ "shots": [
+  "credit-card-payoff-calculator-1-empty-mobile.png",
+  "credit-card-payoff-calculator-2-filled-mobile.png",
+  "credit-card-payoff-calculator-3-result-mobile.png",
+  "credit-card-payoff-calculator-4-advanced-mobile.png",
+  "credit-card-payoff-calculator-5-error-mobile.png",
+  "credit-card-payoff-calculator-6-after-chaos-mobile.png",
+  "credit-card-payoff-calculator-1-empty-desktop.png",
+  "credit-card-payoff-calculator-2-filled-desktop.png",
+  "credit-card-payoff-calculator-3-result-desktop.png",
+  "credit-card-payoff-calculator-4-advanced-desktop.png",
+  "credit-card-payoff-calculator-5-error-desktop.png",
+  "credit-card-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-07T22:54:53.641Z"
+}
