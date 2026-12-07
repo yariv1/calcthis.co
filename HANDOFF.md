@@ -55,7 +55,7 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 - LIVE v380, 262 pages, code commit 997415fc, Pages built, URL 200, IndexNow 262 URLs HTTP 200.
 - Next job: roadmap §13e #9 loan payoff calculator (>10K Medium; car / auto payoff Easy >1000: check whether it needs its own page). Check overlap with the loan, auto loan, amortization and credit card payoff pages.
 - Build model: md-files/gen-creditcard-page.js (chain the new page after credit-card-payoff-calculator; read its seo-meta, llms and menu anchors from the generator).
-- Open, only when he asks: Bing manual submit (signed out 2026-12-08; his sign-in) for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff. Search Console on "Start queue".
+- Bing manual submit DONE 2026-12-08 (all 8 listed as submitted: roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff). Open, only when he asks: Search Console on "Start queue".
 - Possible bug, not checked: other .p-cc pages with wide tables may split numbers on phones (global .p-cc .dtable overflow-wrap:anywhere); the card page overrides it.
 - Not verified on the card page: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site.
 - Build chain, deploy steps and how he wants the session run: sections 3 to 5 of §2n below still apply.

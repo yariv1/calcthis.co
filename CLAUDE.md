@@ -226,7 +226,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 - **Next job:** #9 loan payoff calculator RESEARCH REPORT (roadmap §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
 - **First reply:** exactly "Synced: v380 live; I am starting the loan payoff calculator research report." Then work silently.
 - **Build model:** `md-files/gen-creditcard-page.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
-- **Only when he asks:** Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff (his sign-in); Search Console on "Start queue".
+- Bing manual submit DONE 2026-12-08 (all 8 listed as submitted: roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff).
+- **Only when he asks:** Search Console on "Start queue".
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
@@ -348,7 +349,7 @@ Total live calculators: **89** (v322, + max heart rate, v321, + weight loss perc
 
 ---
 
-## Last session addendum 65 (2026-12-08, DEPLOYED v380 997415fc, Pages built, URL 200; Bing submit + GSC pending): CREDIT CARD PAYOFF `/credit-card-payoff-calculator/` (#8 money roadmap)
+## Last session addendum 65 (2026-12-08, DEPLOYED v380 997415fc, Pages built, URL 200; Bing submitted, GSC pending): CREDIT CARD PAYOFF `/credit-card-payoff-calculator/` (#8 money roadmap)
 Research `md-files/calcthis-creditcard-research.md` (approved: build everything except card offers). Engine `CARD-ENGINE` (`CalcThis.cardEngine`), init `CalcThis.initCardCalc` (ids `cd*`, block `CARD:BEGIN/END` at end of app.js), css `CARD:CSS` (`p-cd`), generator `md-files/gen-creditcard-page.js`. One or several cards, payment or target date, three payoff orders, issuer minimum formulas (Chase, Citi, American Express, one agreement each), promo rates, new spending, one-offs, balance transfer and consolidation loan checks, share link (hash stripped before Google Analytics loads), CSV, print, embed. Gates PASS: run (225 oracle runs), viewed 12/12, final 102/38/48, parity, preflight (dup 1.2%). Not verified: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site. NEXT: #9 loan payoff.
 
 ## Last session addendum 64 (2026-12-07, DEPLOYED v379 2d747d90, Pages built, URL 200; Bing submit + GSC pending): SIMPLE INTEREST `/simple-interest-calculator/` (#7 money roadmap)
