@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/simple-interest-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/simple-interest", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "calculatorsoup.com", "url": "https://www.calculatorsoup.com/calculators/financial/simple-interest-plus-principal-calculator.php", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "inchcalculator.com", "url": "https://www.inchcalculator.com/simple-interest-calculator/", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Simple against compound drawn on one chart with the gap in money",
+  "Cost per day, week, month and year drawn to scale",
+  "Interest between two dates with three day counts side by side",
+  "Part payments and extra money lent, with a statement",
+  "Second offer comparison"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "share and embed dropped with sign-off Approve all",
+  "real phone, other browsers, print, Copy in a real clipboard",
+  "competitor pages read as text on reopening, their charts not re-measured",
+  "GigaCalculator not opened (guessed address gave 404)"
+ ]
+}

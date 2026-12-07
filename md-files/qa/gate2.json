@@ -26,5 +26,6 @@
  "future-value-calculator",
  "capital-gains-tax-calculator",
  "401k-calculator",
- "cagr-calculator"
+ "cagr-calculator",
+ "simple-interest-calculator"
 ]

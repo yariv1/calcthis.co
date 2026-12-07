@@ -36714,3 +36714,495 @@ CalcThis.initCagrCalc = function () {
   render();
 };
 /* CAGR:END */
+
+/* SINT:BEGIN */
+/* =========================================================
+   SIMPLE INTEREST calculator (/simple-interest-calculator/). Competitors opened live (2026-12-07): calculator.net (find balance / principal / term / rate, rate per year or month),
+   Omnicalculator (currency, interest-only payments), CalculatorSoup (five unknowns, days 365 / 360, weeks, months, quarters, years), Inch Calculator. Notes: md-files/calcthis-simpleinterest-research.md.
+   Model: interest = principal x yearly rate x years; unpaid interest never earns interest. Dates: actual days / 365, actual days / 360 or 30/360 bond basis (Wikipedia "Day count convention").
+   Payments: unpaid interest is paid first, then the principal (CFPB: generally fees, then interest, then principal; a contract can differ).
+   ========================================================= */
+/* SINT-ENGINE:START */
+CalcThis.siEngine = (function () {
+  var MON = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  function mi(s) { s = s.toLowerCase(); if (s.length < 3) return -1; for (var i = 0; i < 12; i++) if (MON[i].indexOf(s) === 0) return i; return -1; }
+  /* "15 March 2021", "March 15, 2021", 2021-03-15, 3/15/2021 -> UTC milliseconds or null */
+  function parseDate(raw) {
+    var t = String(raw).trim().replace(/\s+/g, ' '), m, d, mo = -1, y;
+    if ((m = /^(\d{1,2}) ([A-Za-z]+)\.?,? (\d{4})$/.exec(t))) { d = +m[1]; y = +m[3]; mo = mi(m[2]); }
+    else if ((m = /^([A-Za-z]+)\.? (\d{1,2}),? (\d{4})$/.exec(t))) { d = +m[2]; y = +m[3]; mo = mi(m[1]); }
+    else if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
+    else if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t))) { mo = +m[1] - 1; d = +m[2]; y = +m[3]; }
+    else return null;
+    if (mo < 0 || mo > 11 || d < 1 || d > 31 || y < 1000 || y > 3000) return null;
+    var ms = Date.UTC(y, mo, d), r = new Date(ms);
+    return (r.getUTCFullYear() === y && r.getUTCMonth() === mo && r.getUTCDate() === d) ? ms : null;
+  }
+  function days(a, b) { return Math.round((b - a) / 86400000); }
+  function d30360(a, b) {
+    var x = new Date(a), y = new Date(b), d1 = Math.min(x.getUTCDate(), 30), d2 = y.getUTCDate();
+    if (d1 > 29) d2 = Math.min(d2, 30);
+    return 360 * (y.getUTCFullYear() - x.getUTCFullYear()) + 30 * (y.getUTCMonth() - x.getUTCMonth()) + (d2 - d1);
+  }
+  var BASIS = { a365: 365, a360: 360, b360: 360 };
+  function count(a, b, basis) { return basis === 'b360' ? d30360(a, b) : days(a, b); }
+  function frac(a, b, basis) { return count(a, b, basis) / BASIS[basis]; }
+  var PERYEAR = { years: 1, months: 12, weeks: 52, quarters: 4, d365: 365, d360: 360 };
+  function yearsOf(t, u, extraMonths) { return u === 'ym' ? t + (extraMonths || 0) / 12 : t / PERYEAR[u]; }
+  function interest(P, r, t) { return P * r * t; }
+  function principalFromTotal(A, r, t) { return A / (1 + r * t); }
+  function principalFromInterest(I, r, t) { return I / (r * t); }
+  function rateOf(I, P, t) { return I / (P * t); }
+  function timeOf(I, P, r) { return I / (P * r); }
+  function compound(P, r, t, n) { return P * Math.pow(1 + r / n, n * t); }
+  /* events: [{ms, amt, kind:'pay'|'add'}] already inside [start, end] */
+  function statement(P, r, start, end, events, basis) {
+    var ev = events.slice().sort(function (a, b) { return a.ms - b.ms; }), pri = P, unpaid = 0, cur = start, rows = [], tot = 0, paid = 0, added = 0, over = 0, i;
+    for (i = 0; i <= ev.length; i++) {
+      var e = i < ev.length ? ev[i] : null, to = e ? e.ms : end, it = pri * r * frac(cur, to, basis), row = { ms: to, days: count(cur, to, basis), interest: it, kind: e ? e.kind : 'end', amt: e ? e.amt : 0, toInt: 0, toPri: 0, over: 0 };
+      unpaid += it; tot += it;
+      if (e && e.kind === 'pay') {
+        row.toInt = Math.min(e.amt, unpaid); unpaid -= row.toInt;
+        row.toPri = Math.min(e.amt - row.toInt, pri); pri -= row.toPri;
+        row.over = e.amt - row.toInt - row.toPri; over += row.over; paid += e.amt;
+      } else if (e) { pri += e.amt; added += e.amt; }
+      if (pri < 1e-9) pri = 0; if (unpaid < 1e-9) unpaid = 0;
+      row.pri = pri; row.unpaid = unpaid; row.owed = pri + unpaid; rows.push(row); cur = to;
+    }
+    return { rows: rows, interest: tot, paid: paid, added: added, over: over, pri: pri, unpaid: unpaid, owed: pri + unpaid };
+  }
+  /* the date on which t years have passed */
+  function endDate(start, t, basis) {
+    if (basis === 'b360') {
+      var n = Math.ceil(t * 360 - 1e-6), x = new Date(start);
+      return Date.UTC(x.getUTCFullYear() + Math.floor(n / 360), x.getUTCMonth() + Math.floor(n % 360 / 30), x.getUTCDate() + n % 30);
+    }
+    return start + Math.ceil(t * BASIS[basis] - 1e-6) * 86400000;
+  }
+  return { parseDate: parseDate, days: days, d30360: d30360, count: count, frac: frac, BASIS: BASIS, PERYEAR: PERYEAR, yearsOf: yearsOf, interest: interest, principalFromTotal: principalFromTotal, principalFromInterest: principalFromInterest, rateOf: rateOf, timeOf: timeOf, compound: compound, statement: statement, endDate: endDate };
+})();
+/* SINT-ENGINE:END */
+
+CalcThis.initSiCalc = function () {
+  var E = CalcThis.siEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('siP')) return;
+  var st = { know: 'total', ru: 'year', basis: 'a365', adv: false, cur: 'USD', dec: 2, pays: 0 };
+  var SE = CalcThis.salaryEngine, NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  var CN = { SLE: 'Sierra Leonean Leone' };
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function cf(x, d) {
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function cpk(s) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: s }]; }, format: function () { return s; } }, st.cur, 0); }
+  function m2(x) { if (!isFinite(x)) x = 0; var tol = Math.pow(10, -st.dec) / 2, neg = x < -tol; return (neg ? '−' : '') + cf(neg ? -x : (Math.abs(x) < tol ? 0 : x), st.dec); }
+  function shortM(x) { var a = Math.abs(x); if (a >= 1e12) return cpk(Math.round(a / 1e11) / 10 + 'T'); if (a >= 1e9) return cpk(Math.round(a / 1e8) / 10 + 'B'); if (a >= 1e6) return cpk(Math.round(a / 1e5) / 10 + 'M'); if (a >= 1e4) return cpk(Math.round(a / 1e3) + 'K'); if (a >= 1e3) return cpk(Math.round(a / 100) / 10 + 'K'); return cpk(String(Math.round(a * 100) / 100)); }
+  function grp(x, d) { return x.toLocaleString('en-US', { maximumFractionDigits: d }); }
+  function pf(x) { if (!isFinite(x)) return '—'; var r = Math.round(x * 100) / 100; if (r === 0 && x !== 0) r = Math.round(x * 1e6) / 1e6; return grp(r, r !== 0 && Math.abs(r) < 0.01 ? 6 : 2) + '%'; }
+  function pl(n, w) { return grp(n, 4) + ' ' + w + (n === 1 ? '' : 's'); }
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function fd(ms) { var d = new Date(ms); return d.getUTCDate() + ' ' + MN[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  function yn(y) { var r = Math.round(y * (y < 0.01 ? 1e4 : 100)) / (y < 0.01 ? 1e4 : 100); return pl(r, 'year'); }
+  function span(t) {
+    if (!isFinite(t)) return '—';
+    var y = Math.floor(t + 1e-9), mf = (t - y) * 12, m = Math.floor(mf + 1e-7), d = Math.round((mf - m) * 365 / 12);
+    if (d >= 30) { m++; d = 0; } if (m >= 12) { y++; m -= 12; }
+    var out = []; if (y) out.push(pl(y, 'year')); if (m) out.push(pl(m, 'month')); if (d || !out.length) out.push(pl(d, 'day'));
+    return out.join(' ');
+  }
+  var H = $('siHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function read(id, o) {
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$€£¥₹,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: o.name + ' needs a plain number, such as ' + o.ex + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e12 : o.max;
+    if (v < 0) return { msg: o.name + ' cannot be negative.' };
+    if (v > max) return { msg: o.name + ' must be ' + (o.maxText || 'no more than 1,000,000,000,000') + '.' };
+    return { v: v };
+  }
+  var TUMAX = { years: 100, months: 1200, d365: 36500, d360: 36000, weeks: 5200, quarters: 400, ym: 100 };
+  var TUW = { years: 'year', months: 'month', d365: 'day', d360: 'day', weeks: 'week', quarters: 'quarter', ym: 'year' };
+  var BN = { a365: 'Actual days ÷ 365', a360: 'Actual days ÷ 360', b360: '30/360' };
+  var COMP = { annual: [1, 'once a year'], semi: [2, 'twice a year'], quarterly: [4, 'quarterly'], monthly: [12, 'monthly'], daily: [365, 'daily'] };
+  function find() { return $('siFind').value || 'total'; }
+  function tu() { return $('siTU').value || 'years'; }
+  function rmax() { return st.ru === 'month' ? 100 : 1000; }
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#siBody table'), function (t) { t.classList.remove('si-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('si-tight'); }); }
+
+  /* ---------- payment rows ---------- */
+  function payRows() { return [].slice.call($('siPays').children); }
+  function renumber() { payRows().forEach(function (row, i) { row.querySelector('.si-payh span').textContent = 'Entry ' + (i + 1); }); show('siAddPay', payRows().length < 20); }
+  function addPay() {
+    if (payRows().length >= 20) return;
+    var n = ++st.pays, div = document.createElement('div');
+    div.className = 'si-pay'; div.setAttribute('data-n', n);
+    div.innerHTML = '<p class="si-payh"><span></span><button class="linkbtn si-rm" type="button">Remove</button></p>' +
+      '<div class="fld"><span class="lab">What happened</span><div class="seg cc-seg" id="siPK' + n + '" role="group" aria-label="What happened"><button type="button" data-v="pay" class="on">Paid back</button><button type="button" data-v="add">Lent more</button></div></div>' +
+      '<div class="fld"><label class="lab" for="siPD' + n + '">Date</label><div class="inp"><input id="siPD' + n + '" type="text" autocomplete="off" placeholder="e.g. 1 April 2026"></div></div>' +
+      '<div class="fld"><label class="lab" for="siPA' + n + '">Amount <span class="unit">$</span></label><div class="inp"><input id="siPA' + n + '" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000"></div></div>' +
+      '<p class="av-note" id="siPN' + n + '" style="display:none"></p>';
+    $('siPays').appendChild(div);
+    var dIn = $('siPD' + n);
+    if (window.Datepicker) { new Datepicker(dIn, { format: 'd MM yyyy', autohide: true, weekStart: 0, todayHighlight: true }); dIn.addEventListener('changeDate', render); }
+    [].forEach.call($('siPK' + n).children, function (b) { b.addEventListener('click', function () { [].forEach.call($('siPK' + n).children, function (c) { c.classList.toggle('on', c === b); }); render(); }); });
+    div.querySelector('.si-rm').addEventListener('click', function () { if (H.parentNode === div || div.contains(H)) $('siMain').appendChild(H); div.remove(); renumber(); render(); });
+    renumber();
+    if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+    render();
+  }
+  function clearPays() { if ($('siPays').contains(H)) $('siMain').appendChild(H); $('siPays').innerHTML = ''; st.pays = 0; renumber(); }
+
+  /* ---------- picture ---------- */
+  function drawChart(series, T, label) {
+    var top = 0; series.forEach(function (s) { s.pts.forEach(function (p) { top = Math.max(top, p[1]); }); }); top = top || 1;
+    var W = 340, Ht = 240, L = Math.max(58, shortM(top).length * 8.5 + 8), Rr = 12, Tp = 14, B = 34, pw = W - L - Rr, ph = Ht - Tp - B;
+    function X(x) { return L + (T > 0 ? x / T : 0) * pw; }
+    function Y(v) { return Tp + ph - v / top * ph; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="' + esc(label) + '" class="si-svg">';
+    [0, top / 2, top].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + shortM(v) + '</text>'; });
+    series.forEach(function (q) { s += '<polyline class="' + q.cls + '" fill="none" stroke="' + q.col + '" stroke-width="' + q.w + '"' + (q.dash ? ' stroke-dasharray="' + q.dash + '"' : '') + ' stroke-linejoin="round" points="' + q.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>'; });
+    series.forEach(function (q) { var p = q.pts[q.pts.length - 1]; s += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="4.5" fill="' + q.col + '" stroke="#fff" stroke-width="2"/>'; });
+    s += '<text x="' + L + '" y="' + (Ht - 10) + '" text-anchor="start" font-size="14" fill="#6B5F52">Start</text><text x="' + (W - Rr) + '" y="' + (Ht - 10) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + esc(yn(T)) + '</text></svg>';
+    s += '<div class="si-key">' + series.map(function (q) { return '<span><b class="si-sw" style="background:' + q.col + '"></b>' + esc(q.name) + ': ' + esc(m2(q.pts[q.pts.length - 1][1])) + '</span>'; }).join('') + '</div>';
+    $('siChart').innerHTML = s;
+  }
+  function strip(yearly, Y) {
+    var rows = [['A day', yearly / Y], ['A week', yearly / Y * 7], ['A month', yearly / 12], ['A year', yearly]];
+    $('siStrip').innerHTML = rows.map(function (r) { var w = yearly > 0 ? r[1] / yearly * 100 : 0; return '<div class="si-row"><span class="si-rl">' + r[0] + '</span><span class="si-track"><i style="width:' + w.toFixed(3) + '%"></i></span><b>' + esc(m2(r[1])) + '</b></div>'; }).join('');
+  }
+
+  /* ---------- read every box ---------- */
+  function readDates(o) {
+    var d1 = $('siD1').value.trim(), d2 = $('siD2').value.trim(), p1 = d1 ? E.parseDate(d1) : null, p2 = d2 ? E.parseDate(d2) : null, f = o.f;
+    o.d1 = d1; o.d2 = d2; o.p1 = p1; o.p2 = p2; o.useDates = false;
+    if (d1 && p1 === null) o.soft = o.soft || { msg: 'The start date needs a form like 1 January 2026 or 2026-01-01. It is left out for now.', at: 'siD1' };
+    if (d2 && p2 === null && f !== 'time') o.soft = o.soft || { msg: 'The end date needs a form like 1 July 2026 or 2026-07-01. It is left out for now.', at: 'siD2' };
+    if (f !== 'time' && p1 !== null && p2 !== null) {
+      if (p2 <= p1) o.soft = o.soft || { msg: 'The end date must be after the start date. The dates are left out for now.', at: 'siD2' };
+      else if (E.frac(p1, p2, st.basis) > 100) o.soft = o.soft || { msg: 'The dates are more than 100 years apart. They are left out for now.', at: 'siD2' };
+      else if (E.count(p1, p2, st.basis) <= 0) o.soft = o.soft || { msg: 'On the 30/360 basis these two dates are no days apart. The dates are left out for now.', at: 'siD2' };
+      else o.useDates = true;
+    }
+  }
+  function readPays(o) {
+    var events = [], usable = (o.f === 'total' || o.f === 'interest');
+    payRows().forEach(function (row, i) {
+      var n = row.getAttribute('data-n'), ds = $('siPD' + n).value.trim(), kindEl = $('siPK' + n).querySelector('.on'), kind = kindEl ? kindEl.getAttribute('data-v') : 'pay';
+      var a = read('siPA' + n, { name: 'The amount', ex: '1000' }), ms = ds ? E.parseDate(ds) : null, note = '', what = kind === 'pay' ? 'paid back' : 'lent';
+      if (a.msg) o.soft = o.soft || { msg: a.msg + ' This entry is left out.', at: 'siPA' + n };
+      if (ds && ms === null) o.soft = o.soft || { msg: 'The date needs a form like 1 April 2026 or 2026-04-01. This entry is left out.', at: 'siPD' + n };
+      if (!usable) note = 'Entries are used when you find the total or the interest.';
+      else if (!(a.v > 0)) note = ds ? 'Type the amount too.' : 'Type the date and the amount.';
+      else if (ms === null) note = m2(a.v) + ' ' + what + ': type its date.';
+      else if (!o.useDates) note = m2(a.v) + ' ' + what + ' on ' + fd(ms) + ': type the start date and the end date above to use it.';
+      else if (ms < o.p1 || ms > o.p2) note = fd(ms) + ' is outside the dates, so this entry is not counted.';
+      else { note = m2(a.v) + ' ' + what + ' on ' + fd(ms) + ' is counted in the statement.'; events.push({ ms: ms, amt: a.v, kind: kind }); }
+      setNote('siPN' + n, note);
+    });
+    o.events = events;
+  }
+  function readAll() {
+    var f = find(), u = tu(), o = { f: f, u: u, soft: null, empty: null, req: null };
+    readDates(o);
+    var need = [], miss = [];
+    var P = read('siP', { name: 'The principal', ex: '5000' }), A = read('siAmt', { name: st.know === 'total' ? 'The total amount' : 'The interest amount', ex: '5900' });
+    var R = read('siRate', { name: 'The interest rate', ex: '6', pc: true, max: rmax(), maxText: 'no more than ' + grp(rmax(), 0) + '% a ' + st.ru });
+    var T = read('siT', { name: 'The time', ex: '3', max: TUMAX[u], maxText: 'no more than ' + grp(TUMAX[u], 0) + ' ' + TUW[u] + 's' });
+    var Tm = u === 'ym' ? read('siTm', { name: 'The months', ex: '6', max: 1200, maxText: 'no more than 1,200' }) : { e: true };
+    o.vals = { P: P, A: A, R: R, T: T, Tm: Tm };
+    if (f !== 'principal') need.push([P, 'siP', 'the principal']);
+    if (f === 'principal' || f === 'rate' || f === 'time') need.push([A, 'siAmt', st.know === 'total' ? 'the total amount' : 'the interest amount']);
+    if (f !== 'rate') need.push([R, 'siRate', 'the interest rate']);
+    if (f !== 'time' && !o.useDates) {
+      if (u === 'ym') {
+        if (T.msg) need.push([T, 'siT', 'the years']); else if (Tm.msg) need.push([Tm, 'siTm', 'the months']);
+        else if (T.partial || Tm.partial) need.push([{ partial: true }, 'siT', 'the time']);
+        else if (T.e && Tm.e) need.push([{ e: true }, 'siT', 'the time']);
+      } else need.push([T, 'siT', 'the time']);
+    }
+    need.forEach(function (q) {
+      if (o.req) return;
+      if (q[0].msg) { o.empty = 'Fix ' + q[2] + ' to see the result.'; o.req = { msg: q[0].msg, at: q[1] }; }
+      else if (q[0].partial) { o.empty = 'Finish typing ' + q[2] + '.'; o.req = { msg: 'Finish the number.', at: q[1] }; }
+      else if (q[0].e) miss.push(q[2]);
+    });
+    if (!o.empty && miss.length) o.empty = 'Type ' + (miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + '.';
+    readPays(o);
+    if (o.empty) return o;
+    var r = f === 'rate' ? null : (st.ru === 'month' ? R.v * 12 : R.v) / 100, t = null;
+    if (f !== 'time') {
+      t = o.useDates ? E.frac(o.p1, o.p2, st.basis) : E.yearsOf(u === 'ym' ? (T.v || 0) : T.v, u, Tm.v || 0);
+      if (!(t > 0)) { o.empty = 'The time must be above zero.'; o.req = { msg: 'The time must be above zero.', at: 'siT' }; return o; }
+      if (t > 100) { o.empty = 'The time must be 100 years or less.'; o.req = { msg: 'The time must be no more than 100 years.', at: 'siTm' }; return o; }
+    }
+    var principal = P.v, I = null;
+    function stop(msg, at) { o.empty = msg; o.req = { msg: msg, at: at }; }
+    if (f === 'total' || f === 'interest') {
+      if (!(principal > 0)) { stop('The principal must be above zero.', 'siP'); return o; }
+      I = E.interest(principal, r, t);
+    } else if (f === 'principal') {
+      if (!(A.v > 0)) { stop('The amount must be above zero.', 'siAmt'); return o; }
+      if (st.know === 'total') { principal = E.principalFromTotal(A.v, r, t); I = A.v - principal; }
+      else { if (!(r > 0)) { stop('With a rate of zero there is no interest, so the principal cannot be found.', 'siRate'); return o; } principal = E.principalFromInterest(A.v, r, t); I = A.v; }
+    } else {
+      if (!(principal > 0)) { stop('The principal must be above zero.', 'siP'); return o; }
+      I = st.know === 'total' ? A.v - principal : A.v;
+      if (st.know === 'total' && I < 0) { stop('The total is smaller than the principal. Simple interest cannot take money away.', 'siAmt'); return o; }
+      if (f === 'rate') {
+        r = E.rateOf(I, principal, t);
+        if (!(r <= 1e4)) { stop('That needs a rate above 1,000,000% a year. Check the numbers.', 'siAmt'); return o; }
+      } else {
+        if (!(I > 0)) { stop('There is no interest to earn, so no time is needed.', 'siAmt'); return o; }
+        if (!(r > 0)) { stop('At a rate of zero the interest is never earned.', 'siRate'); return o; }
+        t = E.timeOf(I, principal, r);
+        if (!(t <= 1000)) { stop('That takes more than 1,000 years. Check the numbers.', 'siRate'); return o; }
+      }
+    }
+    o.P = principal; o.r = r; o.t = t; o.I = I; o.A = principal + I;
+    if (!(isFinite(o.P) && isFinite(o.I) && o.P < 1e15 && o.A < 1e15)) { o.empty = 'The result is above ' + cpk('1,000') + ' trillion. Lower the numbers.'; return o; }
+    if (o.events.length && o.useDates && (f === 'total' || f === 'interest')) {
+      o.st = E.statement(principal, r, o.p1, o.p2, o.events, st.basis);
+      if (!(o.st.owed < 1e15 && o.st.interest < 1e15)) { o.empty = 'The result is above ' + cpk('1,000') + ' trillion. Lower the numbers.'; return o; }
+    }
+    return o;
+  }
+
+  /* ---------- notes: every box says what it means ---------- */
+  function notes(o) {
+    var f = o.f, v = o.vals, u = o.u;
+    setNote('siFindNote', { total: 'Type the principal, the rate and the time.', interest: 'Type the principal, the rate and the time.', principal: 'Type the amount you know, the rate and the time.', rate: 'Type the principal, the amount you know and the time.', time: 'Type the principal, the amount you know and the rate.' }[f]);
+    setNote('siPNote', v.P.v !== undefined ? (v.P.v > 0 ? 'Interest is worked out on ' + m2(v.P.v) + '.' : 'The principal must be above zero.') : 'The money lent, borrowed or saved.');
+    var AV = v.A.v;
+    setNote('siAmtNote', AV !== undefined ? (st.know === 'total' ? (f !== 'principal' && v.P.v !== undefined && AV >= v.P.v ? 'That is ' + m2(AV - v.P.v) + ' of interest on top of ' + m2(v.P.v) + '.' : 'The principal and the interest together: ' + m2(AV) + '.') : 'Interest alone: ' + m2(AV) + '.') : (st.know === 'total' ? 'What is paid or received at the end, principal included.' : 'Only the interest, without the principal.'));
+    var RV = v.R.v;
+    setNote('siRateNote', RV !== undefined ? (st.ru === 'year' ? pf(RV) + ' a year is ' + pf(RV / 12) + ' a month.' : pf(RV) + ' a month is ' + pf(RV * 12) + ' a year.') : 'The interest rate, before any compounding.');
+    var TV = v.T.v, tn = '';
+    if (o.useDates) tn = 'The dates under Go advanced are used instead: ' + grp(E.count(o.p1, o.p2, st.basis), 0) + ' days.';
+    else if (u === 'ym') { if (TV !== undefined || v.Tm.v !== undefined) tn = pl(TV || 0, 'year') + ' and ' + pl(v.Tm.v || 0, 'month') + ' = ' + yn((TV || 0) + (v.Tm.v || 0) / 12) + '.'; else tn = 'Years in the first box, extra months in the second.'; }
+    else if (TV !== undefined) tn = u === 'years' ? pl(TV, 'year') + ' = ' + grp(TV * 12, 2) + ' months.' : pl(TV, TUW[u]) + ' ÷ ' + E.PERYEAR[u] + ' = ' + grp(TV / E.PERYEAR[u], 4) + ' years.';
+    else tn = 'How long the money is lent or saved.';
+    setNote('siTNote', f === 'time' ? '' : tn);
+    var dn1 = '', dn2 = '';
+    if (!o.d1) dn1 = f === 'time' ? 'Optional. With a start date you also get the date the amount is reached.' : 'Optional. With an end date, the days are counted for you.';
+    else if (o.p1 !== null) dn1 = f === 'time' ? 'Counting starts on ' + fd(o.p1) + '.' : !o.d2 ? 'Starts ' + fd(o.p1) + '. Type the end date too.' : o.useDates ? 'Starts ' + fd(o.p1) + '.' : '';
+    if (!o.d2) dn2 = f === 'time' ? 'Not used: the time is what you are finding.' : 'Optional. The day the money is paid back.';
+    else if (f === 'time') dn2 = 'Not used: the time is what you are finding.';
+    else if (o.p2 !== null) dn2 = !o.d1 ? 'Ends ' + fd(o.p2) + '. Type the start date too.' : o.useDates ? 'Ends ' + fd(o.p2) + ': ' + grp(E.days(o.p1, o.p2), 0) + ' days after the start.' : '';
+    setNote('siD1Note', dn1); setNote('siD2Note', dn2);
+    setNote('siBasisNote', { a365: 'Every day counts and a year is 365 days.', a360: 'Every day counts but a year is 360 days, so interest is slightly higher.', b360: 'Every month counts as 30 days and a year as 360.' }[st.basis] + (o.useDates || (f === 'time' && o.p1 !== null) ? '' : ' Used with the dates.'));
+    var br = $('siBR').value.trim(), bt = $('siBT').value.trim(), cmpOk = (f === 'total' || f === 'interest');
+    setNote('siBRNote', br ? (!cmpOk ? 'The comparison shows when you find the total or the interest.' : o.st ? 'The comparison is off while entries are counted.' : 'Offer B rate: ' + br + '% a ' + st.ru + '. See “Compare two offers”.') : 'Optional. A second rate to compare, per ' + st.ru + '.');
+    setNote('siBTNote', bt ? (!cmpOk ? 'The comparison shows when you find the total or the interest.' : o.st ? 'The comparison is off while entries are counted.' : 'Offer B time: ' + bt + ' ' + TUW[u] + 's. See “Compare two offers”.') : 'Optional. A second time, in ' + TUW[u] + 's. Empty means the same time.');
+    setNote('siPaysNote', payRows().length ? 'Each payment covers the interest owed first, then the principal.' : 'Optional. Add part payments or extra money lent, each with its date.');
+    setNote('siCompNote', 'The chart compares simple interest with interest compounded ' + COMP[$('siComp').value || 'annual'][1] + '.');
+  }
+
+  /* ---------- result ---------- */
+  function render() {
+    var f = find(), u = tu();
+    show('siPF', f !== 'principal');
+    var needAmt = f === 'principal' || f === 'rate' || f === 'time';
+    show('siKnowF', needAmt); show('siAmtF', needAmt); show('siRateF', f !== 'rate'); show('siTimeF', f !== 'time'); show('siRUF', true); show('siTmF', u === 'ym');
+    $('siAmtLab').textContent = st.know === 'total' ? 'Total amount' : 'Interest amount';
+    $('siTLab').textContent = u === 'ym' ? 'Years' : 'How long';
+    var o = readAll(), LAB = { total: 'Total amount', interest: 'Interest', principal: 'Principal needed', rate: 'Interest rate needed', time: 'Time needed' }[f];
+    var MLAB = { total: 'Total', interest: 'Interest', principal: 'Principal', rate: 'Rate', time: 'Time' }[f];
+    notes(o);
+    if (o.empty) {
+      $('siLab').textContent = LAB; $('siBig').textContent = '—'; $('siBig').parentNode.classList.remove('cc-long'); $('siSub').textContent = o.empty; $('siBody').style.display = 'none';
+      $('siMLab').textContent = MLAB; $('siMVal').textContent = '—';
+      var hh = o.req || o.soft; setHint(hh ? hh.msg : '', hh ? hh.at : null); return;
+    }
+    var P = o.P, r = o.r, t = o.t, I = o.I, A = o.A, s = o.st, big, sub, lab = LAB;
+    var rateTxt = pf(r * 100 / (st.ru === 'month' ? 12 : 1)) + ' a ' + st.ru;
+    var timeTxt = o.useDates ? 'the ' + grp(E.count(o.p1, o.p2, st.basis), 0) + ' days from ' + fd(o.p1) + ' to ' + fd(o.p2) : (f === 'time' ? span(t) : (u === 'ym' ? yn(t) : u === 'd365' || u === 'd360' ? pl(o.vals.T.v, 'day') : pl(o.vals.T.v, TUW[u])));
+    var Y = o.useDates || (f === 'time' && o.p1 !== null) ? E.BASIS[st.basis] : u === 'd360' ? 360 : 365;
+    var reach = (f === 'time' && o.p1 !== null) ? E.endDate(o.p1, t, st.basis) : null;
+    if (s) {
+      if (f === 'interest') { lab = 'Interest charged'; big = m2(s.interest); sub = 'Still owed on ' + fd(o.p2) + ': ' + m2(s.owed); MLAB = 'Interest'; }
+      else { lab = 'Still owed on ' + fd(o.p2); big = m2(s.owed); sub = 'Interest charged: ' + m2(s.interest) + '. Paid back: ' + m2(s.paid) + (s.added ? '. Lent on top: ' + m2(s.added) : ''); MLAB = 'Owed'; }
+    } else if (f === 'total') { big = m2(A); sub = m2(P) + ' principal + ' + m2(I) + ' interest over ' + timeTxt + ' at ' + rateTxt; }
+    else if (f === 'interest') { big = m2(I); sub = 'Total with the principal: ' + m2(A) + ' (' + timeTxt + ' at ' + rateTxt + ')'; }
+    else if (f === 'principal') { big = m2(P); sub = 'Earns ' + m2(I) + ' of interest, ' + m2(A) + ' in total, over ' + timeTxt + ' at ' + rateTxt; }
+    else if (f === 'rate') { big = rateTxt; sub = (st.ru === 'year' ? pf(r * 100 / 12) + ' a month' : pf(r * 100) + ' a year') + ' earns ' + m2(I) + ' on ' + m2(P) + ' over ' + timeTxt; }
+    else { big = span(t); sub = grp(Math.round(t * 100) / 100, 2) + ' years (' + grp(Math.ceil(t * Y - 1e-6), 0) + ' days)' + (reach !== null ? ', reached on ' + fd(reach) : ''); }
+    $('siLab').textContent = lab; $('siBig').textContent = big; $('siBig').parentNode.classList.toggle('cc-long', big.length > 14); $('siSub').textContent = sub; $('siBody').style.display = '';
+    $('siMLab').textContent = MLAB;
+    var mv = s ? (f === 'interest' ? s.interest : s.owed) : f === 'total' ? A : f === 'interest' ? I : f === 'principal' ? P : null;
+    $('siMVal').textContent = big.length <= 13 ? big : mv !== null ? shortM(mv) : f === 'rate' ? pf(r * 100 / (st.ru === 'month' ? 12 : 1)) : grp(Math.round(t * 10) / 10, 1) + ' yr';
+    setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null);
+    var yearly = (s ? s.pri : P) * r;
+    $('siTip').textContent = s ? (s.owed > 0 ? 'From ' + fd(o.p2) + ' the debt grows by ' + m2(s.pri * r / E.BASIS[st.basis]) + ' a day until it is paid.' : 'The debt is paid off' + (s.over > 0.005 ? ', with ' + m2(s.over) + ' paid more than was owed' : '') + '.') + ' Without your entries you would owe ' + m2(A) + '.'
+      : 'The interest is ' + m2(P * r / Y) + ' a day, the same every day, because unpaid interest earns nothing.';
+    /* chart */
+    var cp = COMP[$('siComp').value || 'annual'], i, N = 60;
+    if (s) {
+      var Tt = E.frac(o.p1, o.p2, st.basis), owedPts = [[0, P]], plain = [[0, P], [Tt, A]], prevOwed = P;
+      s.rows.forEach(function (row) {
+        var x = E.frac(o.p1, row.ms, st.basis), before = prevOwed + row.interest;
+        owedPts.push([x, before]); if (row.kind !== 'end') owedPts.push([x, row.owed]); prevOwed = row.owed;
+      });
+      drawChart([{ pts: plain, col: '#6B5F52', w: 2, dash: '5 4', cls: 'si-plain', name: 'No entries' }, { pts: owedPts, col: '#B5761F', w: 3, cls: 'si-owed', name: 'With your entries' }], Tt, 'Amount owed over time with and without your entries');
+      $('siChartH').textContent = 'What is owed over time';
+      setNote('siChartKey', 'Each step down is a payment' + (s.added ? ' and each step up is extra money lent' : '') + '.');
+    } else {
+      var simp = [], comp = [], top;
+      for (i = 0; i <= N; i++) { var x = t * i / N; simp.push([x, P + P * r * x]); comp.push([x, E.compound(P, r, x, cp[0])]); }
+      top = comp[N][1];
+      if (top < 1e15) drawChart([{ pts: comp, col: '#37503F', w: 2, dash: '6 4', cls: 'si-comp', name: 'Compound' }, { pts: simp, col: '#B5761F', w: 3, cls: 'si-simple', name: 'Simple' }], t, 'Simple interest and compound interest over time');
+      else drawChart([{ pts: simp, col: '#B5761F', w: 3, cls: 'si-simple', name: 'Simple' }], t, 'Simple interest over time');
+      $('siChartH').textContent = 'Simple against compound interest';
+      var gap = top - A;
+      setNote('siChartKey', top >= 1e15 ? 'The compound amount is too large to draw: it passes ' + cpk('1,000') + ' trillion.' : Math.abs(gap) < Math.pow(10, -st.dec) / 2 ? 'Here compounding ' + cp[1] + ' gives the same amount as simple interest.' : gap > 0 ? 'The gap at the end is ' + m2(gap) + ': compounding ' + cp[1] + ' would give ' + m2(top) + ' instead of ' + m2(A) + '.' : 'Before the first compounding period ends, compounding ' + cp[1] + ' gives ' + m2(-gap) + ' less than simple interest.');
+    }
+    /* what it costs per day, week, month, year */
+    var Ys = s ? E.BASIS[st.basis] : Y;
+    strip(yearly, Ys);
+    setNote('siStripKey', (s ? 'On the ' + m2(s.pri) + ' of principal still owed. ' : '') + 'Bars are to scale. A day is a year’s interest ÷ ' + Ys + '. Paying only the interest would cost ' + m2(yearly / 12) + ' a month.');
+    /* numbers */
+    var rows, cls;
+    if (s) {
+      rows = [['Principal at the start', m2(P)], ['Extra lent', m2(s.added)], ['Interest charged', m2(s.interest)], ['Paid back', m2(s.paid)], ['Principal still owed', m2(s.pri)], ['Interest still owed', m2(s.unpaid)], ['Total still owed', m2(s.owed)]];
+      cls = ['', '', '', '', '', '', 'si-sum'];
+      if (s.over > 0.005) { rows.push(['Paid more than owed', m2(s.over)]); cls.push(''); }
+    } else {
+      rows = [['Principal', m2(P)], ['Interest', m2(I)], ['Total amount', m2(A)], ['Rate a year', pf(r * 100)], ['Rate a month', pf(r * 100 / 12)], ['Time', yn(t) + (o.useDates ? ' (from your dates)' : '')], ['Interest as a share of the total', pf(A > 0 ? I / A * 100 : 0)]];
+      cls = ['', '', 'si-sum'];
+    }
+    tbl('siNumT', null, rows, cls);
+    var shareI = s ? 0 : (A > 0 ? I / A * 100 : 0);
+    show('siBarWrap', !s);
+    if (!s) $('siBar').innerHTML = '<i class="si-p" style="width:' + (100 - shareI).toFixed(3) + '%"></i><i class="si-i" style="width:' + shareI.toFixed(3) + '%"></i>';
+    /* day bases side by side */
+    var basisOn = o.useDates;
+    show('siBasisWrap', basisOn);
+    if (basisOn) {
+      var head = s ? (f === 'interest' ? 'Interest' : 'Owed') : { total: 'Total', interest: 'Interest', principal: 'Principal', rate: 'Rate a year' }[f];
+      var brows = [], bcls = [];
+      ['a365', 'a360', 'b360'].forEach(function (b) {
+        var n = E.count(o.p1, o.p2, b), tb = E.frac(o.p1, o.p2, b), val = '—';
+        if (tb > 0) {
+          if (s) { var sx = E.statement(P, r, o.p1, o.p2, o.events, b); val = m2(f === 'interest' ? sx.interest : sx.owed); }
+          else if (f === 'total') val = m2(P + P * r * tb);
+          else if (f === 'interest') val = m2(P * r * tb);
+          else if (f === 'principal') val = m2(st.know === 'total' ? E.principalFromTotal(o.vals.A.v, r, tb) : E.principalFromInterest(o.vals.A.v, r, tb));
+          else val = pf(E.rateOf(I, P, tb) * 100);
+        }
+        brows.push([BN[b], grp(n, 0), val]); bcls.push(b === st.basis ? 'si-sum' : '');
+      });
+      tbl('siBasisT', ['Day basis', 'Days', head], brows, bcls);
+      setNote('siBasisKey', 'The marked row is the one you picked. Check your loan or contract for the basis it uses.');
+    }
+    /* statement */
+    show('siStmtWrap', !!s);
+    if (s) {
+      var line = function (a, b, c, d, n) { return '<tr><td><span>' + esc(a) + '</span><small>' + esc(b) + (n ? ' · <em>' + esc(n) + '</em>' : '') + '</small></td><td>' + esc(c) + '</td><td>' + esc(d) + '</td></tr>'; };
+      $('siStmtT').innerHTML = '<thead><tr><th>Entry</th><th>Interest</th><th>Owed after</th></tr></thead><tbody>' + line(fd(o.p1), 'Start', '', m2(P)) + s.rows.map(function (row) {
+        var what = row.kind === 'pay' ? 'Paid ' + m2(row.amt) : row.kind === 'add' ? 'Lent ' + m2(row.amt) : 'End';
+        return line(fd(row.ms), what, m2(row.interest), m2(row.owed), grp(row.days, 0) + (row.days === 1 ? ' day' : ' days'));
+      }).join('') + '</tbody>';
+      setNote('siStmtKey', 'Interest is what built up since the line above. A payment covers unpaid interest first, then the principal; unpaid interest earns no interest.');
+    }
+    /* compare */
+    var br = read('siBR', { name: 'Offer B rate', ex: '7', pc: true, max: rmax(), maxText: 'no more than ' + grp(rmax(), 0) + '%' });
+    var bt = read('siBT', { name: 'Offer B time', ex: '4', max: TUMAX[u], maxText: 'no more than ' + grp(TUMAX[u], 0) + ' ' + TUW[u] + 's' });
+    var cmpBad = br.msg ? { msg: br.msg + ' It is left out for now.', at: 'siBR' } : bt.msg ? { msg: bt.msg + ' It is left out for now.', at: 'siBT' } : null;
+    if (cmpBad && !o.soft) setHint(cmpBad.msg, cmpBad.at);
+    var tb2 = bt.v !== undefined && bt.v > 0 ? E.yearsOf(bt.v, u === 'ym' ? 'years' : u, 0) : t;
+    var cmpOn = !s && (f === 'total' || f === 'interest') && (br.v !== undefined || (bt.v !== undefined && bt.v > 0)) && tb2 <= 100;
+    var r2 = br.v !== undefined ? (st.ru === 'month' ? br.v * 12 : br.v) / 100 : r;
+    if (cmpOn && !(P + P * r2 * tb2 < 1e15)) cmpOn = false;
+    show('siCmpWrap', cmpOn);
+    if (cmpOn) {
+      var I2 = P * r2 * tb2;
+      tbl('siCmpT', ['', 'Offer A', 'Offer B'], [['Rate a year', pf(r * 100), pf(r2 * 100)], ['Time', yn(t), yn(tb2)], ['Interest', m2(I), m2(I2)], ['Total', m2(A), m2(P + I2)]]);
+      var dif = I2 - I;
+      setNote('siCmpKey', Math.abs(dif) < Math.pow(10, -st.dec) / 2 ? 'Both offers cost the same in interest.' : 'Offer B has ' + m2(Math.abs(dif)) + (dif > 0 ? ' more' : ' less') + ' interest than offer A on the same ' + m2(P) + '.');
+    }
+    /* schedule */
+    show('siSchWrap', !s);
+    if (!s) {
+      var unit = t > 2 ? 1 : t * 12 > 2 ? 1 / 12 : t * Y > 21 ? 7 / Y : 1 / Y, uname = t > 2 ? 'Year' : t * 12 > 2 ? 'Month' : t * Y > 21 ? 'Week' : 'Day';
+      var n = Math.max(1, Math.ceil(t / unit - 1e-6)), step = Math.max(1, Math.ceil(n / 36)), sch = [], k, prev = 0;
+      for (k = 1; k <= n; k++) {
+        if (k % step !== 0 && k !== n) continue;
+        var tk = Math.min(t, k * unit), ik = P * r * tk;
+        sch.push([(k === n && Math.abs(n * unit - t) > 1e-6 ? uname + ' ' + k + ' (part)' : uname + ' ' + k), m2(ik - prev), m2(ik), m2(P + ik)]); prev = ik;
+      }
+      tbl('siSchT', [uname, 'Interest', 'Total interest', 'Balance'], sch);
+      $('siSchH').textContent = 'Balance ' + uname.toLowerCase() + ' by ' + uname.toLowerCase();
+      setNote('siSchKey', step > 1 ? 'Every ' + step + (step === 2 ? 'nd ' : step === 3 ? 'rd ' : 'th ') + uname.toLowerCase() + ' and the last one are shown; the interest column covers all of them since the row above.' : 'Each ' + uname.toLowerCase() + ' adds interest on the same principal.');
+    }
+    /* steps */
+    var rd = Math.round(r * 1e6) / 1e6, td = Math.round(t * 1e6) / 1e6, how = [];
+    if (s) how = ['Yearly rate as a number: ' + pf(r * 100) + ' = ' + rd + '.', 'For each stretch: principal still owed × ' + rd + ' × days ÷ ' + E.BASIS[st.basis] + '.', 'Add up the stretches: ' + m2(s.interest) + ' of interest.', m2(P) + (s.added ? ' + ' + m2(s.added) + ' lent' : '') + ' + ' + m2(s.interest) + ' interest − ' + m2(s.paid - s.over) + ' paid = ' + m2(s.owed) + '.'];
+    else {
+      how = ['Yearly rate as a number: ' + pf(r * 100) + ' = ' + rd + '.'];
+      if (o.useDates) how.push('Time: ' + grp(E.count(o.p1, o.p2, st.basis), 0) + ' days ÷ ' + E.BASIS[st.basis] + ' = ' + td + ' years.');
+      else if (f !== 'time') how.push('Time in years: ' + td + '.');
+      if (f === 'total' || f === 'interest') how.push('Interest = principal × rate × time = ' + m2(P) + ' × ' + rd + ' × ' + td + ' = ' + m2(I) + '.', 'Total = principal + interest = ' + m2(P) + ' + ' + m2(I) + ' = ' + m2(A) + '.');
+      else if (f === 'principal') how.push(st.know === 'total' ? 'Principal = total ÷ (1 + rate × time) = ' + m2(A) + ' ÷ (1 + ' + rd + ' × ' + td + ') = ' + m2(P) + '.' : 'Principal = interest ÷ (rate × time) = ' + m2(I) + ' ÷ (' + rd + ' × ' + td + ') = ' + m2(P) + '.');
+      else if (f === 'rate') how.push('Rate = interest ÷ (principal × time) = ' + m2(I) + ' ÷ (' + m2(P) + ' × ' + td + ') = ' + pf(r * 100) + ' a year.');
+      else how.push('Time = interest ÷ (principal × rate) = ' + m2(I) + ' ÷ (' + m2(P) + ' × ' + rd + ') = ' + td + ' years.');
+    }
+    $('siHow').innerHTML = how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    $('siCopyTxt').textContent = 'Simple interest: ' + lab + ' ' + big + '. Principal ' + m2(P) + ', interest ' + m2(s ? s.interest : I) + ', rate ' + pf(r * 100) + ' a year, time ' + yn(t) + '. Estimate from calcthis.co/simple-interest-calculator/';
+    fitTables();
+  }
+
+  /* ---------- controls ---------- */
+  function segSet(id, key, v) { st[key] = v; [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  [['siKnow', 'know'], ['siRU', 'ru'], ['siBasis', 'basis']].forEach(function (q) {
+    [].forEach.call($(q[0]).children, function (b) { b.addEventListener('click', function () { segSet(q[0], q[1], b.getAttribute('data-v')); render(); }); });
+  });
+  $('siP').closest('.card').addEventListener('input', function () { render(); });
+  ['siFind', 'siTU', 'siComp'].forEach(function (id) { $(id).addEventListener('change', render); });
+  if (window.Datepicker) ['siD1', 'siD2'].forEach(function (id) { new Datepicker($(id), { format: 'd MM yyyy', autohide: true, weekStart: 0, todayHighlight: true }); $(id).addEventListener('changeDate', render); });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  function setDate(id, v) { $(id).value = v; var dp = $(id).datepicker; if (dp) { if (v) dp.setDate(v); else dp.setDate({ clear: true }); } }
+  function resetAdv() { setDate('siD1', ''); setDate('siD2', ''); $('siBR').value = ''; $('siBT').value = ''; segSet('siBasis', 'basis', 'a365'); pickFirst('siComp', 'annual'); clearPays(); }
+  var MAIN = ['siP', 'siAmt', 'siRate', 'siT', 'siTm'];
+  $('siEx').addEventListener('click', function () {
+    pickFirst('siFind', 'total'); segSet('siRU', 'ru', 'year'); pickFirst('siTU', 'years'); resetAdv();
+    $('siP').value = '5,000'; $('siRate').value = '6'; $('siT').value = '3'; $('siTm').value = ''; render();
+  });
+  $('siClear').addEventListener('click', function () {
+    MAIN.forEach(function (id) { $(id).value = ''; }); pickFirst('siFind', 'total'); segSet('siKnow', 'know', 'total'); segSet('siRU', 'ru', 'year'); pickFirst('siTU', 'years'); resetAdv(); render();
+  });
+  $('siAddPay').addEventListener('click', addPay);
+  $('siAdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('siAdvBtn').classList.toggle('open', st.adv); $('siAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced'; $('siAdvIn').style.display = st.adv ? '' : 'none';
+    if (!st.adv) resetAdv();
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('siCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('siCur'));
+    $('siCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  $('siCur').addEventListener('change', function () { st.cur = $('siCur').value || 'USD'; st.dec = decOf(st.cur); $('siCur').querySelector('.csel-val').textContent = st.cur; render(); });
+  render();
+};
+/* SINT:END */

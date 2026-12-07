@@ -1,0 +1,49 @@
+{
+ "slug": "simple-interest-calculator",
+ "bodyClass": "p-si",
+ "blocks": ["SINT"],
+ "result": { "big": "siBig", "body": "siBody", "hint": "siHint" },
+ "required": ["siP", "siAmt", "siRate", "siT", "siTm"],
+ "fill": [
+  ["click", "siClear"],
+  ["set", "siFind", "total"],
+  ["seg", "siRU", "year"],
+  ["set", "siTU", "years"],
+  ["set", "siP", "5000"],
+  ["set", "siRate", "6"],
+  ["set", "siT", "3"]
+ ],
+ "optionalSamples": {
+  "siD1": ["1 January 2026", "2026-01-01"],
+  "siD2": ["1 July 2026", "2026-07-01"],
+  "siBR": ["7", "4.5"],
+  "siBT": ["4", "2.5"]
+ },
+ "variants": [
+  [["set", "siFind", "interest"]],
+  [["set", "siFind", "principal"], ["set", "siAmt", "5900"]],
+  [["set", "siFind", "rate"], ["set", "siAmt", "5900"]],
+  [["set", "siFind", "time"], ["set", "siAmt", "5900"]],
+  [["set", "siFind", "time"], ["seg", "siKnow", "interest"], ["set", "siAmt", "900"], ["set", "siD1", "2026-01-01"]],
+  [["set", "siTU", "ym"], ["set", "siTm", "6"]],
+  [["set", "siTU", "d360"], ["set", "siT", "90"]],
+  [["seg", "siRU", "month"], ["set", "siRate", "1.5"]],
+  [["set", "siD1", "2026-01-01"], ["set", "siD2", "2026-07-01"], ["seg", "siBasis", "a360"]],
+  [["set", "siD1", "2026-01-31"], ["set", "siD2", "2028-03-31"], ["seg", "siBasis", "b360"]],
+  [["set", "siD1", "2026-01-01"], ["set", "siD2", "2026-07-01"], ["click", "siAddPay"], ["set", "siPD1", "2026-04-01"], ["set", "siPA1", "3000"], ["click", "siAddPay"], ["seg", "siPK2", "add"], ["set", "siPD2", "2026-05-01"], ["set", "siPA2", "500"]],
+  [["set", "siBR", "7"], ["set", "siBT", "4"], ["set", "siComp", "daily"]]
+ ],
+ "scrollTo": "siBody",
+ "errorState": [["set", "siP", "abc"]],
+ "pools": {
+  "siP": ["0", "1", "5000", "25000", "2500000"],
+  "siAmt": ["0", "900", "5900", "6000000"],
+  "siRate": ["0", "0.5", "6", "36", "100"],
+  "siT": ["0", "0.5", "3", "18", "90"],
+  "siTm": ["0", "6", "30"],
+  "siD1": ["2026-01-01", "2025-02-28", "2027-01-31"],
+  "siD2": ["2026-07-01", "2028-03-31", "2026-01-02"],
+  "siBR": ["0", "7", "20"],
+  "siBT": ["1", "5", "10"]
+ }
+}

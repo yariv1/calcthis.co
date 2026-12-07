@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/simple-interest-calculator/": {
+    "t": "Simple Interest Calculator: Daily, Monthly, Yearly",
+    "d": "Simple interest calculator: interest, total, principal, rate or time. By days, months or years, between two dates, with part payments. Free."
+  },
   "/cagr-calculator/": {
     "t": "CAGR Calculator: Growth Rate, End Value and Time",
     "d": "CAGR calculator: the compound annual growth rate from a start and end value, or the end value, start value or time needed. Dates, lists, inflation. Free."

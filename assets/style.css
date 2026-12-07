@@ -4572,3 +4572,39 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-cag #cagGoalT,.p-cag #cagListT2{color:var(--ink);font-weight:600}
 @media print{.p-cag header,.p-cag .hero,.p-cag .related-calcs,.p-cag .content,.p-cag .site-footer,.p-cag .mbar,.p-cag .cc-tools,.p-cag #fbBtn{display:none!important}.p-cag .grid{display:block}.p-cag .grid > .card:first-child{display:none}}
 /* CAGR:CSS END */
+
+/* SINT:CSS ---- simple interest calculator (page class p-si, also p-cc) ---- */
+.p-si .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-si .sl-head .card-h2{margin:0}
+.p-si .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-si .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-si .av-note:empty{display:none}
+.p-si .av-note,.p-si .cb-note{margin-bottom:15px}
+.p-si .si-ex{margin:10px 0 0;text-align:center}
+.p-si #siBody > div{min-width:0}
+.p-si .si-pay{border-top:1px solid #E5DCCB;padding-top:10px;margin-top:4px}
+.p-si .si-payh{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-si .si-add{margin:0 0 15px}
+.p-si .si-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-si .si-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-si .si-key span{display:inline-flex;align-items:center;gap:6px}
+.p-si .si-sw{display:inline-block;width:16px;height:4px;border-radius:2px;flex:0 0 auto}
+.p-si .si-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;margin:6px 0;font-size:14px;color:var(--ink-soft)}
+.p-si .si-row b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.p-si .si-track{display:block;height:12px;border-radius:6px;background:#F1EADD;overflow:hidden}
+.p-si .si-track i{display:block;height:100%;min-width:2px;background:#B5761F}
+.p-si .si-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-si .si-bar i{display:block;height:100%}
+.p-si .si-p{background:#37503F}
+.p-si .si-i{background:#D4AC6C}
+.p-si #siBody .dtable{width:100%}
+.p-si #siBody .dtable td:nth-child(n+2),.p-si #siBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-si #siBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-si #siStmtT td:first-child span,.p-si #siStmtT td:first-child small{display:block}
+.p-si #siStmtT td:first-child small{font-size:13px;color:var(--ink-soft)}
+.p-si #siStmtT td:first-child em{font-style:normal;white-space:nowrap}
+.p-si #siBody tr.si-sum td{background:#FBF1DC;font-weight:700}
+.p-si #siBody table.si-tight{table-layout:fixed}
+.p-si #siBody table.si-tight td,.p-si #siBody table.si-tight td:nth-child(n+2),.p-si #siBody table.si-tight th{font-size:13px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+@media print{.p-si header,.p-si .hero,.p-si .related-calcs,.p-si .content,.p-si .site-footer,.p-si .mbar,.p-si .cc-tools,.p-si #fbBtn{display:none!important}.p-si .grid{display:block}.p-si .grid > .card:first-child{display:none}}
+/* SINT:CSS END */

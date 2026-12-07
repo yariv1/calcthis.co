@@ -5,6 +5,7 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-07', 'December 7, 2026', [
+    'New: ' + A('simple-interest-calculator', 'Simple Interest Calculator') + ' — simple interest and the total from principal, rate and time, or the principal, rate or time worked out, with a chart against compound interest, the cost per day, week, month and year, interest between two dates on three day counts, part payments with a statement and a second offer to compare.',
     'New: ' + A('cagr-calculator', 'CAGR Calculator') + ' — the compound annual growth rate from a starting value, an ending value and the time between them, or any of those three worked out from the other three, with time in years, months, days or two dates, a list of values over time, fees and inflation, a forecast, a goal and a ranked comparison of up to three growths.',
     'New: ' + A('401k-calculator', '401(k) Calculator') + ' — your balance at retirement from age, pay, what you put in and your employer match, checked against the 2025, 2026 and 2027 IRS limits including catch-up at 50 and at 60 to 63, with the free match you leave on the table, a goal solver, traditional against Roth, how long the money lasts and the cost of an early withdrawal.',
   ]],

@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "9e2fa46d1352b53b",
+  "hash": "78e7f6381cd0ed60",
   "date": "2026-12-07"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "0d33beb7436c6690",
+  "hash": "1c79d2c658106ddc",
   "date": "2026-12-07"
  },
  "/contact/": {
@@ -1037,6 +1037,10 @@
  },
  "/cagr-calculator/": {
   "hash": "2913901d428b82c6",
+  "date": "2026-12-07"
+ },
+ "/simple-interest-calculator/": {
+  "hash": "5a50c644d76c6ed0",
   "date": "2026-12-07"
  }
 }

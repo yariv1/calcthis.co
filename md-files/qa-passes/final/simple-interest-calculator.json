@@ -1,0 +1,14 @@
+{
+ "slug": "simple-interest-calculator",
+ "pass": true,
+ "at": "2026-12-07T16:07:18.597Z",
+ "passHash": "4bd23a199eea5c0b",
+ "scriptHash": "b18f1712005942ad",
+ "cats": {
+  "textVsTool": 100,
+  "extremes": 34,
+  "visual": 46
+ },
+ "runs": 56,
+ "fails": []
+}

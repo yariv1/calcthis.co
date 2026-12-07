@@ -93,6 +93,7 @@ const PAGES = [
   { file: 'capital-gains-tax-calculator/index.html',          slug: '/capital-gains-tax-calculator/' },
   { file: '401k-calculator/index.html',          slug: '/401k-calculator/' },
   { file: 'cagr-calculator/index.html',          slug: '/cagr-calculator/' },
+  { file: 'simple-interest-calculator/index.html',          slug: '/simple-interest-calculator/' },
   { file: 'salary-calculator/index.html',      slug: '/salary-calculator/' },
   { file: 'markup-calculator/index.html',          slug: '/markup-calculator/' },
   { file: 'profit-margin-calculator/index.html',          slug: '/profit-margin-calculator/' },
@@ -500,7 +501,7 @@ try { fs.readdirSync(path.join(__dirname, 'paycheck-calculator'), { withFileType
 // A STATE / COUNTRY / PLACE / COUNTY picker is ALWAYS the design-system typeahead (.st-ta: the field itself is the input, round clear
 // X, type-to-filter list) exactly like the paycheck State field. The car sales tax page shipped a .csel[data-search] dropdown with a
 // separate "Search state" box instead and the user had to point it out ("make sure this never happens again"). The only searchable
-// .csel allowed are the currency pickers (#slCur, #mkCur, #pmCur, #dcCur, #cmCur, #rtCur, #upCur, #tpCur, #icCur, #amCur, #seCur, #fvCur, #roCur). This gate fails the build if any page or app.js builds another one.
+// .csel allowed are the currency pickers (#slCur, #mkCur, #pmCur, #dcCur, #cmCur, #rtCur, #upCur, #tpCur, #icCur, #amCur, #seCur, #fvCur, #roCur, #siCur). This gate fails the build if any page or app.js builds another one.
 (function checkPickerDesign() {
   const failures = [];
   (function walk(dir) {
@@ -514,7 +515,7 @@ try { fs.readdirSync(path.join(__dirname, 'paycheck-calculator'), { withFileType
       while ((m = re.exec(h))) {
         if (!/data-search/.test(m[0])) continue;
         const id = (/id="([^"]+)"/.exec(m[0]) || [])[1];
-        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur' && id !== 'fvCur' && id !== 'roCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
+        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur' && id !== 'fvCur' && id !== 'roCur' && id !== 'siCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
       }
     });
   })(ROOT);

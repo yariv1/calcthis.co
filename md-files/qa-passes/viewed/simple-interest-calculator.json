@@ -1,0 +1,19 @@
+{
+ "slug": "simple-interest-calculator",
+ "hash": "4bd23a199eea5c0b",
+ "shots": [
+  "simple-interest-calculator-1-empty-mobile.png",
+  "simple-interest-calculator-2-filled-mobile.png",
+  "simple-interest-calculator-3-result-mobile.png",
+  "simple-interest-calculator-4-advanced-mobile.png",
+  "simple-interest-calculator-5-error-mobile.png",
+  "simple-interest-calculator-6-after-chaos-mobile.png",
+  "simple-interest-calculator-1-empty-desktop.png",
+  "simple-interest-calculator-2-filled-desktop.png",
+  "simple-interest-calculator-3-result-desktop.png",
+  "simple-interest-calculator-4-advanced-desktop.png",
+  "simple-interest-calculator-5-error-desktop.png",
+  "simple-interest-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-07T16:07:14.244Z"
+}

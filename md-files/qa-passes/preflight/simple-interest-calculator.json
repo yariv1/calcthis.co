@@ -1,0 +1,12 @@
+{
+ "slug": "simple-interest-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "4bd23a199eea5c0b",
+ "at": "2026-12-07T16:08:18.054Z",
+ "results": {
+  "silent": "ok   simple-interest-calculator  fields 7",
+  "duplicate": "most overlap 0.2% with /compound-interest-calculator/ (limit 12%)",
+  "registration": "sitemap urls 261 | simple-interest-calculator cards 1 inbound 260 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

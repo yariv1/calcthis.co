@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Interest Calculator: Daily, Monthly, Yearly</title>
+<meta name="description" content="Simple interest calculator: interest, total, principal, rate or time. By days, months or years, between two dates, with part payments. Free.">
+<link rel="canonical" href="https://calcthis.co/simple-interest-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simple Interest Calculator: Daily, Monthly, Yearly">
+<meta property="og:description" content="Simple interest calculator: interest, total, principal, rate or time. By days, months or years, between two dates, with part payments. Free.">
+<meta property="og:url" content="https://calcthis.co/simple-interest-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=379">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Simple Interest Calculator",
+  "url": "https://calcthis.co/simple-interest-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free simple interest calculator: interest, total amount, principal, rate or time from days, weeks, months, quarters or years, two dates with three day count bases, part payments with a running statement, and a comparison with compound interest."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is simple interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple interest is charged on the principal only. Interest that has built up does not earn more interest, so every year adds the same amount. On $5,000 at 6% that is $300.00 a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the simple interest formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I = P × r × t, where P is the principal, r the yearly rate as a decimal and t the time in years. The total is A = P × (1 + r × t). For $5,000 at 6% for 3 years: 5,000 × 0.06 × 3 = $900.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate simple interest for days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the days by the length of the year first. $3,000 at 10% for 90 days is $73.97 on a 365-day year and $75.00 on a 360-day year. Pick “Days (365 a year)” or “Days (360 a year)” next to the time box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate simple interest with a monthly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switch the rate to “Per month”. The calculator multiplies it by 12 to get the yearly rate. $2,000 at 1.5% a month for 4 months is $120.00 of interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the principal, rate or time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick it in the first box. To have $10,000 after 4 years at 5% you need $8,333.33 today. Earning $900 on $4,000 in 3 years takes 7.50% a year. Earning $1,000 on $4,000 at 5% takes 5 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between simple and compound interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compound interest also earns interest on earlier interest. $10,000 at 5% for 10 years is $15,000.00 with simple interest and $16,288.95 compounded once a year. The chart draws both for your numbers. To plan savings that compound, use the compound interest calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can compound interest ever be lower than simple interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for less than one compounding period with the formula used here. $10,000 at 5% for half a year is $10,250.00 simple and $10,246.95 compounded once a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are part payments applied?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Interest that has built up is paid first and the rest reduces the principal. The Consumer Financial Protection Bureau says auto loan payments generally go to fees, then interest, then principal; fees are not modelled here, and your contract may differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do actual/365, actual/360 and 30/360 mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are ways to turn two dates into years. Actual/365 counts every day and divides by 365; actual/360 divides by 360; 30/360 treats each month as 30 days. For $10,000 at 7% from 1 January to 1 July 2026 the interest is $347.12, $351.94 and $350.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a car loan or a credit card simple interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CFPB describes simple interest auto loans as charging interest on the outstanding balance, daily or monthly. Credit cards that add daily interest to the balance compound it daily, so this calculator understates card interest. For a loan with fixed monthly payments use the loan calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much interest is that per day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the principal by the yearly rate and divide by 365. $10,000 at 7% is $1.92 a day. The strip under the result shows the day, week, month and year for your numbers."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Simple Interest Calculator",
+      "item": "https://calcthis.co/simple-interest-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Simple Interest Calculator: Daily, Monthly, Yearly">
+<meta name="twitter:description" content="Simple interest calculator: interest, total, principal, rate or time. By days, months or years, between two dates, with part payments. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-si">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/simple-interest-calculator/" class="current">Simple Interest</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Interest = principal × rate × time</div>
+    <h1>Simple Interest Calculator</h1>
+    <p>Type the <strong>principal</strong>, the <strong>interest rate</strong> and the <strong>time</strong> to see the simple interest and the total. $5,000 at 6% a year for 3 years earns <strong>$900.00</strong>, a total of $5,900.00. You can also solve for the principal, rate or time, use two dates and add part payments.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div id="siMain">
+        <div class="sl-head"><h2 class="card-h2">Your numbers</h2><div class="csel sl-cur" id="siCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you want to find?</span><div class="csel" id="siFind" data-value="total"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="What do you want to find?"><span class="csel-val">Total amount</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="total">Total amount</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="interest">Interest</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="principal">Principal</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="rate">Interest rate</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="time">Time</button></div></div></div>
+        <p class="av-note" id="siFindNote" style="display:none"></p>
+        <div id="siPF"><div class="fld"><label class="lab" for="siP">Principal <span class="unit">$</span></label><div class="inp"><input id="siP" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"></div></div><p class="av-note" id="siPNote" style="display:none"></p></div>
+        <div id="siKnowF"><div class="fld"><span class="lab">The amount you know</span><div class="seg cc-seg" id="siKnow" role="group" aria-label="The amount you know"><button type="button" data-v="total" class="on">Total amount</button><button type="button" data-v="interest">Interest only</button></div></div></div>
+        <div id="siAmtF"><div class="fld"><label class="lab" for="siAmt"><span id="siAmtLab">Total amount</span> <span class="unit">$</span></label><div class="inp"><input id="siAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,900"></div></div><p class="av-note" id="siAmtNote" style="display:none"></p></div>
+        <div id="siRateF"><div class="fld"><label class="lab" for="siRate">Interest rate <span class="unit">%</span></label><div class="inp"><input id="siRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="siRateNote" style="display:none"></p></div>
+        <div id="siRUF"><div class="fld"><span class="lab">The rate is</span><div class="seg cc-seg" id="siRU" role="group" aria-label="The rate is"><button type="button" data-v="year" class="on">Per year</button><button type="button" data-v="month">Per month</button></div></div></div>
+        <div id="siTimeF"><div class="fld"><span class="lab">Time in</span><div class="csel" id="siTU" data-value="years"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Time in"><span class="csel-val">Years</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="years">Years</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="months">Months</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="ym">Years and months</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarters">Quarters</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="weeks">Weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="d365">Days (365 a year)</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="d360">Days (360 a year)</button></div></div></div><div class="fld"><label class="lab" for="siT" id="siTLab">How long</label><div class="inp"><input id="siT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><div id="siTmF"><div class="fld"><label class="lab" for="siTm">Extra months</label><div class="inp"><input id="siTm" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div></div><p class="av-note" id="siTNote" style="display:none"></p></div>
+        </div>
+        <div class="res-hint" id="siHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="siAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Between two dates</p>
+          <div class="fld"><label class="lab" for="siD1">Start date</label><div class="inp"><input id="siD1" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 1 January 2026"></div></div><p class="av-note" id="siD1Note" style="display:none"></p>
+          <div class="fld"><label class="lab" for="siD2">End date</label><div class="inp"><input id="siD2" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 1 July 2026"></div></div><p class="av-note" id="siD2Note" style="display:none"></p>
+          <div class="fld"><span class="lab">Day basis</span><div class="seg cc-seg" id="siBasis" role="group" aria-label="Day basis"><button type="button" data-v="a365" class="on">Actual/365</button><button type="button" data-v="a360">Actual/360</button><button type="button" data-v="b360">30/360</button></div></div>
+          <p class="av-note" id="siBasisNote" style="display:none"></p>
+          <p class="zs-sech">Payments along the way</p>
+          <p class="av-note" id="siPaysNote" style="display:none"></p>
+          <div id="siPays"></div>
+          <p class="si-add"><button class="linkbtn" id="siAddPay" type="button">+ Add a payment</button></p>
+          <p class="zs-sech">Compare a second offer</p>
+          <div class="fld"><label class="lab" for="siBR">Offer B rate <span class="unit">%</span></label><div class="inp"><input id="siBR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7"></div></div><p class="av-note" id="siBRNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="siBT">Offer B time</label><div class="inp"><input id="siBT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4"></div></div><p class="av-note" id="siBTNote" style="display:none"></p>
+          <p class="zs-sech">Compound comparison</p>
+          <div class="fld"><span class="lab">Compare with interest compounded</span><div class="csel" id="siComp" data-value="annual"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Compare with interest compounded"><span class="csel-val">Yearly</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="annual">Yearly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="semi">Twice a year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarterly">Quarterly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="monthly">Monthly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="daily">Daily</button></div></div></div>
+          <p class="av-note" id="siCompNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="siClear" type="button">Clear fields</button>
+          <button class="advbtn" id="siAdvBtn" type="button">
+            <span id="siAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="si-ex"><button class="linkbtn" id="siEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="siLab">Total amount</div>
+          <div class="res-big"><span id="siBig">—</span></div>
+          <div class="res-sub" id="siSub">Type the principal, the interest rate and the time.</div>
+        </div>
+        <div id="siBody" style="display:none">
+          <p class="res-tip adv-tip" id="siTip"></p>
+          <div id="siChartWrap">
+            <p class="bm-h" id="siChartH">Simple against compound interest</p>
+            <div id="siChart"></div>
+            <p class="cb-note" id="siChartKey"></p>
+          </div>
+          <div id="siStripWrap">
+            <p class="bm-h">What the interest costs over time</p>
+            <div id="siStrip"></div>
+            <p class="cb-note" id="siStripKey"></p>
+          </div>
+          <div id="siStmtWrap">
+            <p class="bm-h">Statement</p>
+            <div class="cc-tbl"><table class="dtable" id="siStmtT"></table></div>
+            <p class="cb-note" id="siStmtKey"></p>
+          </div>
+          <div id="siNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div id="siBarWrap"><div class="si-bar" id="siBar" role="img" aria-label="Principal and interest as shares of the total"></div><div class="si-key"><span><b class="si-sw si-p"></b>Principal</span><span><b class="si-sw si-i"></b>Interest</span></div></div>
+            <div class="cc-tbl"><table class="dtable" id="siNumT"></table></div>
+          </div>
+          <div id="siBasisWrap">
+            <p class="bm-h">The same dates on each day basis</p>
+            <div class="cc-tbl"><table class="dtable" id="siBasisT"></table></div>
+            <p class="cb-note" id="siBasisKey"></p>
+          </div>
+          <div id="siCmpWrap">
+            <p class="bm-h">Compare two offers</p>
+            <div class="cc-tbl"><table class="dtable" id="siCmpT"></table></div>
+            <p class="cb-note" id="siCmpKey"></p>
+          </div>
+          <div id="siSchWrap">
+            <p class="bm-h" id="siSchH">Balance over time</p>
+            <div class="cc-tbl"><table class="dtable" id="siSchT"></table></div>
+            <p class="cb-note" id="siSchKey"></p>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="siCopyTxt">Copy result</button></div>
+          <div id="siCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="siHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="siMLab">Total</span>
+    <div class="mbar-vals"><b id="siMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/loan-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Loan Calculator
+      </a>
+      <a class="pill" href="/future-value-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8"/></svg>
+        Future Value Calculator
+      </a>
+      <a class="pill" href="/date-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg>
+        Date Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the simple interest calculator</h2>
+        <p>Pick what you want to find, then fill the other boxes. The rate can be per year or per month, and the time can be in years, months, years and months, quarters, weeks or days. The currency at the top changes how money is shown; it does not convert it.</p>
+        <p>Under <strong>Go advanced</strong> you can type a start and an end date instead of a time, add payments or extra money lent with their dates, compare a second rate or time, and choose how often the compound line on the chart compounds.</p>
+
+        <h2 id="siFormula">The simple interest formula</h2>
+        <div class="formula">
+          I = P × r × t &nbsp;·&nbsp; A = P × (1 + r × t)
+          <small>I = interest, A = total, P = principal, r = yearly rate as a decimal, t = years · P = A ÷ (1 + r × t) · r = I ÷ (P × t) · t = I ÷ (P × r)</small>
+        </div>
+
+        <h2 id="siExample">Worked example: $5,000 at 6% for 3 years</h2>
+        <table class="dtable">
+          <thead><tr><th>Year</th><th>Interest that year</th><th>Total owed</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>$300.00</td><td>$5,300.00</td></tr>
+            <tr><td>2</td><td>$300.00</td><td>$5,600.00</td></tr>
+            <tr><td>3</td><td>$300.00</td><td>$5,900.00</td></tr>
+          </tbody>
+        </table>
+        <p>The interest is the same $300.00 every year. A part year counts in proportion: $8,000 at 9% for 18 months is $1,080.00 of interest.</p>
+
+        <h2 id="siDaily">Daily simple interest</h2>
+        <p>One day of interest is principal × rate ÷ 365. On $10,000 at 7% that is $1.92. Some contracts divide by 360 instead, which makes each day a little dearer.</p>
+      </div>
+
+      <div>
+        <h2 id="siDates">Interest between two dates</h2>
+        <p>$10,000 at 7% from 1 January 2026 to 1 July 2026 gives three answers, depending on the day basis:</p>
+        <table class="dtable">
+          <thead><tr><th>Day basis</th><th>Days</th><th>Interest</th></tr></thead>
+          <tbody>
+            <tr><td>Actual/365</td><td>181</td><td>$347.12</td></tr>
+            <tr><td>Actual/360</td><td>181</td><td>$351.94</td></tr>
+            <tr><td>30/360</td><td>180</td><td>$350.00</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="siPayments">Simple interest with part payments</h2>
+        <p>Each payment lowers what the later interest is charged on. Take $10,000 lent at 8% on 1 January 2026 with $3,000 paid back on 1 April. By then $197.26 of interest has built up, so $2,802.74 of the payment reduces the principal to $7,197.26. On 1 July the borrower owes $7,340.81, with $340.81 of interest charged in total against $396.71 with no payment.</p>
+
+        <h2 id="siVs">Simple or compound?</h2>
+        <p>Simple interest grows in a straight line and compound interest bends upwards. Over short times they are close; over long times they part: $10,000 at 5% for 10 years is $15,000.00 simple and $16,288.95 compounded yearly.</p>
+
+        <h2 id="siUses">Where simple interest turns up</h2>
+        <p>Personal loans between people, notes and invoices that charge interest on late payment, some auto loans, and short-term lending are often written as simple interest. Savings accounts and credit cards usually compound. Check the wording of the agreement.</p>
+
+        <h2>Related tools</h2>
+        <p>For fixed monthly repayments use the <a href="/loan-calculator/">loan calculator</a> or the <a href="/amortization-calculator/">amortization calculator</a>; to count days between dates, the <a href="/date-calculator/">date calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Wikipedia, “Interest (economics)”, section on simple interest, read 2026-12-07: interest on the principal only, as principal × rate × time.</li>
+          <li>Wikipedia, “Day count convention”, read 2026-12-07: actual days ÷ 365, actual days ÷ 360, and the 30/360 bond basis with its month-end rule.</li>
+          <li>Consumer Financial Protection Bureau, “What’s the difference between a simple interest rate and precomputed interest on an auto loan?” and “Is it better to pay off the interest or principal on my auto loan?”, read 2026-12-07: simple interest follows the outstanding balance, and payments generally go to fees, then interest, then principal.</li>
+          <li>Consumer Financial Protection Bureau, “What is a daily periodic rate on a credit card?”, read 2026-12-07: card interest added to the daily balance compounds daily.</li>
+          <li>The feature set was checked against the simple interest calculators of calculator.net, Omnicalculator, CalculatorSoup and Inch Calculator, opened on 2026-12-07.</li>
+        </ul>
+        <p><small>This calculator does the arithmetic you describe. Your loan or contract decides the real day basis, the order payments are applied in, fees and any legal limit on interest. It is not legal or financial advice.</small></p>
+      </div>
+    </div>
+
+    <h2 id="siFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>What is simple interest?</summary><p>Simple interest is charged on the principal only. Interest that has built up does not earn more interest, so every year adds the same amount. On $5,000 at 6% that is $300.00 a year.</p></details>
+    <details class="faq"><summary>What is the simple interest formula?</summary><p>I = P × r × t, where P is the principal, r the yearly rate as a decimal and t the time in years. The total is A = P × (1 + r × t). For $5,000 at 6% for 3 years: 5,000 × 0.06 × 3 = $900.00.</p></details>
+    <details class="faq"><summary>How do I calculate simple interest for days?</summary><p>Divide the days by the length of the year first. $3,000 at 10% for 90 days is $73.97 on a 365-day year and $75.00 on a 360-day year. Pick “Days (365 a year)” or “Days (360 a year)” next to the time box.</p></details>
+    <details class="faq"><summary>How do I calculate simple interest with a monthly rate?</summary><p>Switch the rate to “Per month”. The calculator multiplies it by 12 to get the yearly rate. $2,000 at 1.5% a month for 4 months is $120.00 of interest.</p></details>
+    <details class="faq"><summary>How do I find the principal, rate or time?</summary><p>Pick it in the first box. To have $10,000 after 4 years at 5% you need $8,333.33 today. Earning $900 on $4,000 in 3 years takes 7.50% a year. Earning $1,000 on $4,000 at 5% takes 5 years.</p></details>
+    <details class="faq"><summary>What is the difference between simple and compound interest?</summary><p>Compound interest also earns interest on earlier interest. $10,000 at 5% for 10 years is $15,000.00 with simple interest and $16,288.95 compounded once a year. The chart draws both for your numbers. To plan savings that compound, use the <a href="/compound-interest-calculator/">compound interest calculator</a>.</p></details>
+    <details class="faq"><summary>Can compound interest ever be lower than simple interest?</summary><p>Yes, for less than one compounding period with the formula used here. $10,000 at 5% for half a year is $10,250.00 simple and $10,246.95 compounded once a year.</p></details>
+    <details class="faq"><summary>How are part payments applied?</summary><p>Interest that has built up is paid first and the rest reduces the principal. The Consumer Financial Protection Bureau says auto loan payments generally go to fees, then interest, then principal; fees are not modelled here, and your contract may differ.</p></details>
+    <details class="faq"><summary>What do actual/365, actual/360 and 30/360 mean?</summary><p>They are ways to turn two dates into years. Actual/365 counts every day and divides by 365; actual/360 divides by 360; 30/360 treats each month as 30 days. For $10,000 at 7% from 1 January to 1 July 2026 the interest is $347.12, $351.94 and $350.00.</p></details>
+    <details class="faq"><summary>Is a car loan or a credit card simple interest?</summary><p>The CFPB describes simple interest auto loans as charging interest on the outstanding balance, daily or monthly. Credit cards that add daily interest to the balance compound it daily, so this calculator understates card interest. For a loan with fixed monthly payments use the <a href="/loan-calculator/">loan calculator</a>.</p></details>
+    <details class="faq"><summary>How much interest is that per day?</summary><p>Multiply the principal by the yearly rate and divide by 365. $10,000 at 7% is $1.92 a day. The strip under the result shows the day, week, month and year for your numbers.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-07">December 7, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/datepicker.min.js"></script>
+<script src="/assets/app.js?v=379"></script>
+<script>CalcThis.initSiCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

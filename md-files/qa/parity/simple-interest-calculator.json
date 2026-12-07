@@ -1,0 +1,31 @@
+{
+ "slug": "simple-interest-calculator",
+ "research": "md-files/calcthis-simpleinterest-research.md",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/simple-interest-calculator.html", "openedLive": true, "date": "2026-12-07",
+    "inputs": ["find balance", "find principal", "find term", "find rate", "principal", "rate per year or month", "term in years or months", "output: end balance and total interest", "output: calculation steps", "output: balance by year graph", "output: principal and interest share", "output: yearly schedule", "text: formulas, examples, simple vs compound"] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/simple-interest", "openedLive": true, "date": "2026-12-07",
+    "inputs": ["principal", "rate percent a year", "term months, years, years and months", "total interest and final balance, any can be solved", "currency picker (21)", "interest-only payments per month and year", "share button", "reload and clear", "text: article and FAQ"] },
+  { "name": "calculatorsoup.com", "url": "https://www.calculatorsoup.com/calculators/financial/simple-interest-plus-principal-calculator.php", "openedLive": true, "date": "2026-12-07",
+    "inputs": ["find total, principal, rate, time, interest", "time in days 365, days 360, weeks, months, quarters, years", "answer with equation and worked steps", "share", "embed code"] },
+  { "name": "inchcalculator.com", "url": "https://www.inchcalculator.com/simple-interest-calculator/", "openedLive": true, "date": "2026-12-07",
+    "inputs": ["principal, rate, time in years", "total value and total interest", "balance by year", "text: formula and bond example", "share", "embed code"] }
+ ],
+ "features": [
+  { "covers": ["calculator.net: find balance", "calculator.net: find principal", "calculator.net: find term", "calculator.net: find rate", "calculatorsoup.com: find total, principal, rate, time, interest", "omnicalculator.com: total interest and final balance, any can be solved"], "status": "match", "ids": ["siFind", "siKnow", "siAmt", "siBig"] },
+  { "covers": ["calculator.net: principal", "omnicalculator.com: principal", "inchcalculator.com: principal, rate, time in years"], "status": "match", "ids": ["siP", "siRate", "siT"] },
+  { "covers": ["calculator.net: rate per year or month", "omnicalculator.com: rate percent a year"], "status": "match", "ids": ["siRate", "siRU"] },
+  { "covers": ["calculator.net: term in years or months", "omnicalculator.com: term months, years, years and months", "calculatorsoup.com: time in days 365, days 360, weeks, months, quarters, years"], "status": "exceed", "ids": ["siTU", "siTm", "siD1", "siD2", "siBasis"] },
+  { "covers": ["calculator.net: output: end balance and total interest", "inchcalculator.com: total value and total interest"], "status": "match", "ids": ["siNumT", "siSub"] },
+  { "covers": ["calculator.net: output: calculation steps", "calculatorsoup.com: answer with equation and worked steps"], "status": "match", "ids": ["siHow"] },
+  { "covers": ["calculator.net: output: balance by year graph"], "status": "exceed", "ids": ["siChart", "siStrip"] },
+  { "covers": ["calculator.net: output: principal and interest share"], "status": "match", "ids": ["siBar"] },
+  { "covers": ["calculator.net: output: yearly schedule", "inchcalculator.com: balance by year"], "status": "exceed", "ids": ["siSchT", "siStmtT"] },
+  { "covers": ["omnicalculator.com: interest-only payments per month and year"], "status": "match", "ids": ["siStrip", "siStripKey"] },
+  { "covers": ["omnicalculator.com: currency picker (21)"], "status": "exceed", "ids": ["siCur"] },
+  { "covers": ["omnicalculator.com: reload and clear"], "status": "match", "ids": ["siClear", "siEx"] },
+  { "covers": ["calculator.net: text: formulas, examples, simple vs compound", "omnicalculator.com: text: article and FAQ", "inchcalculator.com: text: formula and bond example"], "status": "exceed", "ids": ["siFormula", "siExample", "siFaq"] },
+  { "covers": ["omnicalculator.com: share button", "calculatorsoup.com: share", "inchcalculator.com: share"], "status": "dropped", "ids": [], "signoff": { "quote": "Approve all", "date": "2026-12-07" } },
+  { "covers": ["calculatorsoup.com: embed code", "inchcalculator.com: embed code"], "status": "dropped", "ids": [], "signoff": { "quote": "Approve all", "date": "2026-12-07" } }
+ ]
+}
