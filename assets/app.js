@@ -36343,3 +36343,374 @@ CalcThis.initK401Calc = function () {
   render();
 };
 /* K401:END */
+
+/* CAGR:BEGIN */
+/* CAGR-ENGINE:START */
+CalcThis.cagrEngine = (function () {
+  var MON = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  function mi(s) { s = s.toLowerCase(); if (s.length < 3) return -1; for (var i = 0; i < 12; i++) if (MON[i].indexOf(s) === 0) return i; return -1; }
+  /* "15 March 2021", "March 15, 2021", 2021-03-15, 3/15/2021 -> UTC milliseconds or null */
+  function parseDate(raw) {
+    var t = String(raw).trim().replace(/\s+/g, ' '), m, d, mo = -1, y;
+    if ((m = /^(\d{1,2}) ([A-Za-z]+)\.?,? (\d{4})$/.exec(t))) { d = +m[1]; y = +m[3]; mo = mi(m[2]); }
+    else if ((m = /^([A-Za-z]+)\.? (\d{1,2}),? (\d{4})$/.exec(t))) { d = +m[2]; y = +m[3]; mo = mi(m[1]); }
+    else if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
+    else if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t))) { mo = +m[1] - 1; d = +m[2]; y = +m[3]; }
+    else return null;
+    if (mo < 0 || mo > 11 || d < 1 || d > 31 || y < 1000 || y > 3000) return null;
+    var ms = Date.UTC(y, mo, d), r = new Date(ms);
+    return (r.getUTCFullYear() === y && r.getUTCMonth() === mo && r.getUTCDate() === d) ? ms : null;
+  }
+  function yearsOf(t, u) { return u === 'months' ? t / 12 : u === 'days' ? t / 365.25 : t; }
+  function cagr(S, E, t) { if (!(S > 0) || !(E >= 0) || !(t > 0)) return NaN; return (Math.pow(E / S, 1 / t) - 1) * 100; }
+  function endV(S, g, t) { return S * Math.pow(1 + g / 100, t); }
+  function startV(E, g, t) { return E / Math.pow(1 + g / 100, t); }
+  function timeTo(S, E, g) {
+    if (!(S > 0) || !(E > 0) || !(g > -100)) return NaN;
+    var l = Math.log(1 + g / 100);
+    if (l === 0) return E === S ? 0 : NaN;
+    var t = Math.log(E / S) / l;
+    return t >= 0 ? t : NaN;
+  }
+  function real(g, infl) { return ((1 + g / 100) / (1 + infl / 100) - 1) * 100; }
+  function half(g) { if (!(g > -100) || g === 0) return NaN; return Math.log(g > 0 ? 2 : 0.5) / Math.log(1 + g / 100); }
+  /* numbers typed in a box: split on spaces, new lines and semicolons; commas split too unless the token is 1,234.5 style */
+  function parseList(txt) {
+    var vals = [], bad = [];
+    String(txt).split(/[\s;]+/).forEach(function (tk) {
+      tk = tk.replace(/^[$€£]/, '');
+      if (!tk) return;
+      var parts = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(tk) ? [tk.replace(/,/g, '')] : tk.split(',');
+      parts.forEach(function (p) {
+        p = p.replace(/^[$€£]/, '');
+        if (!p) return;
+        if (/^(\d+\.?\d*|\.\d+)$/.test(p)) vals.push(Number(p)); else bad.push(p);
+      });
+    });
+    return { vals: vals, bad: bad };
+  }
+  function series(v, ppy) {
+    var n = v.length - 1, S = v[0], E = v[n], per = [], sum = 0, c = 0, best = -1, worst = -1, i, g;
+    for (i = 1; i <= n; i++) {
+      g = v[i - 1] > 0 ? (v[i] / v[i - 1] - 1) * 100 : null; per.push(g);
+      if (g !== null) { sum += g; c++; if (best < 0 || g > per[best - 1]) best = i; if (worst < 0 || g < per[worst - 1]) worst = i; }
+    }
+    return { n: n, t: n / ppy, S: S, E: E, per: per, avg: c ? sum / c : NaN, best: best, worst: worst, perPeriod: S > 0 ? (Math.pow(E / S, 1 / n) - 1) * 100 : NaN, annual: S > 0 ? cagr(S, E, n / ppy) : NaN };
+  }
+  return { parseDate: parseDate, yearsOf: yearsOf, cagr: cagr, endV: endV, startV: startV, timeTo: timeTo, real: real, half: half, parseList: parseList, series: series };
+})();
+/* CAGR-ENGINE:END */
+
+CalcThis.initCagrCalc = function () {
+  var E = CalcThis.cagrEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('cagStart')) return;
+  var st = { tu: 'years', lu: 'year', adv: false };
+  var H = $('cagHint');
+  var ADVIDS = ['cagD1', 'cagD2', 'cagList', 'cagInfl', 'cagFee', 'cagProj', 'cagGoal', 'cagBS', 'cagBE', 'cagBT', 'cagCS', 'cagCE', 'cagCT'];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+  }
+  function num(x) {
+    if (!isFinite(x)) return 'more than 1e308';
+    var a = Math.abs(x);
+    if (a >= 1e15) return x.toExponential(3).replace('e+', 'e');
+    var s = a < 1 ? x.toLocaleString('en-US', { maximumFractionDigits: 4 }) : a >= 1e9 ? x.toLocaleString('en-US', { maximumFractionDigits: 0 }) : x.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    return s === '-0' ? '0' : s.replace('-', '−');
+  }
+  function pct(g) {
+    if (!isFinite(g)) return '—';
+    var a = Math.abs(g), s;
+    if (a >= 1e12) return g.toExponential(2).replace('e+', 'e').replace('-', '−') + '%';
+    if (a >= 1e6) s = Math.round(g).toLocaleString('en-US');
+    else { var r = Math.round(g * 100) / 100; s = r === 0 && g !== 0 ? String(Math.round(g * 10000) / 10000) : r.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+    return s.replace('-', '−') + '%';
+  }
+  function yrs(y) {
+    if (!isFinite(y)) return '—';
+    var m = Math.round(y * 12), yy = Math.floor(m / 12), mm = m - yy * 12;
+    if (y < 1 / 12) { var d = Math.round(y * 365.25); return d + (d === 1 ? ' day' : ' days'); }
+    return (yy ? yy + (yy === 1 ? ' year' : ' years') : '') + (yy && mm ? ' ' : '') + (mm ? mm + (mm === 1 ? ' month' : ' months') : '');
+  }
+  function yn(y) { var r = y < 0.01 ? Math.round(y * 10000) / 10000 : Math.round(y * 100) / 100; return r.toLocaleString('en-US', { maximumFractionDigits: y < 0.01 ? 4 : 2 }) + (r === 1 ? ' year' : ' years'); }
+  function short(x) { var a = Math.abs(x); if (a >= 1e12) return (Math.round(a / 1e11) / 10) + 'T'; if (a >= 1e9) return (Math.round(a / 1e8) / 10) + 'B'; if (a >= 1e6) return (Math.round(a / 1e5) / 10) + 'M'; if (a >= 1e3) return Math.round(a / 1e3) + 'K'; return String(Math.round(a * 100) / 100); }
+  function read(id, o) {
+    o = o || {};
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: (o.name || 'This box') + ' needs a plain number, such as ' + (o.ex || '1000') + '.' };
+    var v = Number(t);
+    if (v < 0 && !o.neg) return { msg: (o.name || 'This box') + ' cannot be negative.' };
+    if (o.neg && v <= -100) return { msg: (o.name || 'This box') + ' must be above −100%: a value cannot lose more than all of itself.' };
+    var max = o.max === undefined ? 1e15 : o.max;
+    if (v > max) return { msg: (o.name || 'This box') + ' must be ' + (o.maxText || 'no more than 1,000,000,000,000,000') + '.' };
+    return { v: v };
+  }
+  var SPEC = {
+    cagStart: { name: 'The starting value', ex: '1000' },
+    cagEnd: { name: 'The ending value', ex: '1300' },
+    cagRate: { name: 'The growth rate', ex: '8', pc: true, neg: true, max: 10000, maxText: 'no more than 10,000%' },
+    cagT: { name: 'The time', ex: '5', max: 1e7, maxText: 'a smaller number' },
+    cagInfl: { name: 'Inflation', ex: '3', pc: true, max: 100, maxText: 'no more than 100%' },
+    cagFee: { name: 'The yearly fee', ex: '1', pc: true, max: 100, maxText: 'no more than 100%' },
+    cagProj: { name: 'The years ahead', ex: '10', max: 100, maxText: 'no more than 100 years' },
+    cagGoal: { name: 'The goal value', ex: '20000' },
+    cagBS: { name: 'The starting value', ex: '1000' }, cagBE: { name: 'The ending value', ex: '1800' }, cagBT: { name: 'The years', ex: '4', max: 1000, maxText: 'no more than 1,000 years' },
+    cagCS: { name: 'The starting value', ex: '1000' }, cagCE: { name: 'The ending value', ex: '1800' }, cagCT: { name: 'The years', ex: '4', max: 1000, maxText: 'no more than 1,000 years' }
+  };
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function bars(id, rows) {
+    var mx = 0; rows.forEach(function (r) { mx = Math.max(mx, Math.abs(r.g)); });
+    $(id).innerHTML = rows.map(function (r) { var w = mx > 0 ? Math.abs(r.g) / mx * 100 : 0; return '<div class="cag-row' + (r.on ? ' cag-on' : '') + '"><span class="cag-rl">' + esc(r.lab) + '</span><span class="cag-track"><i class="' + (r.g < 0 ? 'cag-neg' : '') + '" style="width:' + w.toFixed(2) + '%"></i></span><b>' + pct(r.g) + '</b></div>'; }).join('');
+  }
+  function find() { return $('cagFind').value || 'rate'; }
+
+  /* ---------- read every box ---------- */
+  function readAll() {
+    var f = find(), soft = null, req = null, empty = null, r = {};
+    ['cagStart', 'cagEnd', 'cagRate', 'cagT'].forEach(function (id) { r[id] = read(id, SPEC[id]); });
+    var OPT = {};
+    ['cagInfl', 'cagFee', 'cagProj', 'cagGoal'].forEach(function (id) {
+      var q = read(id, SPEC[id]);
+      if (q.msg && !soft) soft = { msg: q.msg + ' It is left out for now.', at: id };
+      if (q.v !== undefined) OPT[id] = q.v;
+    });
+    /* the user's own list */
+    var pl = E.parseList($('cagList').value), ppy = st.lu === 'month' ? 12 : st.lu === 'quarter' ? 4 : 1, useList = pl.vals.length >= 2, listBad = null;
+    if (pl.bad.length && !soft) soft = { msg: '“' + pl.bad[0] + '” in your values is not a plain positive number. It is left out.', at: 'cagList' };
+    if (useList && !(pl.vals[0] > 0)) { listBad = 'The first value must be above zero: growth from zero has no rate.'; }
+    /* dates */
+    var d1 = $('cagD1').value.trim(), d2 = $('cagD2').value.trim(), p1 = d1 ? E.parseDate(d1) : null, p2 = d2 ? E.parseDate(d2) : null, dateYears = null;
+    if (d1 && p1 === null && !soft) soft = { msg: 'The start date needs a form like 15 March 2021 or 2021-03-15. It is left out for now.', at: 'cagD1' };
+    if (d2 && p2 === null && !soft) soft = { msg: 'The end date needs a form like 15 March 2025 or 2025-03-15. It is left out for now.', at: 'cagD2' };
+    if (p1 !== null && p2 !== null) { if (p2 > p1) dateYears = (p2 - p1) / 86400000 / 365.25; else if (!soft) soft = { msg: 'The end date must be after the start date. The dates are left out for now.', at: 'cagD2' }; }
+    var o = { f: f, useList: useList, pl: pl, ppy: ppy, listBad: listBad, dateYears: dateYears, p1: p1, p2: p2, d1: d1, d2: d2, OPT: OPT, r: r };
+    var need = [], resName;
+    if (useList) { resName = 'growth rate'; if (listBad) { empty = 'Fix the first value in your list to see the result.'; req = { msg: listBad, at: 'cagList' }; } else { var se = E.series(pl.vals, ppy); o.S = se.S; o.E = se.E; o.t = se.t; o.series = se; o.g = se.annual; o.find = 'rate'; } }
+    else {
+      var rt = r.cagT, timeNeed = null;
+      if (f !== 'time') { if (dateYears !== null) timeNeed = { v: dateYears, fromDates: true }; else timeNeed = rt; }
+      if (f === 'rate') { need = [[r.cagStart, 'cagStart', 'the starting value'], [r.cagEnd, 'cagEnd', 'the ending value'], [timeNeed, 'cagT', 'how long']]; resName = 'growth rate'; }
+      else if (f === 'end') { need = [[r.cagStart, 'cagStart', 'the starting value'], [r.cagRate, 'cagRate', 'the growth rate'], [timeNeed, 'cagT', 'how long']]; resName = 'ending value'; }
+      else if (f === 'start') { need = [[r.cagEnd, 'cagEnd', 'the ending value'], [r.cagRate, 'cagRate', 'the growth rate'], [timeNeed, 'cagT', 'how long']]; resName = 'starting value'; }
+      else { need = [[r.cagStart, 'cagStart', 'the starting value'], [r.cagEnd, 'cagEnd', 'the ending value'], [r.cagRate, 'cagRate', 'the growth rate']]; resName = 'time needed'; }
+      var miss = [];
+      need.forEach(function (q) {
+        if (empty && req) return;
+        if (q[0].msg) { empty = 'Fix ' + q[2] + ' to see the result.'; req = { msg: q[0].msg, at: q[1] }; }
+        else if (q[0].partial) { empty = 'Finish typing ' + q[2] + '.'; req = { msg: 'Finish the number.', at: q[1] }; }
+        else if (q[0].e) miss.push(q[2]);
+      });
+      if (!empty && miss.length) empty = 'Type ' + miss.join(' and ') + ' to see the ' + resName + '.';
+      if (!empty) {
+        var t = timeNeed ? (timeNeed.fromDates ? timeNeed.v : E.yearsOf(timeNeed.v, st.tu)) : null;
+        if (f !== 'time' && !(t > 0)) { empty = 'The time must be above zero.'; req = { msg: 'The time must be above zero.', at: 'cagT' }; }
+        else if (f !== 'time' && t > 1000) { empty = 'The time must be 1,000 years or less.'; req = { msg: 'The time must be no more than 1,000 years.', at: 'cagT' }; }
+        else if ((f === 'rate' || f === 'time') && r.cagStart.v === 0) { empty = 'The starting value must be above zero.'; req = { msg: 'The starting value must be above zero: growth from zero has no rate.', at: 'cagStart' }; }
+        else if (f === 'end' && r.cagStart.v === 0) { empty = 'The starting value must be above zero.'; req = { msg: 'The starting value must be above zero: zero stays zero.', at: 'cagStart' }; }
+        else if ((f === 'start' || f === 'time') && r.cagEnd.v === 0) { empty = 'The ending value must be above zero.'; req = { msg: 'The ending value must be above zero for this answer.', at: 'cagEnd' }; }
+        else {
+          o.find = f; o.t = t;
+          if (f === 'rate') { o.S = r.cagStart.v; o.E = r.cagEnd.v; o.g = E.cagr(o.S, o.E, t); }
+          else if (f === 'end') { o.S = r.cagStart.v; o.g = r.cagRate.v; o.E = E.endV(o.S, o.g, t); }
+          else if (f === 'start') { o.E = r.cagEnd.v; o.g = r.cagRate.v; o.S = E.startV(o.E, o.g, t); }
+          else {
+            o.S = r.cagStart.v; o.E = r.cagEnd.v; o.g = r.cagRate.v; o.t = E.timeTo(o.S, o.E, o.g);
+            if (o.S === o.E) { empty = 'The start and the end are the same, so no time is needed.'; }
+            else if (!(o.t >= 0)) { empty = 'At ' + pct(o.g) + ' a year the value never gets from ' + num(o.S) + ' to ' + num(o.E) + '.'; }
+          }
+        }
+      }
+    }
+    if (!empty && !(isFinite(o.S) && isFinite(o.E) && isFinite(o.t) && isFinite(o.g) && Math.abs(o.g) <= 1e9 && Math.abs(o.E) < 1e30 && Math.abs(o.S) < 1e30)) empty = 'The result is too large to show.';
+    o.empty = empty; o.req = req; o.soft = soft; o.resName = resName;
+    return o;
+  }
+
+  /* ---------- picture ---------- */
+  function drawChart(o) {
+    var S = o.S, Ev = o.E, g = o.g, t = o.t, W = 340, Ht = 240, L = 58, R = 12, T = 14, B = 36, pw = W - L - R, ph = Ht - T - B, ymax = Math.max(S, Ev, 1e-12), i;
+    if (o.useList) o.pl.vals.forEach(function (v) { ymax = Math.max(ymax, v); });
+    var pts = [], ymx = ymax * 1.08;
+    for (i = 0; i <= 60; i++) { var x = t * i / 60; pts.push([x, S * Math.pow(Math.max(0, 1 + g / 100), x)]); ymx = Math.max(ymx, pts[i][1] * 1.08); }
+    function X(x) { return L + x / t * pw; }
+    function Y(y) { return T + ph - Math.max(0, y) / ymx * ph; }
+    function pp(q) { return q.map(function (z) { return X(z[0]).toFixed(1) + ',' + Y(z[1]).toFixed(1); }).join(' '); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Growth from the starting value to the ending value" class="cag-svg">';
+    [0, 0.5, 1].forEach(function (fr) { var y = ymx / 1.08 * fr; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + short(y) + '</text>'; });
+    s += '<text x="' + L + '" y="' + (Ht - 10) + '" text-anchor="start" font-size="14" fill="#6B5F52">Start</text><text x="' + (W - R) + '" y="' + (Ht - 10) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + yn(t) + '</text>';
+    s += '<polygon fill="#F3E7CC" points="' + pp(pts.concat([[t, 0], [0, 0]])) + '"/>';
+    s += '<polyline fill="none" stroke="#6B5F52" stroke-width="2" stroke-dasharray="5 4" points="' + pp([[0, S], [t, Ev]]) + '"/>';
+    s += '<polyline fill="none" stroke="#B5761F" stroke-width="3" stroke-linejoin="round" points="' + pp(pts) + '"/>';
+    if (o.useList) {
+      var lp = o.pl.vals.map(function (v, k) { return [k / o.ppy, v]; });
+      s += '<polyline fill="none" stroke="#37503F" stroke-width="1.5" points="' + pp(lp) + '"/>';
+      lp.forEach(function (q) { s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="3.5" fill="#37503F"/>'; });
+    }
+    s += '<circle cx="' + X(0).toFixed(1) + '" cy="' + Y(S).toFixed(1) + '" r="5" fill="#B5761F" stroke="#fff" stroke-width="2"/><circle cx="' + X(t).toFixed(1) + '" cy="' + Y(Ev).toFixed(1) + '" r="5.5" fill="#B5761F" stroke="#fff" stroke-width="2"/></svg>';
+    s += '<div class="cag-key"><span><b class="cag-sw cag-curve"></b>Steady growth at the CAGR</span><span><b class="cag-sw cag-line"></b>Straight line, same start and end</span>' + (o.useList ? '<span><b class="cag-sw cag-own"></b>Your values</span>' : '') + '</div>';
+    $('cagChart').innerHTML = s;
+  }
+
+  function notes(o, ok) {
+    var r = o.r, f = find(), tu = st.tu, tv = r.cagT.v;
+    setNote('cagFindNote', o.useList ? 'Your list of values (under Go advanced) is used, so this choice is not needed.' : f === 'rate' ? 'Type the starting value, the ending value and how long.' : f === 'end' ? 'Type the starting value, the growth rate and how long.' : f === 'start' ? 'Type the ending value, the growth rate and how long.' : 'Type the starting value, the ending value and the growth rate.');
+    setNote('cagStartNote', o.useList ? 'Your list is used: its first value is the start.' : r.cagStart.v !== undefined ? (r.cagStart.v === 0 ? 'The start must be above zero: growth from zero has no rate.' : 'The value at the beginning of the period, in any unit: money, users, sales.') : 'The value at the beginning of the period, such as 1,000.');
+    setNote('cagEndNote', o.useList ? 'Your list is used: its last value is the end.' : r.cagEnd.v !== undefined ? (r.cagEnd.v === 0 && f !== 'rate' ? 'The end must be above zero for this answer.' : r.cagEnd.v === 0 ? 'An end of zero is a loss of everything: −100% a year.' : r.cagStart.v !== undefined && o.S !== undefined && o.E !== undefined ? (r.cagEnd.v >= r.cagStart.v ? 'The value grew from ' + num(r.cagStart.v) + ' to ' + num(r.cagEnd.v) + '.' : 'The value fell from ' + num(r.cagStart.v) + ' to ' + num(r.cagEnd.v) + ': the rate is negative.') : 'The value at the end of the period.') : 'The value at the end of the period, such as 1,300.');
+    setNote('cagRateNote', o.useList ? 'Your list is used instead.' : r.cagRate.v !== undefined ? (r.cagRate.v < 0 ? 'A negative rate: the value shrinks ' + pct(Math.abs(r.cagRate.v)) + ' a year.' : r.cagRate.v === 0 ? 'No growth: the value stays the same.' : 'The value grows ' + pct(r.cagRate.v) + ' a year, compounded.') : 'The steady yearly rate, such as 8. Use a minus sign for a loss.');
+    var dnote = o.dateYears !== null ? 'The dates are used: ' + yn(o.dateYears) + ' (' + Math.round((o.p2 - o.p1) / 86400000).toLocaleString('en-US') + ' days). The time box is ignored.' : '';
+    setNote('cagTNote', o.useList ? 'Your list sets the time: ' + (o.pl.vals.length - 1) + ' ' + st.lu + (o.pl.vals.length - 1 === 1 ? '' : 's') + '.' : f === 'time' ? '' : dnote ? dnote : tv !== undefined ? (tu === 'years' ? yn(tv) + '.' : tu === 'months' ? tv + (tv === 1 ? ' month' : ' months') + ' = ' + yn(tv / 12) + '.' : tv + (tv === 1 ? ' day' : ' days') + ' = ' + (Math.round(tv / 365.25 * 1000) / 1000) + ' years.') : 'How long the value grew, in the unit you pick.');
+    setNote('cagD1Note', o.d1 ? (o.p1 === null ? '' : o.d2 ? (o.p2 === null ? '' : o.p2 > o.p1 ? 'The start date is used with the end date.' : '') : 'Type the end date too.') : 'Optional. Start date: with an end date it sets the time exactly, day by day.');
+    setNote('cagD2Note', o.d2 ? (o.p2 === null ? '' : o.d1 ? '' : 'Type the start date too.') : 'Optional. End date.');
+    var nv = o.pl.vals.length;
+    setNote('cagListNote', $('cagList').value.trim() ? (nv >= 2 ? (o.listBad ? o.listBad : nv + ' values = ' + (nv - 1) + ' ' + st.lu + (nv === 2 ? '' : 's') + ' of growth. These replace the start, end and time above.') : nv === 1 ? 'Type at least two values to see the growth between them.' : '') : 'Optional. Paste a value for each ' + st.lu + ' in order, such as 100 112 130 128 151, to see the growth of each step.');
+    setNote('cagLUNote', 'Each value in the list is a ' + st.lu + ': ' + (st.lu === 'year' ? 'one step is one year.' : st.lu === 'quarter' ? 'four steps make a year.' : 'twelve steps make a year.'));
+    var haveG = o.S !== undefined && !o.empty;
+    setNote('cagInflNote', $('cagInfl').value.trim() ? (o.OPT.cagInfl !== undefined ? (haveG ? 'See “After fees and inflation” below.' : 'Type the rest above to see the growth rate in today’s money.') : '') : 'Optional. Yearly inflation: shows the growth rate in today’s money.');
+    setNote('cagFeeNote', $('cagFee').value.trim() ? (o.OPT.cagFee !== undefined ? (haveG ? 'See “After fees and inflation” below.' : 'Type the rest above to see the growth rate after the fee.') : '') : 'Optional. A yearly fee, taken off the growth rate.');
+    setNote('cagProjNote', $('cagProj').value.trim() ? (o.OPT.cagProj !== undefined ? (haveG ? 'See “If the growth continues” below.' : 'Type the rest above to see the future values.') : '') : 'Optional. How many more years to carry the growth forward.');
+    setNote('cagGoalNote', $('cagGoal').value.trim() ? (o.OPT.cagGoal !== undefined ? (haveG ? 'See “Reaching a goal” below.' : 'Type the rest above to see the rate you need.') : '') : 'Optional. A value you want to reach from the same start in the same time.');
+    ['B', 'C'].forEach(function (k) {
+      var a = $('cag' + k + 'S').value.trim(), b = $('cag' + k + 'E').value.trim(), c = $('cag' + k + 'T').value.trim(), n = (a ? 1 : 0) + (b ? 1 : 0) + (c ? 1 : 0), name = k === 'B' ? 'Growth B' : 'Growth C';
+      var cmpTx = n === 0 ? '' : n < 3 ? name + ' so far: ' + [a ? 'start ' + a : '', b ? 'end ' + b : '', c ? c + ' years' : ''].filter(Boolean).join(', ') + '. Still needed: ' + [a ? '' : 'the start', b ? '' : 'the end', c ? '' : 'the years'].filter(Boolean).join(' and ') + '.' : haveG ? 'Ranked with your growth under “Compare growth rates”.' : 'Type your own growth above to compare.'; setNote('cag' + k + 'SNote', cmpTx); setNote('cag' + k + 'ENote', cmpTx);
+      setNote('cag' + k + 'Note', n === 0 ? 'Optional. ' + (k === 'B' ? 'Another growth to compare: its start, end and years.' : 'A third growth to compare.') : n < 3 ? 'Type the start, the end and the years for ' + name + ' to compare it.' : haveG ? 'Ranked with your growth under “Compare growth rates”.' : 'Type your own growth above to compare.');
+    });
+  }
+
+  /* ---------- result ---------- */
+  function render() {
+    var o = readAll(), f = o.find || find();
+    var fnow = find();
+    /* which boxes show */
+    show('cagStartF', fnow !== 'start' || o.useList); show('cagEndF', fnow !== 'end' || o.useList); show('cagRateF', fnow !== 'rate' || o.useList === true && false || (fnow !== 'rate'));
+    show('cagTF', fnow !== 'time');
+    if (o.useList) { show('cagStartF', true); show('cagEndF', true); show('cagRateF', fnow !== 'rate'); }
+    var labMap = { rate: 'CAGR', end: 'Ending value', start: 'Starting value needed', time: 'Time needed' };
+    if (o.empty) {
+      $('cagLab').textContent = labMap[fnow]; $('cagBig').textContent = '—'; $('cagBig').parentNode.classList.remove('cc-long'); $('cagSub').textContent = o.empty; $('cagBody').style.display = 'none';
+      $('cagMLab').textContent = labMap[fnow]; $('cagMVal').textContent = '—';
+      var hh = o.req || o.soft; if (hh) setHint(hh.msg, hh.at); else setHint('');
+      notes(o, false); return;
+    }
+    var S = o.S, Ev = o.E, t = o.t, g = o.g, big, lab = labMap[o.useList ? 'rate' : fnow];
+    var kind = o.useList ? 'rate' : fnow;
+    if (kind === 'rate') big = pct(g); else if (kind === 'end') big = num(Ev); else if (kind === 'start') big = num(S); else big = yn(t);
+    $('cagLab').textContent = lab; $('cagBig').textContent = big; $('cagBig').parentNode.classList.toggle('cc-long', big.length > 14);
+    var tot = (Ev / S - 1) * 100;
+    $('cagSub').textContent = kind === 'time' ? yrs(t) + ' (about ' + Math.round(t * 365.25).toLocaleString('en-US') + ' days)' : (tot >= 0 ? 'Total growth of ' : 'Total loss of ') + pct(Math.abs(tot)) + ' over ' + yn(t);
+    $('cagBody').style.display = ''; $('cagMLab').textContent = lab; $('cagMVal').textContent = big;
+    var hh2 = o.soft; if (hh2) setHint(hh2.msg, hh2.at); else setHint('');
+    $('cagTip').textContent = (g >= 0 ? 'A value that grows from ' : 'A value that falls from ') + num(S) + ' to ' + num(Ev) + ' in ' + yn(t) + ' ' + (g >= 0 ? 'grew ' : 'fell ') + pct(Math.abs(g)).replace('−', '') + ' a year on average, compounded' + (g < 0 ? ' (a loss each year)' : '') + (g > 0 && isFinite(E.half(g)) ? '. At that rate it doubles every ' + yn(E.half(g)) + '.' : g < 0 && g > -99.9 ? '. At that rate it halves every ' + yn(E.half(g)) + '.' : '.');
+    $('cagTip').style.display = '';
+    drawChart(o);
+    setNote('cagChartKey', 'Dots mark the start and the end. The curve is the steady growth that gets from one to the other' + (o.useList ? '; your own values are the dark dots' : '') + '. The straight line shows how much more a compounding curve bends.');
+    /* the numbers */
+    var rows = [['Starting value', num(S)], ['Ending value', num(Ev)], ['Time', yn(t) + (o.dateYears !== null && !o.useList ? ' (from your dates)' : '')], ['CAGR', pct(g)], ['Total growth', pct(tot)], ['Change in value', (Ev - S >= 0 ? '+' : '') + num(Ev - S)], ['Grew by a factor of', (Math.round(Ev / S * 10000) / 10000).toLocaleString('en-US', { maximumFractionDigits: 4 }) + '×']];
+    if (g !== 0 && g > -99.9 && isFinite(E.half(g))) rows.push([g > 0 ? 'Doubling time at this rate' : 'Halving time at this rate', yn(E.half(g))]);
+    rows.push(['The same rate per month', pct((Math.pow(1 + g / 100, 1 / 12) - 1) * 100)]);
+    rows.push(['Simple average per year (total ÷ years)', pct(tot / t)]);
+    tbl('cagNumT', null, rows);
+    setNote('cagNumKey', 'The simple average ignores compounding: ' + pct(tot / t) + ' a year' + (tot / t > g + 0.005 ? ' is above the CAGR of ' + pct(g) + ', which is why CAGR is the fair comparison.' : tot / t < g - 0.005 ? ' is below the CAGR of ' + pct(g) + '.' : ' equals the CAGR.'));
+    /* your values */
+    show('cagListWrap', o.useList);
+    if (o.useList) {
+      var se = o.series, lu = st.lu, cap = lu.charAt(0).toUpperCase() + lu.slice(1), srow = [], cl = [], step = se.n > 40 ? Math.ceil(se.n / 40) : 1, i;
+      for (i = 0; i <= se.n; i++) {
+        if (i % step !== 0 && i !== se.n && i !== se.best && i !== se.worst) continue;
+        srow.push([i === 0 ? 'Start' : cap + ' ' + i, num(o.pl.vals[i]), i === 0 ? '' : (se.per[i - 1] === null ? '—' : (se.per[i - 1] > 0 ? '+' : '') + pct(se.per[i - 1])) + (i === se.best && se.n > 1 ? ' ▲' : i === se.worst && se.n > 1 ? ' ▼' : '')]);
+        cl.push(i === se.best && se.n > 1 ? 'cag-best' : i === se.worst && se.n > 1 ? 'cag-worst' : '');
+      }
+      tbl('cagListT', ['Period', 'Value', 'Growth'], srow, cl);
+      var avgTxt = 'The plain average of the ' + lu + 'ly growth rates is ' + pct(se.avg) + ' a ' + lu + ', but the value really grew ' + pct(se.perPeriod) + ' a ' + lu + (lu === 'year' ? '' : ' (' + pct(se.annual) + ' a year)') + (se.avg > se.perPeriod + 0.005 ? ': the plain average is higher because ups and downs cost more than they give back.' : se.avg < se.perPeriod - 0.005 ? '.' : ': they match because every step grew the same.');
+      $('cagListT2').textContent = (se.n > 1 && se.best > 0 ? 'Best ' + lu + ': ' + cap + ' ' + se.best + ' (' + pct(se.per[se.best - 1]) + '). Worst: ' + cap + ' ' + se.worst + ' (' + pct(se.per[se.worst - 1]) + '). ' : '') + avgTxt;
+    }
+    /* same growth, different time */
+    var sp = [], mult = [[0.5, 'Half the time'], [1, 'Your time'], [1.5, 'One and a half times'], [2, 'Twice the time']];
+    mult.forEach(function (q) { var gg = E.cagr(S, Ev, t * q[0]); sp.push({ g: gg, lab: q[1] + ' (' + yn(t * q[0]) + ')', on: q[0] === 1 }); });
+    bars('cagSpeed', sp);
+    setNote('cagSpeedKey', 'The same start and end reached in a different time needs a different rate: growing ' + num(S) + ' to ' + num(Ev) + ' in half the time takes ' + pct(sp[0].g) + ' a year; in twice the time, ' + pct(sp[3].g) + '.');
+    /* after fees and inflation */
+    var fee = o.OPT.cagFee, infl = o.OPT.cagInfl, hasFI = (fee > 0) || (infl > 0);
+    show('cagRealWrap', hasFI);
+    if (hasFI) {
+      var gf = g - (fee > 0 ? fee : 0), rr = [['CAGR as entered', pct(g)]];
+      if (fee > 0) { rr.push(['After the yearly fee of ' + pct(fee), pct(gf)]); rr.push(['Ending value after the fee', num(E.endV(S, gf, t))]); }
+      if (infl > 0) { rr.push(['After inflation of ' + pct(infl) + ' (today’s money)', pct(E.real(gf, infl))]); rr.push(['Ending value in today’s money', num((fee > 0 ? E.endV(S, gf, t) : Ev) / Math.pow(1 + infl / 100, t))]); }
+      tbl('cagRealT', null, rr);
+      setNote('cagRealKey', (fee > 0 ? 'The fee is taken off the rate: ' + pct(g) + ' − ' + pct(fee) + ' = ' + pct(gf) + '. ' : '') + (infl > 0 ? 'Inflation is divided out: (1 + rate) ÷ (1 + ' + pct(infl) + ') − 1.' : ''));
+    }
+    /* look ahead */
+    var pj = o.OPT.cagProj;
+    show('cagProjWrap', pj > 0);
+    if (pj > 0) {
+      var prow = [], stp = Math.max(1, Math.ceil(pj / 10)), k;
+      for (k = stp; k < pj; k += stp) prow.push([k + (k === 1 ? ' year' : ' years'), num(E.endV(Ev, g, k)), pct((E.endV(Ev, g, k) / S - 1) * 100)]);
+      prow.push([pj + (pj === 1 ? ' year' : ' years'), num(E.endV(Ev, g, pj)), pct((E.endV(Ev, g, pj) / S - 1) * 100)]);
+      tbl('cagProjT', ['Years from the end', 'Value', 'Growth since the start'], prow);
+      setNote('cagProjKey', 'If the value keeps growing at ' + pct(g) + ' a year from ' + num(Ev) + '. A forecast from a past rate, not a promise: real growth is rarely steady.');
+    }
+    /* goal */
+    var gl = o.OPT.cagGoal;
+    show('cagGoalWrap', gl !== undefined);
+    if (gl !== undefined) {
+      if (!(gl > 0)) $('cagGoalT').textContent = 'The goal must be above zero.';
+      else {
+        var need = E.cagr(S, gl, t), tt = E.timeTo(S, gl, g);
+        $('cagGoalT').textContent = 'To reach ' + num(gl) + ' from ' + num(S) + ' in ' + yn(t) + ' takes ' + pct(need) + ' a year' + (isFinite(g) && need > g + 0.005 ? ', ' + pct(need - g) + ' points more than your ' + pct(g) : need < g - 0.005 ? ', ' + pct(g - need) + ' points less than your ' + pct(g) : ', the same as your ' + pct(g)) + '. ' + (tt >= 0 && isFinite(tt) ? 'At your ' + pct(g) + ' a year it reaches ' + num(gl) + ' after ' + yn(tt) + '.' : 'At your ' + pct(g) + ' a year it never reaches ' + num(gl) + '.');
+      }
+    }
+    /* compare */
+    var cmp = [{ g: g, lab: 'You: ' + num(S) + ' → ' + num(Ev) + ' in ' + yn(t), on: true }], any = false;
+    ['B', 'C'].forEach(function (k) {
+      var a = read('cag' + k + 'S', SPEC['cag' + k + 'S']), b = read('cag' + k + 'E', SPEC['cag' + k + 'E']), c = read('cag' + k + 'T', SPEC['cag' + k + 'T']);
+      if (a.v > 0 && b.v >= 0 && c.v > 0) { cmp.push({ g: E.cagr(a.v, b.v, c.v), lab: 'Growth ' + k + ': ' + num(a.v) + ' → ' + num(b.v) + ' in ' + yn(c.v) }); any = true; }
+    });
+    show('cagCmpWrap', any);
+    if (any) { cmp.sort(function (x, y) { return y.g - x.g; }); bars('cagCmp', cmp); setNote('cagCmpKey', 'Ranked by CAGR, best first. “' + cmp[0].lab.split(':')[0] + '” has the highest rate: ' + pct(cmp[0].g) + ' a year.'); }
+    $('cagCopyTxt').textContent = 'CAGR: ' + num(S) + ' → ' + num(Ev) + ' over ' + yn(t) + ' = (' + num(Ev) + ' ÷ ' + num(S) + ')^(1 ÷ ' + (Math.round(t * 1000) / 1000) + ') − 1 = ' + pct(g) + ' a year. Estimate from calcthis.co/cagr-calculator/.';
+    var how = [];
+    if (kind === 'end') how = ['Ending value = starting value × (1 + rate)^years.', num(S) + ' × (1 + ' + pct(g) + ')^' + (Math.round(t * 1000) / 1000) + ' = ' + num(Ev) + '.'];
+    else if (kind === 'start') how = ['Starting value = ending value ÷ (1 + rate)^years.', num(Ev) + ' ÷ (1 + ' + pct(g) + ')^' + (Math.round(t * 1000) / 1000) + ' = ' + num(S) + '.'];
+    else if (kind === 'time') how = ['Years = ln(ending ÷ starting) ÷ ln(1 + rate).', 'ln(' + num(Ev) + ' ÷ ' + num(S) + ') ÷ ln(1 + ' + pct(g) + ') = ' + yn(t) + '.'];
+    else how = ['Divide the ending value by the starting value: ' + num(Ev) + ' ÷ ' + num(S) + ' = ' + (Math.round(Ev / S * 1e6) / 1e6) + '.', 'Raise that to the power 1 ÷ years (1 ÷ ' + (Math.round(t * 1000) / 1000) + '): ' + (Math.round(Math.pow(Ev / S, 1 / t) * 1e6) / 1e6) + '.', 'Subtract 1 and write it as a percent: ' + pct(g) + ' a year.'];
+    $('cagHow').innerHTML = how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    notes(o, true);
+    fitTables();
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#cagBody table'), function (t) { t.classList.remove('cag-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('cag-tight'); }); }
+
+  /* ---------- controls ---------- */
+  function segSet(id, key, v) { st[key] = v; [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  [['cagTU', 'tu'], ['cagLU', 'lu']].forEach(function (q) {
+    [].forEach.call($(q[0]).children, function (b) { b.addEventListener('click', function () { segSet(q[0], q[1], b.getAttribute('data-v')); render(); }); });
+  });
+  $('cagStart').closest('.card').addEventListener('input', function () { render(); });
+  $('cagFind').addEventListener('change', render);
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  $('cagEx').addEventListener('click', function () {
+    pickFirst('cagFind', 'rate'); segSet('cagTU', 'tu', 'years');
+    $('cagStart').value = '10,000'; $('cagEnd').value = '12,000'; $('cagT').value = '5'; $('cagRate').value = ''; render();
+  });
+  function resetAdv() { ADVIDS.forEach(function (id) { $(id).value = ''; }); segSet('cagLU', 'lu', 'year'); }
+  $('cagClear').addEventListener('click', function () {
+    ['cagStart', 'cagEnd', 'cagRate', 'cagT'].forEach(function (id) { $(id).value = ''; });
+    pickFirst('cagFind', 'rate'); segSet('cagTU', 'tu', 'years'); resetAdv(); render();
+  });
+  $('cagAdvBtn').addEventListener('click', function () {
+    st.adv = !st.adv; $('cagAdvBtn').classList.toggle('open', st.adv); $('cagAdvBtnLab').textContent = st.adv ? 'Go simple' : 'Go advanced'; $('cagAdvIn').style.display = st.adv ? '' : 'none';
+    if (!st.adv) resetAdv();
+    render();
+  });
+  window.addEventListener('resize', fitTables);
+  render();
+};
+/* CAGR:END */

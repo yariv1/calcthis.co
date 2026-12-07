@@ -1,0 +1,12 @@
+{
+ "slug": "cagr-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "89cae0d4f098181e",
+ "at": "2026-12-07T10:23:03.939Z",
+ "results": {
+  "silent": "ok   cagr-calculator  fields 16",
+  "duplicate": "most overlap 0.4% with /401k-calculator/ (limit 12%)",
+  "registration": "sitemap urls 260 | cagr-calculator cards 1 inbound 259 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

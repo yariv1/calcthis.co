@@ -1,0 +1,56 @@
+{
+ "slug": "cagr-calculator",
+ "bodyClass": "p-cag",
+ "blocks": ["CAGR"],
+ "result": { "big": "cagBig", "body": "cagBody", "hint": "cagHint" },
+ "required": ["cagStart", "cagEnd", "cagT", "cagRate"],
+ "fill": [
+  ["click", "cagClear"],
+  ["seg", "cagTU", "years"],
+  ["set", "cagFind", "rate"],
+  ["set", "cagStart", "10000"],
+  ["set", "cagEnd", "12000"],
+  ["set", "cagT", "5"]
+ ],
+ "optionalSamples": {
+  "cagD1": ["15 March 2021", "2021-03-15"],
+  "cagD2": ["15 March 2025", "2025-03-15"],
+  "cagList": ["100 112 130 128 151", "5, 6, 7.5"],
+  "cagInfl": ["3", "2.5"],
+  "cagFee": ["1", "0.5"],
+  "cagProj": ["10", "5"],
+  "cagGoal": ["20,000", "15000"],
+  "cagBS": ["1,000", "500"],
+  "cagBE": ["1,800", "900"],
+  "cagBT": ["4", "2.5"],
+  "cagCS": ["1,000", "2000"],
+  "cagCE": ["1,800", "2500"],
+  "cagCT": ["4", "1"]
+ },
+ "variants": [
+  [["set", "cagFind", "end"], ["set", "cagRate", "8"], ["set", "cagEnd", ""]],
+  [["set", "cagFind", "start"], ["set", "cagRate", "8"], ["set", "cagStart", ""]],
+  [["set", "cagFind", "time"], ["set", "cagRate", "7"], ["set", "cagEnd", "20000"]],
+  [["seg", "cagTU", "months"], ["set", "cagT", "18"]],
+  [["seg", "cagTU", "days"], ["set", "cagT", "400"]],
+  [["set", "cagD1", "2021-03-15"], ["set", "cagD2", "2025-03-15"]],
+  [["set", "cagList", "100 112 130 128 151"]],
+  [["seg", "cagLU", "quarter"], ["set", "cagList", "100 104 103 110 112"]],
+  [["seg", "cagLU", "month"], ["set", "cagList", "50 52 51 55 60 58"]],
+  [["set", "cagInfl", "3"], ["set", "cagFee", "1"]],
+  [["set", "cagProj", "10"], ["set", "cagGoal", "30000"]],
+  [["set", "cagBS", "1000"], ["set", "cagBE", "1800"], ["set", "cagBT", "4"], ["set", "cagCS", "500"], ["set", "cagCE", "400"], ["set", "cagCT", "2"]]
+ ],
+ "scrollTo": "cagBody",
+ "errorState": [["set", "cagStart", "abc"]],
+ "pools": {
+  "cagStart": ["0", "1", "1000", "10000", "2500000"],
+  "cagEnd": ["0", "500", "12000", "99999", "5000000"],
+  "cagT": ["0", "0.5", "5", "18", "40"],
+  "cagRate": ["-50", "0", "3.5", "8", "40"],
+  "cagInfl": ["0", "3", "10"],
+  "cagFee": ["0", "1", "5"],
+  "cagProj": ["1", "10", "50"],
+  "cagGoal": ["5000", "20000"]
+ }
+}

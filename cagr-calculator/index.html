@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAGR Calculator: Growth Rate, End Value and Time</title>
+<meta name="description" content="CAGR calculator: the compound annual growth rate from a start and end value, or the end value, start value or time needed. Dates, lists, inflation. Free.">
+<link rel="canonical" href="https://calcthis.co/cagr-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAGR Calculator: Growth Rate, End Value and Time">
+<meta property="og:description" content="CAGR calculator: the compound annual growth rate from a start and end value, or the end value, start value or time needed. Dates, lists, inflation. Free.">
+<meta property="og:url" content="https://calcthis.co/cagr-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=378">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CAGR Calculator",
+  "url": "https://calcthis.co/cagr-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free CAGR calculator: the compound annual growth rate from a start value, end value and time, or the end value, starting value or time needed from the other three. Time in years, months, days or between two dates, a pasted list of yearly values, inflation and fees, a forecast and a comparison of growth rates."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is CAGR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CAGR is the compound annual growth rate: the one steady yearly rate that would take a value from its start to its end over the time between them, with the growth added on top of the growth each year. It smooths out the ups and downs. $10,000 that ends at $12,000 after 5 years has a CAGR of 3.71%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the CAGR formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1. For $100 that grows to $800 in 15 years: 800 ÷ 100 = 8, 8 to the power 1 ÷ 15 is 1.1487, minus 1 is 14.87% a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate CAGR in Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use =RRI(nper, pv, fv), where nper is the number of periods, pv the starting value and fv the ending value. For the example above, =RRI(15, 100, 800) returns 0.1487, which is 14.87%. You can also type the formula directly: =(800/100)^(1/15)-1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out the end value from a CAGR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the start by (1 + rate) once for every year: end = start × (1 + rate)^years. $5,000 growing 8% a year for 10 years ends at $10,794.62. Pick “Ending value” in the first box and the calculator does it for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is reverse CAGR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reverse CAGR works backwards from the end: start = end ÷ (1 + rate)^years. To end at $20,000 after 10 years at 8% a year you need to start with $9,263.87. Pick “Starting value needed” in the first box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to grow by a given amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Years = ln(end ÷ start) ÷ ln(1 + rate). To double $1,000 at 7% a year takes 10.24 years. Pick “Time needed” in the first box. At 7.2% a year doubling takes 9.97 years, which is where the rule of 72 comes from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good CAGR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single answer: it depends on what you are measuring and over what time. A CAGR is only useful next to another one for the same kind of thing and the same period. Type up to three growths under Go advanced and the page ranks them by CAGR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is CAGR the same as the average growth rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The plain average of yearly growth rates ignores compounding and is almost always higher than the CAGR when the rates move up and down. For the values 100, 112, 130, 128 and 151 the average yearly growth is 11.13% but the CAGR is 10.85%. Paste your own list under Go advanced to see both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can CAGR be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If the end is below the start the rate is negative: $1,000 that falls to $600 in 5 years is a CAGR of −9.71% a year. CAGR cannot be worked out from a start of zero, because growth from nothing has no rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use CAGR with months or days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick months or days next to the time box, or type the two dates under Go advanced. The time is turned into years (months ÷ 12, days ÷ 365.25) and the same formula is used. $1,000 growing to $1,180 in 18 months is 11.67% a year. From 15 March 2021 to 15 March 2025 is 1,461 days, or 4 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does CAGR include deposits and withdrawals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CAGR only looks at the start and the end, so money you add or take out in between distorts it. For an investment with deposits use the ROI calculator, which works out a yearly rate from dated payments, or the compound interest calculator to see how regular deposits grow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do inflation and fees change CAGR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A yearly fee comes off the rate: 8% minus a 1% fee is 7%. Inflation is divided out: (1 + rate) ÷ (1 + inflation) − 1, so 7% with 3% inflation is 3.88% in today’s money. Type them under Go advanced to see the table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a higher CAGR always better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CAGR hides how bumpy the road was and says nothing about risk. Two investments can share a CAGR while one lost a third of its value on the way. The year-by-year table under Go advanced shows the best and worst year of a list you paste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the CAGR of a large jump over many years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The longer the time, the smaller the yearly rate for the same growth: $1,000 doubling in 5 years is 14.87% a year, in 10 years 7.18% and in 2.5 years 31.95%. The strip on the page shows this for your own numbers. A company whose revenue went from $2,000,000 to $5,000,000 in 7 years grew at 13.99% a year."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CAGR Calculator",
+      "item": "https://calcthis.co/cagr-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="CAGR Calculator: Growth Rate, End Value and Time">
+<meta name="twitter:description" content="CAGR calculator: the compound annual growth rate from a start and end value, or the end value, start value or time needed. Dates, lists, inflation. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-cag">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/" class="current">CAGR</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Compound annual growth rate · end value · time needed</div>
+    <h1>CAGR Calculator</h1>
+    <p>Type a <strong>starting value</strong>, an <strong>ending value</strong> and how long it took to see the <strong>compound annual growth rate (CAGR)</strong>. Or type any three of start, end, rate and time and the fourth is worked out. Growing from $10,000 to $12,000 in 5 years is a CAGR of <strong>3.71%</strong> a year.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <h2 class="card-h2">Your growth</h2>
+        <div class="fld"><span class="lab">What do you want to find?</span><div class="csel" id="cagFind" data-value="rate"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="What do you want to find?"><span class="csel-val">Growth rate (CAGR)</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="rate">Growth rate (CAGR)</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="end">Ending value</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="start">Starting value needed</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="time">Time needed</button></div></div></div>
+        <p class="av-note" id="cagFindNote" style="display:none"></p>
+        <div id="cagStartF"><div class="fld"><label class="lab" for="cagStart">Starting value</label><div class="inp"><input id="cagStart" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div></div><p class="av-note" id="cagStartNote" style="display:none"></p></div>
+        <div id="cagEndF"><div class="fld"><label class="lab" for="cagEnd">Ending value</label><div class="inp"><input id="cagEnd" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,000"></div></div><p class="av-note" id="cagEndNote" style="display:none"></p></div>
+        <div id="cagRateF"><div class="fld"><label class="lab" for="cagRate">Growth rate each year <span class="unit">%</span></label><div class="inp"><input id="cagRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8"></div></div><p class="av-note" id="cagRateNote" style="display:none"></p></div>
+        <div id="cagTF"><div class="fld"><span class="lab">Time in</span><div class="seg cc-seg" id="cagTU" role="group" aria-label="Time in"><button type="button" data-v="years" class="on">Years</button><button type="button" data-v="months">Months</button><button type="button" data-v="days">Days</button></div></div><div class="fld"><label class="lab" for="cagT">How long</label><div class="inp"><input id="cagT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="cagTNote" style="display:none"></p></div>
+        <div class="res-hint" id="cagHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="cagAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Time from two dates</p>
+          <div class="fld"><label class="lab" for="cagD1">Start date</label><div class="inp"><input id="cagD1" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 15 March 2021"></div></div><p class="av-note" id="cagD1Note" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagD2">End date</label><div class="inp"><input id="cagD2" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 15 March 2025"></div></div><p class="av-note" id="cagD2Note" style="display:none"></p>
+          <p class="zs-sech">Your own values, one for each period</p>
+          <div class="fld"><span class="lab">Each value is a</span><div class="seg cc-seg" id="cagLU" role="group" aria-label="Each value is a"><button type="button" data-v="year" class="on">Year</button><button type="button" data-v="quarter">Quarter</button><button type="button" data-v="month">Month</button></div></div>
+          <p class="av-note" id="cagLUNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagList">Values in order</label><div class="inp"><input id="cagList" type="text" autocomplete="off" placeholder="e.g. 100 112 130 128 151"></div></div>
+          <p class="av-note" id="cagListNote" style="display:none"></p>
+          <p class="zs-sech">Inflation and fees</p>
+          <div class="fld"><label class="lab" for="cagInfl">Inflation each year <span class="unit">%</span></label><div class="inp"><input id="cagInfl" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="cagInflNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagFee">Fee each year <span class="unit">%</span></label><div class="inp"><input id="cagFee" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1"></div></div><p class="av-note" id="cagFeeNote" style="display:none"></p>
+          <p class="zs-sech">Look ahead and set a goal</p>
+          <div class="fld"><label class="lab" for="cagProj">Carry the growth forward <span class="unit">years</span></label><div class="inp"><input id="cagProj" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 10"></div></div><p class="av-note" id="cagProjNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagGoal">A goal value from the same start</label><div class="inp"><input id="cagGoal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20,000"></div></div><p class="av-note" id="cagGoalNote" style="display:none"></p>
+          <p class="zs-sech">Compare with another growth</p>
+          <div class="fld"><label class="lab" for="cagBS">Growth B: starting value</label><div class="inp"><input id="cagBS" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000"></div></div><p class="av-note" id="cagBSNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagBE">Growth B: ending value</label><div class="inp"><input id="cagBE" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800"></div></div><p class="av-note" id="cagBENote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagBT">Growth B: years</label><div class="inp"><input id="cagBT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4"></div></div><p class="av-note" id="cagBNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagCS">Growth C: starting value</label><div class="inp"><input id="cagCS" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000"></div></div><p class="av-note" id="cagCSNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagCE">Growth C: ending value</label><div class="inp"><input id="cagCE" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800"></div></div><p class="av-note" id="cagCENote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cagCT">Growth C: years</label><div class="inp"><input id="cagCT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4"></div></div><p class="av-note" id="cagCNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="cagClear" type="button">Clear fields</button>
+          <button class="advbtn" id="cagAdvBtn" type="button">
+            <span id="cagAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="cag-ex"><button class="linkbtn" id="cagEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="cagLab">CAGR</div>
+          <div class="res-big"><span id="cagBig">—</span></div>
+          <div class="res-sub" id="cagSub">Type the starting value, the ending value and how long to see the growth rate.</div>
+        </div>
+        <div id="cagBody" style="display:none">
+          <p class="res-tip adv-tip" id="cagTip"></p>
+          <div id="cagChartWrap">
+            <p class="bm-h">The growth, start to end</p>
+            <div id="cagChart"></div>
+            <p class="cb-note" id="cagChartKey"></p>
+          </div>
+          <div id="cagNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="cagNumT"></table></div>
+            <p class="cb-note" id="cagNumKey"></p>
+          </div>
+          <div id="cagListWrap">
+            <p class="bm-h">Your values, period by period</p>
+            <div class="cc-tbl"><table class="dtable" id="cagListT"></table></div>
+            <p class="av-note" id="cagListT2"></p>
+          </div>
+          <div id="cagSpeedWrap">
+            <p class="bm-h">The same growth in a different time</p>
+            <div id="cagSpeed"></div>
+            <p class="cb-note" id="cagSpeedKey"></p>
+          </div>
+          <div id="cagRealWrap">
+            <p class="bm-h">After fees and inflation</p>
+            <div class="cc-tbl"><table class="dtable" id="cagRealT"></table></div>
+            <p class="cb-note" id="cagRealKey"></p>
+          </div>
+          <div id="cagProjWrap">
+            <p class="bm-h">If the growth continues</p>
+            <div class="cc-tbl"><table class="dtable" id="cagProjT"></table></div>
+            <p class="cb-note" id="cagProjKey"></p>
+          </div>
+          <div id="cagGoalWrap">
+            <p class="bm-h">Reaching a goal</p>
+            <p class="av-note" id="cagGoalT"></p>
+          </div>
+          <div id="cagCmpWrap">
+            <p class="bm-h">Compare growth rates</p>
+            <div id="cagCmp"></div>
+            <p class="cb-note" id="cagCmpKey"></p>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="cagCopyTxt">Copy result</button></div>
+          <div id="cagCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="cagHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="cagMLab">CAGR</span>
+    <div class="mbar-vals"><b id="cagMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/roi-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+        ROI Calculator
+      </a>
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/future-value-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8"/></svg>
+        Future Value Calculator
+      </a>
+      <a class="pill" href="/percentage-change-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Percentage Change Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the CAGR calculator</h2>
+        <p>Pick what you want to find. For the growth rate, type the starting value, the ending value and how long it took, in years, months or days. For the ending value or the starting value, type the rate instead of the value you are looking for. To find how long growth takes, type the start, the end and the rate. The result updates as you type, and the value can be money, customers, sales, followers or anything else that grows.</p>
+        <p>Under <strong>Go advanced</strong> you can type two dates instead of a time, paste a list of values for each year, quarter or month, take off fees and inflation, carry the growth forward, check what rate a goal needs and compare up to three growths.</p>
+
+        <h2 id="cagFormula">The CAGR formula</h2>
+        <div class="formula">
+          CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1
+          <small>Ending value = starting value × (1 + CAGR)^years · years = ln(ending ÷ starting) ÷ ln(1 + CAGR) · months ÷ 12 or days ÷ 365.25 give the years</small>
+        </div>
+
+        <h2 id="cagExample">Worked example: $10,000 to $12,000</h2>
+        <table class="dtable">
+          <thead><tr><th>Step</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Starting value</td><td>$10,000</td></tr>
+            <tr><td>Ending value</td><td>$12,000</td></tr>
+            <tr><td>Time</td><td>5 years</td></tr>
+            <tr><td>Ending ÷ starting</td><td>1.2</td></tr>
+            <tr><td>1.2 to the power 1 ÷ 5</td><td>1.0371</td></tr>
+            <tr><td>Minus 1</td><td>3.71% a year</td></tr>
+            <tr><td>Total growth</td><td>20%</td></tr>
+            <tr><td>Simple average (20% ÷ 5)</td><td>4%</td></tr>
+          </tbody>
+        </table>
+        <p>The 3.71% is the CAGR. The simple average of 4% is higher because it ignores compounding: $10,000 growing 3.71% a year for 5 years is $12,000, but growing 4% a year would give $12,167.</p>
+      </div>
+
+      <div>
+        <h2 id="cagWhat">What CAGR tells you</h2>
+        <p>CAGR turns a start and an end into one yearly rate that is easy to compare. It is useful for revenue, a share price, a portfolio, a user count or any value you watch over time. It is not what happened in any single year: the path in between can be much bumpier. Paste a list of values under Go advanced to see the growth of each period next to the CAGR; for 100, 112, 130, 128 and 151 the average of the yearly rates is 11.13% but the CAGR is 10.85%.</p>
+
+        <h2 id="cagTime">The same growth takes a different rate in a different time</h2>
+        <p>$1,000 that doubles in 5 years grows 14.87% a year. Doubling in 10 years takes 7.18%, and in 2.5 years 31.95%. The strip under the result shows this for your own numbers. At about 7.2% a year a value doubles in 9.97 years, the idea behind the rule of 72.</p>
+
+        <h2 id="cagExcel">CAGR in Excel</h2>
+        <p>Excel has a function for it: <code>=RRI(nper, pv, fv)</code>, where nper is the number of periods, pv the starting value and fv the ending value. For $100 growing to $800 in 15 years, <code>=RRI(15, 100, 800)</code> returns 0.1487, which is 14.87%. The same answer comes from <code>=(800/100)^(1/15)-1</code>. For months, use the number of months as nper and the rate you get is a monthly one; the calculator above turns months into years for you.</p>
+
+        <h2 id="cagReverse">Reverse CAGR: the end value or the start</h2>
+        <p>With a rate you can go either way. $5,000 growing 8% a year for 10 years ends at $10,794.62. To end at $20,000 after 10 years at 8% you need to start with $9,263.87. To double $1,000 at 7% takes 10.24 years. A goal of $20,000 from $10,000 in 8 years needs 9.05% a year.</p>
+
+        <h2 id="cagLimits">Limits of CAGR</h2>
+        <p>CAGR looks only at the first and the last value, so a big drop and recovery in between is invisible. It is not a forecast, and it ignores deposits and withdrawals: a $100 that is $200 after ten years is 7.18% a year only if nothing was added. For money going in and out use the <a href="/roi-calculator/">ROI calculator</a>; to see how regular deposits grow use the <a href="/compound-interest-calculator/">compound interest calculator</a>. A start of zero has no CAGR at all.</p>
+
+        <h2>Related tools</h2>
+        <p>To see the change between two numbers use the <a href="/percentage-change-calculator/">percentage change calculator</a>; for what a sum grows to with deposits, the <a href="/future-value-calculator/">future value calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Wikipedia, “Compound annual growth rate”, read 2026-12-07: the formula (end value ÷ start value) to the power of 1 ÷ years, minus 1, the note that quarterly or monthly data can use 4 or 12 in the exponent, the note that CAGR smooths the effect of volatility, the example of $100 in 1990 growing to $800 in 2005 (14.9% a year over 15 years), and the Excel RRI function.</li>
+          <li>The feature set and the first example were checked against the CAGR calculators of Omnicalculator, GigaCalculator and Ordio, opened on 2026-12-07. Investopedia, NerdWallet and Bankrate were not opened, so they are not compared. calculator.net and CalculatorSoup have no CAGR page at the addresses we tried.</li>
+          <li>The investor.gov page on compound interest refused automated access, so it is not used.</li>
+        </ul>
+        <p><small>CAGR describes the past as one smooth rate. It is not a forecast and not investment advice. Real growth is rarely steady, and the CAGR depends on the two dates you choose.</small></p>
+      </div>
+    </div>
+
+    <h2 id="cagFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>What is CAGR?</summary><p>CAGR is the compound annual growth rate: the one steady yearly rate that would take a value from its start to its end over the time between them, with the growth added on top of the growth each year. It smooths out the ups and downs. $10,000 that ends at $12,000 after 5 years has a CAGR of 3.71%.</p></details>
+    <details class="faq"><summary>What is the CAGR formula?</summary><p>CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1. For $100 that grows to $800 in 15 years: 800 ÷ 100 = 8, 8 to the power 1 ÷ 15 is 1.1487, minus 1 is 14.87% a year.</p></details>
+    <details class="faq"><summary>How do I calculate CAGR in Excel?</summary><p>Use =RRI(nper, pv, fv), where nper is the number of periods, pv the starting value and fv the ending value. For the example above, =RRI(15, 100, 800) returns 0.1487, which is 14.87%. You can also type the formula directly: =(800/100)^(1/15)-1.</p></details>
+    <details class="faq"><summary>How do I work out the end value from a CAGR?</summary><p>Multiply the start by (1 + rate) once for every year: end = start × (1 + rate)^years. $5,000 growing 8% a year for 10 years ends at $10,794.62. Pick “Ending value” in the first box and the calculator does it for you.</p></details>
+    <details class="faq"><summary>What is reverse CAGR?</summary><p>Reverse CAGR works backwards from the end: start = end ÷ (1 + rate)^years. To end at $20,000 after 10 years at 8% a year you need to start with $9,263.87. Pick “Starting value needed” in the first box.</p></details>
+    <details class="faq"><summary>How long does it take to grow by a given amount?</summary><p>Years = ln(end ÷ start) ÷ ln(1 + rate). To double $1,000 at 7% a year takes 10.24 years. Pick “Time needed” in the first box. At 7.2% a year doubling takes 9.97 years, which is where the rule of 72 comes from.</p></details>
+    <details class="faq"><summary>What is a good CAGR?</summary><p>There is no single answer: it depends on what you are measuring and over what time. A CAGR is only useful next to another one for the same kind of thing and the same period. Type up to three growths under Go advanced and the page ranks them by CAGR.</p></details>
+    <details class="faq"><summary>Is CAGR the same as the average growth rate?</summary><p>No. The plain average of yearly growth rates ignores compounding and is almost always higher than the CAGR when the rates move up and down. For the values 100, 112, 130, 128 and 151 the average yearly growth is 11.13% but the CAGR is 10.85%. Paste your own list under Go advanced to see both.</p></details>
+    <details class="faq"><summary>Can CAGR be negative?</summary><p>Yes. If the end is below the start the rate is negative: $1,000 that falls to $600 in 5 years is a CAGR of −9.71% a year. CAGR cannot be worked out from a start of zero, because growth from nothing has no rate.</p></details>
+    <details class="faq"><summary>How do I use CAGR with months or days?</summary><p>Pick months or days next to the time box, or type the two dates under Go advanced. The time is turned into years (months ÷ 12, days ÷ 365.25) and the same formula is used. $1,000 growing to $1,180 in 18 months is 11.67% a year. From 15 March 2021 to 15 March 2025 is 1,461 days, or 4 years.</p></details>
+    <details class="faq"><summary>Does CAGR include deposits and withdrawals?</summary><p>No. CAGR only looks at the start and the end, so money you add or take out in between distorts it. For an investment with deposits use the <a href="/roi-calculator/">ROI calculator</a>, which works out a yearly rate from dated payments, or the <a href="/compound-interest-calculator/">compound interest calculator</a> to see how regular deposits grow.</p></details>
+    <details class="faq"><summary>How do inflation and fees change CAGR?</summary><p>A yearly fee comes off the rate: 8% minus a 1% fee is 7%. Inflation is divided out: (1 + rate) ÷ (1 + inflation) − 1, so 7% with 3% inflation is 3.88% in today’s money. Type them under Go advanced to see the table.</p></details>
+    <details class="faq"><summary>Is a higher CAGR always better?</summary><p>No. CAGR hides how bumpy the road was and says nothing about risk. Two investments can share a CAGR while one lost a third of its value on the way. The year-by-year table under Go advanced shows the best and worst year of a list you paste.</p></details>
+    <details class="faq"><summary>What is the CAGR of a large jump over many years?</summary><p>The longer the time, the smaller the yearly rate for the same growth: $1,000 doubling in 5 years is 14.87% a year, in 10 years 7.18% and in 2.5 years 31.95%. The strip on the page shows this for your own numbers. A company whose revenue went from $2,000,000 to $5,000,000 in 7 years grew at 13.99% a year.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-07">December 7, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=378"></script>
+<script>CalcThis.initCagrCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

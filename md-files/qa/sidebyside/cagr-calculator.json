@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-07",
+ "competitors": [
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/cagr",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/cagr-calculator.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "ordio.com",
+   "url": "https://www.ordio.com/en/tools/cagr-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a growth chart with the steady CAGR curve against the straight line, the user own values as dots when a list is pasted, and a strip showing the rate the same growth needs in half, the same and double the time (Omnicalculator and Gigacalculator draw nothing; Ordio has one smoothed line)",
+  "Functional: pick what to find - rate, ending value, starting value needed or TIME needed - from the other three (Omnicalculator cannot solve time; Ordio has two modes)",
+  "Functional: time as years, months, days or two dates, a pasted list of values with each period growth next to the plain average, best and worst period, fees and inflation, a forecast, the rate a goal needs and a ranked comparison of up to three growths",
+  "Same example as Gigacalculator and Ordio style: 10,000 to 12,000 in 5 years gives 3.71%; Wikipedia 100 to 800 in 15 years gives 14.87%"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "Investopedia, NerdWallet and Bankrate not opened",
+  "currency picker, share, embed and CSV/PDF export dropped with his Approve all"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "cagr-calculator",
+ "hash": "89cae0d4f098181e",
+ "shots": [
+  "cagr-calculator-1-empty-mobile.png",
+  "cagr-calculator-2-filled-mobile.png",
+  "cagr-calculator-3-result-mobile.png",
+  "cagr-calculator-4-advanced-mobile.png",
+  "cagr-calculator-5-error-mobile.png",
+  "cagr-calculator-6-after-chaos-mobile.png",
+  "cagr-calculator-1-empty-desktop.png",
+  "cagr-calculator-2-filled-desktop.png",
+  "cagr-calculator-3-result-desktop.png",
+  "cagr-calculator-4-advanced-desktop.png",
+  "cagr-calculator-5-error-desktop.png",
+  "cagr-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-07T10:23:10.181Z"
+}

@@ -1,0 +1,210 @@
+{
+ "slug": "cagr-calculator",
+ "research": "md-files/calcthis-cagr-research.md",
+ "competitors": [
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/cagr",
+   "openedLive": true,
+   "date": "2026-12-07",
+   "inputs": [
+    "CAGR percent",
+    "number of periods",
+    "initial value",
+    "final value",
+    "change in value",
+    "currency picker (21 currencies)",
+    "share result button",
+    "reload and clear buttons",
+    "text: simple vs compound growth, formula, example, advantages and disadvantages"
+   ]
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/cagr-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-07",
+   "inputs": [
+    "initial value",
+    "end value",
+    "number of periods (any period)",
+    "result: CAGR",
+    "result: present value",
+    "share calculator",
+    "embed code",
+    "text: formula, example, limitations"
+   ]
+  },
+  {
+   "name": "ordio.com",
+   "url": "https://www.ordio.com/en/tools/cagr-calculator",
+   "openedLive": true,
+   "date": "2026-12-07",
+   "inputs": [
+    "mode: calculate CAGR",
+    "mode: project ending value",
+    "beginning value",
+    "ending value",
+    "years with optional months and days",
+    "result: CAGR",
+    "result: total growth",
+    "result: absolute change",
+    "result: period in decimal years",
+    "smoothed growth chart",
+    "example presets",
+    "copy results",
+    "export CSV",
+    "export PDF",
+    "text: formula and CAGR vs simple growth"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "omnicalculator.com: initial value",
+    "gigacalculator.com: initial value",
+    "ordio.com: beginning value",
+    "ordio.com: mode: calculate CAGR",
+    "omnicalculator.com: CAGR percent"
+   ],
+   "status": "match",
+   "ids": [
+    "cagStart",
+    "cagFind",
+    "cagBig"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: final value",
+    "gigacalculator.com: end value",
+    "ordio.com: ending value"
+   ],
+   "status": "match",
+   "ids": [
+    "cagEnd"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: number of periods",
+    "gigacalculator.com: number of periods (any period)",
+    "ordio.com: years with optional months and days"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cagT",
+    "cagTU",
+    "cagD1",
+    "cagD2",
+    "cagLU"
+   ]
+  },
+  {
+   "covers": [
+    "ordio.com: mode: project ending value",
+    "gigacalculator.com: result: present value"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cagFind",
+    "cagRate",
+    "cagProj"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: change in value",
+    "ordio.com: result: total growth",
+    "ordio.com: result: absolute change",
+    "ordio.com: result: period in decimal years",
+    "gigacalculator.com: result: CAGR",
+    "ordio.com: result: CAGR"
+   ],
+   "status": "match",
+   "ids": [
+    "cagNumT",
+    "cagBig"
+   ]
+  },
+  {
+   "covers": [
+    "ordio.com: smoothed growth chart"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cagChart",
+    "cagSpeed"
+   ]
+  },
+  {
+   "covers": [
+    "ordio.com: example presets"
+   ],
+   "status": "match",
+   "ids": [
+    "cagEx"
+   ]
+  },
+  {
+   "covers": [
+    "ordio.com: copy results",
+    "omnicalculator.com: reload and clear buttons"
+   ],
+   "status": "match",
+   "ids": [
+    "cagCopyTxt",
+    "cagClear"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: text: simple vs compound growth, formula, example, advantages and disadvantages",
+    "gigacalculator.com: text: formula, example, limitations",
+    "ordio.com: text: formula and CAGR vs simple growth"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cagHow",
+    "cagList"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency picker (21 currencies)"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-07"
+   }
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result button",
+    "gigacalculator.com: share calculator",
+    "gigacalculator.com: embed code"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-07"
+   }
+  },
+  {
+   "covers": [
+    "ordio.com: export CSV",
+    "ordio.com: export PDF"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-07"
+   }
+  }
+ ]
+}

@@ -136,6 +136,7 @@
         { "@type": "WebApplication", "name": "Future Value Calculator", "url": "https://calcthis.co/future-value-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Capital Gains Tax Calculator", "url": "https://calcthis.co/capital-gains-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "401(k) Calculator", "url": "https://calcthis.co/401k-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "CAGR Calculator", "url": "https://calcthis.co/cagr-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Car Sales Tax Calculator", "url": "https://calcthis.co/car-sales-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Salary Calculator", "url": "https://calcthis.co/salary-calculator/", "applicationCategory": "UtilityApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Markup Calculator", "url": "https://calcthis.co/markup-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -172,7 +173,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=377">
+<link rel="stylesheet" href="/assets/style.css?v=378">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -347,6 +348,7 @@
           <a href="/future-value-calculator/">Future Value</a>
           <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
           <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
           <a href="/salary-calculator/">Salary</a>
           <a href="/markup-calculator/">Markup</a>
           <a href="/profit-margin-calculator/">Profit Margin</a>
@@ -2154,6 +2156,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/cagr-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><path d="M6 23l7-7 5 4 8-11" stroke="#B5761F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.4" fill="#8F5C13"/></svg>
+      </span>
+      <h3>CAGR Calculator</h3>
+      <p>The compound annual growth rate from a start and an end value, or the end value, start value or time needed.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/401k-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><rect x="6" y="6" width="5" height="21" rx="1" fill="#37503F"/><rect x="13.5" y="12" width="5" height="9" rx="1" fill="#B5761F"/><rect x="21" y="17" width="5" height="10" rx="1" fill="#8F5C13"/></svg>
@@ -2497,6 +2510,7 @@
           <li><a href="/future-value-calculator/">Future Value</a><span> — what money and regular payments will be worth, or what you need to reach a goal</span></li>
           <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax</a><span> — the tax on selling stocks, crypto or a home, short or long-term</span></li>
           <li><a href="/401k-calculator/">401(k)</a><span> — your balance at retirement with the match, the IRS limits and what you can take out each month</span></li>
+          <li><a href="/cagr-calculator/">CAGR</a><span> — the compound annual growth rate, the end value, the start value or the time needed</span></li>
           <li><a href="/car-sales-tax-calculator/">Car Sales Tax</a><span> — tax with your state’s trade-in, rebate and fee rules</span></li>
           <li><a href="/salary-calculator/">Salary</a><span> — hourly to yearly, monthly and take-home</span></li>
           <li><a href="/markup-calculator/">Markup</a><span> — cost, price, profit, markup and margin: type any two, get the rest</span></li>
@@ -2613,6 +2627,7 @@
           <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
           <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
           <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
           <li><a href="/salary-calculator/">Salary Calculator</a></li>
           <li><a href="/markup-calculator/">Markup Calculator</a></li>
           <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
@@ -2865,7 +2880,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=377"></script>
+<script src="/assets/app.js?v=378"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

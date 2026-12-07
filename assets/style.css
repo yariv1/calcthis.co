@@ -4544,3 +4544,31 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-k4 #k4GoalT,.p-k4 #k4LastT,.p-k4 #k4MatchT{color:var(--ink);font-weight:600}
 @media print{.p-k4 header,.p-k4 .hero,.p-k4 .related-calcs,.p-k4 .content,.p-k4 .site-footer,.p-k4 .mbar,.p-k4 .cc-tools,.p-k4 #fbBtn{display:none!important}.p-k4 .grid{display:block}.p-k4 .grid > .card:first-child{display:none}}
 /* K401:CSS END */
+/* CAGR:CSS ---- CAGR calculator (page class p-cag, also p-cc) ---- */
+.p-cag .av-note:empty{display:none}
+.p-cag .av-note,.p-cag .cb-note{margin-bottom:15px}
+.p-cag .cag-ex{margin:10px 0 0;text-align:center}
+.p-cag #cagBody > div{min-width:0}
+.p-cag .cag-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:8px;margin:6px 0;font-size:14px;color:var(--ink-soft)}
+.p-cag .cag-row b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.p-cag .cag-row.cag-on .cag-rl,.p-cag .cag-row.cag-on b{color:var(--ink);font-weight:700}
+.p-cag .cag-track{display:block;height:12px;border-radius:6px;background:#F1EADD;overflow:hidden}
+.p-cag .cag-track i{display:block;height:100%;background:#B5761F;border-radius:6px}
+.p-cag .cag-track i.cag-neg{background:#B5503F}
+.p-cag .cag-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-cag .cag-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-cag .cag-key span{display:inline-flex;align-items:center;gap:6px}
+.p-cag .cag-sw{display:inline-block;width:16px;height:4px;border-radius:2px;flex:0 0 auto}
+.p-cag .cag-sw.cag-curve{background:#B5761F;height:4px}
+.p-cag .cag-sw.cag-line{background:#6B5F52;height:2px}
+.p-cag .cag-sw.cag-own{background:#37503F;height:4px}
+.p-cag #cagBody .dtable{width:100%}
+.p-cag #cagBody .dtable td:nth-child(n+2),.p-cag #cagBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-cag #cagBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-cag #cagBody tr.cag-best td{background:#EAF1EC}
+.p-cag #cagBody tr.cag-worst td{background:#FBF1DC}
+.p-cag #cagBody table.cag-tight{table-layout:fixed}
+.p-cag #cagBody table.cag-tight td,.p-cag #cagBody table.cag-tight th{font-size:13px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-cag #cagGoalT,.p-cag #cagListT2{color:var(--ink);font-weight:600}
+@media print{.p-cag header,.p-cag .hero,.p-cag .related-calcs,.p-cag .content,.p-cag .site-footer,.p-cag .mbar,.p-cag .cc-tools,.p-cag #fbBtn{display:none!important}.p-cag .grid{display:block}.p-cag .grid > .card:first-child{display:none}}
+/* CAGR:CSS END */

@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/cagr-calculator/": {
+    "t": "CAGR Calculator: Growth Rate, End Value and Time",
+    "d": "CAGR calculator: the compound annual growth rate from a start and end value, or the end value, start value or time needed. Dates, lists, inflation. Free."
+  },
   "/401k-calculator/": {
     "t": "401k Calculator: Balance, Match and 2026 IRS Limits",
     "d": "401k calculator: your balance at retirement with employer match, the 2026 and 2027 IRS limits, catch-up at 50 and 60–63, and what you can take out. Free."

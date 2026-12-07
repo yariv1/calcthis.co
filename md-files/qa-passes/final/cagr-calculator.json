@@ -1,0 +1,14 @@
+{
+ "slug": "cagr-calculator",
+ "pass": true,
+ "at": "2026-12-07T10:47:16.500Z",
+ "passHash": "89cae0d4f098181e",
+ "scriptHash": "08a00533b5b82708",
+ "cats": {
+  "textVsTool": 90,
+  "extremes": 64,
+  "visual": 48
+ },
+ "runs": 82,
+ "fails": []
+}
