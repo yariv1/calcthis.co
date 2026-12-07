@@ -222,7 +222,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-11-28, end of session #19; full detail in `HANDOFF.md` §000000000000002j, read it in full before replying)
 
-**NEWEST (2026-12-07): LIVE v377 (401(k) CALCULATOR `/401k-calculator/`, deployed commit 11c1f1fb, Pages built, 200, 259 pages, IndexNow 200). Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #6 CAGR calculator per `md-files/calcthis-roadmap-2026-11.md` §13e (or solo 401k page): research report first, wait for "Approve all". Work silently; one sync line first.**
+**NEWEST (2026-12-07): LIVE v378 (CAGR CALCULATOR `/cagr-calculator/`, commit 2cb24120, Pages built, 200, 260 pages, IndexNow 200). Bing manual submit PENDING (Webmaster Tools signed out) for roth-ira, roi, future-value, capital-gains, 401k, cagr; GSC on his "Start queue". NEXT = #7 simple interest calculator per `md-files/calcthis-roadmap-2026-11.md` §13e: research report first, wait for "Approve all". Work silently; one sync line first.**
+- (older) **2026-12-07: LIVE v377 (401(k) CALCULATOR `/401k-calculator/`, deployed commit 11c1f1fb, Pages built, 200, 259 pages, IndexNow 200). Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #6 CAGR calculator per `md-files/calcthis-roadmap-2026-11.md` §13e (or solo 401k page): research report first, wait for "Approve all". Work silently; one sync line first.**
 - (older) **2026-12-06: LIVE v376 (CAPITAL GAINS TAX CALCULATOR `/capital-gains-tax-calculator/`, deployed commit f2c8cbe3, Pages built, 200, 258 pages). Bing manual submit pending for roth-ira, roi, future-value, capital-gains (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #5 401k CALCULATOR (>100K Medium, `md-files/calcthis-roadmap-2026-11.md` §13e; solo 401k own page?): research report (competitors opened live, IRS figures from primary source), wait for "Approve all". Work silently; one sync line first.**
 
 - (older, session #20) **INCOME TAX CALCULATOR DEPLOYED v369: `/income-tax-calculator/` + `/texas/` + `/california/`, 253 pages. DEPLOYED v369 (commit cb194362, Pages built, 3 URLs 200, IndexNow 253 URLs HTTP 200). Bing manual submit DONE 2026-11-28 (the 3 URLs listed as submitted). GSC requested 2026-11-28. He said "Deploy" after the list of cases not computed. NEXT: wait for his request; later states "as we go"; add the California 2026 tables when the FTB publishes them (late December). Do not send the old first-reply sync line.**
@@ -246,7 +247,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v375 (live; currency picker on ROI + Future Value 2026-12-04, 257 pages)
+- **Asset version:** v378 (live; CAGR calculator 2026-12-07, 260 pages)
 - **Total pages:** 255 stamped at v372
 - **Model:** Sonnet 5
 
@@ -350,6 +351,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 63 (2026-12-07, DEPLOYED v378 2cb24120, Pages built, URL 200; Bing submit + GSC pending): CAGR `/cagr-calculator/` (#6 money roadmap)
+Research `md-files/calcthis-cagr-research.md` ("Approve all"). Engine `CAGR-ENGINE` (`CalcThis.cagrEngine`), init `CalcThis.initCagrCalc` (ids `cag*`, block `CAGR:BEGIN/END` at end of app.js; `cg*` belongs to capital gains), css `CAGR:CSS` (`p-cag`), generator `md-files/gen-cagr-page.js` (chains after 401k). Solves rate / end / start / time; years, months, days or two dates; list of values; fee, inflation, forecast, goal, compare up to 3. Gates PASS: run (228 oracle runs), viewed 12/12, final 90/64/48, parity, preflight (dup 0.4%). Dropped under Approve all: currency picker, CSV/PDF, embed, share link, S&P 500 comparison. Not verified: real phone, other browsers, print, Copy in a real clipboard. NEXT: #7 simple interest.
 
 ## Last session addendum 62 (2026-12-07, DEPLOYED v377 11c1f1fb, Pages built, URL 200; Bing submit + GSC pending): 401(k) `/401k-calculator/` (#5 money roadmap)
 Research `md-files/calcthis-401k-research.md` ("Approve all"). Engine `K401-ENGINE` (`CalcThis.k4Engine`: IRS limits 2025-2027 incl. catch-up 50 and 60-63, match tiers, profit sharing, fees, timing, draws, goal solver, early withdrawal), init `CalcThis.initK401Calc` (ids `k4*`, block at end of app.js), css `K401:CSS` (`p-k4`), generator `md-files/gen-401k-page.js`. Anchor equals calculator.net ($1,711,800). Gates PASS: run (356 oracle runs), viewed 12/12, final 44/58/36, parity, preflight (dup 1.2%). Dropped under Approve all: currency picker, Omnicalculator withdrawal frequencies. Not verified: real phone, other browsers, print, Copy in a real clipboard; vesting/RMD/hardship described not modelled. NEXT: #6 CAGR.
