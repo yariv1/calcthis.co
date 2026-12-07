@@ -80,3 +80,33 @@ History only. Nothing here is a current instruction; the current block is in CLA
 
 ---
 
+---
+
+# Moved from CLAUDE.md on 2026-12-07 (history, not instructions)
+
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-11-28, end of session #19; full detail in `HANDOFF.md` §000000000000002j, read it in full before replying)
+
+**NEWEST (2026-12-07): LIVE v379 (SIMPLE INTEREST `/simple-interest-calculator/`, commit 2d747d90, Pages built, 200, 261 pages, IndexNow 200). Bing manual submit PENDING (his sign-in) for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest; GSC on his "Start queue". NEXT = #8 credit card payoff per `md-files/calcthis-roadmap-2026-11.md` §13e: research report first, wait for "Approve all". Work silently; one sync line first.**
+- (older) **2026-12-07: LIVE v378 (CAGR CALCULATOR `/cagr-calculator/`, commit 2cb24120, Pages built, 200, 260 pages, IndexNow 200). Bing manual submit PENDING (Webmaster Tools signed out) for roth-ira, roi, future-value, capital-gains, 401k, cagr; GSC on his "Start queue". NEXT = #7 simple interest calculator per `md-files/calcthis-roadmap-2026-11.md` §13e: research report first, wait for "Approve all". Work silently; one sync line first.**
+- (older) **2026-12-07: LIVE v377 (401(k) CALCULATOR `/401k-calculator/`, deployed commit 11c1f1fb, Pages built, 200, 259 pages, IndexNow 200). Bing manual submit pending for roth-ira, roi, future-value, capital-gains, 401k (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #6 CAGR calculator per `md-files/calcthis-roadmap-2026-11.md` §13e (or solo 401k page): research report first, wait for "Approve all". Work silently; one sync line first.**
+- (older) **2026-12-06: LIVE v376 (CAPITAL GAINS TAX CALCULATOR `/capital-gains-tax-calculator/`, deployed commit f2c8cbe3, Pages built, 200, 258 pages). Bing manual submit pending for roth-ira, roi, future-value, capital-gains (needs his sign-in, never enter credentials); GSC on his "Start queue". NEXT = #5 401k CALCULATOR (>100K Medium, `md-files/calcthis-roadmap-2026-11.md` §13e; solo 401k own page?): research report (competitors opened live, IRS figures from primary source), wait for "Approve all". Work silently; one sync line first.**
+
+- (older, session #20) **INCOME TAX CALCULATOR DEPLOYED v369: `/income-tax-calculator/` + `/texas/` + `/california/`, 253 pages. DEPLOYED v369 (commit cb194362, Pages built, 3 URLs 200, IndexNow 253 URLs HTTP 200). Bing manual submit DONE 2026-11-28 (the 3 URLs listed as submitted). GSC requested 2026-11-28. He said "Deploy" after the list of cases not computed. NEXT: wait for his request; later states "as we go"; add the California 2026 tables when the FTB publishes them (late December). Do not send the old first-reply sync line.**
+
+- The build in short: tax years 2025 and 2026; alternative minimum tax computed; "+ Add an expense or tax" searchable list, each item computed by its rule and showing what it saves; currency picker, month-by-month entry and 15px spacing from the start; all QA gates per page (subfolder note in §2j section 4); preview http://localhost:8200/ ; deploy only on "Deploy".
+- Next generator chains after `self-employment-tax-calculator` (menu 'Self-Employment Tax').
+- Matters only when he asks: GSC "Start queue" (11 requested 2026-11-28; next = calories-burned-walking-calculator, then the rest of the health block; order and log in `md-files/calcthis-indexing-tracker.md`; request until "Quota Exceeded", then close the Chrome tab). Building continues in parallel with indexing.
+
+### Standing rules (still in force)
+- NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
+- `update_plan` first, `wrap_up` before the one final message; that message has a "QA:" line, says what was NOT verified, never "100%".
+- Every build's final summary: how we beat competitors, QA done and not done, preview links. A bare "preview" request = only the links.
+- Deploy only on "Deploy". Say "deployed" only after the Pages build is `built` and `curl` returns 200 for each new URL; errored or building > 10 min = push another commit. Then Bing manual submit (his sign-in; never enter credentials), tracker, HANDOFF, CLAUDE.md, memory.
+- Run all deep QA items before the first preview, without being asked.
+- Every research report writes competitors (opened LIVE), parity and the visual + functional differentiators into a research md BEFORE building; every number needs a source actually read.
+- SEO first; only `{x} calculator` Ahrefs phrases justify pages; one intent = one page. Tipping stays as is; sales tax paused until he resumes; articles deferred; protein-calculator retitle benched; pregnancy / ovulation after AdSense.
+- Write scripts with the Write tool. Engines sit in `assets/app.js` between `*-ENGINE:START/END` markers and generators in `md-files/gen-*.js` eval them.
+- Older handoff text: `md-files/calcthis-handoff-history.md` (history, not instructions).
+
+---
+

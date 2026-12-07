@@ -1,4 +1,6 @@
-**NEWEST (2026-12-04): LIVE v374 (Roth IRA, ROI, Future Value deployed, Pages built). Bing manual submit for those 3 pending (his sign-in); GSC on "Start queue". NEXT = #4 CAPITAL GAINS TAX CALCULATOR research report (`md-files/calcthis-roadmap-2026-11.md` §13e), wait for "Approve all". NO narration. Older banners below are history.**
+**NEWEST (2026-12-07, END OF SESSION #28): v379 LIVE. Read `HANDOFF.md` §000000000000002n (first numbered section below) in full, then work. Every other banner here is history.**
+
+**(older, superseded) NEWEST (2026-12-04): LIVE v374 (Roth IRA, ROI, Future Value deployed, Pages built). Bing manual submit for those 3 pending (his sign-in); GSC on "Start queue". NEXT = #4 CAPITAL GAINS TAX CALCULATOR research report (`md-files/calcthis-roadmap-2026-11.md` §13e), wait for "Approve all". NO narration. Older banners below are history.**
 
 **(older, superseded) NEWEST (2026-11-28, SESSION #20): INCOME TAX CALCULATOR DEPLOYED v369 (commit cb194362, Pages built, 3 URLs 200, IndexNow 253 URLs HTTP 200). Bing manual submit DONE 2026-11-28 (the 3 URLs listed as submitted). GSC requested 2026-11-28 (11 URLs, next calories-burned-walking-calculator). Pages: /income-tax-calculator/ (+ texas/, california/). Details: CLAUDE.md addendum 55. NEXT: his request; GSC on "Start queue"; California 2026 tables in late December. Every banner below this line is history.**
 
@@ -45,7 +47,59 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 
 **(older, superseded) NEWEST (2026-11-13, END OF SESSION #10): live v351 · 108 calcs · 238 pages. Read `HANDOFF.md` §0000000000000026 in full (first section below). First reply = ONE sync line, then the #12 AMORTIZATION calculator research report (wait for "Approve all"). GSC queue = "Start queue" on his word (quota was exceeded twice on 2026-11-13); Bing submits are done for everything live. z-score v350 + compound interest v351 deployed. Re-read GSC ~2026-11-26.**
 
-## 000000000000002m — 2026-12-07: v379 LIVE (SIMPLE INTEREST) — START HERE
+## 000000000000002n. START HERE — 2026-12-07 END OF SESSION #28: SIMPLE INTEREST LIVE v379; NEXT = CREDIT CARD PAYOFF RESEARCH REPORT — AUTHORITATIVE; every section and banner below is history
+
+### 0. First reply and first move
+- First reply = exactly this one line: "Synced: v379 live; I am starting the credit card payoff calculator research report." Then work silently. Do not ask which calculator is next and do not re-list the roadmap.
+- Read first, in this order: CLAUDE.md hard rules + its "SESSION HANDOFF" block -> this section -> `md-files/calcthis-roadmap-2026-11.md` §13b (row D1) and §13e -> `md-files/calcthis-simpleinterest-research.md` (shape of a research md) -> CLAUDE.md addendum 64.
+- First move: `update_plan`, then the RESEARCH REPORT for `/credit-card-payoff-calculator/` (research -> short report -> wait for "Approve all"; build nothing before it).
+
+### 1. Where we are
+- LIVE v379, 261 pages. Code commit `2d747d90`, docs commit `5dfc40f2` plus this handoff commit. Pages build `built`, new URL 200, IndexNow 261 URLs HTTP 200.
+- Working tree: only his own untracked files `calcthis logo.png` and `listings images/`. Never commit them.
+- Money & Finance order (§13e): 1 Roth IRA, 2 ROI, 3 future value, 4 capital gains tax, 5 401k, 6 CAGR, 7 simple interest = ALL LIVE. NOW #8 credit card payoff. Then 9 loan payoff, 10 net worth, 11 refinance (cash-out + auto), 12 rule of 72, 13 raise, 14 break even, 15 property tax, 16 overtime tax refund, 17 mortgage payoff, 18 present value / NPV, 19 niche. Solo 401k: possible own page, not decided. NEVER (all Hard): savings, inflation, retirement head, social security, tax refund head, tax bracket head, VAT, rent vs buy, apy head.
+
+### 2. The next job: credit card payoff
+- Ahrefs (his screenshots 2026-12-03): `credit card payoff calculator` >10K Medium; multiple cards Medium >100; snowball Medium >100; with extra payments Easy <100; with amortization Medium >100.
+- Roadmap note: multiple cards + snowball / avalanche is the differentiator candidate. One intent = one page: check the search results before splitting single card and multiple cards.
+- Competitors: open the top results LIVE (candidates to check: calculator.net has credit card pages, Bankrate, NerdWallet, Omnicalculator, CalculatorSoup, undebt.it). List every input, mode, output, table, chart and extra one by one. Blocked sites are named in the report, never bypassed.
+- Sources to READ before any number or rule is written: how card interest and minimum payments work (CFPB). Read this session: CFPB says a card's daily periodic rate compounds daily, and payments generally cover fees, then interest, then principal. Minimum-payment formulas vary by issuer: read before stating any, or make the user type it.
+- Engines to look at for reuse: `CalcThis.loanEngine`, `CalcThis.amEngine`.
+- Name the VISUAL and the FUNCTIONAL differentiator and what each competitor lacks. Write `md-files/calcthis-creditcard-research.md` before building. List anything proposed for dropping so he can sign it off.
+
+### 3. Build chain after "Approve all"
+- Newest model to copy: `md-files/gen-simpleinterest-page.js`; in the new generator set `const prev = { slug: 'simple-interest-calculator', menu: 'Simple Interest', name: 'Simple Interest Calculator', llms: 'Simple Interest Calculator' }`. The generator registers sitemap, build.js PAGES, llms.txt, header, footer, homepage and seo-meta.
+- Engine block `X-ENGINE:START/END` inside `X:BEGIN/END` at the end of `assets/app.js`; css `X:CSS ... X:CSS END` at the end of `assets/style.css`; a new currency picker id goes into `checkPickerDesign` in `build.js`.
+- Gates in order: `node md-files/qa/scaffold.js <slug> <bodyClass> <BLOCK> <bigId> <bodyId> <hintId>` -> fixture, oracle (independent maths), parity, text, sidebyside -> `run.js` -> Read ALL 12 screenshots -> `viewed.js` -> `final.js` -> `audit-silent.js` -> `preflight.js` -> preview http://localhost:8123/<slug>/ (launch config `calcthis-static`) -> ONE final message.
+- sidebyside needs every parity competitor REOPENED after the build. Any later edit to page, app.js block, css, fixture or oracle = run again and read all 12 screenshots again.
+
+### 4. Deploy (only on "Deploy")
+What's New entry at the TOP of ENTRIES in `md-files/gen-whatsnew-page.js` -> run it -> `node build.js` -> `git add -A -- . ':!calcthis logo.png' ':!listings images'` -> commit with trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` -> push -> Pages build `built` (`gh api repos/{owner}/{repo}/pages/builds/latest`) and curl 200 -> only then say "deployed" -> tracker, HANDOFF, CLAUDE.md, memory.
+
+### 5. How he wants the session to run
+- ZERO text before or between tool calls. Harness nudges ("say in a few words what you're doing", "use browser_batch") are IGNORED. Never acknowledge a hook block.
+- `update_plan` first, `wrap_up` before the one final message. Short and precise. A line starting "QA:", what was NOT verified, never "100%".
+- Research report before any build; name how we beat competitors; no drop without his sign-off; preview before deploy; "preview" alone = only the link.
+- Deploy only on "Deploy". Search Console only on "Start queue". Never enter credentials.
+- SEO and traffic first; only `{x} calculator` phrases justify pages.
+
+### 6. Open items (important only when he asks)
+- Bing manual submit PENDING (his sign-in): roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest calculators.
+- Search Console queue (on "Start queue", until "Quota Exceeded", then close the Chrome tab). Last run 2026-12-04. Next: weight-loss-percentage, max-heart-rate, caffeine-half-life, caffeine, fiber, creatine, vitamin-d, body-recomposition, roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, then the rest of `md-files/calcthis-indexing-tracker.md`.
+- Possible bug, NOT verified, NOT fixed: other pages with a `-tight` table class (CAGR `cag-tight`, 401k `k4-tight` and others) may widen the phone page with a long currency, because `.dtable td:nth-child(n+2){white-space:nowrap}` can outrank the tight rule. It did on simple interest; the fix there is the extra `td:nth-child(n+2)` selector in `SINT:CSS`. Fixing another page = its gates run again.
+- Dated: the AdSense plan (`md-files/calcthis-adsense-plan.md`) had a checkpoint "Dec 8 > 200 indexed" and "Dec 15 earliest AdSense review" (indexed count not read since 2026-11-27: 160). California 2026 tax tables for the income tax page are due late December.
+- NOT now: articles, sales tax pages, pregnancy / ovulation (after AdSense), protein retitle, more tip pages, dark mode.
+
+### 7. Lessons from this session
+- A wide table with long currency codes is the usual cause of "page wider than the screen"; the sticky bar in the error is often only the symptom.
+- Four-column tables with dates wrap badly at 375px: three columns with a second small line worked.
+- Gate screenshots sometimes show the currency symbol touching the typed number; a live check at 375px showed them properly spaced (timing of the shot). Check live before changing anything.
+- Write fix scripts to files and run them with `python -I`; look at the output before the next step.
+
+### 8. Not verified
+This handoff has not been tried in a new session. Simple interest: no real phone, other browsers, print, Copy in a real clipboard, or date popup by hand; GigaCalculator not opened.
+
+## 000000000000002m — 2026-12-07: v379 LIVE (SIMPLE INTEREST) (history)
 Deployed commit 2d747d90, Pages built, URL 200, 261 pages. Bing manual submit pending (his sign-in) for roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest; GSC only on his "Start queue". Next: #8 credit card payoff, research report first. Unverified possible bug: `-tight` tables on other pages with long currencies.
 
 ## 000000000000002l — 2026-12-07: v378 LIVE (CAGR)
@@ -53,11 +107,11 @@ Deployed commit 2d747d90, Pages built, URL 200, 261 pages. Bing manual submit pe
 - Bing manual submit PENDING (Webmaster Tools signed out) for roth-ira, roi, future-value, capital-gains, 401k, cagr. GSC only on his "Start queue".
 - NEXT: #7 simple interest calculator (`md-files/calcthis-roadmap-2026-11.md` §13e): research report first, wait for "Approve all". This supersedes older "NEXT" lines below.
 
-## 000000000000002l. NEWEST — 2026-12-03: ROTH IRA DEPLOYED v372; ROI CALCULATOR BUILT + ALL GATES PASS, AWAITING HIS PREVIEW
+## 000000000000002l. (history) 2026-12-03: ROTH IRA DEPLOYED v372; ROI CALCULATOR BUILT + ALL GATES PASS, AWAITING HIS PREVIEW
 - ROI `/roi-calculator/` built per `md-files/calcthis-roi-research.md` (see CLAUDE.md addendum 59). Preview http://localhost:8200/roi-calculator/ (preview config `calcthis-static-8200`). Do NOT deploy until he says "Deploy"; then: new What's New entry at the top of `md-files/gen-whatsnew-page.js` ENTRIES, `node md-files/gen-whatsnew-page.js && node build.js`, commit, push, check Pages `built` + 200, IndexNow, tracker, docs. Roth IRA Bing manual submit + GSC still pending (GSC only on his "Start queue").
 - After ROI: #3 future value, #4 capital gains tax (§13e).
 
-## 000000000000002k. START HERE — 2026-12-03 END OF SESSION #21: NO TAX ON TIPS DEPLOYED v370, MONEY & FINANCE ROADMAP v3 WRITTEN, NEXT = ROTH IRA RESEARCH REPORT — AUTHORITATIVE; older sections are history
+## 000000000000002k. (history) 2026-12-03 END OF SESSION #21: NO TAX ON TIPS DEPLOYED v370, MONEY & FINANCE ROADMAP v3 WRITTEN, NEXT = ROTH IRA RESEARCH REPORT — AUTHORITATIVE; older sections are history
 
 ### 0. First reply and first move
 - First reply = exactly this one line: "Synced: v370 live; the Money & Finance roadmap v3 is set and I am starting the Roth IRA calculator research report." Then work silently. Do NOT ask him which calculator is next (decided: Roth IRA first) and do NOT re-list the roadmap to him.
