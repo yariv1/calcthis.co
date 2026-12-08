@@ -1,4 +1,6 @@
-**NEWEST (2026-12-08, SESSION #29): v380 LIVE. Read `HANDOFF.md` §000000000000002o (first numbered section below). Every other banner here is history.**
+**NEWEST (2026-12-08, SESSION #30): v381 LIVE. Read `HANDOFF.md` §000000000000002p (first numbered section below). Every other banner here is history.**
+
+**(older, superseded) (2026-12-08, SESSION #29): v380 LIVE. Read `HANDOFF.md` §000000000000002o (first numbered section below). Every other banner here is history.**
 
 **(older, superseded) (2026-12-07, END OF SESSION #28): v379 LIVE. Read `HANDOFF.md` §000000000000002n (first numbered section below) in full, then work. Every other banner here is history.**
 
@@ -48,6 +50,15 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 **(older, superseded) UPDATE 2026-11-12 (later): UNIT-PAIR CONTENT FIX DEPLOYED v344 (CLAUDE.md addendum 40). Step (2) of his 'do all' is done; NEXT = (3) tip pages + sales-tax states research report; GSC queue now also includes the 18 pair pages + 4 changed state items; Bing manual submit of the 18 pair URLs pending (he must be signed in).**
 
 **(older, superseded) NEWEST (2026-11-13, END OF SESSION #10): live v351 · 108 calcs · 238 pages. Read `HANDOFF.md` §0000000000000026 in full (first section below). First reply = ONE sync line, then the #12 AMORTIZATION calculator research report (wait for "Approve all"). GSC queue = "Start queue" on his word (quota was exceeded twice on 2026-11-13); Bing submits are done for everything live. z-score v350 + compound interest v351 deployed. Re-read GSC ~2026-11-26.**
+
+## 000000000000002p. START HERE — 2026-12-08 SESSION #30: LOAN PAYOFF + CAR LOAN PAYOFF LIVE v381; NEXT = NET WORTH RESEARCH REPORT — AUTHORITATIVE; every section and banner below is history
+
+- **State:** v381 live, 264 pages. `/loan-payoff-calculator/` and `/car-loan-payoff-calculator/` (commit c89e768c, Pages built, both 200, IndexNow 264 URLs HTTP 200). Details: CLAUDE.md addendum 66.
+- **First reply:** "Synced: v381 live; I am starting the net worth calculator research report." Then work silently.
+- **Next job:** #10 net worth calculator research report (`md-files/calcthis-roadmap-2026-11.md` §13e), wait for "Approve all".
+- **Pending:** Bing manual submit for the two new URLs (Webmaster Tools signed out; his sign-in). Google Search Console only on "Start queue" (both new URLs added to the tracker).
+- **Never commit:** `calcthis logo.png`, `listings images/` (his untracked files).
+- **Rules:** standing rules in CLAUDE.md (no narration, one final message with a "QA:" line, deploy only on "Deploy", all QA gates).
 
 ## 000000000000002o. START HERE — 2026-12-08 SESSION #29: CREDIT CARD PAYOFF LIVE v380; NEXT = LOAN PAYOFF RESEARCH REPORT — AUTHORITATIVE; every section and banner below is history
 

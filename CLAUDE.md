@@ -220,14 +220,15 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-08, session #29; full detail in `HANDOFF.md` §000000000000002o, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-08, session #30; full detail in `HANDOFF.md` §000000000000002p, read it before replying)
 
-- **State:** LIVE v380, 262 pages, credit card payoff deployed (commit 997415fc, Pages built, 200).
-- **Next job:** #9 loan payoff calculator RESEARCH REPORT (roadmap §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
-- **First reply:** exactly "Synced: v380 live; I am starting the loan payoff calculator research report." Then work silently.
-- **Build model:** `md-files/gen-creditcard-page.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
-- Bing manual submit DONE 2026-12-08 (all 8 listed as submitted: roth-ira, roi, future-value, capital-gains, 401k, cagr, simple-interest, credit-card-payoff).
+- **State:** LIVE v381, 264 pages, loan payoff + car loan payoff deployed (commit c89e768c, Pages built, both 200).
+- **Next job:** #10 net worth calculator RESEARCH REPORT (roadmap §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
+- **First reply:** exactly "Synced: v381 live; I am starting the net worth calculator research report." Then work silently.
+- **Build model:** `md-files/gen-loanpayoff-pages.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
+- Bing manual submit PENDING for loan-payoff + car-loan-payoff (Webmaster Tools was signed out 2026-12-08; he signs in, never enter credentials).
 - **Only when he asks:** Search Console on "Start queue".
+- Never run a replace over all of `assets/app.js` by a code string: limit it to the page's own block (a first-match replace changed the self-employment block on 2026-12-08; preflight caught it).
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
@@ -244,8 +245,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v380 (live; credit card payoff calculator 2026-12-08, 262 pages)
-- **Total pages:** 262 stamped at v380
+- **Asset version:** v381 (live; loan payoff + car loan payoff 2026-12-08, 264 pages)
+- **Total pages:** 264 stamped at v381
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -348,6 +349,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 66 (2026-12-08, DEPLOYED v381 c89e768c, Pages built, URLs 200; Bing + GSC pending): LOAN PAYOFF `/loan-payoff-calculator/` + CAR LOAN PAYOFF `/car-loan-payoff-calculator/` (#9 money roadmap)
+Research `md-files/calcthis-loanpayoff-research.md` ("Approve all"). Engine `PAYOFF-ENGINE` (`CalcThis.lpEngine`), init `CalcThis.initPayoffCalc('loan'|'car')` (ids `lp*`, block `PAYOFF:BEGIN/END` at end of app.js), css `PAYOFF:CSS` (`p-lp`), generator `md-files/gen-loanpayoff-pages.js` (chains after credit card payoff). Month grid, balance chart, payment for a target month, payoff amount on a date, penalty-net savings, Rule of 78, lump sum now vs spread, car value vs payoff. Gates PASS for both: run (206 / 208 oracle runs), viewed 12/12, final, parity, preflight (dup 1.9% / 0.0%). Dropped under Approve all: dated ledger, escrow/savings schedules, XLSX/DOCX export, save file, vehicle price sliders. Not verified: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site, date picker by hand, Bankrate. NEXT: #10 net worth.
 
 ## Last session addendum 65 (2026-12-08, DEPLOYED v380 997415fc, Pages built, URL 200; Bing submitted, GSC pending): CREDIT CARD PAYOFF `/credit-card-payoff-calculator/` (#8 money roadmap)
 Research `md-files/calcthis-creditcard-research.md` (approved: build everything except card offers). Engine `CARD-ENGINE` (`CalcThis.cardEngine`), init `CalcThis.initCardCalc` (ids `cd*`, block `CARD:BEGIN/END` at end of app.js), css `CARD:CSS` (`p-cd`), generator `md-files/gen-creditcard-page.js`. One or several cards, payment or target date, three payoff orders, issuer minimum formulas (Chase, Citi, American Express, one agreement each), promo rates, new spending, one-offs, balance transfer and consolidation loan checks, share link (hash stripped before Google Analytics loads), CSV, print, embed. Gates PASS: run (225 oracle runs), viewed 12/12, final 102/38/48, parity, preflight (dup 1.2%). Not verified: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site. NEXT: #9 loan payoff.
