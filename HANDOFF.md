@@ -56,7 +56,7 @@ _(older, superseded) Rewritten 2026-11-08 at the end of session #6 PART 2 (profi
 - **State:** v381 live, 264 pages. `/loan-payoff-calculator/` and `/car-loan-payoff-calculator/` (commit c89e768c, Pages built, both 200, IndexNow 264 URLs HTTP 200). Details: CLAUDE.md addendum 66.
 - **First reply:** "Synced: v381 live; I am starting the net worth calculator research report." Then work silently.
 - **Next job:** #10 net worth calculator research report (`md-files/calcthis-roadmap-2026-11.md` §13e), wait for "Approve all".
-- **Pending:** Bing manual submit for the two new URLs (Webmaster Tools signed out; his sign-in). Google Search Console only on "Start queue" (both new URLs added to the tracker).
+- **Pending:** Bing manual submit DONE 2026-12-08 (both new URLs listed). Google Search Console only on "Start queue" (both new URLs added to the tracker).
 - **Never commit:** `calcthis logo.png`, `listings images/` (his untracked files).
 - **Rules:** standing rules in CLAUDE.md (no narration, one final message with a "QA:" line, deploy only on "Deploy", all QA gates).
 

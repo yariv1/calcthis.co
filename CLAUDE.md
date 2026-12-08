@@ -226,7 +226,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 - **Next job:** #10 net worth calculator RESEARCH REPORT (roadmap §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
 - **First reply:** exactly "Synced: v381 live; I am starting the net worth calculator research report." Then work silently.
 - **Build model:** `md-files/gen-loanpayoff-pages.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
-- Bing manual submit PENDING for loan-payoff + car-loan-payoff (Webmaster Tools was signed out 2026-12-08; he signs in, never enter credentials).
+- Bing manual submit DONE 2026-12-08 for loan-payoff + car-loan-payoff (both listed as submitted).
 - **Only when he asks:** Search Console on "Start queue".
 - Never run a replace over all of `assets/app.js` by a code string: limit it to the page's own block (a first-match replace changed the self-employment block on 2026-12-08; preflight caught it).
 
@@ -350,7 +350,7 @@ Total live calculators: **89** (v322, + max heart rate, v321, + weight loss perc
 
 ---
 
-## Last session addendum 66 (2026-12-08, DEPLOYED v381 c89e768c, Pages built, URLs 200; Bing + GSC pending): LOAN PAYOFF `/loan-payoff-calculator/` + CAR LOAN PAYOFF `/car-loan-payoff-calculator/` (#9 money roadmap)
+## Last session addendum 66 (2026-12-08, DEPLOYED v381 c89e768c, Pages built, URLs 200; Bing submitted, GSC pending): LOAN PAYOFF `/loan-payoff-calculator/` + CAR LOAN PAYOFF `/car-loan-payoff-calculator/` (#9 money roadmap)
 Research `md-files/calcthis-loanpayoff-research.md` ("Approve all"). Engine `PAYOFF-ENGINE` (`CalcThis.lpEngine`), init `CalcThis.initPayoffCalc('loan'|'car')` (ids `lp*`, block `PAYOFF:BEGIN/END` at end of app.js), css `PAYOFF:CSS` (`p-lp`), generator `md-files/gen-loanpayoff-pages.js` (chains after credit card payoff). Month grid, balance chart, payment for a target month, payoff amount on a date, penalty-net savings, Rule of 78, lump sum now vs spread, car value vs payoff. Gates PASS for both: run (206 / 208 oracle runs), viewed 12/12, final, parity, preflight (dup 1.9% / 0.0%). Dropped under Approve all: dated ledger, escrow/savings schedules, XLSX/DOCX export, save file, vehicle price sliders. Not verified: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site, date picker by hand, Bankrate. NEXT: #10 net worth.
 
 ## Last session addendum 65 (2026-12-08, DEPLOYED v380 997415fc, Pages built, URL 200; Bing submitted, GSC pending): CREDIT CARD PAYOFF `/credit-card-payoff-calculator/` (#8 money roadmap)
