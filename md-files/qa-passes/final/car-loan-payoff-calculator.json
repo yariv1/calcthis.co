@@ -1,0 +1,14 @@
+{
+ "slug": "car-loan-payoff-calculator",
+ "pass": true,
+ "at": "2026-12-08T07:45:41.735Z",
+ "passHash": "ab03b146bacd5820",
+ "scriptHash": "4d07a54204d7232a",
+ "cats": {
+  "textVsTool": 70,
+  "extremes": 38,
+  "visual": 32
+ },
+ "runs": 42,
+ "fails": []
+}

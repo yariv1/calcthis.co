@@ -4669,3 +4669,60 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .cd-embed .p-cd header,.cd-embed .p-cd .hero,.cd-embed .p-cd .related-calcs,.cd-embed .p-cd .content,.cd-embed .p-cd .site-footer,.cd-embed .p-cd .mbar,.cd-embed .p-cd .cd-panel{display:none!important}
 @media print{.p-cd header,.p-cd .hero,.p-cd .related-calcs,.p-cd .content,.p-cd .site-footer,.p-cd .mbar,.p-cd .cc-tools,.p-cd .cd-panel,.p-cd #fbBtn{display:none!important}.p-cd .grid{display:block}.p-cd .grid > .card:first-child{display:none}}
 /* CARD:CSS END */
+/* PAYOFF:CSS ---- loan payoff and car loan payoff calculators (page class p-lp, also p-cc) ---- */
+.p-lp .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-lp .sl-head .card-h2{margin:0}
+.p-lp .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-lp .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-lp .av-note:empty,.p-lp .cb-note:empty{display:none}
+.p-lp .av-note,.p-lp .cb-note{margin-bottom:15px}
+.p-lp .lp-add{margin:0 0 15px}
+.p-lp .lp-pair{display:flex;gap:13px;align-items:flex-start}
+.p-lp .lp-pair>.fld{flex:1 1 0;min-width:0}
+.p-lp .lp-pair .inp,.p-lp .lp-pair input{min-width:0;width:100%}
+.p-lp .lp-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-lp .lp-chips > span{flex:1 0 100%}
+.p-lp .lp-ex{margin:10px 0 0;text-align:center}
+.p-lp #lpBody > div{min-width:0}
+.p-lp .lp-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-lp .lp-bar i{display:block;height:100%}
+.p-lp .lp-p{background:#37503F}
+.p-lp .lp-i{background:#D4AC6C}
+.p-lp .lp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-lp .lp-key span{display:inline-flex;align-items:center;gap:6px}
+.p-lp .lp-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-lp .lp-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-lp .lp-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-lp .lp-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-lp #lpBody .dtable{width:100%}
+.p-lp #lpBody .dtable td:nth-child(n+2),.p-lp #lpBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-lp #lpBody tr.lp-sum td{background:#FBF1DC;font-weight:700}
+.p-lp #lpBody .dtable td,.p-lp #lpBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-lp #lpBody .dtable td.lp-n{white-space:nowrap}
+.p-lp #lpBody table.lp-tight td,.p-lp #lpBody table.lp-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-lp #lpBody table.lp-stack,.p-lp #lpBody table.lp-stack tbody,.p-lp #lpBody table.lp-stack tr{display:block;width:100%}
+.p-lp #lpBody table.lp-stack thead{display:none}
+.p-lp #lpBody table.lp-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-lp #lpBody table.lp-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-lp #lpBody table.lp-stack td.lp-n{white-space:normal}
+.p-lp #lpBody table.lp-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-lp #lpBody table.lp-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-lp .lp-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-lp .lp-panel{margin-top:6px}
+.p-lp .lp-pbtn{margin:8px 0}
+.p-lp .lp-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-lp .lp-pow{text-align:center;font-size:14px;margin:12px 0 0}
+.lp-embed .p-lp header,.lp-embed .p-lp .hero,.lp-embed .p-lp .related-calcs,.lp-embed .p-lp .content,.lp-embed .p-lp .site-footer,.lp-embed .p-lp .mbar,.lp-embed .p-lp .lp-panel{display:none!important}
+@media print{.p-lp header,.p-lp .hero,.p-lp .related-calcs,.p-lp .content,.p-lp .site-footer,.p-lp .mbar,.p-lp .cc-tools,.p-lp .lp-panel,.p-lp #fbBtn{display:none!important}.p-lp .grid{display:block}.p-lp .grid > .card:first-child{display:none}}
+.p-lp .lp-one{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-lp .lp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-lp .lp-link{margin:-6px 0 15px}
+.p-lp .lp-cells{display:flex;flex-wrap:wrap;margin:6px 0 8px}
+.p-lp .lp-cells i{display:block;border-radius:2px;box-sizing:border-box}
+.p-lp .lp-big{gap:4px}.p-lp .lp-big i{width:18px;height:18px}
+.p-lp .lp-mid{gap:3px}.p-lp .lp-mid i{width:12px;height:12px}
+.p-lp .lp-small{gap:2px}.p-lp .lp-small i{width:8px;height:8px}
+.p-lp .lp-pay{background:#37503F}
+.p-lp .lp-last{background:#B5761F}
+.p-lp .lp-cells .lp-cut,.p-lp .lp-sw.lp-cut{background:linear-gradient(135deg,transparent 42%,#8F5C13 42%,#8F5C13 58%,transparent 58%),#F3E2BF}
+/* PAYOFF:CSS END */

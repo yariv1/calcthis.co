@@ -1,0 +1,496 @@
+{
+ "slug": "car-loan-payoff-calculator",
+ "bodyClass": "p-lp",
+ "blocks": [
+  "PAYOFF"
+ ],
+ "result": {
+  "big": "lpBig",
+  "body": "lpBody",
+  "hint": "lpHint"
+ },
+ "required": [
+  "lpBal",
+  "lpAmt",
+  "lpTerm",
+  "lpLeft",
+  "lpRate",
+  "lpPay",
+  "lpBy"
+ ],
+ "fill": [
+  [
+   "click",
+   "lpClear"
+  ],
+  [
+   "seg",
+   "lpKnow",
+   "bal"
+  ],
+  [
+   "seg",
+   "lpGoal",
+   "when"
+  ],
+  [
+   "set",
+   "lpBal",
+   "14000"
+  ],
+  [
+   "set",
+   "lpRate",
+   "7.5"
+  ],
+  [
+   "set",
+   "lpPay",
+   "400"
+  ]
+ ],
+ "optionalSamples": {
+  "lpExtra": [
+   "100",
+   "50"
+  ],
+  "lpFees": [
+   "25",
+   "10"
+  ],
+  "lpLast": [
+   "1 March 2027",
+   "2027-03-01"
+  ],
+  "lpOn": [
+   "20 March 2027",
+   "2027-03-20"
+  ],
+  "lpFindM": [
+   "36",
+   "48"
+  ],
+  "lpYA": [
+   "500",
+   "1000"
+  ],
+  "lpBall": [
+   "24",
+   "12"
+  ],
+  "lpSkip": [
+   "3, 4",
+   "5"
+  ],
+  "lpNR": [
+   "11",
+   "5"
+  ],
+  "lpNM": [
+   "13",
+   "6"
+  ],
+  "lpStart": [
+   "Jan 2027",
+   "June 2027"
+  ],
+  "lpPen": [
+   "2",
+   "3"
+  ],
+  "lpLump": [
+   "2000",
+   "500"
+  ],
+  "lpSpread": [
+   "6",
+   "18"
+  ],
+  "lpCar": [
+   "12500",
+   "9000"
+  ],
+  "lpDrop": [
+   "12",
+   "20"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "lpKnow",
+    "orig"
+   ],
+   [
+    "set",
+    "lpAmt",
+    "25000"
+   ],
+   [
+    "set",
+    "lpTerm",
+    "60"
+   ],
+   [
+    "set",
+    "lpLeft",
+    "36"
+   ],
+   [
+    "set",
+    "lpExtra",
+    "100"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "lpGoal",
+    "date"
+   ],
+   [
+    "set",
+    "lpBy",
+    "24"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "lpGoal",
+    "date"
+   ],
+   [
+    "set",
+    "lpBy",
+    "Jun 2030"
+   ],
+   [
+    "set",
+    "lpPay",
+    ""
+   ]
+  ],
+  [
+   [
+    "seg",
+    "lpGoal",
+    "now"
+   ],
+   [
+    "set",
+    "lpLast",
+    "2027-03-01"
+   ],
+   [
+    "set",
+    "lpOn",
+    "2027-03-20"
+   ],
+   [
+    "set",
+    "lpFees",
+    "25"
+   ]
+  ],
+  [
+   [
+    "set",
+    "lpExtra",
+    "100"
+   ],
+   [
+    "set",
+    "lpYA",
+    "500"
+   ],
+   [
+    "click",
+    "lpAddOne"
+   ],
+   [
+    "set",
+    "lpOA1",
+    "1000"
+   ],
+   [
+    "set",
+    "lpOM1",
+    "3"
+   ]
+  ],
+  [
+   [
+    "set",
+    "lpPen",
+    "2"
+   ],
+   [
+    "set",
+    "lpLump",
+    "2000"
+   ],
+   [
+    "set",
+    "lpSpread",
+    "12"
+   ],
+   [
+    "set",
+    "lpExtra",
+    "50"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "lpKnow",
+    "orig"
+   ],
+   [
+    "set",
+    "lpAmt",
+    "25000"
+   ],
+   [
+    "set",
+    "lpTerm",
+    "60"
+   ],
+   [
+    "set",
+    "lpLeft",
+    "36"
+   ],
+   [
+    "seg",
+    "lpPre",
+    "yes"
+   ],
+   [
+    "set",
+    "lpPen",
+    "3"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "lpBi",
+    "yes"
+   ],
+   [
+    "set",
+    "lpStart",
+    "Jan 2027"
+   ]
+  ],
+  [
+   [
+    "set",
+    "lpFreq",
+    "week"
+   ],
+   [
+    "set",
+    "lpPay",
+    "100"
+   ],
+   [
+    "set",
+    "lpComp",
+    "day"
+   ],
+   [
+    "seg",
+    "lpView",
+    "year"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "lpType",
+    "prin"
+   ],
+   [
+    "set",
+    "lpPay",
+    "500"
+   ],
+   [
+    "set",
+    "lpNR",
+    "11"
+   ],
+   [
+    "set",
+    "lpNM",
+    "13"
+   ],
+   [
+    "set",
+    "lpSkip",
+    "3"
+   ]
+  ],
+  [
+   [
+    "set",
+    "lpPay",
+    "10"
+   ]
+  ],
+  [
+   [
+    "set",
+    "lpBal",
+    "2500000"
+   ],
+   [
+    "set",
+    "lpPay",
+    "15000"
+   ],
+   [
+    "set",
+    "lpExtra",
+    "999999"
+   ]
+  ],
+  [
+   [
+    "set",
+    "lpCar",
+    "12500"
+   ],
+   [
+    "set",
+    "lpExtra",
+    "100"
+   ],
+   [
+    "set",
+    "lpDrop",
+    "12"
+   ]
+  ]
+ ],
+ "scrollTo": "lpBody",
+ "errorState": [
+  [
+   "set",
+   "lpBal",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "lpBal": [
+   "0",
+   "100",
+   "14000",
+   "230000",
+   "5000000"
+  ],
+  "lpAmt": [
+   "0",
+   "25000",
+   "900000"
+  ],
+  "lpTerm": [
+   "1",
+   "60",
+   "360"
+  ],
+  "lpLeft": [
+   "1",
+   "36",
+   "700"
+  ],
+  "lpRate": [
+   "0",
+   "4.5",
+   "9",
+   "36",
+   "100"
+  ],
+  "lpPay": [
+   "0",
+   "10",
+   "420",
+   "5000"
+  ],
+  "lpExtra": [
+   "0",
+   "100",
+   "100000"
+  ],
+  "lpBy": [
+   "1",
+   "24",
+   "Jun 2030",
+   "Jan 2020"
+  ],
+  "lpFees": [
+   "0",
+   "25"
+  ],
+  "lpLast": [
+   "2027-03-01",
+   "2020-01-01"
+  ],
+  "lpOn": [
+   "2027-03-20",
+   "2026-01-01"
+  ],
+  "lpYA": [
+   "0",
+   "500"
+  ],
+  "lpBall": [
+   "1",
+   "24"
+  ],
+  "lpSkip": [
+   "2",
+   "3, 4"
+  ],
+  "lpNR": [
+   "0",
+   "18"
+  ],
+  "lpNM": [
+   "1",
+   "30"
+  ],
+  "lpPen": [
+   "0",
+   "2",
+   "100"
+  ],
+  "lpLump": [
+   "500",
+   "100000"
+  ],
+  "lpSpread": [
+   "1",
+   "24"
+  ],
+  "lpStart": [
+   "Jan 2027",
+   "x"
+  ],
+  "lpCar": [
+   "0",
+   "500",
+   "12500",
+   "90000"
+  ],
+  "lpDrop": [
+   "0",
+   "12",
+   "99"
+  ]
+ }
+}

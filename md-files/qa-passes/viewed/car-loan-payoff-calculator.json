@@ -1,0 +1,19 @@
+{
+ "slug": "car-loan-payoff-calculator",
+ "hash": "ab03b146bacd5820",
+ "shots": [
+  "car-loan-payoff-calculator-1-empty-mobile.png",
+  "car-loan-payoff-calculator-2-filled-mobile.png",
+  "car-loan-payoff-calculator-3-result-mobile.png",
+  "car-loan-payoff-calculator-4-advanced-mobile.png",
+  "car-loan-payoff-calculator-5-error-mobile.png",
+  "car-loan-payoff-calculator-6-after-chaos-mobile.png",
+  "car-loan-payoff-calculator-1-empty-desktop.png",
+  "car-loan-payoff-calculator-2-filled-desktop.png",
+  "car-loan-payoff-calculator-3-result-desktop.png",
+  "car-loan-payoff-calculator-4-advanced-desktop.png",
+  "car-loan-payoff-calculator-5-error-desktop.png",
+  "car-loan-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-08T07:45:37.742Z"
+}

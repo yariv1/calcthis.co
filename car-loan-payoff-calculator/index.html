@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Loan Payoff Calculator: Pay It Off Early</title>
+<meta name="description" content="Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free.">
+<link rel="canonical" href="https://calcthis.co/car-loan-payoff-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Car Loan Payoff Calculator: Pay It Off Early">
+<meta property="og:description" content="Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free.">
+<meta property="og:url" content="https://calcthis.co/car-loan-payoff-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=381">
+<script>if(location.hash.indexOf('#d=')===0){window.__lpHash=location.hash;history.replaceState(null,'',location.pathname+location.search)}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Car Loan Payoff Calculator",
+  "url": "https://calcthis.co/car-loan-payoff-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free car loan payoff calculator for an existing auto loan: months left, remaining balance, extra payments, payment needed to finish by a month, payoff amount on a date, car value against payoff amount, prepayment penalty and Rule of 78 precomputed interest checks."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I pay off my car loan early?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask your lender how extra money is applied, check the contract for a penalty, then add a fixed amount to each payment or send a lump sum marked for principal. On $14,000 at 7.5%, $50 more a month saves $231.70."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is left on my car loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your latest statement shows it. Without one, choose “The original loan”: $25,000 at 8% for 60 months with 36 months left leaves about $16,176.41, if no payment was missed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What payment clears my car in two years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For $14,000 at 7.5% it is $630.00 a month. Choose “By a date” and type your own month or number of months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the payoff quote higher than my balance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Interest keeps running after your last payment, about $2.88 a day on $14,000 at 7.5%, and the quote can include unpaid fees or a penalty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sell a car that still has a loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The loan has to be paid off for the title to be released, so compare the payoff amount with what a buyer would pay. If the car is worth less, you would need to cover the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does upside down on a car loan mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means you owe more than the car is worth, also called negative equity. Type the car’s value to see the gap, and a yearly value loss to see when the balance drops below it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a penalty for paying off an auto loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the contract and on state law. Look for a prepayment clause before you sign or before you pay the loan off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a precomputed auto loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The total interest is worked out at the start and built into the payments. Extra payments do not reduce it. If you pay the loan off you may get back unearned interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Rule of 78?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A way of working out that refund which counts more interest as earned in the early months. US law bars it for precomputed consumer loans longer than 61 months made after September 1993."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work for a truck, motorcycle or boat loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if it is paid in regular installments. The car value box takes the value of whatever you financed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my car loan details stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No account is needed and the sums are done on your device. Numbers go into a link only if you press Share these numbers, and the part after the # sign is not sent to our server."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Car Loan Payoff Calculator",
+      "item": "https://calcthis.co/car-loan-payoff-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Car Loan Payoff Calculator: Pay It Off Early">
+<meta name="twitter:description" content="Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-lp">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/car-loan-payoff-calculator/" class="current">Car Loan Payoff</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Own your car sooner</div>
+    <h1>Car Loan Payoff Calculator</h1>
+    <p>See when your car is fully yours. With $14,000 left at 7.5% and $400 a month you have <strong>3 years 4 months</strong> to go; another $100 a month ends it 9 months sooner.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div id="lpMain">
+        <div class="sl-head"><h2 class="card-h2">Your car loan</h2><div class="csel sl-cur" id="lpCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you know?</span><div class="seg cc-seg" id="lpKnow" role="group" aria-label="What do you know?"><button type="button" data-v="bal" class="on">My balance</button><button type="button" data-v="orig">The original loan</button></div></div>
+        <div id="lpBalF"><div class="fld"><label class="lab" for="lpBal">Amount still owed on the car <span class="unit">$</span></label><div class="inp"><input id="lpBal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 14,000"></div></div><p class="av-note" id="lpBalNote" style="display:none"></p></div>
+        <div id="lpOrigF" style="display:none">
+          <div class="fld"><label class="lab" for="lpAmt">Amount you borrowed <span class="unit">$</span></label><div class="inp"><input id="lpAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25,000"></div></div><p class="av-note" id="lpAmtNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpTerm">Loan term in months</label><div class="inp"><input id="lpTerm" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 60"></div></div><p class="av-note" id="lpTermNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpLeft">Months left to pay</label><div class="inp"><input id="lpLeft" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 36"></div></div><p class="av-note" id="lpLeftNote" style="display:none"></p>
+        </div>
+        <div class="fld"><label class="lab" for="lpRate">Interest rate a year <span class="unit">%</span></label><div class="inp"><input id="lpRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7.5"></div></div><p class="av-note" id="lpRateNote" style="display:none"></p>
+        <div id="lpPayF">
+          <div class="fld"><label class="lab" for="lpPay"><span id="lpPayLab">Payment you make now</span> <span class="unit">$</span></label><div class="inp"><input id="lpPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 400"></div></div><p class="av-note" id="lpPayNote" style="display:none"></p>
+          <p class="lp-link"><button class="linkbtn" id="lpFindBtn" type="button" aria-expanded="false">I do not know my rate</button></p>
+          <div id="lpFindF" style="display:none"><div class="fld"><label class="lab" for="lpFindM">Months left on your statement</label><div class="inp"><input id="lpFindM" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 36"></div></div><p class="av-note" id="lpFindNote" style="display:none"></p><p class="lp-link"><button class="linkbtn" id="lpUseRate" type="button" style="display:none">Use this rate</button></p></div>
+        </div>
+        <div class="fld"><span class="lab">What do you want to know?</span><div class="seg cc-seg" id="lpGoal" role="group" aria-label="What do you want to know?"><button type="button" data-v="when" class="on">When it ends</button><button type="button" data-v="date">By a date</button><button type="button" data-v="now">Payoff amount</button></div></div>
+        <div id="lpByF" style="display:none"><div class="fld"><label class="lab" for="lpBy">Be done by</label><div class="inp"><input id="lpBy" type="text" inputmode="text" autocomplete="off" placeholder="e.g. Jun 2028"></div></div><p class="av-note" id="lpByNote" style="display:none"></p></div>
+        <div id="lpNowF" style="display:none">
+          <div class="fld"><label class="lab" for="lpLast">Date of your last payment</label><div class="inp"><input id="lpLast" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 1 March 2027"></div></div><p class="av-note" id="lpLastNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpOn">Date you want to pay it off</label><div class="inp"><input id="lpOn" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 20 March 2027"></div></div><p class="av-note" id="lpOnNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpFees">Unpaid fees (optional) <span class="unit">$</span></label><div class="inp"><input id="lpFees" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"></div></div><p class="av-note" id="lpFeesNote" style="display:none"></p>
+        </div>
+        <div class="fld"><label class="lab" for="lpExtra">Extra you could add each time (optional) <span class="unit">$</span></label><div class="inp"><input id="lpExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100"></div></div><p class="av-note" id="lpExtraNote" style="display:none"></p>
+        <div class="chips lp-chips" id="lpChips"><span>Add to the extra:</span> <button type="button" data-v="25">+25</button><button type="button" data-v="50">+50</button><button type="button" data-v="100">+100</button><button type="button" data-v="250">+250</button></div>
+        <div class="fld"><label class="lab" for="lpCar">What the car is worth today (optional) <span class="unit">$</span></label><div class="inp"><input id="lpCar" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,500"></div></div><p class="av-note" id="lpCarNote0" style="display:none"></p>
+        </div>
+        <div class="res-hint" id="lpHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="lpAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">More ways to pay</p>
+          <div class="fld"><label class="lab" for="lpYA">Yearly extra payment <span class="unit">$</span></label><div class="inp"><input id="lpYA" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></div></div><p class="av-note" id="lpYANote" style="display:none"></p>
+          <div class="fld"><span class="lab">Month of the yearly extra</span><div class="csel" id="lpYM" data-value="0"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Month of the yearly extra"><span class="csel-val">January</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="0">January</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="1">February</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="2">March</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="3">April</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="4">May</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="5">June</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="6">July</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="7">August</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="8">September</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="9">October</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="10">November</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="11">December</button></div></div></div>
+          <div id="lpOnes"></div>
+          <p class="lp-add"><button class="linkbtn" id="lpAddOne" type="button">+ Add a one-time payment</button></p>
+          <div class="fld"><span class="lab">Pay half every two weeks?</span><div class="seg cc-seg" id="lpBi" role="group" aria-label="Pay half every two weeks?"><button type="button" data-v="no" class="on">No</button><button type="button" data-v="yes">Yes</button></div></div>
+          <p class="av-note" id="lpBiNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpBall">Pay off the rest in month</label><div class="inp"><input id="lpBall" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 24"></div></div><p class="av-note" id="lpBallNote" style="display:none"></p>
+          <div class="proj-sep"></div>
+          <p class="zs-sech">How your loan works</p>
+          <div class="fld"><span class="lab">Payments are made</span><div class="csel" id="lpFreq" data-value="month"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Payments are made"><span class="csel-val">Every month</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="month">Every month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="day">Every day</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="week">Every week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="two">Every 2 weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="half">Twice a month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarter">Every quarter</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="six">Every 6 months</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="year">Every year</button></div></div></div><p class="av-note" id="lpFreqNote" style="display:none"></p>
+          <div class="fld"><span class="lab">Interest compounds</span><div class="csel" id="lpComp" data-value="same"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Interest compounds"><span class="csel-val">As often as you pay</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="same">As often as you pay</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="day">Daily</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="week">Weekly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="two">Every 2 weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="half">Twice a month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="month">Monthly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarter">Quarterly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="six">Every 6 months</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="year">Yearly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="c">Continuously</button></div></div></div><p class="av-note" id="lpCompNote" style="display:none"></p>
+          <div class="fld"><span class="lab">Repayment type</span><div class="seg cc-seg" id="lpType" role="group" aria-label="Repayment type"><button type="button" data-v="level" class="on">Same payment</button><button type="button" data-v="prin">Same principal</button></div></div>
+          <p class="av-note" id="lpTypeNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpSkip">Months with no payment</label><div class="inp"><input id="lpSkip" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 3, 4"></div></div><p class="av-note" id="lpSkipNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpNR">New interest rate <span class="unit">%</span></label><div class="inp"><input id="lpNR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 11"></div></div><p class="av-note" id="lpNRNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpNM">New rate starts in month</label><div class="inp"><input id="lpNM" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 13"></div></div><p class="av-note" id="lpNMNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpStart">Month of your next payment</label><div class="inp"><input id="lpStart" type="text" inputmode="text" autocomplete="off" placeholder="e.g. Jan 2027"></div></div><p class="av-note" id="lpStartNote" style="display:none"></p>
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Checks before paying early</p>
+          <div class="fld"><span class="lab">Prepayment penalty is</span><div class="csel" id="lpPenK" data-value="pct"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Prepayment penalty is"><span class="csel-val">A percent of the balance</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="pct">A percent of the balance</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="amt">A flat amount</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="mon">Months of interest</button></div></div></div>
+          <div class="fld"><label class="lab" for="lpPen">Penalty: percent, amount or months</label><div class="inp"><input id="lpPen" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2"></div></div><p class="av-note" id="lpPenNote" style="display:none"></p>
+          <div class="fld"><span class="lab">Precomputed interest?</span><div class="seg cc-seg" id="lpPre" role="group" aria-label="Precomputed interest?"><button type="button" data-v="no" class="on">No</button><button type="button" data-v="yes">Yes</button></div></div>
+          <p class="av-note" id="lpPreNote2" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpLump">Lump sum you could pay <span class="unit">$</span></label><div class="inp"><input id="lpLump" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,000"></div></div><p class="av-note" id="lpLumpNote0" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpSpread">Or spread it over this many months</label><div class="inp"><input id="lpSpread" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 12"></div></div><p class="av-note" id="lpSpreadNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lpDrop">Value the car loses a year <span class="unit">%</span></label><div class="inp"><input id="lpDrop" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12"></div></div><p class="av-note" id="lpDropNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="lpClear" type="button">Clear fields</button>
+          <button class="advbtn" id="lpAdvBtn" type="button">
+            <span id="lpAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="lp-ex"><button class="linkbtn" id="lpEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="lpLab">Paid off in</div>
+          <div class="res-big"><span id="lpBig">—</span></div>
+          <div class="res-sub" id="lpSub">Type what you still owe, the rate and your payment.</div>
+        </div>
+        <div id="lpBody" style="display:none">
+          <p class="res-tip adv-tip" id="lpTip"></p>
+          <div class="lp-bar" id="lpBar" role="img" aria-label="Share of what is left that is interest"></div>
+          <div class="lp-key" id="lpBarKey"><span><b class="lp-sw lp-p"></b>Pays down debt</span><span><b class="lp-sw lp-i"></b>Interest</span></div>
+          <p class="cb-note" id="lpBarNote"></p>
+          <div id="lpNowWrap">
+            <p class="bm-h">What makes up the payoff amount</p>
+            <div class="cc-tbl"><table class="dtable" id="lpNowT"></table></div>
+            <p class="cb-note" id="lpNowNote" style="display:none"></p>
+          </div>
+          <div id="lpCarWrap">
+            <p class="bm-h">Your car against the loan</p>
+            <div class="cc-tbl"><table class="dtable" id="lpCarT"></table></div>
+            <p class="cb-note" id="lpCarNote" style="display:none"></p>
+          </div>
+          <div id="lpGridWrap">
+            <p class="bm-h">Your payments left</p>
+            <div id="lpGrid"></div>
+            <p class="cb-note" id="lpGridNote" style="display:none"></p>
+          </div>
+          <div id="lpChartWrap">
+            <p class="bm-h">What you still owe</p>
+            <div id="lpChart"></div>
+          </div>
+          <div id="lpCmpWrap">
+            <p class="bm-h">Side by side</p>
+            <div class="cc-tbl"><table class="dtable" id="lpCmpT"></table></div>
+          </div>
+          <div id="lpPenWrap">
+            <p class="bm-h">After the penalty</p>
+            <div class="cc-tbl"><table class="dtable" id="lpPenT"></table></div>
+            <p class="cb-note" id="lpPenResNote" style="display:none"></p>
+          </div>
+          <div id="lpPreWrap">
+            <p class="bm-h">Simple or precomputed interest</p>
+            <div class="cc-tbl"><table class="dtable" id="lpPreT"></table></div>
+            <p class="cb-note" id="lpPreNote" style="display:none"></p>
+          </div>
+          <div id="lpLumpWrap">
+            <p class="bm-h">Lump sum now or spread out</p>
+            <div class="cc-tbl"><table class="dtable" id="lpLumpT"></table></div>
+            <p class="cb-note" id="lpLumpNote" style="display:none"></p>
+          </div>
+          <div id="lpMoreWrap">
+            <p class="bm-h">If you paid more</p>
+            <div class="cc-tbl"><table class="dtable" id="lpMoreT"></table></div>
+          </div>
+          <div id="lpSchWrap">
+            <p class="bm-h">Payment schedule</p>
+            <div class="fld"><span class="lab">Show</span><div class="seg cc-seg" id="lpView" role="group" aria-label="Show"><button type="button" data-v="pay" class="on">By payment</button><button type="button" data-v="year">By year</button></div></div>
+            <div class="cc-tbl"><table class="dtable" id="lpSchT"></table></div>
+            <p><button class="linkbtn" id="lpAll" type="button" style="display:none">Show all rows</button></p>
+          </div>
+          <div class="cc-tools lp-tools" id="lpTools"><button class="linkbtn" type="button" data-copy="lpCopyTxt">Copy result</button><button class="linkbtn" id="lpCsv" type="button">Download schedule (CSV)</button><button class="linkbtn" id="lpPrint" type="button">Print or save as PDF</button></div>
+          <div id="lpCopyTxt" style="display:none;white-space:pre-line"></div>
+          <div id="lpShareP">
+          <div class="lp-panel">
+            <p class="lp-pbtn"><button class="linkbtn" id="lpShareBtn" type="button" aria-expanded="false">Share these numbers</button></p>
+            <div id="lpShare" style="display:none">
+              <p class="av-note">This link holds the numbers you typed, after a # sign that is not sent to our server. Anyone who has the link can see them.</p>
+              <pre class="lp-code" id="lpShareTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="lpShareTxt">Copy link</button></div>
+            </div>
+          </div>
+          </div>
+          <p class="bm-h" id="lpHowH">How it is worked out</p>
+          <ol class="cc-steps" id="lpHow"></ol>
+        </div>
+          <div class="lp-panel">
+            <p class="lp-pbtn"><button class="linkbtn" id="lpEmbedBtn" type="button" aria-expanded="false">Embed this calculator on your site</button></p>
+            <div id="lpEmbed" style="display:none">
+              <p class="av-note">Copy this code into your page. The calculator shows inside the frame and links back to CalcThis.</p>
+              <pre class="lp-code" id="lpEmbedTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="lpEmbedTxt">Copy code</button></div>
+            </div>
+          </div>
+        <p class="lp-pow" id="lpPow" style="display:none">Car Loan Payoff Calculator by <a href="https://calcthis.co/car-loan-payoff-calculator/" target="_blank" rel="noopener">CalcThis</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="lpMLab">Paid off in</span>
+    <div class="mbar-vals"><b id="lpMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/loan-payoff-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18L20 8M4 20h16"/></svg>
+        Loan Payoff Calculator
+      </a>
+      <a class="pill" href="/auto-loan-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-6h14l2 6v3H3zM7 18v1M17 18v1"/></svg>
+        Auto Loan Calculator
+      </a>
+      <a class="pill" href="/car-sales-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M7 7h.01M17 17h.01"/></svg>
+        Car Sales Tax Calculator
+      </a>
+      <a class="pill" href="/amortization-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>
+        Amortization Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the car loan payoff calculator</h2>
+        <p>Take your auto loan statement and type the amount still owed, the rate and the monthly payment. Add what you could pay on top. If you know roughly what the car would sell for, type that too: you will see whether a sale would clear the loan. No statement to hand? Switch to <strong>The original loan</strong> and use your purchase paperwork.</p>
+        <p>The squares under the result are your remaining payments, one each. The struck-out ones are those your extra money removes.</p>
+
+        <h2 id="lpExample">What extra money does to a $14,000 balance</h2>
+        <table class="dtable">
+          <thead><tr><th>Monthly</th><th>Time left</th><th>Interest</th></tr></thead>
+          <tbody>
+            <tr><td>$400</td><td>3 years 4 months</td><td>$1,848.66</td></tr>
+            <tr><td>$450</td><td>2 years 11 months</td><td>$1,616.96</td></tr>
+            <tr><td>$500</td><td>2 years 7 months</td><td>$1,437.96</td></tr>
+          </tbody>
+        </table>
+        <p>The rate is 7.5% in all three rows. Auto loans are short, so the saving in money is smaller than on a home loan, but the months come off quickly and you stop owing on a car that keeps losing value.</p>
+
+        <h2 id="lpQuote">Before you send the final payment</h2>
+        <ol>
+          <li>Ask the lender for a payoff quote and note the date it is good until.</li>
+          <li>Ask whether there is a prepayment penalty and how much.</li>
+          <li>Pay the quoted figure by the method the lender names.</li>
+          <li>Confirm the account shows zero and ask how the title or lien release reaches you.</li>
+          <li>Tell your insurer, and cancel any automatic payment from your bank.</li>
+        </ol>
+        <p>A quote differs from the statement balance for the reasons the <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/" rel="nofollow noopener">Consumer Financial Protection Bureau</a> sets out: interest up to the payment day and any charges still unpaid.</p>
+      </div>
+
+      <div>
+        <h2 id="lpEquity">Car value against payoff amount</h2>
+        <p>Suppose you owe $14,000 and the car would fetch $12,500. Selling it would leave $1,500.00 still to pay. The chart draws your balance and, if you give a yearly value loss, the car’s value on the same scale, so you can see the month the two lines cross. The loss rate is your own estimate: the calculator does not look up car prices.</p>
+
+        <h2 id="lpRule78">Precomputed car loans and the Rule of 78</h2>
+        <p>Most auto loans charge simple interest on the balance, but some are precomputed. Take $25,000 borrowed at 8% for 60 months, with 36 months left. On simple interest the payoff is about $16,176.41. If the same payments were precomputed and the refund followed the Rule of 78, it would be $16,278.20.</p>
+        <p>The refund formula is: finance charge × k × (k + 1) ÷ (n × (n + 1)), where k is the months left and n the term. The <a href="https://dfi.wi.gov/Pages/ConsumerServices/WisconsinConsumerAct/Ruleof78s.aspx" rel="nofollow noopener">Wisconsin Department of Financial Institutions</a> gives a small example with a finance charge of $90.44 over 12 months:</p>
+        <table class="dtable">
+          <thead><tr><th>Paid off after</th><th>Interest refunded</th></tr></thead>
+          <tbody>
+            <tr><td>1 payment</td><td>$76.53</td></tr>
+            <tr><td>2 payments</td><td>$63.77</td></tr>
+            <tr><td>3 payments</td><td>$52.18</td></tr>
+            <tr><td>6 payments</td><td>$24.35</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="lpPenCar">Penalties on auto loans</h2>
+        <p>Some contracts charge for paying early and some states limit or forbid it; the <a href="https://www.consumerfinance.gov/ask-cfpb/can-i-prepay-my-loan-at-any-time-without-penalty-en-843/" rel="nofollow noopener">bureau’s answer on prepayment</a> says to check both. Enter the charge as a percent, a flat sum or months of interest to see whether paying early still comes out ahead.</p>
+
+        <h2>Related tools</h2>
+        <p>Shopping for the next car? The <a href="/auto-loan-calculator/">auto loan calculator</a> works out a new payment with trade-in and sales tax, and the <a href="/car-sales-tax-calculator/">car sales tax calculator</a> shows the tax by state. For any other debt use the <a href="/loan-payoff-calculator/">loan payoff calculator</a>.</p>
+
+        <h2>Sources</h2>
+        <ul>
+          <li>Consumer Financial Protection Bureau: <a href="https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-simple-interest-rate-and-precomputed-interest-on-an-auto-loan-en-841/" rel="nofollow noopener">simple interest against precomputed auto loans</a> and <a href="https://www.consumerfinance.gov/ask-cfpb/can-i-prepay-my-loan-at-any-time-without-penalty-en-843/" rel="nofollow noopener">prepayment penalties</a>.</li>
+          <li><a href="https://www.law.cornell.edu/uscode/text/15/1615" rel="nofollow noopener">15 U.S.C. 1615</a> (refunds of unearned interest), <a href="https://law.lis.virginia.gov/vacode/6.2-403/" rel="nofollow noopener">Code of Virginia 6.2-403</a> (sum of the digits rebate) and the <a href="https://dfi.wi.gov/Pages/ConsumerServices/WisconsinConsumerAct/Ruleof78s.aspx" rel="nofollow noopener">Wisconsin DFI page on the Rule of 78s</a>.</li>
+          <li>Compared with car and loan payoff tools from calculator.net, Omnicalculator, MiniWebtool, The Zebra, Grow Financial and AccurateCalculators.</li>
+        </ul>
+        <p><small>Estimates only. They are not a payoff quote, a valuation of your car or financial advice.</small></p>
+      </div>
+    </div>
+
+    <h2 id="lpFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do I pay off my car loan early?</summary><p>Ask your lender how extra money is applied, check the contract for a penalty, then add a fixed amount to each payment or send a lump sum marked for principal. On $14,000 at 7.5%, $50 more a month saves $231.70.</p></details>
+    <details class="faq"><summary>How much is left on my car loan?</summary><p>Your latest statement shows it. Without one, choose “The original loan”: $25,000 at 8% for 60 months with 36 months left leaves about $16,176.41, if no payment was missed.</p></details>
+    <details class="faq"><summary>What payment clears my car in two years?</summary><p>For $14,000 at 7.5% it is $630.00 a month. Choose “By a date” and type your own month or number of months.</p></details>
+    <details class="faq"><summary>Why is the payoff quote higher than my balance?</summary><p>Interest keeps running after your last payment, about $2.88 a day on $14,000 at 7.5%, and the quote can include unpaid fees or a penalty.</p></details>
+    <details class="faq"><summary>Can I sell a car that still has a loan?</summary><p>The loan has to be paid off for the title to be released, so compare the payoff amount with what a buyer would pay. If the car is worth less, you would need to cover the difference.</p></details>
+    <details class="faq"><summary>What does upside down on a car loan mean?</summary><p>It means you owe more than the car is worth, also called negative equity. Type the car’s value to see the gap, and a yearly value loss to see when the balance drops below it.</p></details>
+    <details class="faq"><summary>Is there a penalty for paying off an auto loan?</summary><p>It depends on the contract and on state law. Look for a prepayment clause before you sign or before you pay the loan off.</p></details>
+    <details class="faq"><summary>What is a precomputed auto loan?</summary><p>The total interest is worked out at the start and built into the payments. Extra payments do not reduce it. If you pay the loan off you may get back unearned interest.</p></details>
+    <details class="faq"><summary>What is the Rule of 78?</summary><p>A way of working out that refund which counts more interest as earned in the early months. US law bars it for precomputed consumer loans longer than 61 months made after September 1993.</p></details>
+    <details class="faq"><summary>Does this work for a truck, motorcycle or boat loan?</summary><p>Yes, if it is paid in regular installments. The car value box takes the value of whatever you financed.</p></details>
+    <details class="faq"><summary>Are my car loan details stored?</summary><p>No account is needed and the sums are done on your device. Numbers go into a link only if you press Share these numbers, and the part after the # sign is not sent to our server.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-08">December 8, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/datepicker.min.js"></script>
+<script src="/assets/app.js?v=381"></script>
+<script>CalcThis.initPayoffCalc('car');</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

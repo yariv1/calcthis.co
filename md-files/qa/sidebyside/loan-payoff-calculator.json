@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-08",
+ "competitors": [
+  {
+   "name": "Calculator.net repayment",
+   "url": "https://www.calculator.net/repayment-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Calculator.net mortgage payoff",
+   "url": "https://www.calculator.net/mortgage-payoff-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Omnicalculator early payoff",
+   "url": "https://www.omnicalculator.com/finance/early-loan-payoff",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Inch Calculator",
+   "url": "https://www.inchcalculator.com/loan-payoff-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/loan-payoff-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "NerdWallet",
+   "url": "https://www.nerdwallet.com/personal-loans/calculators/loan-payoff",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "AccurateCalculators",
+   "url": "https://accuratecalculators.com/loan-payoff-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a square for every payment left, with the payments your plan removes struck out",
+  "Visual: balance chart of the loan as it is now against your plan",
+  "Functional: payoff amount on a chosen date",
+  "Functional: name the month you want to finish and get the payment needed",
+  "Functional: savings after a prepayment penalty, and a Rule of 78 check for precomputed interest",
+  "Functional: lump sum now against the same money spread over months"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy and share with a real clipboard, CSV opened in a spreadsheet, embed inside another site, date picker used by hand",
+  "competitor pages were reopened and their text read; their result screens were not all re-run after the build",
+  "daily interest assumes a 365-day year",
+  "Bankrate not opened (human check), CalculatorSoup page not found",
+  "dated payment ledger, escrow and savings schedules, XLSX/DOCX export and save file dropped with sign-off"
+ ]
+}

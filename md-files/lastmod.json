@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "270e4f13e86843c3",
-  "date": "2026-12-07"
+  "hash": "40ce301adfaac869",
+  "date": "2026-12-08"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -292,12 +292,12 @@
   "date": "2026-11-14"
  },
  "/loan-calculator/": {
-  "hash": "b3374b05858ac5df",
-  "date": "2026-11-14"
+  "hash": "a499a8ce5639aee6",
+  "date": "2026-12-08"
  },
  "/auto-loan-calculator/": {
-  "hash": "45a3b9a07bf53dc0",
-  "date": "2026-11-14"
+  "hash": "7d813ae270cc83dc",
+  "date": "2026-12-08"
  },
  "/car-sales-tax-calculator/": {
   "hash": "d15294d7d58fb497",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "afeae86a522a3dc2",
-  "date": "2026-12-07"
+  "hash": "406bea521c784b4d",
+  "date": "2026-12-08"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1046,5 +1046,13 @@
  "/credit-card-payoff-calculator/": {
   "hash": "9227d02143724a26",
   "date": "2026-12-07"
+ },
+ "/loan-payoff-calculator/": {
+  "hash": "4443f4813b334602",
+  "date": "2026-12-08"
+ },
+ "/car-loan-payoff-calculator/": {
+  "hash": "2e1e451936006c02",
+  "date": "2026-12-08"
  }
 }

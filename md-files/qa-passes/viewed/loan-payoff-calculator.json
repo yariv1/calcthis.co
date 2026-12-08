@@ -1,0 +1,19 @@
+{
+ "slug": "loan-payoff-calculator",
+ "hash": "84627e94cc4794dd",
+ "shots": [
+  "loan-payoff-calculator-1-empty-mobile.png",
+  "loan-payoff-calculator-2-filled-mobile.png",
+  "loan-payoff-calculator-3-result-mobile.png",
+  "loan-payoff-calculator-4-advanced-mobile.png",
+  "loan-payoff-calculator-5-error-mobile.png",
+  "loan-payoff-calculator-6-after-chaos-mobile.png",
+  "loan-payoff-calculator-1-empty-desktop.png",
+  "loan-payoff-calculator-2-filled-desktop.png",
+  "loan-payoff-calculator-3-result-desktop.png",
+  "loan-payoff-calculator-4-advanced-desktop.png",
+  "loan-payoff-calculator-5-error-desktop.png",
+  "loan-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-08T07:45:26.697Z"
+}

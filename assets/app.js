@@ -37921,3 +37921,662 @@ CalcThis.initCardCalc = function () {
   render();
 };
 /* CARD:END */
+/* PAYOFF:BEGIN */
+/* PAYOFF-ENGINE:START */
+/* Loan payoff and car loan payoff calculators.
+   Periodic rate = (1 + yearly rate / compounding periods) ^ (compounding periods / payments a year) - 1 (continuous: e^(rate / payments a year) - 1).
+   Payment k falls in month ceil(k x 12 / payments a year); yearly and one-time extras, balloon, skipped months and a rate change are set by that month.
+   Daily interest for a payoff amount: balance x yearly rate / 365. Rule of 78 rebate: Code of Virginia 6.2-403 (sum of the digits). */
+CalcThis.lpEngine = (function () {
+  var PPY = { day: 365, week: 52, two: 26, half: 24, month: 12, quarter: 4, six: 2, year: 1 };
+  var COMP = { year: 1, six: 2, quarter: 4, month: 12, half: 24, two: 26, week: 52, day: 365 };
+  function prate(annual, ppy, comp) {
+    if (comp === 'c') return Math.exp(annual / ppy) - 1;
+    var c = comp === 'same' || !comp ? ppy : COMP[comp];
+    return Math.pow(1 + annual / c, c / ppy) - 1;
+  }
+  function monthOf(k, ppy) { return Math.ceil(k * 12 / ppy - 1e-9); }
+  /* o: { B, annual, ppy, comp, type ('level'|'prin'), pay, extra, yAmt, yCal, start, ones, balloon, skip, newRate, newAt } */
+  function run(o) {
+    var ppy = o.ppy || 12, r = prate(o.annual, ppy, o.comp), r2 = o.newAt ? prate(o.newRate, ppy, o.comp) : r;
+    var bal = o.B, rows = [], interest = 0, paid = 0, k = 0, prevM = 0, max = ppy * 100, ex = o.extra || 0, start = o.start || 0;
+    while (bal >= 0.005 && k < max) {
+      k++;
+      var m = monthOf(k, ppy), rr = o.newAt && m >= o.newAt ? r2 : r, intr = bal * rr, due = bal + intr, add = ex, q;
+      for (q = prevM + 1; q <= m; q++) {
+        if (o.yAmt && ((start + q - 1) % 12) === o.yCal) add += o.yAmt;
+        if (o.ones && o.ones[q]) add += o.ones[q];
+      }
+      prevM = m;
+      var pay = (o.type === 'prin' ? o.pay + intr : o.pay) + add;
+      if (o.skip && ppy === 12 && o.skip[m]) pay = 0;
+      if (o.balloon && m >= o.balloon) pay = due;
+      if (pay >= due - 0.005) pay = due;
+      bal = due - pay;
+      if (bal < 0.005) bal = 0;
+      interest += intr; paid += pay;
+      rows.push({ k: k, m: m, intr: intr, pay: pay, bal: bal });
+      if (bal > o.B * 50 + 1e6) break;
+    }
+    var done = bal === 0;
+    return { done: done, n: done ? k : null, months: done ? monthOf(k, ppy) : null, interest: interest, paid: paid, rows: rows, first: o.B * r, r: r };
+  }
+  /* smallest payment (or principal part) per period that finishes within N months */
+  function need(o, N) {
+    function ok(p) { var x = {}, k; for (k in o) x[k] = o[k]; x.pay = p; x.balloon = 0; var s = run(x); return s.done && s.months <= N; }
+    if (ok(0)) return 0;
+    var lo = 0, hi = Math.max(1, o.B), i;
+    while (!ok(hi)) { hi *= 2; if (hi > o.B * 1000 + 1e9) return null; }
+    for (i = 0; i < 100 && hi - lo > 1e-6 * Math.max(1, hi / 1e4); i++) { var mid = (lo + hi) / 2; if (ok(mid)) hi = mid; else lo = mid; }
+    var c = Math.ceil(hi * 100 - 1e-4) / 100;
+    return ok(c) ? c : Math.ceil(hi * 100 + 1) / 100;
+  }
+  /* the monthly payment of the original loan and what is still owed with `left` months to go */
+  function orig(amt, annual, term, left, comp, type) {
+    var r = prate(annual, 12, comp), pay = type === 'prin' ? amt / term : (r === 0 ? amt / term : amt * r / (1 - Math.pow(1 + r, -term))), bal = amt, k, made = term - left;
+    for (k = 0; k < made; k++) bal -= type === 'prin' ? pay : pay - bal * r;
+    return { pay: pay, bal: bal < 0.005 ? 0 : bal, made: made, total: pay * term };
+  }
+  function parseDate(raw) {
+    var s = String(raw || '').trim(), m, y, mo, d;
+    var N = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    function mon(w) { w = w.toLowerCase(); var i; for (i = 0; i < 12; i++) if (w.length >= 3 && N[i].indexOf(w) === 0) return i; return -1; }
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; }
+    else if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))) { y = +m[3]; mo = +m[1] - 1; d = +m[2]; }
+    else if ((m = /^(\d{1,2})\s+([A-Za-z]+)\.?,?\s+(\d{4})$/.exec(s))) { y = +m[3]; mo = mon(m[2]); d = +m[1]; }
+    else if ((m = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(s))) { y = +m[3]; mo = mon(m[1]); d = +m[2]; }
+    else return null;
+    if (y < 1900 || y > 2200 || mo < 0 || mo > 11) return null;
+    var ms = Date.UTC(y, mo, d), t = new Date(ms);
+    return (t.getUTCFullYear() === y && t.getUTCMonth() === mo && t.getUTCDate() === d) ? ms : null;
+  }
+  /* a month: "Jun 2028", "June 2028", "6/2028", "2028-06"; returns year x 12 + month */
+  function parseMonth(raw) {
+    var s = String(raw || '').trim(), m, y, mo = -1;
+    var N = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    if ((m = /^([A-Za-z]+)\.?,?\s+(\d{4})$/.exec(s))) { var w = m[1].toLowerCase(), i; for (i = 0; i < 12; i++) if (w.length >= 3 && N[i].indexOf(w) === 0) mo = i; y = +m[2]; }
+    else if ((m = /^(\d{1,2})\/(\d{4})$/.exec(s))) { mo = +m[1] - 1; y = +m[2]; }
+    else if ((m = /^(\d{4})-(\d{1,2})$/.exec(s))) { mo = +m[2] - 1; y = +m[1]; }
+    else return null;
+    return (y < 1900 || y > 2200 || mo < 0 || mo > 11) ? null : y * 12 + mo;
+  }
+  function perDiem(bal, annual) { return bal * annual / 365; }
+  function penalty(kind, v, bal, annual) { return !(v > 0) ? 0 : kind === 'amt' ? v : kind === 'mon' ? bal * annual / 12 * v : bal * v / 100; }
+  function rule78(charge, term, left) { return charge * left * (left + 1) / (term * (term + 1)); }
+  return { PPY: PPY, prate: prate, monthOf: monthOf, run: run, need: need, orig: orig, parseDate: parseDate, parseMonth: parseMonth, perDiem: perDiem, penalty: penalty, rule78: rule78 };
+})();
+/* PAYOFF-ENGINE:END */
+
+CalcThis.initPayoffCalc = function (kind) {
+  var E = CalcThis.lpEngine, LE = CalcThis.loanEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('lpKnow')) return;
+  var CAR = kind === 'car', MAXO = 10, SLUG = CAR ? 'car-loan-payoff-calculator' : 'loan-payoff-calculator', TITLE = CAR ? 'Car loan payoff calculator' : 'Loan payoff calculator';
+  var st = { know: 'bal', goal: 'when', bi: 'no', type: 'level', pre: 'no', view: 'pay', adv: false, cur: 'USD', dec: 2, o: 0, all: false, find: false };
+  var SE = CalcThis.salaryEngine, NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  var CN = { SLE: 'Sierra Leonean Leone' };
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function cf(x, d) {
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function cpk(s) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: s }]; }, format: function () { return s; } }, st.cur, 0); }
+  function m2(x) { if (!isFinite(x) || Math.abs(x) < Math.pow(10, -st.dec) / 2) x = 0; return (x < 0 ? '−' : '') + cf(x, st.dec); }
+  function shortM(x) { var a = Math.abs(x); if (a >= 1e12) return cpk(Math.round(a / 1e11) / 10 + 'T'); if (a >= 1e9) return cpk(Math.round(a / 1e8) / 10 + 'B'); if (a >= 1e6) return cpk(Math.round(a / 1e5) / 10 + 'M'); if (a >= 1e4) return cpk(Math.round(a / 1e3) + 'K'); if (a >= 1e3) return cpk(Math.round(a / 100) / 10 + 'K'); return cpk(String(Math.round(a))); }
+  function grp(x, d) { return x.toLocaleString('en-US', { maximumFractionDigits: d }); }
+  function pl(n, w) { return grp(n, 2) + ' ' + w + (n === 1 ? '' : 's'); }
+  function span(m) {
+    if (m === null) return 'Over 100 years';
+    var y = Math.floor(m / 12), r = m % 12, o = [];
+    if (y) o.push(pl(y, 'year')); if (r || !y) o.push(pl(r, 'month'));
+    return o.join(' ');
+  }
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var NOW = new Date(), NEXT = NOW.getFullYear() * 12 + NOW.getMonth() + 1;
+  function when(first, m) { if (m === null) return '—'; var t = first + m - 1; return MN[t % 12] + ' ' + Math.floor(t / 12); }
+  function whenS(first, m) { if (m === null) return '—'; var t = first + m - 1; return MN[t % 12].slice(0, 3) + ' ' + Math.floor(t / 12); }
+  function fdate(ms) { var d = new Date(ms); return d.getUTCDate() + ' ' + MN[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  var FREQ = { day: ['every day', 'a day'], week: ['every week', 'a week'], two: ['every 2 weeks', 'every 2 weeks'], half: ['twice a month', 'twice a month'], month: ['every month', 'a month'], quarter: ['every quarter', 'a quarter'], six: ['every 6 months', 'every 6 months'], year: ['every year', 'a year'] };
+  var H = $('lpHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function parkHint() { $('lpMain').appendChild(H); }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) f.parentNode.insertBefore(H, f.nextSibling); }
+    else if (!m) parkHint();
+  }
+  function read(id, o) {
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$€£¥₹₪,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: o.name + ' needs a plain number, such as ' + o.ex + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e9 : o.max;
+    if (v < 0) return { msg: o.name + ' cannot be negative.' };
+    if (v > max) return { msg: o.name + ' must be no more than ' + grp(max, 0) + '.' };
+    if (o.int && v !== Math.floor(v)) return { msg: o.name + ' must be a whole number.' };
+    return { v: v };
+  }
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c, k) { return '<td' + (k && String(c).indexOf(' ') < 0 ? ' class="lp-n"' : '') + (k && head && head[k] ? ' data-h="' + esc(head[k]) + '"' : '') + '>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function fitTables() {
+    [].forEach.call(document.querySelectorAll('#lpBody table'), function (t) {
+      t.classList.remove('lp-tight', 'lp-stack');
+      var wd = t.parentNode.clientWidth; if (!wd) return;
+      function wide() { return t.getBoundingClientRect().width > wd + 0.5; }
+      if (wide()) { t.classList.add('lp-tight'); if (wide()) t.classList.add('lp-stack'); }
+    });
+  }
+
+  /* ---------- one-time payment rows ---------- */
+  function fld(id, label, unit, ph, mode) { return '<div class="fld"><label class="lab" for="' + id + '">' + label + (unit ? ' <span class="unit">' + unit + '</span>' : '') + '</label><div class="inp"><input id="' + id + '" type="text" inputmode="' + (mode || 'decimal') + '" autocomplete="off" placeholder="' + ph + '"></div></div>'; }
+  function oneRows() { return [].slice.call($('lpOnes').children); }
+  function addOne() {
+    if (oneRows().length >= MAXO) return null;
+    var n = ++st.o, div = document.createElement('div');
+    div.className = 'lp-one'; div.setAttribute('data-n', n);
+    div.innerHTML = '<p class="lp-h"><span>One-time payment</span><button class="linkbtn lp-rm" type="button">Remove</button></p>' + fld('lpOA' + n, 'Extra amount', '$', 'e.g. 1,000') + fld('lpOM' + n, 'In which month (1 = next payment)', '', 'e.g. 3', 'numeric') + '<p class="av-note" id="lpON' + n + '" style="display:none"></p>';
+    $('lpOnes').appendChild(div);
+    div.querySelector('.lp-rm').addEventListener('click', function () { if (div.contains(H)) parkHint(); div.remove(); show('lpAddOne', oneRows().length < MAXO); render(); });
+    show('lpAddOne', oneRows().length < MAXO);
+    if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+    return n;
+  }
+
+  /* ---------- read every box ---------- */
+  function readAll() {
+    var o = { empty: null, req: null, soft: null };
+    function need(msg, text, at) { if (!o.empty) { o.empty = msg; if (text) o.req = { msg: text, at: at }; } }
+    function soft(msg, at) { if (!o.soft) o.soft = { msg: msg, at: at }; }
+    function req(r, id, what, extraCheck) {
+      if (r.msg) need('Fix the ' + what + '.', r.msg, id);
+      else if (r.partial) need('Finish typing the ' + what + '.', 'Finish the number.', id);
+      else if (r.e) need('Type the ' + what + '.');
+      else if (extraCheck) extraCheck(r.v);
+    }
+    function opt(id, cfg, tail) { var r = read(id, cfg); if (r.msg) soft(r.msg + ' ' + tail, id); return r; }
+    var orig = st.know === 'orig', prin = st.type === 'prin';
+    var freq = orig ? 'month' : ($('lpFreq').value || 'month'), comp = $('lpComp').value || 'same';
+    o.freq = freq; o.comp = comp; o.ppy = E.PPY[freq]; o.orig = orig;
+    var R = read('lpRate', { name: 'The interest rate', ex: '7.5', pc: true, max: 100 });
+    var B = read('lpBal', { name: 'The balance', ex: '12000' }), P = read('lpPay', { name: prin ? 'The principal part' : 'The payment', ex: '300' });
+    var A = read('lpAmt', { name: 'The amount borrowed', ex: '25000' }), T = read('lpTerm', { name: 'The loan term', ex: '60', max: 600, int: true }), L = read('lpLeft', { name: 'The months left', ex: '42', max: 600, int: true });
+    o.R = R; o.B = B; o.P = P; o.A = A; o.T = T; o.L = L;
+    /* start month */
+    var sm = $('lpStart').value.trim(), s0 = sm ? E.parseMonth(sm) : null;
+    if (sm && s0 === null) soft('Type the month like Jan 2027. The coming month is used for now.', 'lpStart');
+    o.first = s0 === null ? NEXT : s0;
+    var ones = {};
+    oneRows().forEach(function (row) {
+      var n = row.getAttribute('data-n'), a = opt('lpOA' + n, { name: 'The extra amount', ex: '1000' }, 'This payment is left out.'), mm = opt('lpOM' + n, { name: 'The month', ex: '3', max: 1200, int: true }, 'This payment is left out.'), t;
+      if (a.v > 0 && mm.v >= 1) { ones[mm.v] = (ones[mm.v] || 0) + a.v; t = m2(a.v) + ' extra in ' + when(o.first, mm.v) + '.'; }
+      else if (a.v > 0) t = mm.v === 0 ? 'The next payment is month 1.' : 'Type the month too.';
+      else t = mm.v >= 1 ? 'Type the amount too.' : 'Type the amount and the month.';
+      setNote('lpON' + n, t);
+    });
+    if (orig) {
+      req(A, 'lpAmt', 'amount you borrowed', function (v) { if (!(v > 0)) need('The amount borrowed must be above zero.', 'The amount borrowed must be above zero.', 'lpAmt'); });
+      req(R, 'lpRate', 'interest rate');
+      req(T, 'lpTerm', 'loan term in months', function (v) { if (v < 1) need('The term must be at least 1 month.', 'The term must be at least 1 month.', 'lpTerm'); });
+      req(L, 'lpLeft', 'months left', function (v) { if (v < 1) need('At least 1 month must be left.', 'At least 1 month must be left.', 'lpLeft'); else if (T.v >= 1 && v > T.v) need('Months left cannot be more than the term.', 'Months left cannot be more than the ' + grp(T.v, 0) + ' month term.', 'lpLeft'); });
+      if (o.empty) return o;
+      var g = E.orig(A.v, R.v / 100, T.v, L.v, comp, st.type);
+      o.g = g; o.bal = g.bal; o.pay = g.pay;
+    } else {
+      req(B, 'lpBal', CAR ? 'amount still owed on the car' : 'balance you owe', function (v) { if (!(v > 0)) need('The balance must be above zero.', 'The balance must be above zero.', 'lpBal'); });
+      req(R, 'lpRate', 'interest rate');
+      var payWhat = prin ? 'principal you pay each time' : 'payment you make now';
+      if (st.goal === 'when') req(P, 'lpPay', payWhat, function (v) { if (!(v > 0)) need('The payment must be above zero.', 'The payment must be above zero.', 'lpPay'); });
+      else if (P.msg) soft(P.msg + ' It is left out for now.', 'lpPay');
+      if (o.empty) return o;
+      o.bal = B.v; o.pay = P.v > 0 ? P.v : null;
+    }
+    o.annual = R.v / 100;
+    /* the payoff plan */
+    var X = opt('lpExtra', { name: 'The extra amount', ex: '100' }, 'It is left out for now.');
+    var YA = opt('lpYA', { name: 'The yearly extra', ex: '500' }, 'It is left out for now.');
+    var BL = opt('lpBall', { name: 'The balloon month', ex: '24', max: 1200, int: true }, 'It is left out for now.');
+    var NR = opt('lpNR', { name: 'The new rate', ex: '9', pc: true, max: 100 }, 'The rate change is left out for now.');
+    var NM = opt('lpNM', { name: 'The change month', ex: '13', max: 1200, int: true }, 'The rate change is left out for now.');
+    var skip = {}, sk = $('lpSkip').value.trim(), skN = 0;
+    if (sk) {
+      if (!/^\d{1,4}(\s*,\s*\d{1,4})*\s*,?$/.test(sk)) soft('Type the months to skip like 3 or 3, 4. They are left out for now.', 'lpSkip');
+      else sk.split(',').forEach(function (q) { var v = +q.trim(); if (q.trim() && v >= 1 && v <= 1200 && !skip[v]) { skip[v] = 1; skN++; } });
+    }
+    o.skip = skip; o.skN = skN; o.X = X; o.YA = YA; o.BL = BL; o.NR = NR; o.NM = NM; o.ones = ones;
+    var yCal = +($('lpYM').value || 0);
+    var base = { B: o.bal, annual: o.annual, ppy: o.ppy, comp: comp, type: st.type, pay: o.pay, start: o.first % 12 };
+    if (NR.v !== undefined && NM.v >= 1) { base.newRate = NR.v / 100; base.newAt = NM.v; }
+    o.base = base;
+    var plan = {}, k; for (k in base) plan[k] = base[k];
+    plan.extra = X.v || 0; plan.yAmt = YA.v || 0; plan.yCal = yCal; plan.ones = ones; plan.skip = skip; plan.balloon = BL.v >= 1 ? BL.v : 0;
+    o.biOn = st.bi === 'yes' && freq === 'month';
+    o.plan = plan;
+    return o;
+  }
+  /* half the monthly amount every 2 weeks: same plan, 26 payments a year */
+  function biPlan(plan) { var x = {}, k; for (k in plan) x[k] = plan[k]; x.ppy = 26; x.comp = plan.comp === 'same' ? 'same' : plan.comp; x.pay = plan.pay / 2; x.extra = (plan.extra || 0) / 2; x.skip = {}; return x; }
+
+  /* ---------- notes under the boxes ---------- */
+  function notes(o) {
+    var orig = st.know === 'orig', prin = st.type === 'prin', R = o.R, B = o.B, P = o.P, A = o.A, T = o.T, L = o.L;
+    var rate = R.v !== undefined ? R.v / 100 : null;
+    setNote('lpBalNote', B.v > 0 ? 'Owed today: ' + m2(B.v) + (rate !== null ? '; about ' + m2(E.perDiem(B.v, rate)) + ' of interest a day.' : '.') : 'The principal still owed, from your latest statement.');
+    setNote('lpRateNote', rate !== null ? 'About ' + grp(R.v / 12, 3) + '% a month.' : 'The yearly rate on your loan agreement or statement.');
+    setNote('lpPayNote', P.v !== undefined ? m2(P.v) + (prin ? ' of principal, plus interest, ' : ' ') + FREQ[o.freq][1] + '.' : prin ? 'The fixed part that lowers the debt each time.' : 'Principal and interest only, without insurance or taxes.');
+    setNote('lpAmtNote', A.v > 0 ? 'Borrowed at the start: ' + m2(A.v) + '.' : 'What the loan was for on day one.');
+    setNote('lpTermNote', T.v >= 1 ? span(T.v) + ' in all.' : 'The full length, such as 60 for 5 years.');
+    setNote('lpLeftNote', o.g ? m2(o.g.bal) + ' is still owed after ' + pl(o.g.made, 'payment') + ' of ' + m2(o.g.pay) + (prin ? ' principal.' : '.') : L.v !== undefined ? pl(L.v, 'month') + ' to go. Type the amount, rate and term too.' : 'Payments still to make.');
+    var X = read('lpExtra', { name: 'x', ex: '1' });
+    setNote('lpExtraNote', st.goal === 'date' ? (X.v > 0 ? 'Not used here: the payment needed for your month is worked out for you.' : 'Not needed when you ask for a payoff month.') : st.goal === 'now' ? (X.v > 0 ? 'Not used for a payoff amount.' : 'Not needed for a payoff amount.') : X.v > 0 ? m2(X.v) + ' more ' + FREQ[o.freq][1] + ', all of it off the balance.' : 'Paid on top of your normal payment every time.');
+    var YA = read('lpYA', { name: 'x', ex: '1' }), BL = read('lpBall', { name: 'x', ex: '1', max: 1200, int: true }), NR = read('lpNR', { name: 'x', ex: '1', max: 100, pc: true }), NM = read('lpNM', { name: 'x', ex: '1', max: 1200, int: true });
+    setNote('lpYANote', YA.v > 0 ? m2(YA.v) + ' extra every ' + MN[+($('lpYM').value || 0)] + '.' : 'Such as a tax refund or bonus.');
+    setNote('lpBallNote', BL.v >= 1 ? 'Everything left is paid in ' + when(o.first, BL.v) + '.' : 'Pay the rest in one go in this month number.');
+    var sk = $('lpSkip').value.trim(), skN = /^\d{1,4}(\s*,\s*\d{1,4})*\s*,?$/.test(sk) ? sk.split(',').filter(function (q) { return +q.trim() >= 1; }).length : 0;
+    setNote('lpSkipNote', o.ppy !== 12 ? 'Skipped months work with monthly payments only.' : skN ? pl(skN, 'month') + ' with no payment; interest still builds up.' : 'Month numbers with no payment, such as 3, 4.');
+    setNote('lpNRNote', NR.v !== undefined ? (NM.v >= 1 ? grp(NR.v, 3) + '% from ' + when(o.first, NM.v) + '. Your payment stays the same.' : 'Type the month the rate changes.') : 'For a rate that is going to change.');
+    setNote('lpNMNote', NM.v !== undefined ? (NR.v !== undefined ? 'The new rate starts in ' + when(o.first, Math.max(1, NM.v)) + '.' : 'Type the new rate too.') : 'Month number of the first payment at the new rate.');
+    var by = $('lpBy').value.trim(), bm = E.parseMonth(by);
+    setNote('lpByNote', /^\d+$/.test(by) ? 'Done ' + pl(+by, 'month') + ' from now, in ' + when(o.first, Math.max(1, Math.min(1200, +by))) + '.' : bm !== null ? 'Last payment no later than ' + when(bm, 1) + '.' : 'A month such as Jun 2028, or a number of months.');
+    var sm = $('lpStart').value.trim();
+    setNote('lpStartNote', sm && E.parseMonth(sm) !== null ? 'Next payment in ' + when(o.first, 1) + '.' : 'Empty means ' + when(NEXT, 1) + '.');
+    setNote('lpFreqNote', orig ? 'The original-loan view works with monthly payments.' : 'How often you pay. The payment box is per payment.');
+    setNote('lpCompNote', ($('lpComp').value || 'same') === 'same' ? 'Interest is added as often as you pay.' : 'Check your agreement for how often interest compounds.');
+    setNote('lpBiNote', st.bi !== 'yes' ? 'Half your payment every 2 weeks makes 13 monthly payments a year.' : o.freq !== 'month' ? 'This works when you pay monthly now.' : st.goal === 'date' ? 'Not used while you are asking for a payoff month.' : 'Half the payment and half the extra every 2 weeks.');
+    setNote('lpTypeNote', st.type === 'prin' ? 'The same principal every time; the interest on top falls.' : 'The usual loan: the same payment every time.');
+  }
+
+  /* ---------- pictures ---------- */
+  function grid(base, plan, o) {
+    var nb = base.n, np = plan.n, g = Math.max(1, Math.ceil(Math.max(nb, np) / 360)), cells = Math.ceil(Math.max(nb, np) / g), keep = Math.ceil(np / g), html = '', i;
+    for (i = 0; i < cells; i++) html += '<i class="' + (i < keep ? (i === keep - 1 && keep < cells ? 'lp-last' : 'lp-pay') : 'lp-cut') + '"></i>';
+    var size = cells <= 72 ? 'lp-big' : cells <= 180 ? 'lp-mid' : 'lp-small';
+    $('lpGrid').innerHTML = '<div class="lp-cells ' + size + '" role="img" aria-label="' + esc(grp(np, 0) + ' payments to make, ' + grp(Math.max(0, nb - np), 0) + ' removed') + '">' + html + '</div><div class="lp-key"><span><b class="lp-sw lp-pay"></b>To pay: ' + grp(np, 0) + '</span>' + (nb > np ? '<span><b class="lp-sw lp-cut"></b>Cut: ' + grp(nb - np, 0) + '</span><span><b class="lp-sw lp-last"></b>New last payment</span>' : '') + '</div>';
+    setNote('lpGridNote', (g > 1 ? 'Each square stands for ' + g + ' payments.' : 'Each square is one payment.') + (np > nb ? ' Your plan takes ' + pl(np - nb, 'payment') + ' longer.' : ''));
+  }
+  function chart(base, plan, o) {
+    var T = Math.max(base.rows[base.rows.length - 1].m, plan.rows[plan.rows.length - 1].m, 1), top = o.bal;
+    var drop = CAR ? read('lpDrop', { name: 'x', ex: '1', pc: true, max: 99 }).v : undefined, val = CAR ? read('lpCar', { name: 'x', ex: '1' }).v : undefined;
+    var value = CAR && val > 0 && drop !== undefined;
+    base.rows.concat(plan.rows).forEach(function (r) { top = Math.max(top, r.bal); });
+    if (value) top = Math.max(top, val);
+    var W = 340, Ht = 230, Lf = Math.max(58, shortM(top).length * 8.5 + 8), Rr = 12, Tp = 14, Bt = 32, pw = W - Lf - Rr, ph = Ht - Tp - Bt;
+    function X(m) { return Lf + m / T * pw; }
+    function Y(v) { return Tp + ph - v / top * ph; }
+    function pts(sim) { var rows = sim.rows, step = Math.max(1, Math.floor(rows.length / 150)), p = [[0, o.bal]]; rows.forEach(function (r, i) { if ((i + 1) % step === 0 || i === rows.length - 1) p.push([Math.min(T, (i + 1) * 12 / sim.ppy), r.bal]); }); return p; }
+    function str(p) { return p.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' '); }
+    var pb = pts(base), pp = pts(plan);
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Balance owed month by month" class="lp-svg">';
+    [0, top / 2, top].forEach(function (v) { s += '<line x1="' + Lf + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (Lf - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + shortM(v) + '</text>'; });
+    if (o.differs) {
+      s += '<polygon class="lp-gap" fill="#F3E2BF" opacity="0.8" points="' + str(pb) + ' ' + str(pp.slice().reverse()) + '"/>';
+      s += '<polyline class="lp-l-base" fill="none" stroke="#6B5F52" stroke-width="2" stroke-dasharray="6 4" points="' + str(pb) + '"/>';
+    }
+    s += '<polyline class="lp-l-plan" fill="none" stroke="#B5761F" stroke-width="3" stroke-linejoin="round" points="' + str(pp) + '"/>';
+    if (value) { var vp = [], q; for (q = 0; q <= 60; q++) { var mm = T * q / 60; vp.push([mm, val * Math.pow(1 - drop / 100, mm / 12)]); } s += '<polyline class="lp-l-car" fill="none" stroke="#37503F" stroke-width="2.4" points="' + str(vp) + '"/>'; }
+    s += '<text x="' + Lf + '" y="' + (Ht - 9) + '" font-size="14" fill="#6B5F52">Now</text><text x="' + (W - Rr) + '" y="' + (Ht - 9) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + esc(T < 24 ? pl(T, 'month') : T % 12 ? Math.floor(T / 12) + 'y ' + T % 12 + 'm' : pl(T / 12, 'year')) + '</text></svg>';
+    s += '<div class="lp-key">' + (o.differs ? '<span><b class="lp-sw" style="background:#B5761F"></b>Your plan</span><span><b class="lp-sw" style="background:#6B5F52"></b>As now</span>' : '<span><b class="lp-sw" style="background:#B5761F"></b>What you owe</span>') + (value ? '<span><b class="lp-sw" style="background:#37503F"></b>Car value</span>' : '') + '</div>';
+    $('lpChart').innerHTML = s;
+  }
+
+  /* ---------- result ---------- */
+  var last = null;
+  var SECTIONS = ['lpBar', 'lpBarKey', 'lpBarNote', 'lpGridWrap', 'lpChartWrap', 'lpCmpWrap', 'lpNowWrap', 'lpCarWrap', 'lpPenWrap', 'lpPreWrap', 'lpLumpWrap', 'lpMoreWrap', 'lpSchWrap', 'lpTools', 'lpShareP', 'lpHowH', 'lpHow'];
+  var LABS = { when: ['Paid off in', 'Paid off in'], date: ['Payment needed', 'Pay'], now: ['Payoff amount', 'Payoff'] };
+  function blankResult(msg) {
+    $('lpLab').textContent = LABS[st.goal][0]; $('lpBig').textContent = '—'; $('lpBig').parentNode.classList.remove('cc-long'); $('lpSub').textContent = msg; $('lpBody').style.display = 'none';
+    $('lpMLab').textContent = LABS[st.goal][1]; $('lpMVal').textContent = '—'; last = null;
+  }
+  function head(big, sub, tip, mval) {
+    $('lpLab').textContent = LABS[st.goal][0]; $('lpBig').textContent = big; $('lpBig').parentNode.classList.toggle('cc-long', big.length > 18); $('lpSub').textContent = sub; $('lpTip').textContent = tip; show('lpTip', !!tip);
+    $('lpMLab').textContent = LABS[st.goal][1]; $('lpMVal').textContent = mval; $('lpBody').style.display = '';
+  }
+  function short(x) { return m2(x).length > 12 ? shortM(x) : m2(x); }
+  function mshort(n) { return n >= 24 ? Math.floor(n / 12) + 'y' + (n % 12 ? ' ' + n % 12 + 'm' : '') : pl(n, 'month'); }
+  function tspan(m) { if (m === null) return 'Over 100 years'; if (m < 12) return m + 'm'; return Math.floor(m / 12) + 'y' + (m % 12 ? ' ' + m % 12 + 'm' : ''); }
+  function simOf(p) { var s = E.run(p); s.ppy = p.ppy; return s; }
+
+  function render() {
+    show('lpBalF', st.know === 'bal'); show('lpPayF', st.know === 'bal'); show('lpOrigF', st.know === 'orig'); show('lpByF', st.goal === 'date'); show('lpNowF', st.goal === 'now');
+    $('lpPayLab').textContent = st.type === 'prin' ? 'Principal you pay each time' : st.goal === 'when' ? 'Payment you make now' : 'Payment you make now (optional)';
+    var o = readAll();
+    notes(o);
+    datesNotes(o);
+    findNotes(o);
+    var CHK = checkOptions(o);
+    if (o.empty) {
+      blankResult(o.empty);
+      var hh = o.req || o.soft; setHint(hh ? hh.msg : '', hh ? hh.at : null); return;
+    }
+    SECTIONS.forEach(function (id) { show(id, false); });
+    if (o.bal <= 0) { head(m2(0), 'Nothing is left to pay on these numbers.', '', m2(0)); setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null); last = null; return; }
+    var per = FREQ[o.freq][1];
+    var base = o.pay ? simOf(o.base) : null, plan = null, planCfg = null, needPay = null, N = null;
+    if (st.goal === 'date') {
+      var raw = $('lpBy').value.trim(), bad = '';
+      if (/^\d+$/.test(raw)) N = +raw; else if (raw) { var pm = E.parseMonth(raw); if (pm === null) bad = 'Type a month like Jun 2028, or a number of months.'; else N = pm - o.first + 1; }
+      if (!bad && N !== null && N < 1) bad = 'That month is before your next payment.';
+      if (!bad && N !== null && N > 1200) bad = 'Allow 100 years at most.';
+      if (!bad && N !== null && N * o.ppy / 12 < 1) bad = 'There is no payment before that month.';
+      if (bad || N === null) { blankResult(raw ? 'Fix the payoff month.' : 'Type the month you want to be done.'); setHint(bad || (o.soft ? o.soft.msg : ''), bad ? 'lpBy' : o.soft ? o.soft.at : null); return; }
+      planCfg = {}; var k; for (k in o.plan) planCfg[k] = o.plan[k]; planCfg.extra = 0; planCfg.pay = 0; planCfg.balloon = 0;
+      needPay = E.need(planCfg, N);
+      if (needPay === null) { blankResult('That time is too short to work out.'); setHint('Allow more months.', 'lpBy'); return; }
+      planCfg.pay = needPay; plan = simOf(planCfg);
+    } else if (st.goal === 'when') {
+      planCfg = o.biOn ? biPlan(o.plan) : o.plan; plan = simOf(planCfg);
+    } else if (base) { planCfg = o.biOn ? biPlan(o.plan) : o.plan; plan = simOf(planCfg); }
+
+    if (st.goal === 'now') { payNow(o, base, CHK); return; }
+    show('lpShareP', true);
+    if (!plan.done) {
+      var clear = E.need({ B: o.bal, annual: o.annual, ppy: o.ppy, comp: o.comp, type: st.type, start: o.first % 12 }, 60);
+      head('Over 100 years', 'At this payment the loan is not paid off within 100 years.', 'The first interest charge is ' + m2(plan.first) + '.' + (clear !== null ? ' To be done in 5 years, pay ' + m2(clear) + (st.type === 'prin' ? ' of principal ' : ' ') + per + '.' : ''), '100+ years');
+      setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null); last = null; return;
+    }
+    var differs = !!(base && (!base.done || Math.abs(base.paid - plan.paid) > 0.005 || base.rows.length !== plan.rows.length));
+    o.differs = differs;
+    var saved = base && base.done ? base.interest - plan.interest : null;
+    var sooner = base && base.done ? base.months - plan.months : null;
+    var origLine = o.orig ? 'Owed now: ' + m2(o.bal) + '. ' : '';
+    var tip = '', first1 = plan.rows[0].pay;
+    if (st.goal === 'when') {
+      if (!base.done) tip = 'Your current payment alone would not clear this within 100 years.';
+      else if (differs && saved > 0.005) tip = 'With these changes you finish ' + (sooner > 0 ? span(sooner) + ' sooner' : 'in the same month') + ' and save ' + m2(saved) + ' of interest.';
+      else if (differs && saved < -0.005) tip = 'These changes cost ' + m2(-saved) + ' more interest' + (sooner < 0 ? ' and take ' + span(-sooner) + ' longer.' : '.');
+      else tip = 'Type an extra amount to see how much sooner you could finish.';
+      head(span(plan.months), origLine + 'Last payment ' + when(o.first, plan.months) + '. Interest left ' + m2(plan.interest) + ', total left to pay ' + m2(plan.paid) + '.', tip, mshort(plan.months));
+    } else {
+      var diff = o.pay ? needPay - o.pay : null;
+      tip = diff === null ? 'Type the payment you make now to see how much extra that is.' : diff > 0.005 ? 'That is ' + m2(diff) + ' more than your ' + m2(o.pay) + ' now.' : 'Your payment of ' + m2(o.pay) + ' already gets you there.';
+      head(m2(needPay), origLine + (st.type === 'prin' ? 'Principal ' : 'Pay this ') + per + ' to finish by ' + when(o.first, N) + '. Last payment ' + when(o.first, plan.months) + ', interest ' + m2(plan.interest) + '.', tip, short(needPay));
+    }
+    setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null);
+    show('lpBar', true); show('lpBarKey', true);
+    var sh = plan.paid > 0 ? plan.interest / plan.paid * 100 : 0;
+    $('lpBar').innerHTML = '<i class="lp-p" style="width:' + (100 - sh).toFixed(3) + '%"></i><i class="lp-i" style="width:' + sh.toFixed(3) + '%"></i>';
+    setNote('lpBarNote', 'Of every ' + m2(100) + ' still to pay, ' + m2(sh) + ' is interest. Interest equals ' + grp(plan.interest / o.bal * 100, 1) + '% of the balance.');
+    var gb = base && base.done ? base : plan;
+    show('lpGridWrap', true);
+    if (plan.ppy !== gb.ppy) grid({ n: Math.max(1, Math.round(gb.n * plan.ppy / gb.ppy)) }, plan, o); else grid(gb, plan, o);
+    if (plan.ppy !== gb.ppy) setNote('lpGridNote', 'Each square is one 2-week payment.');
+    show('lpChartWrap', true); chart(gb, plan, o);
+    /* comparison */
+    show('lpCmpWrap', true);
+    function col(s, pay) { return [pay, s.done ? grp(s.n, 0) : 'Over 100 years', s.done ? whenS(o.first, s.months) : 'Never', s.done ? m2(s.interest) : '—', s.done ? m2(s.paid) : '—']; }
+    var labels = ['A payment', 'Payments left', 'Last payment', 'Interest left', 'Total left to pay'];
+    var pc = col(plan, m2(first1) + (st.type === 'prin' ? ', falling' : ''));
+    if (differs) { var bc = col(base, m2(base.rows[0].pay) + (st.type === 'prin' ? ', falling' : '')); tbl('lpCmpT', ['', 'As now', 'Your plan'], labels.map(function (l, i) { return [l, bc[i], pc[i]]; })); }
+    else tbl('lpCmpT', ['', st.goal === 'date' ? 'This plan' : 'As now'], labels.map(function (l, i) { return [l, pc[i]]; }));
+    /* pay more */
+    show('lpMoreWrap', true);
+    var ref = planCfg.pay + (planCfg.extra || 0);
+    var unit = Math.pow(10, Math.max(1, String(Math.round(ref)).length - 2));
+    var adds = ref < 1000 ? [25, 50, 100, 200] : [unit * 2.5, unit * 5, unit * 10, unit * 20];
+    tbl('lpMoreT', ['Extra ' + per, 'Paid off in', 'Interest', 'You save'], adds.map(function (a) { var x = {}, k2; for (k2 in planCfg) x[k2] = planCfg[k2]; x.extra = (x.extra || 0) + a; var s = E.run(x); return [m2(a), s.done ? tspan(s.months) : 'Over 100 years', s.done ? m2(s.interest) : '—', s.done ? m2(Math.max(0, plan.interest - s.interest)) : '—']; }));
+    extras(o, base, plan, saved, CHK);
+    schedule(o, plan);
+    show('lpTools', true); show('lpCsv', true); show('lpHowH', true); show('lpHow', true);
+    how(o, plan, base);
+    $('lpCopyTxt').textContent = TITLE + ': ' + m2(o.bal) + ' owed at ' + grp(o.annual * 100, 3) + '%. ' + (st.goal === 'date' ? 'Pay ' + m2(needPay) + ' ' + per + '.' : 'Paid off in ' + span(plan.months) + ', last payment ' + when(o.first, plan.months) + '.') + ' Interest left ' + m2(plan.interest) + '.' + (saved > 0.005 && differs ? ' Saves ' + m2(saved) + '.' : '') + ' Estimate from calcthis.co/' + SLUG + '/';
+    last = { o: o, sim: plan };
+    fitTables();
+  }
+
+  /* payoff amount on a date */
+  function payNow(o, base, CHK) {
+    var d = dates(o), pen = CHK.pen, penAmt = pen ? E.penalty(pen.kind, pen.v, o.bal, o.annual) : 0, fees = d.fees || 0;
+    var pd = E.perDiem(o.bal, o.annual), acc = d.days !== null ? pd * d.days : 0, total = o.bal + acc + fees + penAmt;
+    var parts = 'Balance ' + m2(o.bal) + (d.days !== null ? ' + ' + m2(acc) + ' interest for ' + pl(d.days, 'day') : '') + (fees ? ' + ' + m2(fees) + ' fees' : '') + (penAmt ? ' + ' + m2(penAmt) + ' penalty' : '') + '.';
+    var tip = d.days !== null ? 'Each day after ' + fdate(d.on) + ' adds ' + m2(pd) + '.' : 'Interest since your last payment is not counted yet: type its date. Each day adds ' + m2(pd) + '.';
+    head(m2(total), parts, tip, short(total));
+    setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null);
+    show('lpShareP', true); show('lpNowWrap', true);
+    var rows = [['Principal still owed', m2(o.bal)], ['Interest since last payment', d.days !== null ? m2(acc) : '—'], ['Unpaid fees', m2(fees)], ['Prepayment penalty', m2(penAmt)], ['Payoff amount', m2(total)]];
+    tbl('lpNowT', null, rows, ['', '', '', '', 'lp-sum']);
+    setNote('lpNowNote', 'Your lender’s payoff quote is the figure to pay: it can count days differently and include other charges.');
+    var saved = base && base.done ? base.interest - acc : null;
+    if (saved !== null) { show('lpCmpWrap', true); tbl('lpCmpT', ['', 'Keep paying', 'Pay it off'], [['Interest still to come', m2(base.interest), m2(acc)], ['Penalty and fees', m2(0), m2(penAmt + fees)], ['Total from here', m2(base.paid), m2(total)], ['Done by', whenS(o.first, base.months), d.on !== null ? fdate(d.on) : 'Today']], ['', '', 'lp-sum', '']); }
+    extras(o, base, null, saved === null ? null : saved, CHK);
+    show('lpTools', true); show('lpCsv', false); show('lpHowH', true); show('lpHow', true);
+    $('lpHow').innerHTML = ['Interest a day = ' + m2(o.bal) + ' × ' + grp(o.annual * 100, 3) + '% ÷ 365 = ' + m2(pd) + '.', d.days !== null ? 'Days from your last payment to the payoff date: ' + grp(d.days, 0) + '.' : 'Type the date of your last payment to count the days.', 'Payoff amount = principal + interest to that day + unpaid fees + any penalty.'].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    $('lpCopyTxt').textContent = TITLE + ': payoff amount ' + m2(total) + '. ' + parts + ' Estimate from calcthis.co/' + SLUG + '/';
+    last = null;
+    fitTables();
+  }
+  function dates(o) {
+    var last_ = $('lpLast').value.trim(), on = $('lpOn').value.trim(), a = last_ ? E.parseDate(last_) : null, b = on ? E.parseDate(on) : null;
+    var today = Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+    var useOn = b !== null ? b : today, days = null;
+    if (a !== null) { days = Math.round((useOn - a) / 864e5); if (days < 0 || days > 3660) days = null; }
+    var F = read('lpFees', { name: 'x', ex: '1' });
+    return { a: a, b: b, on: b !== null ? b : (a !== null ? today : null), days: days, fees: F.v || 0, rawA: last_, rawB: on, useOn: useOn };
+  }
+  function datesNotes(o) {
+    if (st.goal !== 'now') return;
+    var d = dates(o);
+    if (d.rawA && d.a === null) o.soft = o.soft || { msg: 'Type the date like 1 March 2027 or 2027-03-01. It is left out for now.', at: 'lpLast' };
+    else if (d.rawB && d.b === null) o.soft = o.soft || { msg: 'Type the date like 20 March 2027 or 2027-03-20. Today is used for now.', at: 'lpOn' };
+    else if (d.a !== null && d.days === null) o.soft = o.soft || { msg: d.useOn < d.a ? 'The payoff date is before your last payment. Interest to date is left out.' : 'Those dates are more than 10 years apart. Interest to date is left out.', at: 'lpOn' };
+    var F = read('lpFees', { name: 'The fees', ex: '25' }); if (F.msg) o.soft = o.soft || { msg: F.msg + ' They are left out for now.', at: 'lpFees' };
+    setNote('lpLastNote', d.a !== null ? 'Interest is counted from ' + fdate(d.a) + '.' : 'The day your last payment was made.');
+    setNote('lpOnNote', d.b !== null ? 'Paying on ' + fdate(d.b) + (d.a === null ? '. Type your last payment date too.' : '.') : 'Empty means today.');
+    setNote('lpFeesNote', F.v > 0 ? m2(F.v) + ' is added to the payoff amount.' : 'Late fees or charges not yet paid.');
+  }
+  /* optional checks: penalty, precomputed, lump sum, car value */
+  function checkOptions(o) {
+    var out = { pen: null, car: null, lump: null, spread: 12, pre: st.pre === 'yes' };
+    var kindP = $('lpPenK').value || 'pct';
+    var P = read('lpPen', { name: 'The penalty', ex: '2', pc: kindP === 'pct', max: kindP === 'pct' ? 100 : kindP === 'mon' ? 60 : 1e9 });
+    if (P.msg) o.soft = o.soft || { msg: P.msg + ' The penalty is left out for now.', at: 'lpPen' };
+    if (P.v > 0) out.pen = { kind: kindP, v: P.v };
+    setNote('lpPenNote', P.v > 0 ? (kindP === 'pct' ? grp(P.v, 2) + '% of what you still owe.' : kindP === 'amt' ? 'A flat ' + m2(P.v) + '.' : pl(P.v, 'month') + ' of interest.') : 'Empty means no penalty. Your contract says if there is one.');
+    setNote('lpPreNote2', st.pre === 'yes' ? (o.orig ? 'Interest was fixed on day one; the rebate follows the Rule of 78.' : 'Choose “The original loan” above: this check needs the amount and term.') : 'Most loans charge simple interest on the balance.');
+    var Lm = read('lpLump', { name: 'The lump sum', ex: '2000' }), Sp = read('lpSpread', { name: 'The number of months', ex: '12', max: 600, int: true });
+    if (Lm.msg) o.soft = o.soft || { msg: Lm.msg + ' The comparison is left out for now.', at: 'lpLump' };
+    if (Sp.msg) o.soft = o.soft || { msg: Sp.msg + ' 12 months are used for now.', at: 'lpSpread' };
+    if (Lm.v > 0) out.lump = Lm.v;
+    if (Sp.v >= 1) out.spread = Sp.v;
+    setNote('lpLumpNote0', Lm.v > 0 ? 'Compares ' + m2(Lm.v) + ' at once with ' + m2(Lm.v / out.spread) + ' a month for ' + pl(out.spread, 'month') + '.' + (st.goal === 'now' ? ' Shown when you are not paying it all off.' : '') : 'Money you could pay now.');
+    setNote('lpSpreadNote', Sp.v >= 1 ? pl(Sp.v, 'month') + (Lm.v > 0 ? ' to spread it over.' : '. Type the lump sum too.') : 'Empty means 12 months.');
+    if (CAR) {
+      var V = read('lpCar', { name: 'The car value', ex: '9000' }), D = read('lpDrop', { name: 'The value lost a year', ex: '15', pc: true, max: 99 });
+      if (V.msg) o.soft = o.soft || { msg: V.msg + ' The car value is left out for now.', at: 'lpCar' };
+      if (D.msg) o.soft = o.soft || { msg: D.msg + ' It is left out for now.', at: 'lpDrop' };
+      if (V.v > 0) out.car = { v: V.v, drop: D.v };
+      setNote('lpCarNote0', V.v > 0 ? 'The car is worth ' + m2(V.v) + ' today.' : 'What you could sell it for today.');
+      setNote('lpDropNote', D.v !== undefined ? (V.v > 0 ? 'The value falls ' + grp(D.v, 1) + '% a year from ' + m2(V.v) + '.' : 'Type what the car is worth too.') : 'Your own estimate. Empty means no value line.');
+    }
+    return out;
+  }
+  function extras(o, base, plan, saved, CHK) {
+    /* car value against the payoff */
+    if (CAR && CHK.car) {
+      var owed = o.bal + (st.goal === 'now' && dates(o).days !== null ? E.perDiem(o.bal, o.annual) * dates(o).days + dates(o).fees : 0) + (CHK.pen ? E.penalty(CHK.pen.kind, CHK.pen.v, o.bal, o.annual) : 0);
+      var gap = CHK.car.v - owed;
+      show('lpCarWrap', true);
+      tbl('lpCarT', null, [['Car worth today', m2(CHK.car.v)], ['To pay the loan off', m2(owed)], [gap >= 0 ? 'Left over if you sell' : 'Still owed after selling', m2(Math.abs(gap))]], ['', '', 'lp-sum']);
+      var msg = gap >= 0 ? 'Selling at that price would clear the loan.' : 'You owe more than the car is worth (negative equity).';
+      if (CHK.car.drop !== undefined && plan && gap < 0) {
+        var i, at = null;
+        for (i = 0; i < plan.rows.length; i++) { var mm = (i + 1) * 12 / plan.ppy; if (plan.rows[i].bal <= CHK.car.v * Math.pow(1 - CHK.car.drop / 100, mm / 12)) { at = plan.rows[i].m; break; } }
+        if (at !== null) msg += ' On your plan the balance drops below the car value in ' + when(o.first, at) + '.';
+      }
+      setNote('lpCarNote', msg);
+    }
+    /* penalty */
+    if (CHK.pen && saved !== null && base && base.done) {
+      var pa = E.penalty(CHK.pen.kind, CHK.pen.v, o.bal, o.annual), changes = st.goal === 'now' || Math.abs(saved) > 0.005;
+      if (changes) {
+        var net = saved - pa;
+        show('lpPenWrap', true);
+        tbl('lpPenT', null, [['Interest you save', m2(saved)], ['Penalty', m2(pa)], [net >= 0 ? 'You come out ahead' : 'Paying early costs you', m2(Math.abs(net))]], ['', '', 'lp-sum']);
+        setNote('lpPenResNote', net >= 0 ? 'Still worth it after the penalty.' : 'The penalty is bigger than the interest saved.');
+      }
+    }
+    /* precomputed */
+    if (CHK.pre && o.orig) {
+      var left = o.L.v, term = o.T.v, charge = Math.max(0, o.g.total - o.A.v), simpleSave = base ? base.interest : 0;
+      show('lpPreWrap', true);
+      if (st.type === 'prin') { tbl('lpPreT', null, [['Precomputed check', 'Level payments only']]); setNote('lpPreNote', 'A precomputed loan has equal payments.'); }
+      else if (term > 61) { tbl('lpPreT', null, [['Loan term', pl(term, 'month')], ['Payoff on simple interest', m2(o.bal)]]); setNote('lpPreNote', 'US law does not allow a Rule of 78 refund on precomputed consumer loans longer than 61 months made after September 1993. Ask your lender how it works out the refund.'); }
+      else {
+        var un = E.rule78(charge, term, left), payPre = Math.max(0, left * o.g.pay - un);
+        tbl('lpPreT', ['', 'Simple interest', 'Precomputed'], [['Payoff today', m2(o.bal), m2(payPre)], ['Interest you avoid', m2(simpleSave), m2(un)]]);
+        setNote('lpPreNote', 'With precomputed interest paying today costs ' + m2(payPre - o.bal) + ' more. Extra monthly payments on such a loan do not lower the interest, so the savings above may not apply.');
+      }
+    }
+    /* lump sum or monthly */
+    if (CHK.lump && plan && base && base.done && st.goal === 'when') {
+      var L = Math.min(CHK.lump, o.bal), S = CHK.spread, k, a = {}, b = {};
+      for (k in o.base) { a[k] = o.base[k]; b[k] = o.base[k]; }
+      a.B = o.bal - L; var ia = a.B > 0.005 ? E.run(a) : { interest: 0, months: 0, done: true };
+      b.ones = {}; for (k = 1; k <= S; k++) b.ones[k] = L / S; var ib = E.run(b);
+      var sa = base.interest - ia.interest, sb = base.interest - ib.interest;
+      show('lpLumpWrap', true);
+      tbl('lpLumpT', ['', 'All at once', 'Spread out'], [['Interest saved', m2(sa), m2(sb)], ['Done in', tspan(ia.months), tspan(ib.months)]]);
+      setNote('lpLumpNote', Math.abs(sa - sb) < 0.5 ? 'Both ways save about the same.' : sa > sb ? 'Paying all at once saves ' + m2(sa - sb) + ' more than spreading it over ' + pl(S, 'month') + '.' : 'Spreading it saves ' + m2(sb - sa) + ' more.');
+    }
+  }
+  function schedule(o, plan) {
+    show('lpSchWrap', true);
+    var rows = plan.rows, out;
+    if (st.view === 'year') {
+      var by = {}, order = [];
+      rows.forEach(function (r) { var y = Math.floor((o.first + r.m - 1) / 12); if (!by[y]) { by[y] = { paid: 0, intr: 0, bal: 0 }; order.push(y); } by[y].paid += r.pay; by[y].intr += r.intr; by[y].bal = r.bal; });
+      out = order.map(function (y) { return [String(y), m2(by[y].paid), m2(by[y].intr), m2(by[y].paid - by[y].intr), m2(by[y].bal)]; });
+    } else out = rows.map(function (r) { return [r.k + '. ' + whenS(o.first, r.m), m2(r.pay), m2(r.intr), m2(r.pay - r.intr), m2(r.bal)]; });
+    var lim = st.all ? out.length : Math.min(24, out.length);
+    tbl('lpSchT', [st.view === 'year' ? 'Year' : 'Payment', 'Paid', 'Interest', 'Principal', 'Still owed'], out.slice(0, lim));
+    show('lpAll', out.length > 24);
+    $('lpAll').textContent = st.all ? 'Show the first 24 rows' : 'Show all ' + grp(out.length, 0) + ' rows';
+  }
+  function how(o, plan, base) {
+    var list = [
+      (o.orig ? 'From the original loan: payment ' + m2(o.g.pay) + (st.type === 'prin' ? ' of principal' : '') + ', and ' + m2(o.bal) + ' still owed after ' + pl(o.g.made, 'payment') + '.' : 'You start from the ' + m2(o.bal) + ' you still owe.'),
+      'Interest for the first payment: ' + m2(o.bal) + ' × ' + grp(plan.r * 100, 4) + '% = ' + m2(plan.first) + '.',
+      'Each payment covers the interest first; the rest, and any extra, lowers the balance.',
+      'This repeats until the balance is zero: ' + pl(plan.n, 'payment') + '.'
+    ];
+    $('lpHow').innerHTML = list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+  function findNotes(o) {
+    show('lpFindF', st.find && st.know === 'bal');
+    if (!st.find) return;
+    var M = read('lpFindM', { name: 'The months left', ex: '36', max: 1200, int: true }), B = o.B, P = o.P, t, ok = false, rate = 0;
+    if (M.msg) t = M.msg;
+    else if (!(M.v >= 1)) t = 'Type the months left on your statement.';
+    else if (!(B.v > 0) || !(P.v > 0)) t = 'Type the balance and your payment too.';
+    else if (($('lpFreq').value || 'month') !== 'month') t = 'This works with monthly payments.';
+    else if (P.v * M.v < B.v - 0.005) t = 'Those payments add up to less than the balance, so check the numbers.';
+    else { rate = LE.aprFromCash(B.v, P.v, M.v, 12); if (rate > 100) t = 'That would need a rate above 100%, so check the numbers.'; else { ok = true; t = 'The rate that fits is about ' + grp(rate, 3) + '% a year.'; } }
+    setNote('lpFindNote', t);
+    show('lpUseRate', ok);
+    $('lpUseRate').setAttribute('data-r', ok ? String(Math.round(rate * 1000) / 1000) : '');
+  }
+
+  /* ---------- share, CSV, embed ---------- */
+  var FIELDS = ['lpBal', 'lpPay', 'lpAmt', 'lpTerm', 'lpLeft', 'lpRate', 'lpExtra', 'lpBy', 'lpLast', 'lpOn', 'lpFees', 'lpYA', 'lpBall', 'lpSkip', 'lpNR', 'lpNM', 'lpStart', 'lpPen', 'lpLump', 'lpSpread'].concat(CAR ? ['lpCar', 'lpDrop'] : []);
+  var SEGS = [['lpKnow', 'know', ['bal', 'orig']], ['lpGoal', 'goal', ['when', 'date', 'now']], ['lpBi', 'bi', ['no', 'yes']], ['lpType', 'type', ['level', 'prin']], ['lpPre', 'pre', ['no', 'yes']], ['lpView', 'view', ['pay', 'year']]];
+  var SELS = ['lpYM', 'lpFreq', 'lpComp', 'lpPenK'];
+  function state() {
+    var d = { a: st.adv ? 1 : 0, u: st.cur, f: {}, s: {}, c: {}, x: [] };
+    FIELDS.forEach(function (id) { if ($(id).value) d.f[id] = $(id).value; });
+    SEGS.forEach(function (q) { d.s[q[0]] = st[q[1]]; });
+    SELS.forEach(function (id) { d.c[id] = $(id).value; });
+    oneRows().forEach(function (row) { var n = row.getAttribute('data-n'); d.x.push([$('lpOA' + n).value, $('lpOM' + n).value]); });
+    return d;
+  }
+  function shareLink() { return location.origin + location.pathname + '#d=' + encodeURIComponent(JSON.stringify(state())); }
+  function restore() {
+    var hash = window.__lpHash || location.hash;
+    if (hash.indexOf('#d=') !== 0) return false;
+    try {
+      var d = JSON.parse(decodeURIComponent(hash.slice(3)));
+      if (!d || typeof d.f !== 'object') return false;
+      var str = function (v) { return typeof v === 'string' ? v.slice(0, 40) : ''; };
+      if (d.a) setAdv(true);
+      FIELDS.forEach(function (id) { $(id).value = str(d.f[id]); });
+      SEGS.forEach(function (q) { var v = (d.s || {})[q[0]]; if (q[2].indexOf(v) >= 0) segSet(q[0], q[1], v); });
+      SELS.forEach(function (id) { var v = str((d.c || {})[id]); if (v) pickFirst(id, v); });
+      (Array.isArray(d.x) ? d.x : []).slice(0, MAXO).forEach(function (r) { var n = addOne(); $('lpOA' + n).value = str(r[0]); $('lpOM' + n).value = str(r[1]); });
+      if (SE.CURRENCIES.indexOf(d.u) >= 0) pickFirst('lpCur', d.u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function csvText() {
+    if (!last) return '';
+    var lines = ['"Payment","Month","Paid","Interest","Principal","Still owed"'];
+    last.sim.rows.forEach(function (r) { lines.push([r.k, '"' + when(last.o.first, r.m) + '"', r.pay.toFixed(2), r.intr.toFixed(2), (r.pay - r.intr).toFixed(2), r.bal.toFixed(2)].join(',')); });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  /* ---------- controls ---------- */
+  function segSet(id, key, v) { st[key] = v; [].forEach.call($(id).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  SEGS.forEach(function (q) { [].forEach.call($(q[0]).children, function (b) { b.addEventListener('click', function () { segSet(q[0], q[1], b.getAttribute('data-v')); if (q[1] === 'view') st.all = false; render(); }); }); });
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  function setAdv(on) { st.adv = on; $('lpAdvBtn').classList.toggle('open', on); $('lpAdvBtnLab').textContent = on ? 'Go simple' : 'Go advanced'; show('lpAdvIn', on); }
+  function resetAdv() {
+    if ($('lpAdvIn').contains(H)) parkHint();
+    ['lpYA', 'lpBall', 'lpSkip', 'lpNR', 'lpNM', 'lpStart', 'lpPen', 'lpLump', 'lpSpread'].concat(CAR ? ['lpDrop'] : []).forEach(function (id) { $(id).value = ''; });
+    $('lpOnes').innerHTML = ''; st.o = 0; show('lpAddOne', true);
+    segSet('lpBi', 'bi', 'no'); segSet('lpType', 'type', 'level'); segSet('lpPre', 'pre', 'no');
+    pickFirst('lpYM', '0'); pickFirst('lpFreq', 'month'); pickFirst('lpComp', 'same'); pickFirst('lpPenK', 'pct');
+  }
+  function clearAll() {
+    parkHint(); st.all = false; st.find = false; $('lpFindBtn').setAttribute('aria-expanded', 'false');
+    ['lpBal', 'lpPay', 'lpAmt', 'lpTerm', 'lpLeft', 'lpRate', 'lpExtra', 'lpBy', 'lpLast', 'lpOn', 'lpFees', 'lpFindM'].concat(CAR ? ['lpCar'] : []).forEach(function (id) { $(id).value = ''; });
+    resetAdv(); segSet('lpKnow', 'know', 'bal'); segSet('lpGoal', 'goal', 'when'); segSet('lpView', 'view', 'pay');
+  }
+  SELS.forEach(function (id) { CalcThis.initCsel($(id)); $(id).addEventListener('change', function () { render(); }); });
+  $('lpMain').closest('.card').addEventListener('input', function () { render(); });
+  $('lpAddOne').addEventListener('click', function () { addOne(); render(); });
+  [].forEach.call($('lpChips').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { var c = read('lpExtra', { name: 'x', ex: '1' }).v || 0; $('lpExtra').value = String(Math.round((c + +b.getAttribute('data-v')) * 100) / 100); render(); });
+  });
+  $('lpFindBtn').addEventListener('click', function () { st.find = !st.find; $('lpFindBtn').setAttribute('aria-expanded', st.find ? 'true' : 'false'); render(); });
+  $('lpUseRate').addEventListener('click', function () { var v = $('lpUseRate').getAttribute('data-r'); if (v) { $('lpRate').value = v; render(); } });
+  ['lpLast', 'lpOn'].forEach(function (id) { if (window.Datepicker) { new Datepicker($(id), { format: 'd MM yyyy', autohide: true, weekStart: 0, todayHighlight: true }); $(id).addEventListener('changeDate', render); } });
+  $('lpEx').addEventListener('click', function () {
+    clearAll();
+    if (CAR) { $('lpBal').value = '14000'; $('lpRate').value = '7.5'; $('lpPay').value = '400'; $('lpExtra').value = '100'; $('lpCar').value = '12500'; }
+    else { $('lpBal').value = '20000'; $('lpRate').value = '9'; $('lpPay').value = '420'; $('lpExtra').value = '100'; }
+    render();
+  });
+  $('lpClear').addEventListener('click', function () { clearAll(); render(); });
+  $('lpAdvBtn').addEventListener('click', function () { var on = !st.adv; if (!on) resetAdv(); setAdv(on); render(); });
+  $('lpAll').addEventListener('click', function () { st.all = !st.all; render(); });
+  $('lpPrint').addEventListener('click', function () { window.print(); });
+  $('lpCsv').addEventListener('click', function () {
+    var t = csvText(); if (!t) return;
+    window.__lpCsv = t;
+    try { var url = URL.createObjectURL(new Blob([t], { type: 'text/csv' })), a = document.createElement('a'); a.href = url; a.download = SLUG + '-schedule.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); } catch (e) {}
+  });
+  function toggle(btn, box) { $(btn).addEventListener('click', function () { var on = $(box).style.display === 'none'; show(box, on); $(btn).setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
+  toggle('lpShareBtn', 'lpShare'); toggle('lpEmbedBtn', 'lpEmbed');
+  $('lpShareBtn').addEventListener('click', function () { $('lpShareTxt').textContent = shareLink(); });
+  $('lpEmbedTxt').textContent = '<iframe src="https://calcthis.co/' + SLUG + '/?embed=1" title="' + (CAR ? 'Car Loan Payoff Calculator' : 'Loan Payoff Calculator') + '" width="100%" height="1500" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>' + TITLE + ' by <a href="https://calcthis.co/' + SLUG + '/">CalcThis</a></p>';
+  if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('lp-embed'); window.__fbWidget = true; show('lpPow', true); }
+  window.addEventListener('resize', fitTables);
+  (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('lpCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('lpCur'));
+    $('lpCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  $('lpCur').addEventListener('change', function () { st.cur = $('lpCur').value || 'USD'; st.dec = decOf(st.cur); $('lpCur').querySelector('.csel-val').textContent = st.cur; render(); });
+  restore();
+  if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+  render();
+};
+/* PAYOFF:END */

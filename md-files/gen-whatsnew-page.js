@@ -5,6 +5,10 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-08', 'December 8, 2026', [
+    'New: ' + A('loan-payoff-calculator', 'Loan Payoff Calculator') + ' — when a loan you already have ends, with a square for every payment left, extra, yearly and one-time payments, the payment needed to finish by a chosen month, the payoff amount on a date, prepayment penalties and precomputed interest.',
+    'New: ' + A('car-loan-payoff-calculator', 'Car Loan Payoff Calculator') + ' — when your car is fully yours, what paying extra saves, the payoff amount on a date, and what the car is worth against what you still owe.',
+  ]],
+  ['2026-12-08', 'December 8, 2026', [
     'New: ' + A('credit-card-payoff-calculator', 'Credit Card Payoff Calculator') + ' — when one card or several are paid off from the balance, rate and monthly payment, or the payment needed for a date, with a payoff road map card by card, highest rate against smallest balance against your own order, minimum payments, promo rates, new spending and one-off payments, and a balance transfer or consolidation loan checked against your plan.',
   ]],
   ['2026-12-07', 'December 7, 2026', [

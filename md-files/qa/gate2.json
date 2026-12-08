@@ -28,5 +28,7 @@
  "401k-calculator",
  "cagr-calculator",
  "simple-interest-calculator",
- "credit-card-payoff-calculator"
+ "credit-card-payoff-calculator",
+ "loan-payoff-calculator",
+ "car-loan-payoff-calculator"
 ]

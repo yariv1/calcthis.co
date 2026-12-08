@@ -1,0 +1,35 @@
+{
+ "slug": "car-loan-payoff-calculator",
+ "pass": true,
+ "at": "2026-12-08T07:43:43.424Z",
+ "hash": "ab03b146bacd5820",
+ "viewports": {
+  "mobile": {
+   "steps": 5345,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 5345,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 208,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/car-loan-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

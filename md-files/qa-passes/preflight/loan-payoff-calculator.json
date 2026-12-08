@@ -1,0 +1,12 @@
+{
+ "slug": "loan-payoff-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "84627e94cc4794dd",
+ "at": "2026-12-08T07:47:18.442Z",
+ "results": {
+  "silent": "ok   loan-payoff-calculator  fields 13",
+  "duplicate": "most overlap 1.9% with /credit-card-payoff-calculator/ (limit 12%)",
+  "registration": "sitemap urls 264 | loan-payoff-calculator cards 1 inbound 263 ld WebApplication,FAQPage,BreadcrumbList | car-loan-payoff-calculator cards 1 inbound 263 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

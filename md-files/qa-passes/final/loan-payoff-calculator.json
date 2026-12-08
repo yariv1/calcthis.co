@@ -1,0 +1,14 @@
+{
+ "slug": "loan-payoff-calculator",
+ "pass": true,
+ "at": "2026-12-08T07:45:30.828Z",
+ "passHash": "84627e94cc4794dd",
+ "scriptHash": "4d07a54204d7232a",
+ "cats": {
+  "textVsTool": 70,
+  "extremes": 38,
+  "visual": 28
+ },
+ "runs": 48,
+ "fails": []
+}

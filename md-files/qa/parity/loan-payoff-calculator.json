@@ -1,0 +1,459 @@
+{
+ "slug": "loan-payoff-calculator",
+ "research": "md-files/calcthis-loanpayoff-research.md",
+ "competitors": [
+  {
+   "name": "Calculator.net repayment",
+   "url": "https://www.calculator.net/repayment-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "balance",
+    "interest rate",
+    "compounding (9)",
+    "pay frequency (8)",
+    "fixed time years and months",
+    "fixed installment",
+    "share",
+    "schedule"
+   ]
+  },
+  {
+   "name": "Calculator.net mortgage payoff",
+   "url": "https://www.calculator.net/mortgage-payoff-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "original amount, term, rate, remaining term",
+    "unpaid balance, payment, rate",
+    "pay it all, extra monthly, yearly, one-time",
+    "biweekly or normal",
+    "time saved and interest saved",
+    "remaining balance",
+    "comparison table",
+    "chart",
+    "schedule"
+   ]
+  },
+  {
+   "name": "Omnicalculator early payoff",
+   "url": "https://www.omnicalculator.com/finance/early-loan-payoff",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "balance",
+    "decreasing payments switch",
+    "remaining term",
+    "rate",
+    "compounding",
+    "balloon payment",
+    "extra monthly",
+    "currencies",
+    "chart",
+    "yearly table",
+    "share"
+   ]
+  },
+  {
+   "name": "Inch Calculator",
+   "url": "https://www.inchcalculator.com/loan-payoff-calculator/",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "balance",
+    "payment",
+    "rate",
+    "find rate",
+    "payoff month",
+    "schedule",
+    "share",
+    "embed"
+   ]
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/loan-payoff-calculator/",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "balance",
+    "payment",
+    "rate",
+    "extra",
+    "examples",
+    "payoff date",
+    "interest to loan ratio",
+    "pie, bars and line charts",
+    "schedule",
+    "too-low payment warning",
+    "embed"
+   ]
+  },
+  {
+   "name": "NerdWallet",
+   "url": "https://www.nerdwallet.com/personal-loans/calculators/loan-payoff",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "balance",
+    "rate",
+    "payment",
+    "extra",
+    "quick add chips",
+    "saved, months sooner, new payment",
+    "comparison"
+   ]
+  },
+  {
+   "name": "AccurateCalculators",
+   "url": "https://accuratecalculators.com/loan-payoff-calculator",
+   "openedLive": true,
+   "date": "2026-12-08",
+   "inputs": [
+    "dated payments, missed and extra ledger",
+    "rate changes",
+    "fees",
+    "compounding (14)",
+    "normal, Canadian, Rule of 78s, US Rule",
+    "escrow and savings schedule types",
+    "currency and date format",
+    "charts",
+    "XLSX and DOCX export",
+    "save file"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "Calculator.net repayment: balance",
+    "Omnicalculator early payoff: balance",
+    "Inch Calculator: balance",
+    "MiniWebtool: balance",
+    "NerdWallet: balance"
+   ],
+   "status": "match",
+   "ids": [
+    "lpBal"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: interest rate",
+    "Omnicalculator early payoff: rate",
+    "Inch Calculator: rate",
+    "MiniWebtool: rate",
+    "NerdWallet: rate"
+   ],
+   "status": "match",
+   "ids": [
+    "lpRate"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: fixed installment",
+    "Calculator.net mortgage payoff: unpaid balance, payment, rate",
+    "Inch Calculator: payment",
+    "MiniWebtool: payment",
+    "NerdWallet: payment"
+   ],
+   "status": "match",
+   "ids": [
+    "lpPay",
+    "lpBal",
+    "lpRate"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: fixed time years and months",
+    "Omnicalculator early payoff: remaining term"
+   ],
+   "status": "exceed",
+   "ids": [
+    "lpBy",
+    "lpGoal",
+    "lpMoreT"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: compounding (9)",
+    "Omnicalculator early payoff: compounding",
+    "AccurateCalculators: compounding (14)"
+   ],
+   "status": "match",
+   "ids": [
+    "lpComp"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: pay frequency (8)"
+   ],
+   "status": "match",
+   "ids": [
+    "lpFreq"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: original amount, term, rate, remaining term"
+   ],
+   "status": "match",
+   "ids": [
+    "lpKnow",
+    "lpAmt",
+    "lpTerm",
+    "lpLeft"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: pay it all, extra monthly, yearly, one-time"
+   ],
+   "status": "exceed",
+   "ids": [
+    "lpGoal",
+    "lpNowT",
+    "lpExtra",
+    "lpYA",
+    "lpYM",
+    "lpAddOne"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: biweekly or normal"
+   ],
+   "status": "match",
+   "ids": [
+    "lpBi"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator early payoff: extra monthly",
+    "MiniWebtool: extra",
+    "NerdWallet: extra"
+   ],
+   "status": "match",
+   "ids": [
+    "lpExtra"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator early payoff: decreasing payments switch"
+   ],
+   "status": "match",
+   "ids": [
+    "lpType"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator early payoff: balloon payment"
+   ],
+   "status": "match",
+   "ids": [
+    "lpBall"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator early payoff: currencies",
+    "AccurateCalculators: currency and date format"
+   ],
+   "status": "match",
+   "ids": [
+    "lpCur"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: share",
+    "Omnicalculator early payoff: share",
+    "Inch Calculator: share"
+   ],
+   "status": "match",
+   "ids": [
+    "lpShareBtn"
+   ]
+  },
+  {
+   "covers": [
+    "Inch Calculator: embed",
+    "MiniWebtool: embed"
+   ],
+   "status": "match",
+   "ids": [
+    "lpEmbedBtn"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net repayment: schedule",
+    "Calculator.net mortgage payoff: schedule",
+    "Inch Calculator: schedule",
+    "MiniWebtool: schedule",
+    "Omnicalculator early payoff: yearly table"
+   ],
+   "status": "exceed",
+   "ids": [
+    "lpSchT",
+    "lpView",
+    "lpCsv"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: time saved and interest saved",
+    "NerdWallet: saved, months sooner, new payment"
+   ],
+   "status": "match",
+   "ids": [
+    "lpTip",
+    "lpCmpT"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: remaining balance"
+   ],
+   "status": "match",
+   "ids": [
+    "lpLeftNote",
+    "lpSub"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: comparison table",
+    "NerdWallet: comparison"
+   ],
+   "status": "match",
+   "ids": [
+    "lpCmpT"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: chart",
+    "Omnicalculator early payoff: chart",
+    "AccurateCalculators: charts",
+    "MiniWebtool: pie, bars and line charts"
+   ],
+   "status": "exceed",
+   "ids": [
+    "lpChart",
+    "lpGrid",
+    "lpBar"
+   ]
+  },
+  {
+   "covers": [
+    "Inch Calculator: find rate"
+   ],
+   "status": "match",
+   "ids": [
+    "lpFindBtn",
+    "lpFindM",
+    "lpUseRate"
+   ]
+  },
+  {
+   "covers": [
+    "Inch Calculator: payoff month",
+    "MiniWebtool: payoff date"
+   ],
+   "status": "match",
+   "ids": [
+    "lpSub",
+    "lpStart"
+   ]
+  },
+  {
+   "covers": [
+    "MiniWebtool: examples"
+   ],
+   "status": "match",
+   "ids": [
+    "lpEx"
+   ]
+  },
+  {
+   "covers": [
+    "MiniWebtool: interest to loan ratio"
+   ],
+   "status": "match",
+   "ids": [
+    "lpBarNote"
+   ]
+  },
+  {
+   "covers": [
+    "MiniWebtool: too-low payment warning"
+   ],
+   "status": "exceed",
+   "ids": [
+    "lpTip"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet: quick add chips"
+   ],
+   "status": "match",
+   "ids": [
+    "lpChips"
+   ]
+  },
+  {
+   "covers": [
+    "AccurateCalculators: dated payments, missed and extra ledger",
+    "AccurateCalculators: escrow and savings schedule types",
+    "AccurateCalculators: XLSX and DOCX export",
+    "AccurateCalculators: save file"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-08"
+   }
+  },
+  {
+   "covers": [
+    "AccurateCalculators: rate changes"
+   ],
+   "status": "match",
+   "ids": [
+    "lpNR",
+    "lpNM"
+   ]
+  },
+  {
+   "covers": [
+    "AccurateCalculators: fees"
+   ],
+   "status": "match",
+   "ids": [
+    "lpFees",
+    "lpPen"
+   ]
+  },
+  {
+   "covers": [
+    "AccurateCalculators: normal, Canadian, Rule of 78s, US Rule"
+   ],
+   "status": "match",
+   "ids": [
+    "lpPre",
+    "lpComp",
+    "lpPreT"
+   ]
+  }
+ ]
+}

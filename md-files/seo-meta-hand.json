@@ -214,6 +214,14 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/car-loan-payoff-calculator/": {
+    "t": "Car Loan Payoff Calculator: Pay It Off Early",
+    "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
+  },
+  "/loan-payoff-calculator/": {
+    "t": "Loan Payoff Calculator: Payoff Date and Extra Payments",
+    "d": "Loan payoff calculator: payoff date and interest left on your balance, what extra payments save, the payment for a date you pick and today’s payoff amount."
+  },
   "/credit-card-payoff-calculator/": {
     "t": "Credit Card Payoff Calculator: One Card or Several",
     "d": "Credit card payoff calculator: debt-free date and total interest for one card or several. Highest rate vs snowball, 0% promos, balance transfer. Free."
