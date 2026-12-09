@@ -220,15 +220,14 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-08, session #30; full detail in `HANDOFF.md` §000000000000002p, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-09, session #31; full detail in `HANDOFF.md` §000000000000002q, read it before replying)
 
-- **State:** LIVE v382, 265 pages, net worth calculator deployed 2026-12-09 (commit 500d71d1, Pages built, URL 200). Bing manual submit + GSC pending.
-- **Next job:** roadmap §13e next item after #10 (check md-files/calcthis-roadmap-2026-11.md), research report first; build nothing before "Approve all".
-- **First reply:** exactly "Synced: v382 live; I am starting the next calculator research report." Then work silently.
-- **Build model:** `md-files/gen-loanpayoff-pages.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
-- Bing manual submit DONE 2026-12-08 for loan-payoff + car-loan-payoff (both listed as submitted).
-- **Only when he asks:** Search Console on "Start queue".
-- Never run a replace over all of `assets/app.js` by a code string: limit it to the page's own block (a first-match replace changed the self-employment block on 2026-12-08; preflight caught it).
+- **State:** LIVE v382 release (asset version v383), 265 pages, net worth calculator deployed 2026-12-09 (500d71d1). HEAD pushed.
+- **Next job (APPROVED, "i approve all" 2026-12-09):** BUILD `/auto-loan-refinance-calculator/` FIRST, then `/cash-out-refinance-calculator/` (roadmap §13e #11). Research is DONE: `md-files/calcthis-refinance-research.md`. Do not redo it. Read the cash-out LTV limits (Fannie Mae / HUD / VA) from primary sources before stating any.
+- **First reply:** exactly "Synced: v383 live; I am building the auto loan refinance calculator first, then cash-out refinance." Then work silently.
+- **Build model:** `md-files/gen-loanpayoff-pages.js` + `md-files/gen-networth-page.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
+- **Pending:** Bing manual submit for net worth (his sign-in); GSC only on "Start queue" (next: cagr, simple-interest, credit-card-payoff, loan-payoff, car-loan-payoff, net-worth).
+- Never run a replace over all of `assets/app.js` by a code string: limit it to the page's own block. Never commit `calcthis logo.png` / `listings images/`.
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
