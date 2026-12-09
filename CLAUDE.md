@@ -220,14 +220,12 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-09, session #31; full detail in `HANDOFF.md` §000000000000002q, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-10, session #32; full detail in `HANDOFF.md` §000000000000002r, read it before replying)
 
-- **State:** LIVE v382 release (asset version v383), 265 pages, net worth calculator deployed 2026-12-09 (500d71d1). HEAD pushed.
-- **Next job (APPROVED, "i approve all" 2026-12-09):** BUILD `/auto-loan-refinance-calculator/` FIRST, then `/cash-out-refinance-calculator/` (roadmap §13e #11). Research is DONE: `md-files/calcthis-refinance-research.md`. Do not redo it. Read the cash-out LTV limits (Fannie Mae / HUD / VA) from primary sources before stating any.
-- **First reply:** exactly "Synced: v383 live; I am building the auto loan refinance calculator first, then cash-out refinance." Then work silently.
-- **Build model:** `md-files/gen-loanpayoff-pages.js` + `md-files/gen-networth-page.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
-- **Pending:** Bing manual submit for net worth (his sign-in); GSC only on "Start queue" (next: cagr, simple-interest, credit-card-payoff, loan-payoff, car-loan-payoff, net-worth).
-- Never run a replace over all of `assets/app.js` by a code string: limit it to the page's own block. Never commit `calcthis logo.png` / `listings images/`.
+- **State:** LIVE v384 release (asset version v384), 267 pages, auto loan refinance + cash-out refinance deployed (commit c6891670, Pages built, URLs 200). Bing manual submit pending (his sign-in); GSC only on "Start queue".
+- **Next job:** ask him, or roadmap §13e #12 onward (rule of 72, raise, break even, property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
+- **First reply:** exactly "Synced: v384 live; refinance pages deployed; next calculator needs your pick from roadmap §13e." Then work silently.
+- Never commit `calcthis logo.png` / `listings images/`. Preflight for two new pages: run both slugs in ONE command.
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
@@ -348,6 +346,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 68 (2026-12-10, DEPLOYED v384 c6891670, Pages built, URLs 200; Bing + GSC pending): AUTO LOAN REFINANCE `/auto-loan-refinance-calculator/` + CASH-OUT REFINANCE `/cash-out-refinance-calculator/` (#11 money roadmap)
+Research `md-files/calcthis-refinance-research.md` ("i approve all"). Engine `REFI-ENGINE` (`CalcThis.rfEngine`), init `CalcThis.initRefiCalc('auto'|'cash')` (ids `rf*`, block in app.js), css `REFI:CSS` (`p-rf`), generator `md-files/gen-refinance-pages.js`, source `md-files/rf-engine.js` + `rf-ui.js` (run `node md-files/rf-splice.js` after edits). Two-line balance chart with break-even, where-the-money-goes bar, clickable term ladder; auto: payoff on a date, shortest term keeping payment, rate for a savings goal, car value; cash: cash after closing, true cost, home equity loan comparison, max cash at LTV. Gates PASS (159/168 oracle runs, final 30/34/26 and 22/40/26, viewed 12/12, preflight dup 10.5%/10.9%; preflight of two pages needs ONE command). Not verified: real phone, other browsers, print, real clipboard; LTV program limits not built in; field-symbol overlap after a currency switch seen once in a screenshot (global component). NEXT: ask him.
 
 ## Last session addendum 67 (2026-12-09, DEPLOYED v382 500d71d1, Pages built, URL 200; Bing + GSC pending): NET WORTH `/net-worth-calculator/` (#10 money roadmap)
 Research `md-files/calcthis-networth-research.md` ("Approve all"). Engine `NW-ENGINE` (`CalcThis.nwEngine`), init `CalcThis.initNwCalc` (ids `nw*`, block `NW:BEGIN/END` at end of app.js), css `NW:CSS` (`p-nw`), generator `md-files/gen-networth-page.js`. Named asset/debt rows with loan per row, liquid net worth, projection + goal solver, snapshots in localStorage, US comparison from Fed SCF 2025 (Table 2, A.2), share, embed, print. Gates PASS (164 oracle runs, final 88/46/46, viewed 12/12, parity, preflight dup 0.5%). Not verified: real phone, other browsers, print, real clipboard, embed on another site; no contextual inbound links on related pages. A real build pings IndexNow (ran before deploy).
