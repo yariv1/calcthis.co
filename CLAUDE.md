@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-08, session #30; full detail in `HANDOFF.md` §000000000000002p, read it before replying)
 
-- **State:** LIVE v381, 264 pages, loan payoff + car loan payoff deployed (commit c89e768c, Pages built, both 200).
-- **Next job:** #10 net worth calculator RESEARCH REPORT (roadmap §13e), then wait for "Approve all". Build nothing before it. Do not ask which calculator is next.
-- **First reply:** exactly "Synced: v381 live; I am starting the net worth calculator research report." Then work silently.
+- **State:** LIVE v382, 265 pages, net worth calculator deployed 2026-12-09 (commit 500d71d1, Pages built, URL 200). Bing manual submit + GSC pending.
+- **Next job:** roadmap §13e next item after #10 (check md-files/calcthis-roadmap-2026-11.md), research report first; build nothing before "Approve all".
+- **First reply:** exactly "Synced: v382 live; I am starting the next calculator research report." Then work silently.
 - **Build model:** `md-files/gen-loanpayoff-pages.js`. Preview: launch config `calcthis-static`, http://localhost:8123/.
 - Bing manual submit DONE 2026-12-08 for loan-payoff + car-loan-payoff (both listed as submitted).
 - **Only when he asks:** Search Console on "Start queue".
@@ -245,7 +245,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v381 (live; loan payoff + car loan payoff 2026-12-08, 264 pages)
+- **Asset version:** v383 (v382 deploy) (live; loan payoff + car loan payoff 2026-12-08, 264 pages)
 - **Total pages:** 264 stamped at v381
 - **Model:** Sonnet 5
 
@@ -349,6 +349,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 67 (2026-12-09, DEPLOYED v382 500d71d1, Pages built, URL 200; Bing + GSC pending): NET WORTH `/net-worth-calculator/` (#10 money roadmap)
+Research `md-files/calcthis-networth-research.md` ("Approve all"). Engine `NW-ENGINE` (`CalcThis.nwEngine`), init `CalcThis.initNwCalc` (ids `nw*`, block `NW:BEGIN/END` at end of app.js), css `NW:CSS` (`p-nw`), generator `md-files/gen-networth-page.js`. Named asset/debt rows with loan per row, liquid net worth, projection + goal solver, snapshots in localStorage, US comparison from Fed SCF 2025 (Table 2, A.2), share, embed, print. Gates PASS (164 oracle runs, final 88/46/46, viewed 12/12, parity, preflight dup 0.5%). Not verified: real phone, other browsers, print, real clipboard, embed on another site; no contextual inbound links on related pages. A real build pings IndexNow (ran before deploy).
 
 ## Last session addendum 66 (2026-12-08, DEPLOYED v381 c89e768c, Pages built, URLs 200; Bing submitted, GSC pending): LOAN PAYOFF `/loan-payoff-calculator/` + CAR LOAN PAYOFF `/car-loan-payoff-calculator/` (#9 money roadmap)
 Research `md-files/calcthis-loanpayoff-research.md` ("Approve all"). Engine `PAYOFF-ENGINE` (`CalcThis.lpEngine`), init `CalcThis.initPayoffCalc('loan'|'car')` (ids `lp*`, block `PAYOFF:BEGIN/END` at end of app.js), css `PAYOFF:CSS` (`p-lp`), generator `md-files/gen-loanpayoff-pages.js` (chains after credit card payoff). Month grid, balance chart, payment for a target month, payoff amount on a date, penalty-net savings, Rule of 78, lump sum now vs spread, car value vs payoff. Gates PASS for both: run (206 / 208 oracle runs), viewed 12/12, final, parity, preflight (dup 1.9% / 0.0%). Dropped under Approve all: dated ledger, escrow/savings schedules, XLSX/DOCX export, save file, vehicle price sliders. Not verified: real phone, other browsers, print, real clipboard, CSV in a spreadsheet, embed on another site, date picker by hand, Bankrate. NEXT: #10 net worth.
