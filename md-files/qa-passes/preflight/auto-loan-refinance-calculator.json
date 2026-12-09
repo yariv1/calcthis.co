@@ -1,0 +1,12 @@
+{
+ "slug": "auto-loan-refinance-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "0491a15ae2ee37f4",
+ "at": "2026-12-09T19:19:24.244Z",
+ "results": {
+  "silent": "ok   auto-loan-refinance-calculator  fields 11",
+  "duplicate": "most overlap 10.5% with /cash-out-refinance-calculator/ (limit 12%)",
+  "registration": "sitemap urls 267 | auto-loan-refinance-calculator cards 1 inbound 266 ld WebApplication,FAQPage,BreadcrumbList | cash-out-refinance-calculator cards 1 inbound 266 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

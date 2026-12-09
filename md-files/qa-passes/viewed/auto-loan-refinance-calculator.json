@@ -1,0 +1,19 @@
+{
+ "slug": "auto-loan-refinance-calculator",
+ "hash": "0491a15ae2ee37f4",
+ "shots": [
+  "auto-loan-refinance-calculator-1-empty-mobile.png",
+  "auto-loan-refinance-calculator-2-filled-mobile.png",
+  "auto-loan-refinance-calculator-3-result-mobile.png",
+  "auto-loan-refinance-calculator-4-advanced-mobile.png",
+  "auto-loan-refinance-calculator-5-error-mobile.png",
+  "auto-loan-refinance-calculator-6-after-chaos-mobile.png",
+  "auto-loan-refinance-calculator-1-empty-desktop.png",
+  "auto-loan-refinance-calculator-2-filled-desktop.png",
+  "auto-loan-refinance-calculator-3-result-desktop.png",
+  "auto-loan-refinance-calculator-4-advanced-desktop.png",
+  "auto-loan-refinance-calculator-5-error-desktop.png",
+  "auto-loan-refinance-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-09T19:13:56.787Z"
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "cash-out-refinance-calculator",
+ "pass": true,
+ "at": "2026-12-09T19:20:35.234Z",
+ "passHash": "146c6b66be51478e",
+ "scriptHash": "4ac59dd34a7e867e",
+ "cats": {
+  "textVsTool": 22,
+  "extremes": 40,
+  "visual": 26
+ },
+ "runs": 30,
+ "fails": []
+}

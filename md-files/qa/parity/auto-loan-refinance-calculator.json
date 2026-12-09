@@ -1,0 +1,340 @@
+{
+ "slug": "auto-loan-refinance-calculator",
+ "research": "md-files/calcthis-refinance-research.md",
+ "competitors": [
+  {
+   "name": "NerdWallet auto loan refinance",
+   "url": "https://www.nerdwallet.com/auto-loans/calculators/auto-loan-refinance-calculator",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "remaining balance",
+    "monthly payment",
+    "current rate",
+    "new term in years",
+    "new rate",
+    "table: loan amount, term, payment, rate, total interest, total payments"
+   ]
+  },
+  {
+   "name": "mortgagecalculator.org auto refinance",
+   "url": "https://www.mortgagecalculator.org/calcs/auto-refinance.php",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "balance",
+    "payment",
+    "rate",
+    "refinance APR",
+    "months",
+    "new payment and reduction",
+    "total interest of both loans and interest saved",
+    "local rate table from a live feed"
+   ]
+  },
+  {
+   "name": "LendingTree auto refinance",
+   "url": "https://www.lendingtree.com/auto/calculators/refinance/",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "balance",
+    "payment",
+    "rate",
+    "refinance amount",
+    "new term 1 to 7 years",
+    "new rate",
+    "new payment, remaining months, total interest, savings",
+    "lender offers and pre-qualification"
+   ]
+  },
+  {
+   "name": "calculator.net refinance",
+   "url": "https://www.calculator.net/refinance-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "remaining balance or original loan amount and term",
+    "current payment and rate",
+    "new term and rate",
+    "costs and fees",
+    "cash out",
+    "current against new side by side"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "NerdWallet auto loan refinance: remaining balance"
+   ],
+   "status": "match",
+   "ids": [
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet auto loan refinance: monthly payment"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPay"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet auto loan refinance: current rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfRate"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet auto loan refinance: new term in years"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNTerm",
+    "rfChips"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet auto loan refinance: new rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNRate"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet auto loan refinance: table: loan amount, term, payment, rate, total interest, total payments"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: balance"
+   ],
+   "status": "match",
+   "ids": [
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: payment"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPay"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfRate"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: refinance APR"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNRate"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: months"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNTerm"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: new payment and reduction"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT",
+    "rfBig"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: total interest of both loans and interest saved"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT",
+    "rfTip"
+   ]
+  },
+  {
+   "covers": [
+    "mortgagecalculator.org auto refinance: local rate table from a live feed"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "i approve all",
+    "date": "2026-12-09"
+   }
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: balance"
+   ],
+   "status": "match",
+   "ids": [
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: payment"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPay"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfRate"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: refinance amount"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCash",
+    "rfDown"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: new term 1 to 7 years"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNTerm",
+    "rfChips"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: new rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNRate"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: new payment, remaining months, total interest, savings"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT",
+    "rfTip",
+    "rfBig"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree auto refinance: lender offers and pre-qualification"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "i approve all",
+    "date": "2026-12-09"
+   }
+  },
+  {
+   "covers": [
+    "calculator.net refinance: remaining balance or original loan amount and term"
+   ],
+   "status": "match",
+   "ids": [
+    "rfKnow",
+    "rfAmt",
+    "rfTerm",
+    "rfLeft",
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: current payment and rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPay",
+    "rfRate"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: new term and rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNRate",
+    "rfNTerm"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: costs and fees"
+   ],
+   "status": "match",
+   "ids": [
+    "rfFees",
+    "rfRoll"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: cash out"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCash"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: current against new side by side"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT",
+    "rfBar",
+    "rfChart"
+   ]
+  }
+ ]
+}

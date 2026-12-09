@@ -4764,3 +4764,64 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .nw-embed .p-nw header,.nw-embed .p-nw .hero,.nw-embed .p-nw .related-calcs,.nw-embed .p-nw .content,.nw-embed .p-nw .site-footer,.nw-embed .p-nw .mbar,.nw-embed .p-nw .nw-panel{display:none!important}
 @media print{.p-nw header,.p-nw .hero,.p-nw .related-calcs,.p-nw .content,.p-nw .site-footer,.p-nw .mbar,.p-nw .cc-tools,.p-nw .nw-panel,.p-nw #fbBtn{display:none!important}.p-nw .grid{display:block}.p-nw .grid > .card:first-child{display:none}}
 /* NW:CSS END */
+/* REFI:CSS ---- auto loan refinance and cash-out refinance calculators (page class p-rf, also p-cc) ---- */
+.p-rf .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-rf .sl-head .card-h2{margin:0}
+.p-rf .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-rf .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-rf .av-note:empty,.p-rf .cb-note:empty{display:none}
+.p-rf .av-note,.p-rf .cb-note{margin-bottom:15px}
+.p-rf .rf-add{margin:0 0 15px}
+.p-rf .rf-pair{display:flex;gap:13px;align-items:flex-start}
+.p-rf .rf-pair>.fld{flex:1 1 0;min-width:0}
+.p-rf .rf-pair .inp,.p-rf .rf-pair input{min-width:0;width:100%}
+.p-rf .rf-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-rf .rf-chips > span{flex:1 0 100%}
+.p-rf .rf-ex{margin:10px 0 0;text-align:center}
+.p-rf #rfBody > div{min-width:0}
+.p-rf .rf-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-rf .rf-bar i{display:block;height:100%}
+.p-rf .rf-p{background:#37503F}
+.p-rf .rf-i{background:#D4AC6C}
+.p-rf .rf-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-rf .rf-key span{display:inline-flex;align-items:center;gap:6px}
+.p-rf .rf-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-rf .rf-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-rf .rf-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-rf .rf-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-rf #rfBody .dtable{width:100%}
+.p-rf #rfBody .dtable td:nth-child(n+2),.p-rf #rfBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-rf #rfBody tr.rf-sum td{background:#FBF1DC;font-weight:700}
+.p-rf #rfBody .dtable td,.p-rf #rfBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-rf #rfBody .dtable td.rf-n{white-space:nowrap}
+.p-rf #rfBody table.rf-tight td,.p-rf #rfBody table.rf-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-rf #rfBody table.rf-stack,.p-rf #rfBody table.rf-stack tbody,.p-rf #rfBody table.rf-stack tr{display:block;width:100%}
+.p-rf #rfBody table.rf-stack thead{display:none}
+.p-rf #rfBody table.rf-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-rf #rfBody table.rf-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-rf #rfBody table.rf-stack td.rf-n{white-space:normal}
+.p-rf #rfBody table.rf-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-rf #rfBody table.rf-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-rf .rf-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-rf .rf-panel{margin-top:6px}
+.p-rf .rf-pbtn{margin:8px 0}
+.p-rf .rf-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-rf .rf-pow{text-align:center;font-size:14px;margin:12px 0 0}
+.rf-embed .p-rf header,.rf-embed .p-rf .hero,.rf-embed .p-rf .related-calcs,.rf-embed .p-rf .content,.rf-embed .p-rf .site-footer,.rf-embed .p-rf .mbar,.rf-embed .p-rf .rf-panel{display:none!important}
+@media print{.p-rf header,.p-rf .hero,.p-rf .related-calcs,.p-rf .content,.p-rf .site-footer,.p-rf .mbar,.p-rf .cc-tools,.p-rf .rf-panel,.p-rf #fbBtn{display:none!important}.p-rf .grid{display:block}.p-rf .grid > .card:first-child{display:none}}
+.p-rf .rf-one{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-rf .rf-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-rf .rf-link{margin:-6px 0 15px}
+.p-rf .rf-cells{display:flex;flex-wrap:wrap;margin:6px 0 8px}
+.p-rf .rf-cells i{display:block;border-radius:2px;box-sizing:border-box}
+.p-rf .rf-big{gap:4px}.p-rf .rf-big i{width:18px;height:18px}
+.p-rf .rf-mid{gap:3px}.p-rf .rf-mid i{width:12px;height:12px}
+.p-rf .rf-small{gap:2px}.p-rf .rf-small i{width:8px;height:8px}
+.p-rf .rf-pay{background:#37503F}
+.p-rf .rf-last{background:#B5761F}
+.p-rf .rf-cells .rf-cut,.p-rf .rf-sw.rf-cut{background:linear-gradient(135deg,transparent 42%,#8F5C13 42%,#8F5C13 58%,transparent 58%),#F3E2BF}
+.p-rf .rf-bl{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--ink)}
+.p-rf .rf-f{background:#B5761F}
+.p-rf #rfBody tr.rf-click{cursor:pointer}
+.p-rf #rfBody tr.rf-click:hover td{background:#FBF1DC}
+/* REFI:CSS END */

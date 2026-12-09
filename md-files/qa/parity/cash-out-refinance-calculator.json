@@ -1,0 +1,363 @@
+{
+ "slug": "cash-out-refinance-calculator",
+ "research": "md-files/calcthis-refinance-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net refinance",
+   "url": "https://www.calculator.net/refinance-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "remaining balance or original loan amount and term",
+    "current monthly payment and rate",
+    "new term and rate",
+    "points",
+    "costs and fees",
+    "cash out amount",
+    "current against new side by side"
+   ]
+  },
+  {
+   "name": "Omnicalculator mortgage refinance",
+   "url": "https://www.omnicalculator.com/finance/mortgage-refinance",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "original amount",
+    "currency",
+    "term",
+    "rate",
+    "points and costs",
+    "cash in or out",
+    "summary table and break-even date",
+    "due dates and compounding choice"
+   ]
+  },
+  {
+   "name": "LendingTree cash-out refinance",
+   "url": "https://www.lendingtree.com/home/refinance/cash-out-refinance-calculator/",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "home value",
+    "mortgage balance",
+    "cash-out amount",
+    "term and rate",
+    "taxes, insurance, HOA, PMI",
+    "maximum loan-to-value times value minus balance",
+    "lender offers"
+   ]
+  },
+  {
+   "name": "Lower cash-out refinance",
+   "url": "https://www.lower.com/mortgages/calculators/cash-out-refinance",
+   "openedLive": true,
+   "date": "2026-12-09",
+   "inputs": [
+    "home value",
+    "balance",
+    "target LTV",
+    "new rate and term",
+    "current principal and interest payment",
+    "cash available",
+    "new loan and new principal and interest",
+    "change against current payment"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net refinance: remaining balance or original loan amount and term"
+   ],
+   "status": "match",
+   "ids": [
+    "rfKnow",
+    "rfAmt",
+    "rfTerm",
+    "rfLeft",
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: current monthly payment and rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPay",
+    "rfRate"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: new term and rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNRate",
+    "rfNTerm"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: points"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPts"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: costs and fees"
+   ],
+   "status": "match",
+   "ids": [
+    "rfFees",
+    "rfRoll"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: cash out amount"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCash"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net refinance: current against new side by side"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT",
+    "rfBar",
+    "rfChart"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: original amount"
+   ],
+   "status": "match",
+   "ids": [
+    "rfAmt"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: currency"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCur"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: term"
+   ],
+   "status": "match",
+   "ids": [
+    "rfTerm",
+    "rfNTerm"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfRate",
+    "rfNRate"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: points and costs"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPts",
+    "rfFees"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: cash in or out"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCash"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: summary table and break-even date"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCmpT",
+    "rfTip"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage refinance: due dates and compounding choice"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "i approve all",
+    "date": "2026-12-09"
+   }
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: home value"
+   ],
+   "status": "match",
+   "ids": [
+    "rfValue"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: mortgage balance"
+   ],
+   "status": "match",
+   "ids": [
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: cash-out amount"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCash"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: term and rate"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNTerm",
+    "rfNRate"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: taxes, insurance, HOA, PMI"
+   ],
+   "status": "match",
+   "ids": [
+    "rfTax",
+    "rfIns",
+    "rfHoa",
+    "rfPmi"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: maximum loan-to-value times value minus balance"
+   ],
+   "status": "exceed",
+   "ids": [
+    "rfCashT",
+    "rfLtv"
+   ]
+  },
+  {
+   "covers": [
+    "LendingTree cash-out refinance: lender offers"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "i approve all",
+    "date": "2026-12-09"
+   }
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: home value"
+   ],
+   "status": "match",
+   "ids": [
+    "rfValue"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: balance"
+   ],
+   "status": "match",
+   "ids": [
+    "rfBal"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: target LTV"
+   ],
+   "status": "match",
+   "ids": [
+    "rfLtv"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: new rate and term"
+   ],
+   "status": "match",
+   "ids": [
+    "rfNRate",
+    "rfNTerm"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: current principal and interest payment"
+   ],
+   "status": "match",
+   "ids": [
+    "rfPay"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: cash available"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCashT"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: new loan and new principal and interest"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCmpT"
+   ]
+  },
+  {
+   "covers": [
+    "Lower cash-out refinance: change against current payment"
+   ],
+   "status": "match",
+   "ids": [
+    "rfCmpT"
+   ]
+  }
+ ]
+}

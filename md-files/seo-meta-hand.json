@@ -214,6 +214,14 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/cash-out-refinance-calculator/": {
+    "t": "Cash-Out Refinance Calculator: Cash, Payment, Break-Even",
+    "d": "Cash-out refinance calculator: see how much cash you can take at your LTV limit, the cash after closing costs, the new payment and break-even. Free."
+  },
+  "/auto-loan-refinance-calculator/": {
+    "t": "Auto Loan Refinance Calculator: Payment and Savings",
+    "d": "Auto loan refinance calculator: see your new car payment, interest saved, break-even month, payoff amount and car value check. Free, no sign-up."
+  },
   "/net-worth-calculator/": {
     "t": "Net Worth Calculator: Assets, Debts and Liquid Net Worth",
     "d": "Net worth calculator: add what you own and owe to see net worth, liquid net worth, equity, a 10-year projection and how you compare in the US. Free."

@@ -1,0 +1,35 @@
+{
+ "slug": "auto-loan-refinance-calculator",
+ "pass": true,
+ "at": "2026-12-09T19:11:01.056Z",
+ "hash": "0491a15ae2ee37f4",
+ "viewports": {
+  "mobile": {
+   "steps": 2108,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 2108,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 159,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/auto-loan-refinance-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

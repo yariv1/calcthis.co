@@ -4,6 +4,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-10', 'December 10, 2026', [
+    'New: ' + A('auto-loan-refinance-calculator', 'Auto Loan Refinance Calculator') + ' — the new payment, savings and break-even when you refinance a car loan, with a chart of your current loan against the new one, fees rolled in or paid in cash, the payoff amount on a date, the shortest term that keeps your payment and the rate needed for a savings goal.',
+    'New: ' + A('cash-out-refinance-calculator', 'Cash-Out Refinance Calculator') + ' — how much cash you can take at your loan-to-value limit, the cash left after closing costs, the new payment, the true cost of the cash and a comparison with a home equity loan.',
+  ]],
   ['2026-12-09', 'December 9, 2026', [
     'New: ' + A('net-worth-calculator', 'Net Worth Calculator') + ' — assets minus debts with any number of named assets and debts, the loan and equity on each home or car, liquid net worth, a projection with a goal, saved snapshots in your browser and a comparison with US families by age, education or income.',
   ]],

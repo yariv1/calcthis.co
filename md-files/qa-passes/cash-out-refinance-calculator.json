@@ -1,0 +1,35 @@
+{
+ "slug": "cash-out-refinance-calculator",
+ "pass": true,
+ "at": "2026-12-09T19:11:30.361Z",
+ "hash": "146c6b66be51478e",
+ "viewports": {
+  "mobile": {
+   "steps": 3139,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 3139,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 168,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/cash-out-refinance-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

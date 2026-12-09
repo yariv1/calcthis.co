@@ -1,0 +1,14 @@
+{
+ "slug": "auto-loan-refinance-calculator",
+ "pass": true,
+ "at": "2026-12-09T19:20:31.467Z",
+ "passHash": "0491a15ae2ee37f4",
+ "scriptHash": "4ac59dd34a7e867e",
+ "cats": {
+  "textVsTool": 30,
+  "extremes": 34,
+  "visual": 26
+ },
+ "runs": 28,
+ "fails": []
+}

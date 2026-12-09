@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "8d2631b5711128f3",
+  "hash": "df84ba3644b87619",
   "date": "2026-12-09"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "0c893d2dbd216282",
+  "hash": "746527a93dcc234a",
   "date": "2026-12-09"
  },
  "/contact/": {
@@ -1057,6 +1057,14 @@
  },
  "/net-worth-calculator/": {
   "hash": "22232e1c47216501",
+  "date": "2026-12-09"
+ },
+ "/auto-loan-refinance-calculator/": {
+  "hash": "ba1f6497e7e5a050",
+  "date": "2026-12-09"
+ },
+ "/cash-out-refinance-calculator/": {
+  "hash": "43b1a85cd795a450",
   "date": "2026-12-09"
  }
 }

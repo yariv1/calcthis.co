@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-09",
+ "competitors": [
+  {
+   "name": "NerdWallet auto loan refinance",
+   "url": "https://www.nerdwallet.com/auto-loans/calculators/auto-loan-refinance-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "mortgagecalculator.org auto refinance",
+   "url": "https://www.mortgagecalculator.org/calcs/auto-refinance.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "LendingTree auto refinance",
+   "url": "https://www.lendingtree.com/auto/calculators/refinance/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "calculator.net refinance",
+   "url": "https://www.calculator.net/refinance-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: two balance lines, current loan against the new one, with the break-even month and the crossover marked",
+  "Visual: a bar of where the money goes (balance, fees, interest) for both loans",
+  "Functional: fees rolled in or paid in cash, with the net saving over the whole loan and the break-even month",
+  "Functional: payoff amount with the interest built up since the last payment, and a car value check",
+  "Functional: the shortest new term that keeps your payment, and the rate you need for a savings goal",
+  "Functional: a clickable ladder of other new terms"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy with a real clipboard",
+  "competitor pages were reopened and their text read; their result screens were not re-run after the build",
+  "loan-to-value limits per program (conventional, FHA, VA) are NOT built in: the primary sources were not read, so only the limit you type is used (80 is a common default, labelled as such)",
+  "live rate tables, lender offers, due dates and compounding choice dropped (sign-off \"i approve all\" covers the listed drops; compounding and due dates were not on that list)",
+  "SoFi widget unreadable and Bankrate human check: not used"
+ ]
+}

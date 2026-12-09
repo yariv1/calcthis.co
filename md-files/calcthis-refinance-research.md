@@ -43,3 +43,6 @@ A two-line balance chart (current loan vs new loan over time) with the crossover
 
 ## Approval
 He answered "i approve all" on 2026-12-09: every differentiator and every listed drop approved. Build order: auto loan refinance first, then cash-out refinance. Read the LTV limits (Fannie Mae / HUD / VA) from primary sources before stating any.
+
+## Build (2026-12-09)
+Approval "i approve all" recorded at the start of the build. Competitor URLs reopened live 2026-12-09: NerdWallet auto (shows loan term in months, e.g. 44 vs 48), mortgagecalculator.org auto, LendingTree auto, calculator.net, Omnicalculator mortgage refinance, LendingTree cash-out, Lower cash-out. NerdWallet mortgage refinance dropped from the parity list (calculator URL not confirmed). LTV program limits (conventional / FHA / VA) NOT built in: primary sources not read; LendingTree pages even disagree on VA (90 vs 100), so only the typed limit is used (80 default, labelled common).
