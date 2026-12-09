@@ -38580,3 +38580,500 @@ CalcThis.initPayoffCalc = function (kind) {
   render();
 };
 /* PAYOFF:END */
+
+/* NW:BEGIN */
+/* =========================================================
+   NET WORTH calculator (/net-worth-calculator/). Competitors opened live (2026-12-09): Omnicalculator (assets + liabilities lists, US average by income / age / education),
+   NerdWallet, Inch Calculator, Ramsey, Clark (liquidity tiers), Schwab MoneyWise (10-year projection). Notes: md-files/calcthis-networth-research.md.
+   Model: net worth = assets - liabilities. Liquid assets = cash + investments (retirement accounts left out: they carry penalties). Liquid net worth (this page's own definition) =
+   liquid assets - debts that are not secured on a home, vehicle or lease (cards, student, personal, consumer, other). Projection: each asset group grows monthly at its yearly rate
+   (1+g)^(1/12)-1, the monthly saving is added to investments at month end, debts grow by rate/12 and shrink by the monthly payment, never below zero.
+   US comparison: Federal Reserve, "Changes in U.S. Family Finances from 2022 to 2025" (Oct 9 2026), Table 2 (median and mean net worth, thousands of 2025 dollars) and Table A.2 (percentiles).
+   ========================================================= */
+/* NW-ENGINE:START */
+CalcThis.nwEngine = (function () {
+  var AK = { cash: 'Checking and savings', invest: 'Investments', retire: 'Retirement accounts', home: 'Home you live in', prop: 'Other property', veh: 'Vehicles', other: 'Other assets' };
+  var DK = { card: 'Credit cards', student: 'Student loans', personal: 'Personal loans', consumer: 'Consumer loan or buy now, pay later', lease: 'Lease purchase', mortgage: 'Mortgage or home loan', other: 'Other debt' };
+  var GROUP = { cash: 'cash', invest: 'invest', retire: 'retire', home: 'prop', prop: 'prop', veh: 'veh', other: 'other' };
+  var GL = ['cash', 'invest', 'retire', 'prop', 'veh', 'other'];
+  var GN = { cash: 'Cash', invest: 'Investments', retire: 'Retirement accounts', prop: 'Home and property', veh: 'Vehicles', other: 'Other assets' };
+  var DEFG = { cash: 0.02, invest: 0.06, retire: 0.06, prop: 0.03, veh: -0.10, other: 0 };
+  var SPREAD = 0.02;
+  var SPREADG = { invest: 1, retire: 1, prop: 1, other: 1 };
+  /* Federal Reserve 2025 SCF, Table 2, thousands of 2025 dollars: [median, mean] */
+  var US = [
+    ['all', 'All US families', 215.9, 1241.5, 'all US families'],
+    ['a1', 'Age under 35', 33.0, 135.4, 'US families headed by someone under 35'], ['a2', 'Age 35 to 44', 155.6, 681.9, 'US families headed by someone aged 35 to 44'], ['a3', 'Age 45 to 54', 253.7, 1244.5, 'US families headed by someone aged 45 to 54'], ['a4', 'Age 55 to 64', 411.9, 1878.0, 'US families headed by someone aged 55 to 64'], ['a5', 'Age 65 to 74', 431.3, 1897.6, 'US families headed by someone aged 65 to 74'], ['a6', 'Age 75 or older', 504.9, 1962.2, 'US families headed by someone aged 75 or older'],
+    ['e1', 'No high school diploma', 18.6, 294.3, 'US families headed by someone with no high school diploma'], ['e2', 'High school diploma', 106.7, 470.6, 'US families headed by someone with a high school diploma'], ['e3', 'Some college', 181.0, 661.2, 'US families headed by someone with some college'], ['e4', 'College degree', 505.4, 2263.3, 'US families headed by someone with a college degree'],
+    ['i1', 'Usual income, lowest 20%', 14.4, 136.8, 'US families in the lowest 20% of usual income'], ['i2', 'Usual income, 20th to 40th percentile', 77.1, 266.8, 'US families in the 20th to 40th percentile of usual income'], ['i3', 'Usual income, 40th to 60th percentile', 188.2, 442.6, 'US families in the 40th to 60th percentile of usual income'], ['i4', 'Usual income, 60th to 80th percentile', 362.5, 798.2, 'US families in the 60th to 80th percentile of usual income'], ['i5', 'Usual income, 80th to 90th percentile', 814.6, 1441.6, 'US families in the 80th to 90th percentile of usual income'], ['i6', 'Usual income, top 10%', 3669.9, 7681.9, 'US families in the top 10% of usual income']
+  ];
+  /* Table A.2, 2025: net worth at the 25th, 50th, 75th and 90th percentile of US families, dollars */
+  var PCT = [[25, 27900], [50, 215900], [75, 812800], [90, 2539200]];
+  function usGroup(k) { for (var i = 0; i < US.length; i++) if (US[i][0] === k) return { key: US[i][0], name: US[i][1], median: US[i][2] * 1000, mean: US[i][3] * 1000, phrase: US[i][4] }; return null; }
+  /* 0 = below the 25th percentile ... 4 = above the 90th */
+  function usBand(nw) { var i = 0; while (i < PCT.length && nw >= PCT[i][1]) i++; return i; }
+  function summarize(assets, debts) {
+    var g = { cash: 0, invest: 0, retire: 0, prop: 0, veh: 0, other: 0 }, A = 0, loans = 0, sec = 0, unsec = 0, eqHV = 0, dk = {};
+    assets.forEach(function (a) { g[GROUP[a.kind]] += a.v; A += a.v; loans += a.owed || 0; if (a.kind === 'home' || a.kind === 'veh') eqHV += a.v - (a.owed || 0); });
+    debts.forEach(function (d) { dk[d.kind] = (dk[d.kind] || 0) + d.v; if (d.kind === 'mortgage' || d.kind === 'lease') sec += d.v; else unsec += d.v; });
+    var secured = loans + sec, L = secured + unsec, liquid = g.cash + g.invest;
+    return { g: g, A: A, loans: loans, secured: secured, unsecured: unsec, L: L, nw: A - L, liquid: liquid, liqNw: liquid - unsec, noHV: A - L - eqHV, eqHV: eqHV, ratio: A > 0 ? L / A : null, dk: dk };
+  }
+  function mrate(g) { return Math.pow(1 + g, 1 / 12) - 1; }
+  /* p = { g: {group: yearly rate}, dr: debt rate a year, pay: monthly payment on all debts }; spread added to invest/retire/prop/other; save added to investments each month */
+  function run(sm, p, spread, save, months, stopAt) {
+    var b = {}, D = sm.L, rate = {}, out = { nw: [], A: [], D: [], hit: null }, i;
+    GL.forEach(function (k) { b[k] = sm.g[k]; rate[k] = mrate(Math.max(-0.99, p.g[k] + (spread && SPREADG[k] ? spread : 0))); });
+    function rec() { var A = 0; GL.forEach(function (k) { A += b[k]; }); out.A.push(A); out.D.push(D); out.nw.push(A - D); }
+    rec();
+    for (i = 1; i <= months; i++) {
+      GL.forEach(function (k) { b[k] *= 1 + rate[k]; });
+      b.invest += save;
+      D = Math.max(0, D * (1 + p.dr / 12) - p.pay);
+      rec();
+      if (stopAt !== undefined && out.nw[i] >= stopAt) { out.hit = i; break; }
+    }
+    return out;
+  }
+  /* saving each month that reaches goal in `years`; end value is linear in the saving */
+  function savingNeeded(sm, p, goal, years) {
+    var n = Math.round(years * 12), e0 = run(sm, p, 0, 0, n).nw[n], e1 = run(sm, p, 0, 1, n).nw[n], F = e1 - e0;
+    return F > 0 ? (goal - e0) / F : null;
+  }
+  function monthsToGoal(sm, p, goal, save) {
+    if (sm.nw >= goal) return 0;
+    var o = run(sm, p, 0, save, 1200, goal); return o.hit;
+  }
+  return { AK: AK, DK: DK, GROUP: GROUP, GL: GL, GN: GN, DEFG: DEFG, SPREAD: SPREAD, US: US, PCT: PCT, usGroup: usGroup, usBand: usBand, summarize: summarize, run: run, savingNeeded: savingNeeded, monthsToGoal: monthsToGoal };
+})();
+/* NW-ENGINE:END */
+
+CalcThis.initNwCalc = function () {
+  var E = CalcThis.nwEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('nwAssets')) return;
+  var SLUG = 'net-worth-calculator', TITLE = 'Net Worth Calculator';
+  var st = { adv: false, cur: 'USD', dec: 2, na: 0, nd: 0 };
+  var SE = CalcThis.salaryEngine, NF = {}, DN = null;
+  try { DN = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { DN = null; }
+  var CN = { SLE: 'Sierra Leonean Leone' };
+  function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
+  function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
+  function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  function cf(x, d) {
+    var k = st.cur + d;
+    if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
+    return CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
+  }
+  function cpk(s) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: s }]; }, format: function () { return s; } }, st.cur, 0); }
+  function m2(x) { if (!isFinite(x)) x = 0; var tol = Math.pow(10, -st.dec) / 2, neg = x < -tol; return (neg ? '−' : '') + cf(neg ? -x : (Math.abs(x) < tol ? 0 : x), st.dec); }
+  function shortM(x) { var a = Math.abs(x), s; if (a >= 1e12) s = cpk(Math.round(a / 1e11) / 10 + 'T'); else if (a >= 1e9) s = cpk(Math.round(a / 1e8) / 10 + 'B'); else if (a >= 1e6) s = cpk(Math.round(a / 1e5) / 10 + 'M'); else if (a >= 1e4) s = cpk(Math.round(a / 1e3) + 'K'); else if (a >= 1e3) s = cpk(Math.round(a / 100) / 10 + 'K'); else s = cpk(String(Math.round(a * 100) / 100)); return (x < 0 && a >= 0.005 ? '−' : '') + s; }
+  function grp(x, d) { return x.toLocaleString('en-US', { maximumFractionDigits: d }); }
+  function pf(x) { if (!isFinite(x)) return '—'; var r = Math.round(x * 100) / 100; return grp(r, 2) + '%'; }
+  function pl(n, w) { return grp(n, 4) + ' ' + w + (n === 1 ? '' : 's'); }
+  function span(months) {
+    if (months === null || !isFinite(months)) return '—';
+    var y = Math.floor(months / 12), m = months % 12, out = [];
+    if (y) out.push(pl(y, 'year')); if (m || !out.length) out.push(pl(m, 'month'));
+    return out.join(' ');
+  }
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function fdl(ms) { var d = new Date(ms); return d.getDate() + ' ' + MN[d.getMonth()] + ' ' + d.getFullYear(); }
+  var H = $('nwHint');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function setNote(id, t) { var e = $(id); if (!e) return; if (e.textContent !== (t || '')) e.textContent = t || ''; e.style.display = t ? '' : 'none'; }
+  function show(id, on) { var e = $(id); if (e) e.style.display = on ? '' : 'none'; }
+  function setHint(m, at) {
+    H.textContent = m || ''; H.style.display = m ? 'block' : 'none';
+    if (m && at) { var el = $(at), f = el ? (el.closest('.fld') || el) : null; if (f && f.nextSibling !== H && f.parentNode) { f.parentNode.insertBefore(H, f.nextSibling); } }
+  }
+  function parkHint() { setHint(''); $('nwMain').appendChild(H); }
+  function read(id, o) {
+    var el = $(id), s = el ? el.value.trim() : '';
+    if (!s) return { e: true };
+    var t = s.replace(/[$€£¥₹,\s]/g, '').replace(/^−/, '-');
+    if (o.pc) t = t.replace(/%$/, '');
+    if (/^[-+]?\.?$/.test(t)) return { e: true, partial: true };
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return { msg: o.name + ' needs a plain number, such as ' + o.ex + '.' };
+    var v = Number(t), max = o.max === undefined ? 1e12 : o.max, min = o.min === undefined ? 0 : o.min;
+    if (v < min) return { msg: o.name + (min === 0 ? ' cannot be negative.' : ' must be ' + (o.minText || ('at least ' + min)) + '.') };
+    if (v > max) return { msg: o.name + ' must be ' + (o.maxText || 'no more than 1,000,000,000,000') + '.' };
+    return { v: v };
+  }
+  function tbl(id, head, rows, cls) {
+    $(id).innerHTML = (head ? '<thead><tr>' + head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' + rows.map(function (r, i) { return '<tr' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  function fitTables() { [].forEach.call(document.querySelectorAll('#nwBody table'), function (t) { t.classList.remove('nw-tight'); var wd = t.parentNode.clientWidth; if (wd && t.getBoundingClientRect().width > wd + 0.5) t.classList.add('nw-tight'); }); }
+
+  /* ---------- rows ---------- */
+  var PHA = { cash: 'e.g. 8,000', invest: 'e.g. 25,000', retire: 'e.g. 60,000', home: 'e.g. 300,000', prop: 'e.g. 150,000', veh: 'e.g. 18,000', other: 'e.g. 5,000' };
+  var PHD = { card: 'e.g. 3,000', student: 'e.g. 20,000', personal: 'e.g. 5,000', consumer: 'e.g. 1,500', lease: 'e.g. 9,000', mortgage: 'e.g. 200,000', other: 'e.g. 2,000' };
+  var OWL = { home: 'Mortgage on your home', prop: 'Loan on this property', veh: 'Loans on your vehicles' };
+  var HAS_OWED = { home: 1, prop: 1, veh: 1 };
+  var MAXROWS = 20;
+  var AFIX = ['cash', 'invest', 'retire', 'home', 'veh', 'other'], DFIX = ['card', 'student', 'personal', 'other'];
+  function cselHtml(id, label, opts, def) {
+    var chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    return '<div class="fld"><span class="lab">' + label + '</span><div class="csel" id="' + id + '" data-value="' + def + '"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="' + label + '"><span class="csel-val">' + esc(opts.filter(function (o) { return o[0] === def; })[0][1]) + '</span>' + chev + '</button><div class="csel-panel" role="listbox">' +
+      opts.map(function (o) { return '<button type="button" class="csel-opt' + (o[0] === def ? ' on' : '') + '" role="option" aria-selected="' + (o[0] === def) + '" data-value="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></div></div>';
+  }
+  function tf(id, label, ph, nid, extra) { return '<div class="fld"><label class="lab" for="' + id + '">' + label + '</label><div class="inp"><input id="' + id + '" type="text" inputmode="' + (extra || 'decimal') + '" autocomplete="off" placeholder="' + ph + '"></div></div><p class="av-note" id="' + nid + '" style="display:none"></p>'; }
+  function sideBox(side) { return $(side === 'A' ? 'nwAssets' : 'nwDebts'); }
+  function rowsOf(side) { return [].slice.call(sideBox(side).children); }
+  function addRow(side, kind, fixed) {
+    var isA = side === 'A', n = isA ? ++st.na : ++st.nd, P = 'nw' + side, div = document.createElement('div'), h = '';
+    div.className = 'nw-row' + (fixed ? ' nw-fixed' : ''); div.setAttribute('data-n', n); div.setAttribute('data-side', side); div.setAttribute('data-kind', kind);
+    var label = (isA ? E.AK : E.DK)[kind];
+    if (!fixed) {
+      var opts = Object.keys(isA ? E.AK : E.DK).map(function (k) { return [k, (isA ? E.AK : E.DK)[k]]; });
+      h += '<p class="si-payh"><span class="nw-rh"></span><button class="linkbtn nw-rm" type="button">Remove</button></p>';
+      h += cselHtml(P + 'K' + n, 'Type', opts, kind);
+      h += '<div class="fld"><label class="lab" for="' + P + 'T' + n + '">Name</label><div class="inp"><input id="' + P + 'T' + n + '" type="text" maxlength="40" autocomplete="off" placeholder="e.g. ' + (isA ? 'Rental flat' : 'Furniture loan') + '"></div></div><p class="av-note" id="' + P + 'Q' + n + '" style="display:none"></p>';
+    }
+    h += tf(P + 'V' + n, '<span class="nw-vl">' + (fixed ? label : (isA ? 'Value' : 'Amount owed')) + '</span> <span class="unit">$</span>', (isA ? PHA : PHD)[kind], P + 'N' + n);
+    if (isA) h += '<div class="nw-owf"' + (HAS_OWED[kind] ? '' : ' style="display:none"') + '>' + tf(P + 'O' + n, '<span class="nw-ol">' + (fixed ? OWL[kind] : 'Loan on it') + '</span> <span class="unit">$</span>', 'e.g. ' + (kind === 'veh' ? '9,000' : '150,000'), P + 'M' + n) + '</div>';
+    div.innerHTML = h;
+    sideBox(side).appendChild(div);
+    if (!fixed) {
+      CalcThis.initCsel($(P + 'K' + n));
+      $(P + 'K' + n).addEventListener('change', function () { div.setAttribute('data-kind', $(P + 'K' + n).value); syncRow(div); render(); });
+      div.querySelector('.nw-rm').addEventListener('click', function () { if (div.contains(H)) parkHint(); div.remove(); renumber(); render(); });
+    }
+    syncRow(div); renumber();
+    if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+    return n;
+  }
+  function kindOf(div) { var side = div.getAttribute('data-side'), n = div.getAttribute('data-n'), k = $('nw' + side + 'K' + n); return k ? k.value : div.getAttribute('data-kind'); }
+  function syncRow(div) {
+    var side = div.getAttribute('data-side'), n = div.getAttribute('data-n'), kind = kindOf(div), isA = side === 'A';
+    var v = $('nw' + side + 'V' + n); if (v) v.placeholder = (isA ? PHA : PHD)[kind];
+    if (isA) { var f = div.querySelector('.nw-owf'); if (f) f.style.display = HAS_OWED[kind] ? '' : 'none'; var o = $('nwAO' + n); if (o) o.placeholder = 'e.g. ' + (kind === 'veh' ? '9,000' : '150,000'); }
+  }
+  function renumber() {
+    ['A', 'D'].forEach(function (side) {
+      var ex = rowsOf(side).filter(function (d) { return !d.classList.contains('nw-fixed'); });
+      ex.forEach(function (d, i) { d.querySelector('.nw-rh').textContent = (side === 'A' ? 'Extra asset ' : 'Extra debt ') + (i + 1); });
+      show(side === 'A' ? 'nwAddA' : 'nwAddD', ex.length < MAXROWS);
+    });
+  }
+  function build() {
+    AFIX.forEach(function (k) { addRow('A', k, true); }); DFIX.forEach(function (k) { addRow('D', k, true); });
+  }
+  function clearExtras() {
+    if ($('nwAssets').contains(H) || $('nwDebts').contains(H)) parkHint();
+    ['A', 'D'].forEach(function (side) { rowsOf(side).forEach(function (d) { if (!d.classList.contains('nw-fixed')) d.remove(); }); });
+    renumber();
+  }
+
+  /* ---------- read every box ---------- */
+  var GIDS = { cash: 'nwGc', invest: 'nwGi', retire: 'nwGr', prop: 'nwGp', veh: 'nwGv', other: 'nwGo' };
+  var GNAME = { cash: 'cash', invest: 'investments', retire: 'retirement accounts', prop: 'home and property', veh: 'vehicles', other: 'other assets' };
+  function readAll() {
+    var o = { A: [], D: [], soft: null, rows: [] }, anyRow = false;
+    function soft(msg, at) { if (!o.soft) o.soft = { msg: msg, at: at }; }
+    ['A', 'D'].forEach(function (side) {
+      rowsOf(side).forEach(function (div) {
+        var n = div.getAttribute('data-n'), P = 'nw' + side, kind = kindOf(div), isA = side === 'A';
+        var tEl = $(P + 'T' + n), name = tEl ? tEl.value.trim() : '', label = name || (isA ? E.AK : E.DK)[kind];
+        var vv = read(P + 'V' + n, { name: 'The ' + (isA ? 'value of ' : 'amount for ') + label.toLowerCase().replace(/^the /, ''), ex: '5000' });
+        var oo = isA && HAS_OWED[kind] ? read(P + 'O' + n, { name: 'The loan on ' + label.toLowerCase(), ex: '150000' }) : { e: true };
+        if (vv.msg) { soft(vv.msg + ' It is ignored for now.', P + 'V' + n); vv = { e: true }; }
+        if (oo.msg) { soft(oo.msg + ' It is ignored for now.', P + 'O' + n); oo = { e: true }; }
+        var row = { side: side, n: n, div: div, kind: kind, name: name, label: label, v: vv.v, owed: oo.v, vp: !!vv.partial, op: !!oo.partial };
+        o.rows.push(row);
+        if (vv.v !== undefined || oo.v !== undefined) {
+          anyRow = true;
+          if (isA) o.A.push({ kind: kind, v: vv.v || 0, owed: oo.v || 0, name: name, label: label, row: row }); else o.D.push({ kind: kind, v: vv.v || 0, name: name, label: label, row: row });
+        }
+      });
+    });
+    o.any = anyRow;
+    o.sm = E.summarize(o.A, o.D);
+    return o;
+  }
+  function advVals(o) {
+    var a = { g: {}, spend: null, years: 10, dr: 0, pay: 0, save: 0, goal: null };
+    var spendR = read('nwSpend', { name: 'Monthly spending', ex: '3000' }), yearsR = read('nwYears', { name: 'The years', ex: '10', min: 1, max: 50, minText: 'at least 1', maxText: 'no more than 50' });
+    var drR = read('nwDR', { name: 'The debt interest rate', ex: '7', pc: true, max: 100, maxText: 'no more than 100%' }), payR = read('nwPay', { name: 'The monthly debt payment', ex: '800' }), saveR = read('nwSave', { name: 'The monthly saving', ex: '500' }), goalR = read('nwGoal', { name: 'The goal', ex: '1000000' });
+    [['nwSpend', spendR], ['nwYears', yearsR], ['nwDR', drR], ['nwPay', payR], ['nwSave', saveR], ['nwGoal', goalR]].forEach(function (q) { if (q[1].msg && !o.soft) o.soft = { msg: q[1].msg + ' It is ignored for now.', at: q[0] }; });
+    a.spend = spendR.v !== undefined ? spendR.v : null; a.years = yearsR.v !== undefined ? yearsR.v : 10; a.dr = drR.v !== undefined ? drR.v / 100 : 0; a.pay = payR.v || 0; a.save = saveR.v || 0; a.goal = goalR.v !== undefined ? goalR.v : null;
+    a.r = { spend: spendR, years: yearsR, dr: drR, pay: payR, save: saveR, goal: goalR };
+    a.gr = {};
+    E.GL.forEach(function (k) {
+      var r = read(GIDS[k], { name: 'The growth rate for ' + GNAME[k], ex: '5', pc: true, min: -50, max: 100, minText: 'no less than −50%', maxText: 'no more than 100%' });
+      if (r.msg && !o.soft) o.soft = { msg: r.msg + ' It is ignored for now.', at: GIDS[k] };
+      a.gr[k] = r; a.g[k] = r.v !== undefined ? r.v / 100 : E.DEFG[k];
+    });
+    return a;
+  }
+
+  /* ---------- notes under every box ---------- */
+  function rowNotes(o) {
+    var sm = o.sm;
+    o.rows.forEach(function (r) {
+      var P = 'nw' + r.side, isA = r.side === 'A', has = r.v !== undefined || r.owed !== undefined;
+      var vNote = '', mNote = '', qNote = '';
+      if (r.v !== undefined) {
+        var tot = isA ? sm.A : sm.L, base = isA ? 'is ' : 'is ';
+        vNote = tot > 0 ? m2(r.v) + ' ' + base + pf(r.v / tot * 100) + ' of your total ' + (isA ? 'assets' : 'debts') + '.' : (isA ? 'Counted in your assets.' : 'Counted in your debts.');
+        if (isA && (r.kind === 'cash' || r.kind === 'invest')) vNote += ' It counts as liquid.';
+      } else if (r.owed !== undefined && isA) vNote = 'Type the value too, so the equity can be shown. The loan is counted as a debt meanwhile.';
+      if (isA && HAS_OWED[r.kind] && r.owed !== undefined) {
+        var val = r.v || 0, eq = val - r.owed;
+        mNote = r.v !== undefined ? (eq >= 0 ? 'Equity: ' + m2(eq) + ' (' + m2(val) + ' value minus the ' + m2(r.owed) + ' loan).' : 'The loan is ' + m2(-eq) + ' more than the value: equity is ' + m2(eq) + '.') : 'The ' + m2(r.owed) + ' loan is counted as a debt.';
+      } else if (isA && HAS_OWED[r.kind] && r.v !== undefined) mNote = 'No loan typed: all ' + m2(r.v) + ' is yours.';
+      var nEl = $(P + 'T' + r.n);
+      if (nEl) qNote = r.name ? (has ? '“' + r.name + '” is named in the items table.' : 'Type an amount to count this item.') : '';
+      setNote(P + 'N' + r.n, vNote); if (isA) setNote(P + 'M' + r.n, mNote); setNote(P + 'Q' + r.n, qNote);
+    });
+  }
+
+  /* ---------- picture ---------- */
+  var GCOL = { cash: '#37503F', invest: '#5E8068', retire: '#8FAE96', prop: '#B5761F', veh: '#D4AC6C', other: '#A8A092' };
+  function bars(sm) {
+    var top = Math.max(sm.A, sm.L, 1e-9);
+    function seg(v, col, cls) { return v > 0 ? '<i class="' + cls + '" style="background:' + col + ';width:' + (v / top * 100).toFixed(3) + '%"></i>' : ''; }
+    var aHtml = E.GL.map(function (k) { return seg(sm.g[k], GCOL[k], 'nw-a-' + k); }).join('');
+    var dHtml = seg(sm.secured, '#8F5C13', 'nw-d-sec') + seg(sm.unsecured, '#C0392B', 'nw-d-uns');
+    $('nwBars').innerHTML = '<div class="nw-bl"><span>You own</span><b>' + esc(m2(sm.A)) + '</b></div><div class="nw-bar" role="img" aria-label="What you own, by how quickly it turns into cash">' + aHtml + '</div>' +
+      '<div class="nw-bl"><span>You owe</span><b>' + esc(m2(sm.L)) + '</b></div><div class="nw-bar" role="img" aria-label="What you owe">' + dHtml + '</div>';
+    var key = E.GL.filter(function (k) { return sm.g[k] > 0; }).map(function (k) { return '<span><b class="nw-sw" style="background:' + GCOL[k] + '"></b>' + esc(E.GN[k]) + ' ' + esc(shortM(sm.g[k])) + '</span>'; });
+    if (sm.secured > 0) key.push('<span><b class="nw-sw" style="background:#8F5C13"></b>Secured on something you own ' + esc(shortM(sm.secured)) + '</span>');
+    if (sm.unsecured > 0) key.push('<span><b class="nw-sw" style="background:#C0392B"></b>Cards and other loans ' + esc(shortM(sm.unsecured)) + '</span>');
+    $('nwBarKey').innerHTML = key.join('');
+    setNote('nwBarNote', 'Both bars use the same scale. Assets run from the quickest to turn into cash (left) to the slowest. ' + (sm.nw >= 0 ? 'The part of the top bar longer than the bottom bar is your net worth.' : 'The bottom bar is longer than the top bar by your negative net worth.'));
+  }
+  function drawProj(series, T, goal) {
+    var lo = 0, hi = 0;
+    series.forEach(function (s) { s.pts.forEach(function (p) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); });
+    if (goal !== null) { lo = Math.min(lo, goal); hi = Math.max(hi, goal); }
+    if (hi - lo < 1) hi = lo + 1;
+    var W = 340, Ht = 240, L = Math.max(58, Math.max(shortM(hi).length, shortM(lo).length) * 8.5 + 8), Rr = 12, Tp = 14, B = 34, pw = W - L - Rr, ph = Ht - Tp - B;
+    function X(x) { return L + (T > 0 ? x / T : 0) * pw; }
+    function Y(v) { return Tp + ph - (v - lo) / (hi - lo) * ph; }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Projected net worth" class="nw-svg">';
+    [lo, (lo + hi) / 2, hi].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="#E5DCCB" stroke-width="1"/><text x="' + (L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + esc(shortM(v)) + '</text>'; });
+    if (lo < 0 && hi > 0) s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="#6B5F52" stroke-width="1.5"/>';
+    if (goal !== null) s += '<line class="nw-goal" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(goal).toFixed(1) + '" y2="' + Y(goal).toFixed(1) + '" stroke="#C0392B" stroke-width="2" stroke-dasharray="3 4"/>';
+    series.forEach(function (q) { s += '<polyline class="' + q.cls + '" fill="none" stroke="' + q.col + '" stroke-width="' + q.w + '"' + (q.dash ? ' stroke-dasharray="' + q.dash + '"' : '') + ' stroke-linejoin="round" points="' + q.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ') + '"/>'; });
+    series.forEach(function (q) { var p = q.pts[q.pts.length - 1]; s += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="4.5" fill="' + q.col + '" stroke="#fff" stroke-width="2"/>'; });
+    s += '<text x="' + L + '" y="' + (Ht - 10) + '" text-anchor="start" font-size="14" fill="#6B5F52">Now</text><text x="' + (W - Rr) + '" y="' + (Ht - 10) + '" text-anchor="end" font-size="14" fill="#6B5F52">' + esc(pl(T, 'year')) + '</text></svg>';
+    s += '<div class="nw-key">' + series.map(function (q) { return '<span><b class="nw-sw" style="background:' + q.col + '"></b>' + esc(q.name) + ': ' + esc(m2(q.pts[q.pts.length - 1][1])) + '</span>'; }).join('') + (goal !== null ? '<span><b class="nw-sw" style="background:#C0392B"></b>Goal: ' + esc(m2(goal)) + '</span>' : '') + '</div>';
+    $('nwChart').innerHTML = s;
+  }
+
+  /* ---------- snapshots (kept in this browser only) ---------- */
+  var SKEY = 'ct_nw_snaps_v1', last = null;
+  function snaps() { try { var a = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && typeof x.nw === 'number' && x.g && isFinite(x.t); }) : []; } catch (e) { return []; } }
+  function putSnaps(a) { try { localStorage.setItem(SKEY, JSON.stringify(a.slice(-12))); } catch (e) { /* storage unavailable */ } }
+  function renderSnaps(sm) {
+    var a = snaps(), shown = a.slice().reverse();
+    show('nwSnapClr', a.length > 0);
+    if (!a.length) { $('nwSnapT').innerHTML = ''; show('nwSnapTW', false); setNote('nwSnapKey', 'Nothing saved yet. Save your figures now and again in a few months to see what changed. They stay in this browser and are not sent anywhere.'); show('nwMoveWrap', false); return; }
+    show('nwSnapTW', true);
+    var rows = shown.map(function (s, i) { var prev = shown[i + 1], ch = prev && prev.cur === s.cur ? s.nw - prev.nw : null; return [fdl(s.t) + (s.cur !== st.cur ? ' (' + s.cur + ')' : ''), snapM(s.nw, s.cur), ch === null ? '—' : (ch > 0 ? '+' : '') + snapM(ch, s.cur)]; });
+    tbl('nwSnapT', ['Saved', 'Net worth', 'Change'], rows);
+    setNote('nwSnapKey', a.length + (a.length === 1 ? ' saved snapshot' : ' saved snapshots') + ', in this browser only (the last 12 are kept). The change column compares each one with the one saved before it.');
+    var l = a[a.length - 1], same = sm && l.cur === st.cur;
+    show('nwMoveWrap', !!same);
+    if (same) {
+      var mv = E.GL.map(function (k) { return [E.GN[k], sm.g[k] - (l.g[k] || 0)]; });
+      var rws = mv.filter(function (q) { return Math.abs(q[1]) >= Math.pow(10, -st.dec) / 2; }).map(function (q) { return [q[0], (q[1] > 0 ? '+' : '') + m2(q[1])]; });
+      var dl = -(sm.L - l.L);
+      if (Math.abs(dl) >= Math.pow(10, -st.dec) / 2) rws.push(['Debts (owing less is a gain)', (dl > 0 ? '+' : '') + m2(dl)]);
+      var tot = sm.nw - l.nw;
+      rws.push(['Net worth', (tot > 0 ? '+' : '') + m2(tot)]);
+      tbl('nwMoveT', ['Since ' + fdl(l.t), 'Change'], rws, rws.map(function (r, i) { return i === rws.length - 1 ? 'nw-sum' : ''; }));
+      setNote('nwMoveKey', Math.abs(tot) < Math.pow(10, -st.dec) / 2 ? 'Nothing has changed since your last saved snapshot.' : 'Net worth is ' + m2(Math.abs(tot)) + (tot > 0 ? ' higher' : ' lower') + ' than in your last saved snapshot.');
+    }
+  }
+  function snapM(x, cur) { var keep = st.cur; st.cur = cur; var r = m2(x); st.cur = keep; return r; }
+
+  /* ---------- result ---------- */
+  function render() {
+    var o = readAll(), sm = o.sm;
+    show('nwAdvIn', st.adv);
+    var a = st.adv ? advVals(o) : null;
+    rowNotes(o);
+    if (!o.any) {
+      $('nwLab').textContent = 'Your net worth'; $('nwBig').textContent = '—'; $('nwBig').parentNode.classList.remove('cc-long'); $('nwSub').textContent = 'Type anything you own or owe. Boxes you leave empty are skipped.'; $('nwBody').style.display = 'none';
+      $('nwMLab').textContent = 'Net worth'; $('nwMVal').textContent = '—'; last = null;
+      advNotes(o, a);
+      var hh = o.soft; setHint(hh ? hh.msg : '', hh ? hh.at : null); return;
+    }
+    var big = m2(sm.nw);
+    $('nwLab').textContent = 'Your net worth'; $('nwBig').textContent = big; $('nwBig').parentNode.classList.toggle('cc-long', big.length > 18);
+    $('nwSub').textContent = 'You own ' + m2(sm.A) + ' and owe ' + m2(sm.L);
+    $('nwBody').style.display = ''; $('nwMLab').textContent = 'Net worth'; $('nwMVal').textContent = big.length <= 13 ? big : shortM(sm.nw);
+    setHint(o.soft ? o.soft.msg : '', o.soft ? o.soft.at : null);
+    $('nwTip').textContent = sm.A === 0 && sm.L === 0 ? 'Everything typed is zero, so net worth is zero.' : sm.nw >= 0 ? (sm.L > 0 ? 'Debts are ' + pf(sm.ratio * 100) + ' of your assets, so ' + pf(100 - sm.ratio * 100) + ' of what you own is yours outright.' : 'You owe nothing, so all of your assets are yours outright.') : 'You owe ' + m2(-sm.nw) + ' more than you own. Paying down debt or growing assets raises net worth by the same amount.';
+    bars(sm);
+    /* numbers */
+    var spend = a && a.spend !== null ? a.spend : null, rows = [['Total assets', m2(sm.A)], ['Total debts', m2(sm.L)], ['Net worth', m2(sm.nw)], ['Debts as a share of assets', sm.ratio === null ? '—' : pf(sm.ratio * 100)], ['Liquid assets (cash and investments)', m2(sm.liquid)], ['Liquid net worth', m2(sm.liqNw)], ['Net worth without home and vehicles', m2(sm.noHV)]], cls = ['', '', 'nw-sum', '', '', '', ''];
+    if (spend !== null && spend > 0) { rows.push(['Months of spending your cash covers', sm.g.cash > 0 ? grp(Math.round(sm.g.cash / spend * 10) / 10, 1) : '0']); cls.push(''); }
+    tbl('nwNumT', null, rows, cls);
+    setNote('nwNumKey', 'Liquid net worth here means cash and investments minus the debts that are not secured on a home, vehicle or lease (cards, student, personal and other loans). Retirement accounts are left out because withdrawals can carry penalties. This is this page’s own definition, not a standard one.');
+    var own = E.GL.filter(function (k) { return sm.g[k] > 0; }).map(function (k) { return [E.GN[k], m2(sm.g[k]), sm.A > 0 ? pf(sm.g[k] / sm.A * 100) : '—']; });
+    tbl('nwOwnT', ['What you own', 'Value', 'Share'], own.length ? own : [['Nothing typed', m2(0), '—']]);
+    var it = o.A.filter(function (x) { return x.owed > 0 || x.name; }).map(function (x) { return [x.label, m2(x.v), x.owed > 0 ? m2(x.owed) : '—', m2(x.v - x.owed)]; });
+    show('nwItemsWrap', it.length > 0);
+    if (it.length) { tbl('nwItemsT', ['Item', 'Value', 'Loan', 'Equity'], it); setNote('nwItemsKey', 'Equity is the value minus the loan on it. A negative number means the loan is larger than the value.'); }
+    var ow = []; Object.keys(sm.dk).forEach(function (k) { ow.push([E.DK[k], m2(sm.dk[k])]); });
+    if (sm.loans > 0) ow.unshift(['Loans on what you own', m2(sm.loans)]);
+    show('nwOweWrap', ow.length > 0);
+    if (ow.length) tbl('nwOweT', ['What you owe', 'Amount'], ow);
+    /* US comparison */
+    var usOn = st.cur === 'USD'; show('nwUsWrap', usOn);
+    if (usOn) {
+      var g = E.usGroup($('nwCmp').value || 'all') || E.usGroup('all'), band = E.usBand(sm.nw), P = E.PCT, bt;
+      bt = band === 0 ? 'below the 25th percentile of US families (under ' + m2(P[0][1]) + ')' : band === P.length ? 'in the top 10% of US families (above ' + m2(P[3][1]) + ')' : 'between the ' + P[band - 1][0] + 'th and the ' + P[band][0] + 'th percentile of US families (' + m2(P[band - 1][1]) + ' to ' + m2(P[band][1]) + ')';
+      tbl('nwUsT', ['', 'Net worth'], [['Yours', m2(sm.nw)], ['Median of ' + g.phrase, m2(g.median)], ['Mean of ' + g.phrase, m2(g.mean)]]);
+      var dm = sm.nw - g.median;
+      setNote('nwUsKey', 'Your net worth is ' + (Math.abs(dm) < 0.005 ? 'equal to' : m2(Math.abs(dm)) + (dm > 0 ? ' above' : ' below')) + ' the median for ' + g.phrase + ', and ' + bt + '. The median is the middle family, the mean is pulled up by the very rich. Source: Federal Reserve 2025 Survey of Consumer Finances, in 2025 dollars, by family and by the age or education of the reference person. Your own situation may differ.');
+    }
+    /* projection and goal */
+    show('nwProjWrap', st.adv); show('nwGoalWrap', false);
+    var proj = null;
+    if (st.adv && a) {
+      var p = { g: a.g, dr: a.dr, pay: a.pay }, T = a.years, N = Math.round(T * 12);
+      var mid = E.run(sm, p, 0, a.save, N), lo = E.run(sm, p, -E.SPREAD, a.save, N), hi = E.run(sm, p, E.SPREAD, a.save, N);
+      function yearly(r) { var pts = [], y; for (y = 0; y <= T; y++) pts.push([y, r.nw[Math.min(N, Math.round(y * 12))]]); if (T !== Math.floor(T)) pts.push([T, r.nw[N]]); return pts; }
+      var okp = mid.nw[N] < 1e15 && mid.nw[N] > -1e15 && hi.nw[N] < 1e15;
+      show('nwProjWrap', okp);
+      if (okp) {
+        proj = { mid: mid, lo: lo, hi: hi };
+        var gl = a.goal;
+        drawProj([{ pts: yearly(hi), col: '#37503F', w: 2, dash: '6 4', cls: 'nw-hi', name: 'Faster growth' }, { pts: yearly(mid), col: '#B5761F', w: 3, cls: 'nw-mid', name: 'Your plan' }, { pts: yearly(lo), col: '#6B5F52', w: 2, dash: '2 4', cls: 'nw-lo', name: 'Slower growth' }], T, gl !== null ? gl : null);
+        $('nwProjH').textContent = 'Net worth over the next ' + pl(T, 'year');
+        var step = Math.max(1, Math.ceil(T / 10)), prow = [], y;
+        for (y = 0; y <= T; y += step) { var ix = Math.round(y * 12); prow.push([y === 0 ? 'Now' : 'Year ' + grp(y, 2), m2(mid.nw[ix]), m2(mid.A[ix]), m2(mid.D[ix])]); }
+        if ((y - step) < T - 1e-9) prow.push(['Year ' + grp(T, 2), m2(mid.nw[N]), m2(mid.A[N]), m2(mid.D[N])]);
+        tbl('nwProjT', ['When', 'Net worth', 'Assets', 'Debts'], prow);
+        setNote('nwProjKey', 'Each asset group grows at the yearly rate in Go advanced (an assumption, not a forecast).' + (a.save > 0 ? ' ' + m2(a.save) + ' a month is added to investments.' : '') + (a.pay > 0 ? ' ' + m2(a.pay) + ' a month goes to debts.' : '') + ' Faster and slower growth shift the growth rates of investments, retirement, property and other assets by 2 points.');
+        if (gl !== null) {
+          show('nwGoalWrap', true);
+          var mo = E.monthsToGoal(sm, p, gl, a.save), need = E.savingNeeded(sm, p, gl, T), grows = [['Goal', m2(gl)], ['Net worth now', m2(sm.nw)]];
+          grows.push(['Time to reach it at ' + m2(a.save) + ' a month', sm.nw >= gl ? 'Already there' : mo === null ? 'More than 100 years' : span(mo)]);
+          grows.push(['Saving a month to reach it in ' + pl(T, 'year'), need === null ? '—' : need <= 0 ? 'None needed' : m2(need)]);
+          tbl('nwGoalT', null, grows);
+          setNote('nwGoalKey', sm.nw >= gl ? 'You are already above this goal.' : need !== null && need <= 0 ? 'With the growth rates you chose, you reach ' + m2(gl) + ' within ' + pl(T, 'year') + ' without saving more.' : 'The saving is the total added each month, replacing the monthly saving you typed, and it grows with your investments.');
+        }
+      } else { show('nwProjWrap', true); $('nwChart').innerHTML = ''; $('nwProjT').innerHTML = ''; setNote('nwProjKey', 'These growth rates and years give a number too large to show. Lower the rates or the years.'); }
+    }
+    advNotes(o, a, proj);
+    renderSnaps(sm);
+    last = { o: o, sm: sm };
+    $('nwCopyTxt').textContent = 'Net worth ' + m2(sm.nw) + ': assets ' + m2(sm.A) + ', debts ' + m2(sm.L) + ', liquid net worth ' + m2(sm.liqNw) + '. Estimate from calcthis.co/net-worth-calculator/';
+    var how = ['Total assets = ' + (own.length ? own.map(function (r) { return r[1]; }).join(' + ') : m2(0)) + ' = ' + m2(sm.A) + '.', 'Total debts = loans on what you own ' + m2(sm.loans) + ' + other debts ' + m2(sm.L - sm.loans) + ' = ' + m2(sm.L) + '.', 'Net worth = assets − debts = ' + m2(sm.A) + ' − ' + m2(sm.L) + ' = ' + m2(sm.nw) + '.', 'Liquid net worth = cash and investments − cards and other unsecured debts = ' + m2(sm.liquid) + ' − ' + m2(sm.unsecured) + ' = ' + m2(sm.liqNw) + '.'];
+    $('nwHow').innerHTML = how.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    fitTables();
+  }
+  function advNotes(o, a, proj) {
+    var sm = o.sm, R = a ? a.r : null, have = o.any;
+    var cmp = $('nwCmp').value || 'all';
+    setNote('nwCmpNote', st.cur !== 'USD' ? 'The comparison uses US dollars: choose USD at the top to see it.' : cmp === 'all' ? 'Compared with all US families, the default.' : 'Compared with ' + E.usGroup(cmp).phrase + ' in the section “How you compare in the US”.');
+    if (!a) return;
+    setNote('nwSpendNote', R.spend.v !== undefined ? (R.spend.v === 0 ? 'Zero spending means the months cannot be counted.' : !have || !(sm.g.cash > 0) ? 'Type the checking and savings amount to see how many months it covers.' : 'Your cash of ' + m2(sm.g.cash) + ' covers ' + grp(Math.round(sm.g.cash / R.spend.v * 10) / 10, 1) + ' months of spending.') : 'Optional. What you spend a month, to see how many months your cash lasts.');
+    setNote('nwYearsNote', R.years.v !== undefined ? 'The projection runs ' + pl(R.years.v, 'year') + '.' : 'Empty means 10 years.');
+    E.GL.forEach(function (k) {
+      var r = a.gr[k];
+      setNote(GIDS[k] + 'Note', r.v !== undefined ? pf(r.v) + ' a year for ' + GNAME[k] + (sm.g[k] > 0 ? ': ' + m2(sm.g[k]) + ' now.' : ', but you typed none.') : 'Empty uses ' + pf(E.DEFG[k] * 100) + ' a year.');
+    });
+    setNote('nwDRNote', R.dr.v !== undefined ? 'Your debts grow by ' + pf(R.dr.v) + ' a year before payments.' : 'Empty means 0%: debts only change with your payments.');
+    var intr = sm.L * a.dr / 12;
+    setNote('nwPayNote', R.pay.v !== undefined ? (sm.L <= 0 ? 'You have no debts typed, so nothing is paid down.' : R.pay.v <= intr + 1e-9 && a.dr > 0 ? 'This does not cover the first month’s interest of ' + m2(intr) + ', so the debts would grow.' : m2(R.pay.v) + ' a month reduces all your debts together.') : 'Optional. All debt payments together, a month.');
+    setNote('nwSaveNote', R.save.v !== undefined ? m2(R.save.v) + ' a month is added to investments and grows at their rate.' : 'Optional. New money you add each month.');
+    setNote('nwGoalNote', R.goal.v !== undefined ? (!have ? 'Type your assets and debts first.' : sm.nw >= R.goal.v ? 'You are already above this goal. See the projection.' : 'The time and the saving needed are under “Reaching your goal”.') : 'Optional. A net worth to aim for.');
+  }
+
+  /* ---------- share, embed, controls ---------- */
+  var FIELDS = ['nwSpend', 'nwYears', 'nwDR', 'nwPay', 'nwSave', 'nwGoal'].concat(E.GL.map(function (k) { return GIDS[k]; }));
+  function state() {
+    var d = { a: st.adv ? 1 : 0, u: st.cur, f: {}, c: $('nwCmp').value || 'all', x: [], r: {} };
+    FIELDS.forEach(function (id) { if ($(id).value) d.f[id] = $(id).value; });
+    ['A', 'D'].forEach(function (side) {
+      rowsOf(side).forEach(function (div) {
+        var n = div.getAttribute('data-n'), P = 'nw' + side, fixed = div.classList.contains('nw-fixed'), v = $(P + 'V' + n).value, ow = $(P + 'O' + n) ? $(P + 'O' + n).value : '';
+        if (fixed) { if (v || ow) d.r[P + div.getAttribute('data-kind')] = [v, ow]; }
+        else d.x.push([side, kindOf(div), $(P + 'T' + n).value, v, ow]);
+      });
+    });
+    return d;
+  }
+  function shareLink() { return location.origin + location.pathname + '#d=' + encodeURIComponent(JSON.stringify(state())); }
+  function restore() {
+    var hash = window.__nwHash || location.hash;
+    if (hash.indexOf('#d=') !== 0) return false;
+    try {
+      var d = JSON.parse(decodeURIComponent(hash.slice(3)));
+      if (!d || typeof d.f !== 'object') return false;
+      var str = function (v) { return typeof v === 'string' ? v.slice(0, 40) : ''; };
+      if (d.a) setAdv(true);
+      FIELDS.forEach(function (id) { $(id).value = str(d.f[id]); });
+      ['A', 'D'].forEach(function (side) {
+        rowsOf(side).forEach(function (div) {
+          var n = div.getAttribute('data-n'), P = 'nw' + side, q = (d.r || {})[P + div.getAttribute('data-kind')];
+          if (Array.isArray(q)) { $(P + 'V' + n).value = str(q[0]); if ($(P + 'O' + n)) $(P + 'O' + n).value = str(q[1]); }
+        });
+      });
+      (Array.isArray(d.x) ? d.x : []).slice(0, 2 * MAXROWS).forEach(function (r) {
+        var side = r[0] === 'D' ? 'D' : 'A', kinds = side === 'A' ? E.AK : E.DK, kind = kinds[r[1]] ? r[1] : 'other';
+        if (rowsOf(side).filter(function (x) { return !x.classList.contains('nw-fixed'); }).length >= MAXROWS) return;
+        var n = addRow(side, kind, false), P = 'nw' + side; $(P + 'T' + n).value = str(r[2]); $(P + 'V' + n).value = str(r[3]); if ($(P + 'O' + n)) $(P + 'O' + n).value = str(r[4]);
+      });
+      if (E.usGroup(d.c)) pickFirst('nwCmp', d.c);
+      if (SE.CURRENCIES.indexOf(d.u) >= 0) pickFirst('nwCur', d.u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function pickFirst(id, v) { var oo = document.querySelector('#' + id + ' .csel-opt[data-value="' + v + '"]'); if (oo && $(id).value !== v) oo.click(); }
+  function setAdv(on) { st.adv = on; $('nwAdvBtn').classList.toggle('open', on); $('nwAdvBtnLab').textContent = on ? 'Go simple' : 'Go advanced'; show('nwAdvIn', on); }
+  function resetAdv() {
+    if ($('nwAdvIn').contains(H)) parkHint();
+    FIELDS.forEach(function (id) { $(id).value = ''; }); pickFirst('nwCmp', 'all');
+  }
+  function clearAll() {
+    parkHint(); clearExtras(); resetAdv();
+    $('nwMain').querySelectorAll('.nw-row input').forEach(function (i) { i.value = ''; });
+  }
+  $('nwMain').closest('.card').addEventListener('input', function () { render(); });
+  $('nwCmp').addEventListener('change', render);
+  $('nwAddA').addEventListener('click', function () { if (rowsOf('A').filter(function (d) { return !d.classList.contains('nw-fixed'); }).length < MAXROWS) { addRow('A', 'other', false); render(); } });
+  $('nwAddD').addEventListener('click', function () { if (rowsOf('D').filter(function (d) { return !d.classList.contains('nw-fixed'); }).length < MAXROWS) { addRow('D', 'other', false); render(); } });
+  $('nwEx').addEventListener('click', function () {
+    clearAll();
+    var set = function (id, v) { $(id).value = v; };
+    set('nwAV1', '5,000'); set('nwAV2', '50,000'); set('nwAV3', '100,000'); set('nwAV4', '300,000'); set('nwAO4', '125,000'); set('nwAV5', '35,000'); set('nwAO5', '17,000');
+    set('nwDV1', '10,000'); set('nwDV2', '20,000');
+    render();
+  });
+  $('nwClear').addEventListener('click', function () { clearAll(); render(); });
+  $('nwAdvBtn').addEventListener('click', function () { var on = !st.adv; if (!on) resetAdv(); setAdv(on); render(); });
+  $('nwSnap').addEventListener('click', function () {
+    if (!last) return; var sm = last.sm, a = snaps();
+    a.push({ t: Date.now(), cur: st.cur, nw: sm.nw, A: sm.A, L: sm.L, g: sm.g }); putSnaps(a); render();
+  });
+  $('nwSnapClr').addEventListener('click', function () { putSnaps([]); try { localStorage.removeItem(SKEY); } catch (e) { /* ignore */ } render(); });
+  $('nwPrint').addEventListener('click', function () { window.print(); });
+  function toggle(btn, box) { $(btn).addEventListener('click', function () { var on = $(box).style.display === 'none'; show(box, on); $(btn).setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
+  toggle('nwShareBtn', 'nwShare'); toggle('nwEmbedBtn', 'nwEmbed');
+  $('nwShareBtn').addEventListener('click', function () { $('nwShareTxt').textContent = shareLink(); });
+  $('nwEmbedTxt').textContent = '<iframe src="https://calcthis.co/' + SLUG + '/?embed=1" title="' + TITLE + '" width="100%" height="1500" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>' + TITLE + ' by <a href="https://calcthis.co/' + SLUG + '/">CalcThis</a></p>';
+  if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('nw-embed'); window.__fbWidget = true; show('nwPow', true); }
+  window.addEventListener('resize', fitTables);
+  CalcThis.initCsel($('nwCmp'));
+  (function () {
+    var opt = function (c, pop) { var n = curName(c); return '<button type="button" class="csel-opt' + (pop ? ' csel-pop' : '') + (c === 'USD' ? ' on' : '') + '" role="option" aria-selected="' + (c === 'USD') + '" data-value="' + c + '" data-p="' + (SE.RANK.indexOf(c) + 1) + '" data-s="' + (c + ' ' + n + ' ' + sym(c)).toLowerCase() + '"><span class="n">' + n + '</span><span class="c">' + c + '</span></button>'; };
+    var all = SE.CURRENCIES.slice().sort(function (a, b) { return curName(a) < curName(b) ? -1 : 1; });
+    $('nwCur').querySelector('.csel-panel').innerHTML = '<div class="csel-sbox"><input class="csel-search" type="text" placeholder="Search currency" aria-label="Search currency" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><div class="csel-group">Popular</div>' +
+      SE.POPULAR.map(function (c) { return opt(c, true); }).join('') + '<div class="csel-group">All currencies</div>' + all.map(function (c) { return opt(c, false); }).join('') + '<div class="csel-none" style="display:none">No currency found</div>';
+    CalcThis.initCsel($('nwCur'));
+    $('nwCur').querySelector('.csel-val').textContent = 'USD';
+  })();
+  $('nwCur').addEventListener('change', function () { st.cur = $('nwCur').value || 'USD'; st.dec = decOf(st.cur); $('nwCur').querySelector('.csel-val').textContent = st.cur; render(); });
+  build();
+  restore();
+  if (CalcThis.syncFieldSymbols) CalcThis.syncFieldSymbols();
+  render();
+};
+/* NW:END */

@@ -4,6 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-09', 'December 9, 2026', [
+    'New: ' + A('net-worth-calculator', 'Net Worth Calculator') + ' — assets minus debts with any number of named assets and debts, the loan and equity on each home or car, liquid net worth, a projection with a goal, saved snapshots in your browser and a comparison with US families by age, education or income.',
+  ]],
   ['2026-12-08', 'December 8, 2026', [
     'New: ' + A('loan-payoff-calculator', 'Loan Payoff Calculator') + ' — when a loan you already have ends, with a square for every payment left, extra, yearly and one-time payments, the payment needed to finish by a chosen month, the payoff amount on a date, prepayment penalties and precomputed interest.',
     'New: ' + A('car-loan-payoff-calculator', 'Car Loan Payoff Calculator') + ' — when your car is fully yours, what paying extra saves, the payoff amount on a date, and what the car is worth against what you still owe.',

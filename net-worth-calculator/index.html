@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Net Worth Calculator: Assets, Debts and Liquid Net Worth</title>
+<meta name="description" content="Net worth calculator: add what you own and owe to see net worth, liquid net worth, equity, a 10-year projection and how you compare in the US. Free.">
+<link rel="canonical" href="https://calcthis.co/net-worth-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Net Worth Calculator: Assets, Debts and Liquid Net Worth">
+<meta property="og:description" content="Net worth calculator: add what you own and owe to see net worth, liquid net worth, equity, a 10-year projection and how you compare in the US. Free.">
+<meta property="og:url" content="https://calcthis.co/net-worth-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=383">
+<script>if(location.hash.indexOf('#d=')===0){window.__nwHash=location.hash;history.replaceState(null,'',location.pathname+location.search)}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Net Worth Calculator",
+  "url": "https://calcthis.co/net-worth-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free net worth calculator: assets minus debts with any number of named assets and debts, loans on homes and vehicles, liquid net worth, equity, a projection with a goal, saved snapshots and a comparison with US families by age, education or income."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net worth is what you own minus what you owe. In the example, $490,000 of assets minus $172,000 of debts is $318,000. Income is not part of it: only what you hold today counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate my net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up everything you own at today’s value: cash, investments, retirement accounts, your home, vehicles and anything else you could sell. Add up every debt. Subtract the debts from the assets. The calculator does it as you type, and any box you leave empty is skipped."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I count the whole value of my house or only my equity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count the whole value as an asset and the mortgage as a debt, or type the mortgage in the “Mortgage on your home” box under the home value. Both give the same net worth. A $300,000 home with a $125,000 mortgage adds $175,000 to net worth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can net worth be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when debts are larger than assets. For example $2,000 in cash and a $12,000 car with a $15,000 loan, plus $30,000 of student loans, gives −$31,000.00. Paying down debt or growing assets raises net worth by the same amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is liquid net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On this page it is cash and investments minus the debts that are not secured on a home, a vehicle or a lease (cards, student loans, personal loans and other debt). In the example that is $55,000 minus $30,000 = $25,000. It is this page’s own definition, because there is no single standard one. Retirement accounts are left out because withdrawals can carry penalties."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do retirement accounts count in net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, they are assets, so they count in net worth. They are left out of liquid net worth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does my net worth compare with other Americans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2025 Survey of Consumer Finances by the Federal Reserve found a median family net worth of $215,900 and a mean of $1,241,500. The median is the middle family, and the mean is pulled up by a small number of very wealthy families. Families headed by someone aged 35 to 44 had a median of $155,600. Turn on Go advanced to choose another age, education or income group."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the growth rates in the projection come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are assumptions you can change. Empty boxes use 2% for cash, 6% for investments and retirement accounts, 3% for property, -10% for vehicles and 0% for other assets. They are placeholders to show how the projection works, not a forecast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my numbers saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nothing you type is sent to our server. The “Save a snapshot” button keeps a snapshot in this browser only, so you can see later what changed. Delete them any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I include my car and my belongings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cars count at what you could sell them for. Many people also add valuables such as jewelry or art under other assets, and leave out everyday items such as furniture and clothes. It is your choice, so use the same rules each time to see the change over time."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Net Worth Calculator",
+      "item": "https://calcthis.co/net-worth-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Net Worth Calculator: Assets, Debts and Liquid Net Worth">
+<meta name="twitter:description" content="Net worth calculator: add what you own and owe to see net worth, liquid net worth, equity, a 10-year projection and how you compare in the US. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-nw">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/" class="current">Net Worth</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Net worth = assets − debts</div>
+    <h1>Net Worth Calculator</h1>
+    <p>Type what you <strong>own</strong> and what you <strong>owe</strong>, and the calculator shows your net worth, your liquid net worth and the equity in your home and car. In the example below, $490,000 of assets and $172,000 of debts leave a net worth of <strong>$318,000</strong>. Open <strong>Go advanced</strong> for a projection, a goal and a comparison with US families.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div id="nwMain">
+        <div class="sl-head"><h2 class="card-h2">What you own and owe</h2><div class="csel sl-cur" id="nwCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <p class="zs-sech">What you own</p>
+        <div id="nwAssets"></div>
+        <p class="nw-add"><button class="linkbtn" id="nwAddA" type="button">+ Add another asset</button></p>
+        <p class="zs-sech">What you owe</p>
+        <div id="nwDebts"></div>
+        <p class="nw-add"><button class="linkbtn" id="nwAddD" type="button">+ Add another debt</button></p>
+        <div class="res-hint" id="nwHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        </div>
+        <div id="nwAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Compare with US families</p>
+          <div class="fld"><span class="lab">Compare with</span><div class="csel" id="nwCmp" data-value="all"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Compare with"><span class="csel-val">All US families</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="all">All US families</button><div class="csel-group">By age</div><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="all">All US families</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="a1">Age under 35</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="a2">Age 35 to 44</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="a3">Age 45 to 54</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="a4">Age 55 to 64</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="a5">Age 65 to 74</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="a6">Age 75 or older</button><div class="csel-group">By education</div><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="e1">No high school diploma</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="e2">High school diploma</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="e3">Some college</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="e4">College degree</button><div class="csel-group">By usual income</div><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="i1">Usual income, lowest 20%</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="i2">Usual income, 20th to 40th percentile</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="i3">Usual income, 40th to 60th percentile</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="i4">Usual income, 60th to 80th percentile</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="i5">Usual income, 80th to 90th percentile</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="i6">Usual income, top 10%</button></div></div></div>
+          <p class="av-note" id="nwCmpNote" style="display:none"></p>
+          <p class="zs-sech">Your spending</p>
+          <div class="fld"><label class="lab" for="nwSpend">Spending a month <span class="unit">$</span></label><div class="inp"><input id="nwSpend" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,000"></div></div><p class="av-note" id="nwSpendNote" style="display:none"></p>
+          <p class="zs-sech">Projection</p>
+          <div class="fld"><label class="lab" for="nwYears">Years to look ahead</label><div class="inp"><input id="nwYears" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"></div></div><p class="av-note" id="nwYearsNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwSave">You add each month <span class="unit">$</span></label><div class="inp"><input id="nwSave" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></div></div><p class="av-note" id="nwSaveNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwPay">You pay on debts each month <span class="unit">$</span></label><div class="inp"><input id="nwPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 800"></div></div><p class="av-note" id="nwPayNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwDR">Interest rate on debts <span class="unit">%</span></label><div class="inp"><input id="nwDR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7"></div></div><p class="av-note" id="nwDRNote" style="display:none"></p>
+          <p class="zs-sech">Growth a year</p>
+          <div class="fld"><label class="lab" for="nwGc">Cash <span class="unit">%</span></label><div class="inp"><input id="nwGc" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2"></div></div><p class="av-note" id="nwGcNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwGi">Investments <span class="unit">%</span></label><div class="inp"><input id="nwGi" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="nwGiNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwGr">Retirement accounts <span class="unit">%</span></label><div class="inp"><input id="nwGr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="nwGrNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwGp">Home and property <span class="unit">%</span></label><div class="inp"><input id="nwGp" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="nwGpNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwGv">Vehicles <span class="unit">%</span></label><div class="inp"><input id="nwGv" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. -10"></div></div><p class="av-note" id="nwGvNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="nwGo">Other assets <span class="unit">%</span></label><div class="inp"><input id="nwGo" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0"></div></div><p class="av-note" id="nwGoNote" style="display:none"></p>
+          <p class="zs-sech">Goal</p>
+          <div class="fld"><label class="lab" for="nwGoal">Net worth you want to reach <span class="unit">$</span></label><div class="inp"><input id="nwGoal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,000,000"></div></div><p class="av-note" id="nwGoalNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="nwClear" type="button">Clear fields</button>
+          <button class="advbtn" id="nwAdvBtn" type="button">
+            <span id="nwAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="nw-ex"><button class="linkbtn" id="nwEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="nwLab">Your net worth</div>
+          <div class="res-big"><span id="nwBig">—</span></div>
+          <div class="res-sub" id="nwSub">Type anything you own or owe. Boxes you leave empty are skipped.</div>
+        </div>
+        <div id="nwBody" style="display:none">
+          <p class="res-tip adv-tip" id="nwTip"></p>
+          <div id="nwBarsWrap">
+            <p class="bm-h">What you own against what you owe</p>
+            <div id="nwBars"></div>
+            <div class="nw-key" id="nwBarKey"></div>
+            <p class="cb-note" id="nwBarNote"></p>
+          </div>
+          <div id="nwNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="nwNumT"></table></div>
+            <p class="cb-note" id="nwNumKey" style="display:none"></p>
+            <div class="cc-tbl"><table class="dtable" id="nwOwnT"></table></div>
+          </div>
+          <div id="nwOweWrap">
+            <p class="bm-h">What you owe, by kind</p>
+            <div class="cc-tbl"><table class="dtable" id="nwOweT"></table></div>
+          </div>
+          <div id="nwItemsWrap">
+            <p class="bm-h">Items and equity</p>
+            <div class="cc-tbl"><table class="dtable" id="nwItemsT"></table></div>
+            <p class="cb-note" id="nwItemsKey" style="display:none"></p>
+          </div>
+          <div id="nwUsWrap">
+            <p class="bm-h">How you compare in the US</p>
+            <div class="cc-tbl"><table class="dtable" id="nwUsT"></table></div>
+            <p class="cb-note" id="nwUsKey" style="display:none"></p>
+          </div>
+          <div id="nwProjWrap">
+            <p class="bm-h" id="nwProjH">Net worth over the next 10 years</p>
+            <div id="nwChart"></div>
+            <div class="cc-tbl"><table class="dtable" id="nwProjT"></table></div>
+            <p class="cb-note" id="nwProjKey" style="display:none"></p>
+          </div>
+          <div id="nwGoalWrap">
+            <p class="bm-h">Reaching your goal</p>
+            <div class="cc-tbl"><table class="dtable" id="nwGoalT"></table></div>
+            <p class="cb-note" id="nwGoalKey" style="display:none"></p>
+          </div>
+          <div id="nwSnapWrap">
+            <p class="bm-h">Save these figures</p>
+            <p class="nw-add"><button class="linkbtn" id="nwSnap" type="button">Save a snapshot of these figures</button> <button class="linkbtn" id="nwSnapClr" type="button" style="display:none">Delete saved snapshots</button></p>
+            <div id="nwSnapTW" style="display:none">            <div class="cc-tbl"><table class="dtable" id="nwSnapT"></table></div></div>
+            <p class="cb-note" id="nwSnapKey"></p>
+            <div id="nwMoveWrap" style="display:none">
+              <p class="bm-h">What changed since your last snapshot</p>
+            <div class="cc-tbl"><table class="dtable" id="nwMoveT"></table></div>
+            <p class="cb-note" id="nwMoveKey" style="display:none"></p>
+            </div>
+          </div>
+          <div class="cc-tools nw-tools" id="nwTools"><button class="linkbtn" type="button" data-copy="nwCopyTxt">Copy result</button><button class="linkbtn" id="nwPrint" type="button">Print or save as PDF</button></div>
+          <div id="nwCopyTxt" style="display:none;white-space:pre-line"></div>
+          <div id="nwShareP">
+          <div class="nw-panel">
+            <p class="nw-pbtn"><button class="linkbtn" id="nwShareBtn" type="button" aria-expanded="false">Share these numbers</button></p>
+            <div id="nwShare" style="display:none">
+              <p class="av-note">This link holds the numbers you typed, after a # sign that is not sent to our server. Anyone who has the link can see them.</p>
+              <pre class="nw-code" id="nwShareTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="nwShareTxt">Copy link</button></div>
+            </div>
+          </div>
+          </div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps nw-steps" id="nwHow"></ol>
+        </div>
+          <div class="nw-panel">
+            <p class="nw-pbtn"><button class="linkbtn" id="nwEmbedBtn" type="button" aria-expanded="false">Embed this calculator on your site</button></p>
+            <div id="nwEmbed" style="display:none">
+              <p class="av-note">Copy this code into your page. The calculator shows inside the frame and links back to CalcThis.</p>
+              <pre class="nw-code" id="nwEmbedTxt"></pre>
+              <div class="cc-tools"><button class="linkbtn" type="button" data-copy="nwEmbedTxt">Copy code</button></div>
+            </div>
+          </div>
+        <p class="nw-pow" id="nwPow" style="display:none">Net Worth Calculator by <a href="https://calcthis.co/net-worth-calculator/" target="_blank" rel="noopener">CalcThis</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="nwMLab">Net worth</span>
+    <div class="mbar-vals"><b id="nwMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/credit-card-payoff-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18"/></svg>
+        Credit Card Payoff Calculator
+      </a>
+      <a class="pill" href="/loan-payoff-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Loan Payoff Calculator
+      </a>
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/roi-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg>
+        ROI Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the net worth calculator</h2>
+        <p>Type the value of each thing you own in the “What you own” boxes, and what you owe in “What you owe”. A home, a second property or a vehicle also has a box for the loan on it, so each one shows its own equity. Leave a box empty to skip it. Use <strong>Add another asset</strong> or <strong>Add another debt</strong> to list more items, such as a second car or a business loan, and give each a name.</p>
+        <p>The currency at the top changes how money is shown; it does not convert it. <strong>Go advanced</strong> opens the projection, a goal, your monthly spending and the comparison with US families. <strong>Save a snapshot</strong> keeps today’s figures in your browser, so a later visit shows what changed.</p>
+
+        <h2 id="nwFormula">The net worth formula</h2>
+        <div class="formula">
+          Net worth = total assets − total debts
+          <small>Equity in a home or car = its value − the loan on it · Liquid net worth = cash and investments − cards and other unsecured debts</small>
+        </div>
+
+        <h2 id="nwExample">Worked example</h2>
+        <table class="dtable">
+          <thead><tr><th>Item</th><th>Value</th><th>Loan</th></tr></thead>
+          <tbody>
+            <tr><td>Checking and savings</td><td>$5,000.00</td><td>—</td></tr>
+            <tr><td>Investments</td><td>$50,000.00</td><td>—</td></tr>
+            <tr><td>Retirement accounts</td><td>$100,000.00</td><td>—</td></tr>
+            <tr><td>Home you live in</td><td>$300,000.00</td><td>$125,000.00</td></tr>
+            <tr><td>Vehicles</td><td>$35,000.00</td><td>$17,000.00</td></tr>
+            <tr><td>Credit cards</td><td>—</td><td>$10,000.00</td></tr>
+            <tr><td>Student loans</td><td>—</td><td>$20,000.00</td></tr>
+          </tbody>
+        </table>
+        <p>The assets add up to $490,000.00 and the debts to $172,000.00 ($142,000.00 of loans on the home and the vehicles, and $30,000.00 of cards and student loans). Net worth is $490,000.00 − $172,000.00 = <strong>$318,000.00</strong>. The home adds $175,000.00 of equity and the vehicles $18,000.00, so without the home and vehicles net worth is $125,000.00.</p>
+
+        <h2 id="nwWhat">What counts as an asset or a debt</h2>
+        <p>Assets are things you own that have a value: money in checking and savings accounts, investments, retirement accounts, a home or other property, vehicles and other items you could sell. Debts are everything you owe: mortgages, car loans, credit cards, student loans, personal loans, consumer loans or buy now, pay later balances, a lease you are buying out, medical bills and other money owed.</p>
+
+        <h2 id="nwLiquid">Liquid net worth</h2>
+        <p>Net worth includes things that take time to sell, such as a home. Liquid net worth looks only at money you could reach quickly. On this page it is cash and investments minus the debts that are not secured on something you own. In the example that is $55,000.00 − $30,000.00 = $25,000.00. The page also shows net worth without your home and vehicles, and, if you type your monthly spending, how many months your cash would cover.</p>
+      </div>
+
+      <div>
+        <h2 id="nwUs">How your net worth compares in the US</h2>
+        <p>The Federal Reserve’s 2025 Survey of Consumer Finances measured net worth for US families, in 2025 dollars. The middle family (the median) had $215,900, and the mean was $1,241,500, pulled up by the wealthiest families. By age of the family’s reference person:</p>
+        <table class="dtable">
+          <thead><tr><th>Age of the family’s reference person</th><th>Median</th><th>Mean</th></tr></thead>
+          <tbody>
+            <tr><td>All families</td><td>$215,900</td><td>$1,241,500</td></tr>
+            <tr><td>Under 35</td><td>$33,000</td><td>$135,400</td></tr>
+            <tr><td>35 to 44</td><td>$155,600</td><td>$681,900</td></tr>
+            <tr><td>45 to 54</td><td>$253,700</td><td>$1,244,500</td></tr>
+            <tr><td>55 to 64</td><td>$411,900</td><td>$1,878,000</td></tr>
+            <tr><td>65 to 74</td><td>$431,300</td><td>$1,897,600</td></tr>
+            <tr><td>75 or older</td><td>$504,900</td><td>$1,962,200</td></tr>
+          </tbody>
+        </table>
+        <p>Across all families, the 25th percentile of net worth was $27,900, the 50th $215,900, the 75th $812,800 and the 90th $2,539,200. The example net worth of $318,000 is between the 50th and the 75th percentile. Median is the better yardstick than mean, because a few very large fortunes raise the mean.</p>
+
+        <h2 id="nwProject">Projection and goal</h2>
+        <p>Under Go advanced, each group of assets grows at a yearly rate you choose, your monthly saving goes into investments, and your payments reduce your debts. With the example, $500 added each month and the placeholder growth rates, net worth after 10 years is $599,338, against $473,070 with growth rates 2 points lower and $748,868 with growth rates 2 points higher. A goal of $1,000,000 is reached in 18 years 7 months at that saving, and reaching it in 10 years takes about $2,966 a month in total.</p>
+
+        <h2 id="nwSnapshots">Track your net worth over time</h2>
+        <p>Net worth is most useful as a trend. Save a snapshot now and again in a few months, and the page lists them with the change between them and what moved since the last one: which asset groups grew, and how much less you owe. The snapshots stay in your browser and are not sent anywhere.</p>
+
+        <h2 id="nwImprove">Two ways to raise it</h2>
+        <p>Net worth rises when assets grow or debts fall, and a dollar of either counts the same. Paying down a card with a high interest rate raises net worth and cuts the interest you pay. For help, see the <a href="/credit-card-payoff-calculator/">credit card payoff calculator</a> and the <a href="/loan-payoff-calculator/">loan payoff calculator</a>, and to see how savings can grow, the <a href="/compound-interest-calculator/">compound interest calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Board of Governors of the Federal Reserve System, “Changes in U.S. Family Finances from 2022 to 2025: Evidence from the Survey of Consumer Finances”, published October 9, 2026, read on 2026-12-09: Table 2 (median and mean net worth by age, education and usual income, in thousands of 2025 dollars) and Table A.2 (net worth at the 25th, 50th, 75th and 90th percentile). The survey counts families, and the age or education is that of the reference person.</li>
+          <li>The feature set was checked against the net worth calculators of Omnicalculator, NerdWallet, Inch Calculator, Ramsey Solutions, Clark Howard and Schwab MoneyWise, opened on 2026-12-09. SoFi and Bankrate showed a human check and were not opened.</li>
+        </ul>
+        <p><small>This calculator adds up the figures you type. Values of homes, cars and other things are your own estimates, growth rates in the projection are assumptions and not forecasts, and the comparison with US families is a rough guide. It is not financial advice.</small></p>
+      </div>
+    </div>
+
+    <h2 id="nwFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>What is net worth?</summary><p>Net worth is what you own minus what you owe. In the example, $490,000 of assets minus $172,000 of debts is $318,000. Income is not part of it: only what you hold today counts.</p></details>
+    <details class="faq"><summary>How do I calculate my net worth?</summary><p>Add up everything you own at today’s value: cash, investments, retirement accounts, your home, vehicles and anything else you could sell. Add up every debt. Subtract the debts from the assets. The calculator does it as you type, and any box you leave empty is skipped.</p></details>
+    <details class="faq"><summary>Do I count the whole value of my house or only my equity?</summary><p>Count the whole value as an asset and the mortgage as a debt, or type the mortgage in the “Mortgage on your home” box under the home value. Both give the same net worth. A $300,000 home with a $125,000 mortgage adds $175,000 to net worth.</p></details>
+    <details class="faq"><summary>Can net worth be negative?</summary><p>Yes, when debts are larger than assets. For example $2,000 in cash and a $12,000 car with a $15,000 loan, plus $30,000 of student loans, gives −$31,000.00. Paying down debt or growing assets raises net worth by the same amount.</p></details>
+    <details class="faq"><summary>What is liquid net worth?</summary><p>On this page it is cash and investments minus the debts that are not secured on a home, a vehicle or a lease (cards, student loans, personal loans and other debt). In the example that is $55,000 minus $30,000 = $25,000. It is this page’s own definition, because there is no single standard one. Retirement accounts are left out because withdrawals can carry penalties.</p></details>
+    <details class="faq"><summary>Do retirement accounts count in net worth?</summary><p>Yes, they are assets, so they count in net worth. They are left out of liquid net worth.</p></details>
+    <details class="faq"><summary>How does my net worth compare with other Americans?</summary><p>The 2025 Survey of Consumer Finances by the Federal Reserve found a median family net worth of $215,900 and a mean of $1,241,500. The median is the middle family, and the mean is pulled up by a small number of very wealthy families. Families headed by someone aged 35 to 44 had a median of $155,600. Turn on Go advanced to choose another age, education or income group.</p></details>
+    <details class="faq"><summary>Where do the growth rates in the projection come from?</summary><p>They are assumptions you can change. Empty boxes use 2% for cash, 6% for investments and retirement accounts, 3% for property, -10% for vehicles and 0% for other assets. They are placeholders to show how the projection works, not a forecast.</p></details>
+    <details class="faq"><summary>Are my numbers saved or sent anywhere?</summary><p>No. Nothing you type is sent to our server. The “Save a snapshot” button keeps a snapshot in this browser only, so you can see later what changed. Delete them any time.</p></details>
+    <details class="faq"><summary>Should I include my car and my belongings?</summary><p>Cars count at what you could sell them for. Many people also add valuables such as jewelry or art under other assets, and leave out everyday items such as furniture and clothes. It is your choice, so use the same rules each time to see the change over time.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-09">December 9, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=383"></script>
+<script>CalcThis.initNwCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "40ce301adfaac869",
-  "date": "2026-12-08"
+  "hash": "8d2631b5711128f3",
+  "date": "2026-12-09"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "406bea521c784b4d",
-  "date": "2026-12-08"
+  "hash": "0c893d2dbd216282",
+  "date": "2026-12-09"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1054,5 +1054,9 @@
  "/car-loan-payoff-calculator/": {
   "hash": "2e1e451936006c02",
   "date": "2026-12-08"
+ },
+ "/net-worth-calculator/": {
+  "hash": "22232e1c47216501",
+  "date": "2026-12-09"
  }
 }

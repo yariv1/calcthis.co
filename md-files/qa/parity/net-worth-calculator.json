@@ -1,0 +1,32 @@
+{
+ "slug": "net-worth-calculator",
+ "research": "md-files/calcthis-networth-research.md",
+ "competitors": [
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/net-worth", "openedLive": true, "date": "2026-12-09",
+    "inputs": ["assets: home, holiday home, other real estate, investments, vehicles, other assets, savings, checking", "liabilities: mortgage, car loan, personal loan, student loan, lease purchase, consumer loan, credit card, other debt", "currency picker", "output: total assets, total liabilities, net worth", "compare with US average by income, age, education", "share, reload, clear"] },
+  { "name": "nerdwallet.com", "url": "https://www.nerdwallet.com/investing/calculators/net-worth-calculator", "openedLive": true, "date": "2026-12-09",
+    "inputs": ["assets: real estate, checking, savings, retirement, autos, other", "liabilities: mortgages, credit card, personal loans, student loans, auto loans, other debt", "output: net worth", "text: income is not part of net worth, worked example"] },
+  { "name": "inchcalculator.com", "url": "https://www.inchcalculator.com/net-worth-calculator/", "openedLive": true, "date": "2026-12-09",
+    "inputs": ["assets: real estate, vehicles, checking, savings, retirement, investment, other", "liabilities: real estate loans, auto, student, personal, credit cards, other", "output: net worth", "text: worked example, how to value a car or home, how to improve", "share results", "embed code"] },
+  { "name": "ramseysolutions.com", "url": "https://www.ramseysolutions.com/retirement/net-worth-calculator", "openedLive": true, "date": "2026-12-09",
+    "inputs": ["assets: real estate, checking, savings, retirement, cars, other", "liabilities: real estate loans, credit card, personal loans, student loans, car loans, other debt", "hint: enter the total amount, not monthly payments", "output: totals and net worth", "advisor lead form"] },
+  { "name": "clark.com", "url": "https://www.clark.com/net-worth-calculator", "openedLive": true, "date": "2026-12-09",
+    "inputs": ["several properties with add a property", "checking, savings, work retirement, other retirement, other investment, vehicles, sellable assets, sentimental assets", "liabilities: credit card, personal, student, car, other", "output: three liquidity tiers with breakdown", "save as PDF"] },
+  { "name": "schwabmoneywise.com", "url": "https://www.schwabmoneywise.com/net-worth-calculator", "openedLive": true, "date": "2026-12-09",
+    "inputs": ["asset total and liability total", "annual asset growth and annual liability growth", "10-year projected net worth graph"] }
+ ],
+ "features": [
+  { "covers": ["omnicalculator.com: assets: home, holiday home, other real estate, investments, vehicles, other assets, savings, checking", "nerdwallet.com: assets: real estate, checking, savings, retirement, autos, other", "inchcalculator.com: assets: real estate, vehicles, checking, savings, retirement, investment, other", "ramseysolutions.com: assets: real estate, checking, savings, retirement, cars, other", "clark.com: several properties with add a property", "clark.com: checking, savings, work retirement, other retirement, other investment, vehicles, sellable assets, sentimental assets"], "status": "exceed", "ids": ["nwAssets", "nwAddA"] },
+  { "covers": ["omnicalculator.com: liabilities: mortgage, car loan, personal loan, student loan, lease purchase, consumer loan, credit card, other debt", "nerdwallet.com: liabilities: mortgages, credit card, personal loans, student loans, auto loans, other debt", "inchcalculator.com: liabilities: real estate loans, auto, student, personal, credit cards, other", "ramseysolutions.com: liabilities: real estate loans, credit card, personal loans, student loans, car loans, other debt", "clark.com: liabilities: credit card, personal, student, car, other"], "status": "exceed", "ids": ["nwDebts", "nwAddD", "nwOweT", "nwItemsT"] },
+  { "covers": ["omnicalculator.com: output: total assets, total liabilities, net worth", "nerdwallet.com: output: net worth", "inchcalculator.com: output: net worth", "ramseysolutions.com: output: totals and net worth", "schwabmoneywise.com: asset total and liability total"], "status": "match", "ids": ["nwBig", "nwSub", "nwNumT", "nwOwnT"] },
+  { "covers": ["clark.com: output: three liquidity tiers with breakdown"], "status": "exceed", "ids": ["nwBars", "nwBarKey", "nwNumT"] },
+  { "covers": ["schwabmoneywise.com: annual asset growth and annual liability growth", "schwabmoneywise.com: 10-year projected net worth graph"], "status": "exceed", "ids": ["nwChart", "nwProjT", "nwYears", "nwGi", "nwGp", "nwDR", "nwSave", "nwPay"] },
+  { "covers": ["omnicalculator.com: compare with US average by income, age, education"], "status": "exceed", "ids": ["nwCmp", "nwUsT", "nwUsKey"] },
+  { "covers": ["omnicalculator.com: currency picker"], "status": "match", "ids": ["nwCur"] },
+  { "covers": ["omnicalculator.com: share, reload, clear", "inchcalculator.com: share results"], "status": "match", "ids": ["nwShareBtn", "nwClear", "nwEx"] },
+  { "covers": ["inchcalculator.com: embed code"], "status": "match", "ids": ["nwEmbedBtn"] },
+  { "covers": ["clark.com: save as PDF"], "status": "match", "ids": ["nwPrint"] },
+  { "covers": ["nerdwallet.com: text: income is not part of net worth, worked example", "inchcalculator.com: text: worked example, how to value a car or home, how to improve", "ramseysolutions.com: hint: enter the total amount, not monthly payments"], "status": "exceed", "ids": ["nwFormula", "nwExample", "nwFaq", "nwHow"] },
+  { "covers": ["ramseysolutions.com: advisor lead form"], "status": "dropped", "ids": [], "signoff": { "quote": "Approve all", "date": "2026-12-09" } }
+ ]
+}

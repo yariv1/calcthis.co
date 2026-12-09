@@ -214,6 +214,10 @@
   "/bmr-calculator/": {
     "d": "Free BMR calculator: basal metabolic rate in kcal and kJ from five formulas, plus daily calories by activity level and lose, maintain and gain targets."
   },
+  "/net-worth-calculator/": {
+    "t": "Net Worth Calculator: Assets, Debts and Liquid Net Worth",
+    "d": "Net worth calculator: add what you own and owe to see net worth, liquid net worth, equity, a 10-year projection and how you compare in the US. Free."
+  },
   "/car-loan-payoff-calculator/": {
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."

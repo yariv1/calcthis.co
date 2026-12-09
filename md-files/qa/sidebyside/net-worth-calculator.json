@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-09",
+ "competitors": [
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/net-worth", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "nerdwallet.com", "url": "https://www.nerdwallet.com/investing/calculators/net-worth-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "inchcalculator.com", "url": "https://www.inchcalculator.com/net-worth-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "ramseysolutions.com", "url": "https://www.ramseysolutions.com/retirement/net-worth-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "clark.com", "url": "https://www.clark.com/net-worth-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "schwabmoneywise.com", "url": "https://www.schwabmoneywise.com/net-worth-calculator", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Two bars on one scale: what you own by how fast it turns into cash against what you owe, secured and unsecured",
+  "Projection chart with a faster, your and slower growth path and a goal line",
+  "Any number of named assets and debts, each home or car with its own loan and equity",
+  "Liquid net worth, net worth without home and vehicles, debt share of assets, months of spending covered",
+  "Growth rate per asset group, debts shrinking by a payment, monthly saving, time to goal and saving needed",
+  "Saved snapshots in the browser with what moved since the last one",
+  "US comparison by age, education and income from the Federal Reserve 2025 survey, with the percentile band"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "Clark's sellable and sentimental asset tiers are not modelled as separate fields (dropped with the sign-off Approve all, own liquidity bar and net worth without home and vehicles instead)",
+  "Omnicalculator's currency picker on every field replaced by one page picker",
+  "advisor lead forms dropped with the sign-off Approve all",
+  "real phone, other browsers, print, Copy in a real clipboard, embed inside a real third-party page",
+  "competitor pages read as text on reopening, their results not re-measured; SoFi and Bankrate never opened (human check)"
+ ]
+}

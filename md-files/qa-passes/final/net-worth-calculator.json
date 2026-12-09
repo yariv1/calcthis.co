@@ -1,0 +1,14 @@
+{
+ "slug": "net-worth-calculator",
+ "pass": true,
+ "at": "2026-12-09T11:34:50.379Z",
+ "passHash": "d2d0c27c3f54846e",
+ "scriptHash": "2e48d19f12561c93",
+ "cats": {
+  "textVsTool": 88,
+  "extremes": 46,
+  "visual": 46
+ },
+ "runs": 64,
+ "fails": []
+}

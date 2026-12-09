@@ -1,0 +1,12 @@
+{
+ "slug": "net-worth-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "d2d0c27c3f54846e",
+ "at": "2026-12-09T11:33:27.349Z",
+ "results": {
+  "silent": "ok   net-worth-calculator  fields 24",
+  "duplicate": "most overlap 0.5% with /simple-interest-calculator/ (limit 12%)",
+  "registration": "sitemap urls 265 | net-worth-calculator cards 1 inbound 264 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

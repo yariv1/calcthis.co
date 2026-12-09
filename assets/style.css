@@ -4726,3 +4726,41 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-lp .lp-last{background:#B5761F}
 .p-lp .lp-cells .lp-cut,.p-lp .lp-sw.lp-cut{background:linear-gradient(135deg,transparent 42%,#8F5C13 42%,#8F5C13 58%,transparent 58%),#F3E2BF}
 /* PAYOFF:CSS END */
+
+/* NW:CSS ---- net worth calculator (page class p-nw, also p-cc) ---- */
+.p-nw .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-nw .sl-head .card-h2{margin:0}
+.p-nw .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-nw .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-nw .av-note:empty,.p-nw .cb-note:empty{display:none}
+.p-nw .av-note,.p-nw .cb-note{margin-bottom:15px}
+.p-nw .nw-add{margin:0 0 15px}
+.p-nw .nw-ex{margin:10px 0 0;text-align:center}
+.p-nw #nwBody > div{min-width:0}
+.p-nw .nw-row.nw-fixed + .nw-row:not(.nw-fixed){border-top:1px solid #E5DCCB;padding-top:10px;margin-top:4px}
+.p-nw .nw-row:not(.nw-fixed){border-top:1px solid #E5DCCB;padding-top:10px;margin-top:4px}
+.p-nw .si-payh{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-nw .nw-bl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--ink-soft);margin:8px 0 0}
+.p-nw .nw-bl b{color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.p-nw .nw-bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#F1EADD;margin:4px 0 6px}
+.p-nw .nw-bar i{display:block;height:100%;min-width:2px}
+.p-nw .nw-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-nw .nw-key span{display:inline-flex;align-items:center;gap:6px}
+.p-nw .nw-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-nw .nw-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-nw .nw-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-nw #nwBody .dtable{width:100%}
+.p-nw #nwBody .dtable td:nth-child(n+2),.p-nw #nwBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-nw #nwBody .dtable td{overflow-wrap:anywhere}
+.p-nw #nwBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-nw #nwBody tr.nw-sum td{background:#FBF1DC;font-weight:700}
+.p-nw #nwBody table.nw-tight{table-layout:fixed}
+.p-nw #nwBody table.nw-tight td,.p-nw #nwBody table.nw-tight td:nth-child(n+2),.p-nw #nwBody table.nw-tight th{font-size:13px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-nw .nw-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-nw .nw-panel{margin-top:6px}
+.p-nw .nw-pbtn{margin:8px 0}
+.p-nw .nw-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-nw .nw-pow{text-align:center;font-size:14px;margin:12px 0 0}
+.nw-embed .p-nw header,.nw-embed .p-nw .hero,.nw-embed .p-nw .related-calcs,.nw-embed .p-nw .content,.nw-embed .p-nw .site-footer,.nw-embed .p-nw .mbar,.nw-embed .p-nw .nw-panel{display:none!important}
+@media print{.p-nw header,.p-nw .hero,.p-nw .related-calcs,.p-nw .content,.p-nw .site-footer,.p-nw .mbar,.p-nw .cc-tools,.p-nw .nw-panel,.p-nw #fbBtn{display:none!important}.p-nw .grid{display:block}.p-nw .grid > .card:first-child{display:none}}
+/* NW:CSS END */

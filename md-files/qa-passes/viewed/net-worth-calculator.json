@@ -1,0 +1,19 @@
+{
+ "slug": "net-worth-calculator",
+ "hash": "d2d0c27c3f54846e",
+ "shots": [
+  "net-worth-calculator-1-empty-mobile.png",
+  "net-worth-calculator-2-filled-mobile.png",
+  "net-worth-calculator-3-result-mobile.png",
+  "net-worth-calculator-4-advanced-mobile.png",
+  "net-worth-calculator-5-error-mobile.png",
+  "net-worth-calculator-6-after-chaos-mobile.png",
+  "net-worth-calculator-1-empty-desktop.png",
+  "net-worth-calculator-2-filled-desktop.png",
+  "net-worth-calculator-3-result-desktop.png",
+  "net-worth-calculator-4-advanced-desktop.png",
+  "net-worth-calculator-5-error-desktop.png",
+  "net-worth-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-09T11:27:37.772Z"
+}
