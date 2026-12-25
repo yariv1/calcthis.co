@@ -1,0 +1,19 @@
+{
+ "slug": "property-tax-calculator",
+ "hash": "d57caebdaf1b11b5",
+ "shots": [
+  "property-tax-calculator-1-empty-mobile.png",
+  "property-tax-calculator-2-filled-mobile.png",
+  "property-tax-calculator-3-result-mobile.png",
+  "property-tax-calculator-4-advanced-mobile.png",
+  "property-tax-calculator-5-error-mobile.png",
+  "property-tax-calculator-6-after-chaos-mobile.png",
+  "property-tax-calculator-1-empty-desktop.png",
+  "property-tax-calculator-2-filled-desktop.png",
+  "property-tax-calculator-3-result-desktop.png",
+  "property-tax-calculator-4-advanced-desktop.png",
+  "property-tax-calculator-5-error-desktop.png",
+  "property-tax-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-25T13:40:59.575Z"
+}

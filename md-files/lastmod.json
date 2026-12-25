@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "7a335d738cb809b2",
+  "hash": "9583f25ce02984a3",
   "date": "2026-12-25"
  },
  "/board-foot-calculator/": {
@@ -1077,6 +1077,10 @@
  },
  "/break-even-calculator/": {
   "hash": "5e093b3890e867c9",
+  "date": "2026-12-25"
+ },
+ "/property-tax-calculator/": {
+  "hash": "d9642b893d592ee6",
   "date": "2026-12-25"
  }
 }

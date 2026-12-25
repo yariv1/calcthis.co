@@ -1,0 +1,327 @@
+{
+ "slug": "property-tax-calculator",
+ "research": "md-files/calcthis-propertytax-research.md",
+ "competitors": [
+  {
+   "name": "SmartAsset",
+   "url": "https://smartasset.com/taxes/property-taxes",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "Location",
+    "Assessed home value",
+    "Output: annual tax and average county rate",
+    "Output: county, state and national comparison",
+    "Table: rates by state",
+    "Map",
+    "County pages"
+   ]
+  },
+  {
+   "name": "Zillow",
+   "url": "https://www.zillow.com/mortgage-calculator/property-tax-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "County and state",
+    "Estimated property value",
+    "Output: annual tax, monthly tax, average rate",
+    "Output: how often taxes are billed",
+    "Top 50 metros table"
+   ]
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/property-tax-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "Home market value",
+    "Assessment ratio",
+    "Tax rate in percent or mills",
+    "Homestead and other exemptions",
+    "Split by school, county, city, district",
+    "Home appreciation rate and ten-year projection",
+    "Output: annual and monthly tax",
+    "State rate table",
+    "Preset scenarios",
+    "PDF and JPG download",
+    "Embed widget",
+    "Share"
+   ]
+  },
+  {
+   "name": "CalculatorSoup",
+   "url": "https://www.calculatorsoup.com/calculators/financial/property-tax-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "Assessed value",
+    "Tax rate",
+    "Starting tax year",
+    "Annual increase of assessed value",
+    "Number of years",
+    "Output: yearly table and total",
+    "Share"
+   ]
+  },
+  {
+   "name": "Calculator Academy",
+   "url": "https://calculator.academy/property-tax-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "Solve for annual tax",
+    "Solve for rate from annual tax",
+    "Monthly escrow with insurance",
+    "Assessed value",
+    "Market value times assessment ratio",
+    "Tax rate in percent or mills",
+    "Table: tax by rate",
+    "Share"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "SmartAsset: Location",
+    "Zillow: County and state"
+   ],
+   "ids": [
+    "ptStateIn",
+    "ptCountyIn"
+   ],
+   "status": "exceed"
+  },
+  {
+   "covers": [
+    "SmartAsset: Assessed home value",
+    "Zillow: Estimated property value",
+    "MiniWebtool: Home market value",
+    "CalculatorSoup: Assessed value",
+    "Calculator Academy: Assessed value"
+   ],
+   "ids": [
+    "ptValue"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "SmartAsset: Output: annual tax and average county rate",
+    "Zillow: Output: annual tax, monthly tax, average rate",
+    "MiniWebtool: Output: annual and monthly tax",
+    "Calculator Academy: Solve for annual tax"
+   ],
+   "ids": [
+    "ptBig",
+    "ptSub",
+    "ptCountyNote",
+    "ptNumT"
+   ],
+   "status": "exceed"
+  },
+  {
+   "covers": [
+    "SmartAsset: Output: county, state and national comparison"
+   ],
+   "ids": [
+    "ptCmpT",
+    "ptStrip",
+    "ptCountyBIn"
+   ],
+   "status": "exceed"
+  },
+  {
+   "covers": [
+    "SmartAsset: Table: rates by state",
+    "MiniWebtool: State rate table"
+   ],
+   "ids": [
+    "ptStateIn",
+    "ptCmpT"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "Zillow: Output: how often taxes are billed"
+   ],
+   "ids": [
+    "ptNumT"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "MiniWebtool: Assessment ratio",
+    "Calculator Academy: Market value times assessment ratio"
+   ],
+   "ids": [
+    "ptRatio"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "MiniWebtool: Tax rate in percent or mills",
+    "CalculatorSoup: Tax rate",
+    "Calculator Academy: Tax rate in percent or mills"
+   ],
+   "ids": [
+    "ptRate",
+    "ptUnit"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "MiniWebtool: Homestead and other exemptions"
+   ],
+   "ids": [
+    "ptHome",
+    "ptOther",
+    "ptCredit"
+   ],
+   "status": "exceed"
+  },
+  {
+   "covers": [
+    "MiniWebtool: Split by school, county, city, district"
+   ],
+   "ids": [
+    "ptSchool",
+    "ptCounty2s",
+    "ptCity",
+    "ptDist",
+    "ptSplitT"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "MiniWebtool: Home appreciation rate and ten-year projection",
+    "CalculatorSoup: Annual increase of assessed value",
+    "CalculatorSoup: Number of years",
+    "CalculatorSoup: Output: yearly table and total"
+   ],
+   "ids": [
+    "ptRise",
+    "ptCap",
+    "ptYears",
+    "ptYearT"
+   ],
+   "status": "exceed"
+  },
+  {
+   "covers": [
+    "CalculatorSoup: Starting tax year"
+   ],
+   "ids": [
+    "ptStart"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "Calculator Academy: Solve for rate from annual tax"
+   ],
+   "ids": [
+    "ptMode",
+    "ptPaid"
+   ],
+   "status": "exceed"
+  },
+  {
+   "covers": [
+    "Calculator Academy: Monthly escrow with insurance"
+   ],
+   "ids": [
+    "ptIns",
+    "ptNumT"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "Calculator Academy: Table: tax by rate"
+   ],
+   "ids": [
+    "ptBody"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "MiniWebtool: Share",
+    "CalculatorSoup: Share",
+    "Calculator Academy: Share"
+   ],
+   "ids": [
+    "ptCopyTxt"
+   ],
+   "status": "match"
+  },
+  {
+   "covers": [
+    "SmartAsset: Map"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "covers": [
+    "SmartAsset: County pages"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "covers": [
+    "Zillow: Top 50 metros table"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "covers": [
+    "MiniWebtool: Preset scenarios"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "covers": [
+    "MiniWebtool: PDF and JPG download"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "covers": [
+    "MiniWebtool: Embed widget"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "slug": "property-tax-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "d57caebdaf1b11b5",
+ "at": "2026-12-25T13:26:05.193Z",
+ "results": {
+  "silent": "ok   property-tax-calculator  fields 16",
+  "duplicate": "most overlap 0.0% with // (limit 12%)",
+  "registration": "sitemap urls 271 | property-tax-calculator cards 1 inbound 270 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

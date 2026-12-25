@@ -242,6 +242,10 @@
     "t": "Simple Interest Calculator: Daily, Monthly, Yearly",
     "d": "Simple interest calculator: interest, total, principal, rate or time. By days, months or years, between two dates, with part payments. Free."
   },
+  "/property-tax-calculator/": {
+    "t": "Property Tax Calculator by State and County",
+    "d": "Property tax calculator: your yearly and monthly bill from state and county or your own rate, exemptions, future years and a check of your current bill."
+  },
   "/break-even-calculator/": {
     "t": "Break Even Calculator: Units, Sales and Profit",
     "d": "Break even calculator: the units and sales that cover your costs, profit at your sales, safety margin, the price you need and several products. Free."

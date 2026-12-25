@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-25",
+ "competitors": [
+  {
+   "name": "SmartAsset",
+   "url": "https://smartasset.com/taxes/property-taxes",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Zillow",
+   "url": "https://www.zillow.com/mortgage-calculator/property-tax-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/property-tax-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "CalculatorSoup",
+   "url": "https://www.calculatorsoup.com/calculators/financial/property-tax-calculator.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Calculator Academy",
+   "url": "https://calculator.academy/property-tax-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Check my bill mode beside county, state and US figures",
+  "Bar picture from home value to bill and a strip of every county in the state",
+  "Cap on assessed value with the amount saved",
+  "Seller bill against yours after purchase",
+  "Second county comparison",
+  "All 3,135 counties in one page with no address or sign-up"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "Real phone",
+  "Other browsers",
+  "Print",
+  "Real clipboard",
+  "calculator.net not checked",
+  "County figures not compared with county assessor bills"
+ ]
+}

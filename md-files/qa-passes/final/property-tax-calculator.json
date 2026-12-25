@@ -1,0 +1,14 @@
+{
+ "slug": "property-tax-calculator",
+ "pass": true,
+ "at": "2026-12-25T13:40:51.730Z",
+ "passHash": "d57caebdaf1b11b5",
+ "scriptHash": "dcb242d8e273623b",
+ "cats": {
+  "textVsTool": 212,
+  "extremes": 40,
+  "visual": 40
+ },
+ "runs": 92,
+ "fails": []
+}

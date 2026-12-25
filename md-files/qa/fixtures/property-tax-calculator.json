@@ -1,0 +1,353 @@
+{
+ "slug": "property-tax-calculator",
+ "bodyClass": "p-pt",
+ "blocks": [
+  "PROPTAX"
+ ],
+ "result": {
+  "big": "ptBig",
+  "body": "ptBody",
+  "hint": "ptHint"
+ },
+ "required": [
+  "ptValue",
+  "ptPaid",
+  "ptRate"
+ ],
+ "fill": [
+  [
+   "click",
+   "ptClear"
+  ],
+  [
+   "set",
+   "ptValue",
+   "350000"
+  ],
+  [
+   "set",
+   "ptRate",
+   "1.1"
+  ]
+ ],
+ "optionalSamples": {
+  "ptRate": [
+   "1.1",
+   "2.25"
+  ],
+  "ptRatio": [
+   "80"
+  ],
+  "ptHome": [
+   "50,000"
+  ],
+  "ptOther": [
+   "10,000"
+  ],
+  "ptCredit": [
+   "300"
+  ],
+  "ptSchool": [
+   "45"
+  ],
+  "ptCounty2s": [
+   "25"
+  ],
+  "ptCity": [
+   "20"
+  ],
+  "ptDist": [
+   "10"
+  ],
+  "ptRise": [
+   "3",
+   "-2"
+  ],
+  "ptCap": [
+   "2"
+  ],
+  "ptYears": [
+   "10",
+   "5"
+  ],
+  "ptStart": [
+   "2027",
+   "2030"
+  ],
+  "ptSeller": [
+   "250,000"
+  ],
+  "ptIns": [
+   "1,800"
+  ],
+  "ptStateIn": [
+   "Texas",
+   "Ohio"
+  ],
+  "ptCountyIn": [
+   "Harris"
+  ],
+  "ptStateBIn": [
+   "Ohio"
+  ],
+  "ptCountyBIn": [
+   "Franklin"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "ptMode",
+    "chk"
+   ],
+   [
+    "set",
+    "ptPaid",
+    "4200"
+   ]
+  ],
+  [
+   [
+    "set",
+    "ptStateIn",
+    "Texas"
+   ],
+   [
+    "click",
+    "ptStateOpt0"
+   ],
+   [
+    "set",
+    "ptCountyIn",
+    "Harris"
+   ],
+   [
+    "click",
+    "ptCountyOpt0"
+   ]
+  ],
+  [
+   [
+    "set",
+    "ptStateIn",
+    "Texas"
+   ],
+   [
+    "click",
+    "ptStateOpt0"
+   ],
+   [
+    "set",
+    "ptCountyIn",
+    "Harris"
+   ],
+   [
+    "click",
+    "ptCountyOpt0"
+   ],
+   [
+    "seg",
+    "ptMode",
+    "chk"
+   ],
+   [
+    "set",
+    "ptPaid",
+    "6000"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "ptUnit",
+    "mills"
+   ],
+   [
+    "set",
+    "ptRate",
+    "11"
+   ]
+  ],
+  [
+   [
+    "set",
+    "ptRatio",
+    "80"
+   ],
+   [
+    "set",
+    "ptHome",
+    "25000"
+   ],
+   [
+    "set",
+    "ptSchool",
+    "45"
+   ],
+   [
+    "set",
+    "ptCounty2s",
+    "25"
+   ],
+   [
+    "set",
+    "ptRise",
+    "3"
+   ],
+   [
+    "set",
+    "ptCap",
+    "2"
+   ],
+   [
+    "set",
+    "ptSeller",
+    "250000"
+   ],
+   [
+    "set",
+    "ptIns",
+    "1800"
+   ]
+  ],
+  [
+   [
+    "set",
+    "ptStateIn",
+    "Texas"
+   ],
+   [
+    "click",
+    "ptStateOpt0"
+   ],
+   [
+    "set",
+    "ptCountyIn",
+    "Harris"
+   ],
+   [
+    "click",
+    "ptCountyOpt0"
+   ],
+   [
+    "set",
+    "ptStateBIn",
+    "Ohio"
+   ],
+   [
+    "click",
+    "ptStateBOpt0"
+   ],
+   [
+    "set",
+    "ptCountyBIn",
+    "Franklin"
+   ],
+   [
+    "click",
+    "ptCountyBOpt0"
+   ]
+  ]
+ ],
+ "scrollTo": "ptBody",
+ "errorState": [
+  [
+   "set",
+   "ptValue",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "ptValue": [
+   "0",
+   "1",
+   "350000",
+   "2500000",
+   "10000000000",
+   "1e9"
+  ],
+  "ptPaid": [
+   "0",
+   "1",
+   "4200",
+   "10000000000"
+  ],
+  "ptRate": [
+   "0",
+   "0.0001",
+   "1.1",
+   "20",
+   "21",
+   "200"
+  ],
+  "ptRatio": [
+   "0",
+   "1",
+   "80",
+   "100",
+   "101"
+  ],
+  "ptHome": [
+   "0",
+   "50000",
+   "10000000000"
+  ],
+  "ptOther": [
+   "0",
+   "10000"
+  ],
+  "ptCredit": [
+   "0",
+   "300",
+   "10000000000"
+  ],
+  "ptSchool": [
+   "0",
+   "45",
+   "100",
+   "101"
+  ],
+  "ptCounty2s": [
+   "25",
+   "90"
+  ],
+  "ptCity": [
+   "20"
+  ],
+  "ptDist": [
+   "10"
+  ],
+  "ptRise": [
+   "-20",
+   "-1",
+   "0",
+   "3",
+   "20",
+   "25"
+  ],
+  "ptCap": [
+   "0",
+   "2",
+   "20",
+   "30"
+  ],
+  "ptYears": [
+   "0",
+   "1",
+   "10",
+   "40",
+   "41",
+   "2.5"
+  ],
+  "ptSeller": [
+   "0",
+   "250000",
+   "10000000000"
+  ],
+  "ptIns": [
+   "0",
+   "1800"
+  ]
+ }
+}

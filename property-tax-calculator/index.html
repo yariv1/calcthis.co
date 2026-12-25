@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property Tax Calculator by State and County</title>
+<meta name="description" content="Property tax calculator: your yearly and monthly bill from state and county or your own rate, exemptions, future years and a check of your current bill.">
+<link rel="canonical" href="https://calcthis.co/property-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Property Tax Calculator by State and County">
+<meta property="og:description" content="Property tax calculator: your yearly and monthly bill from state and county or your own rate, exemptions, future years and a check of your current bill.">
+<meta property="og:url" content="https://calcthis.co/property-tax-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=389">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Property Tax Calculator",
+  "url": "https://calcthis.co/property-tax-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free property tax calculator: yearly and monthly tax from county or state typical rates or your own rate, assessment ratio, exemptions, future years with a value cap, escrow and a check of your current bill."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is property tax calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take the assessed value, subtract any exemptions and multiply by the tax rate. On a $280,000 assessed value with a $25,000 exemption and 20 mills, the tax is $5,100 a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a mill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One mill is $1 of tax for every $1,000 of taxable value. A rate of 20 mills is the same as 2%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between market value and assessed value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Market value is what the home would sell for. Assessed value is the figure your tax is worked out on. Some places assess only part of the market value, set by an assessment ratio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which state has the highest property tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On typical rates for 2020–2024, New Jersey is highest at 2.11% and Hawaii is lowest at 0.27%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an effective tax rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the yearly tax divided by the home value. It lets you compare places that assess and exempt in different ways."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is property tax a month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the yearly bill by 12. A $5,100 bill is $425 a month. Lenders often collect it with the mortgage payment and hold it in escrow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the county rate not the same as my rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The county figure is what homeowners there typically paid as a share of their home value. Your school district, city, exemptions and assessed value can move your own rate above or below it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a homestead exemption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It lowers the taxable value of a home you live in. The amount and the rules differ from place to place, so ask your county assessor. Type it under Go advanced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my property tax change after I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can. Some states, California for one, reassess a home at its market value when it changes owner, so the new bill may differ from the seller’s. Type the seller’s assessed value under Go advanced to compare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can property tax go up if the rate stays the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A higher assessed value raises the bill at the same rate. Some places cap how fast the assessed value may rise each year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if my bill is high?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose “Check my bill”, type your home value and the tax you pay, and choose your county. The result shows your effective rate and the difference from the typical rate."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Property Tax Calculator",
+      "item": "https://calcthis.co/property-tax-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Property Tax Calculator by State and County">
+<meta name="twitter:description" content="Property tax calculator: your yearly and monthly bill from state and county or your own rate, exemptions, future years and a check of your current bill.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-pt">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/">Raise</a>
+          <a href="/break-even-calculator/">Break Even</a>
+          <a href="/property-tax-calculator/" class="current">Property Tax</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Yearly bill · effective rate · mills · escrow</div>
+    <h1>Property Tax Calculator</h1>
+    <p>Type your <strong>home value</strong> and choose your <strong>state and county</strong>, or type your own tax rate. The typical US homeowner pays 0.94% of the home value a year, which is $3,281 on a $350,000 home. You can also type the tax on your bill and see how it compares.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="sl-head"><h2 class="card-h2">Your home</h2><div class="csel sl-cur" id="ptCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you want to do?</span><div class="seg cc-seg" id="ptMode" role="group" aria-label="What do you want to do?"><button type="button" data-v="est" aria-pressed="true" class="on">Estimate my bill</button><button type="button" data-v="chk" aria-pressed="false">Check my bill</button></div></div>
+        <p class="av-note" id="ptModeNote" style="display:none"></p>
+        <div class="fld" id="ptStateF"><span class="lab">State</span><div class="st-ta"><div class="inp"><input id="ptStateIn" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ptStateList" aria-label="State" placeholder="Type to pick a state"><input id="ptState" type="hidden" value=""></div><div class="st-ta-list" id="ptStateList" role="listbox" style="display:none"></div></div></div><p class="av-note" id="ptStateNote" style="display:none"></p>
+        <div class="fld" id="ptCountyF"><span class="lab">County</span><div class="st-ta"><div class="inp"><input id="ptCountyIn" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ptCountyList" aria-label="County" placeholder="Type a county name"><input id="ptCounty" type="hidden" value=""></div><div class="st-ta-list" id="ptCountyList" role="listbox" style="display:none"></div></div></div><p class="av-note" id="ptCountyNote" style="display:none"></p>
+        <div class="fld"><label class="lab" for="ptValue">Home value <span class="unit">$</span></label><div class="inp"><input id="ptValue" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 350,000"></div></div><p class="av-note" id="ptValueNote" style="display:none"></p>
+        <div id="ptPaidF"><div class="fld"><label class="lab" for="ptPaid">Tax on your bill a year <span class="unit">$</span></label><div class="inp"><input id="ptPaid" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4,200"></div></div><p class="av-note" id="ptPaidNote" style="display:none"></p></div>
+        <div id="ptRateF">
+        <div class="fld"><span class="lab">Tax rate is in</span><div class="seg cc-seg" id="ptUnit" role="group" aria-label="Tax rate is in"><button type="button" data-v="pct" aria-pressed="true" class="on">Percent</button><button type="button" data-v="mills" aria-pressed="false">Mills</button></div></div>
+        <div class="fld"><label class="lab" for="ptRate">Tax rate <span class="unit" id="ptRateU">%</span></label><div class="inp"><input id="ptRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1.1"></div></div><p class="av-note" id="ptRateNote" style="display:none"></p>
+        </div>
+        <div class="res-hint" id="ptHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="ptAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Exemptions and assessment</p>
+          <div class="fld"><label class="lab" for="ptRatio">Assessment ratio <span class="unit">%</span></label><div class="inp"><input id="ptRatio" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80"></div></div><p class="av-note" id="ptRatioNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="ptHome">Homestead exemption <span class="unit">$</span></label><div class="inp"><input id="ptHome" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"></div></div><p class="av-note" id="ptHomeNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="ptOther">Other exemptions <span class="unit">$</span></label><div class="inp"><input id="ptOther" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div></div><p class="av-note" id="ptOtherNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="ptCredit">Tax credit <span class="unit">$</span></label><div class="inp"><input id="ptCredit" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 300"></div></div><p class="av-note" id="ptCreditNote" style="display:none"></p>
+          <p class="zs-sech">Where the money goes</p>
+          <div class="two"><div><div class="fld"><label class="lab" for="ptSchool">Schools <span class="unit">%</span></label><div class="inp"><input id="ptSchool" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 45"></div></div><p class="av-note" id="ptSchoolNote" style="display:none"></p></div><div><div class="fld"><label class="lab" for="ptCounty2s">County <span class="unit">%</span></label><div class="inp"><input id="ptCounty2s" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"></div></div><p class="av-note" id="ptCounty2sNote" style="display:none"></p></div></div>
+          <div class="two"><div><div class="fld"><label class="lab" for="ptCity">City or town <span class="unit">%</span></label><div class="inp"><input id="ptCity" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20"></div></div><p class="av-note" id="ptCityNote" style="display:none"></p></div><div><div class="fld"><label class="lab" for="ptDist">Other districts <span class="unit">%</span></label><div class="inp"><input id="ptDist" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"></div></div><p class="av-note" id="ptDistNote" style="display:none"></p></div></div>
+          <p class="av-note" id="ptSplitNote" style="display:none"></p>
+          <p class="zs-sech">Future years</p>
+          <div class="fld"><label class="lab" for="ptRise">Home value change a year <span class="unit">%</span></label><div class="inp"><input id="ptRise" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="ptRiseNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="ptCap">Cap on assessed value rise a year <span class="unit">%</span></label><div class="inp"><input id="ptCap" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2"></div></div><p class="av-note" id="ptCapNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="ptYears">Number of years</label><div class="inp"><input id="ptYears" type="text" inputmode="decimal" autocomplete="off" placeholder="10"></div></div><p class="av-note" id="ptYearsNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="ptStart">First tax year</label><div class="inp"><input id="ptStart" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2027"></div></div><p class="av-note" id="ptStartNote" style="display:none"></p>
+          <p class="zs-sech">After you buy</p>
+          <div class="fld"><label class="lab" for="ptSeller">Seller's assessed value <span class="unit">$</span></label><div class="inp"><input id="ptSeller" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250,000"></div></div><p class="av-note" id="ptSellerNote" style="display:none"></p>
+          <p class="zs-sech">Escrow</p>
+          <div class="fld"><label class="lab" for="ptIns">Home insurance a year <span class="unit">$</span></label><div class="inp"><input id="ptIns" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800"></div></div><p class="av-note" id="ptInsNote" style="display:none"></p>
+          <p class="zs-sech">Compare with another county</p>
+          <div class="fld" id="ptStateBF"><span class="lab">Other state</span><div class="st-ta"><div class="inp"><input id="ptStateBIn" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ptStateBList" aria-label="Other state" placeholder="Type to pick a state"><input id="ptStateB" type="hidden" value=""></div><div class="st-ta-list" id="ptStateBList" role="listbox" style="display:none"></div></div></div><p class="av-note" id="ptStateBNote" style="display:none"></p>
+          <div class="fld" id="ptCountyBF"><span class="lab">Other county</span><div class="st-ta"><div class="inp"><input id="ptCountyBIn" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ptCountyBList" aria-label="Other county" placeholder="Type a county name"><input id="ptCountyB" type="hidden" value=""></div><div class="st-ta-list" id="ptCountyBList" role="listbox" style="display:none"></div></div></div><p class="av-note" id="ptCountyBNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="ptClear" type="button">Clear fields</button>
+          <button class="advbtn" id="ptAdvBtn" type="button">
+            <span id="ptAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="ptLab">Property tax a year</div>
+          <div class="res-big"><span id="ptBig">—</span></div>
+          <div class="res-sub" id="ptSub">Type your home value to see the result.</div>
+        </div>
+        <div id="ptBody" style="display:none">
+          <p class="res-tip adv-tip" id="ptTip"></p>
+          <div id="ptFlowWrap">
+            <p class="bm-h">From home value to bill</p>
+            <div id="ptFlow"></div>
+          </div>
+          <div id="ptStripWrap">
+            <p class="bm-h">Where your rate sits</p>
+            <div id="ptStrip"></div>
+            <p class="cb-note" id="ptStripKey"></p>
+          </div>
+          <div id="ptNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="ptNumT"></table></div>
+          </div>
+          <div id="ptCmpWrap">
+            <p class="bm-h">Your home in other places</p>
+            <div class="cc-tbl"><table class="dtable" id="ptCmpT"></table></div>
+            <p class="cb-note" id="ptCmpKey"></p>
+          </div>
+          <div id="ptSplitWrap">
+            <p class="bm-h">Where your tax goes</p>
+            <div class="cc-tbl"><table class="dtable" id="ptSplitT"></table></div>
+          </div>
+          <div id="ptSaleWrap">
+            <p class="bm-h">After you buy</p>
+            <div class="cc-tbl"><table class="dtable" id="ptSaleT"></table></div>
+            <p class="cb-note" id="ptSaleKey"></p>
+          </div>
+          <div id="ptYearWrap">
+            <p class="bm-h">Future years</p>
+            <div class="cc-tbl"><table class="dtable" id="ptYearT"></table></div>
+            <p class="cb-note" id="ptYearKey"></p>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="ptCopyTxt">Copy result</button></div>
+          <div id="ptCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="ptSteps"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="ptMLab">Property tax a year</span>
+    <div class="mbar-vals"><b id="ptMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/mortgage-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+        Mortgage Calculator
+      </a>
+      <a class="pill" href="/amortization-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M7 16v-4M12 16V8M17 16v-6"/></svg>
+        Amortization Calculator
+      </a>
+      <a class="pill" href="/capital-gains-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM12 10v4"/></svg>
+        Capital Gains Tax Calculator
+      </a>
+      <a class="pill" href="/net-worth-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l5-6 3 3 6-8"/></svg>
+        Net Worth Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the property tax calculator</h2>
+        <p>Choose your state and county and type what the home would sell for. The result uses the rate homeowners there typically pay. If you know your own rate, type it in percent or mills and it takes over.</p>
+        <p><strong>Check my bill</strong> works backwards: type the tax you pay and see your effective rate beside the county, state and US figures. Under <strong>Go advanced</strong> you can add exemptions, an assessment ratio and a credit, split the bill by who receives it, look ahead with a cap on assessed value, compare the seller’s bill with yours and compare a second county.</p>
+
+        <h2 id="ptFormula">Property tax formula</h2>
+        <div class="formula">
+          Tax = (market value × assessment ratio − exemptions) × rate − credits
+          <small>Rate in mills ÷ 1,000 · Effective rate = tax ÷ market value · Monthly = tax ÷ 12</small>
+        </div>
+
+        <h2 id="ptExample">Worked example</h2>
+        <table class="dtable">
+          <thead><tr><th>Step</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Market value</td><td>$350,000</td></tr>
+            <tr><td>Assessed at 80%</td><td>$280,000</td></tr>
+            <tr><td>Less exemption</td><td>$25,000</td></tr>
+            <tr><td>Taxable value</td><td>$255,000</td></tr>
+            <tr><td>Tax at 20 mills</td><td>$5,100</td></tr>
+            <tr><td>A month</td><td>$425</td></tr>
+          </tbody>
+        </table>
+        <p>The effective rate is $5,100 ÷ $350,000 = 1.46%.</p>
+
+        <h2 id="ptCheck">Checking a bill</h2>
+        <p>In Harris County, Texas, the typical homeowner paid $4,489 on a $276,600 home, a rate of 1.62%. At that rate a $400,000 home would pay $6,492 a year.</p>
+
+        <h2 id="ptTable">Tax by home value and rate</h2>
+        <table class="dtable">
+          <thead><tr><th>Home value</th><th>0.5%</th><th>1%</th><th>2%</th></tr></thead>
+          <tbody>
+            <tr><td>$150,000</td><td>$750</td><td>$1,500</td><td>$3,000</td></tr>
+            <tr><td>$250,000</td><td>$1,250</td><td>$2,500</td><td>$5,000</td></tr>
+            <tr><td>$350,000</td><td>$1,750</td><td>$3,500</td><td>$7,000</td></tr>
+            <tr><td>$500,000</td><td>$2,500</td><td>$5,000</td><td>$10,000</td></tr>
+            <tr><td>$750,000</td><td>$3,750</td><td>$7,500</td><td>$15,000</td></tr>
+            <tr><td>$1,000,000</td><td>$5,000</td><td>$10,000</td><td>$20,000</td></tr>
+          </tbody>
+        </table>
+        <h2>Sources</h2>
+        <ul>
+          <li>Typical rates: US Census Bureau, American Community Survey 2020–2024 5-year estimates, tables B25103 (median real estate taxes paid) and B25077 (median home value) of owner-occupied homes. The rate shown is one median divided by the other.</li>
+          <li>Reassessment when a home changes owner in California: California State Board of Equalization, “Change in Ownership, Frequently Asked Questions”.</li>
+          <li>Bill formula and mills: Florida Department of Revenue, “How can I calculate my property taxes?”.</li>
+          <li>The feature set was checked against the property tax calculators of SmartAsset, Zillow, MiniWebtool, CalculatorSoup and Calculator Academy, opened on 2026-12-25.</li>
+        </ul>
+        <p><small>This is an estimate. Your assessor sets the assessed value, your local taxing bodies set the rate and your bill is the figure that counts.</small></p>
+      </div>
+
+      <div>
+        <h2 id="ptStates">Property tax rates by state</h2>
+        <table class="dtable">
+          <thead><tr><th>State</th><th>Typical rate</th><th>Typical tax a year</th></tr></thead>
+          <tbody>
+            <tr><td>New Jersey</td><td>2.11%</td><td>$9,590</td></tr>
+            <tr><td>Illinois</td><td>2.01%</td><td>$5,298</td></tr>
+            <tr><td>Connecticut</td><td>1.81%</td><td>$6,643</td></tr>
+            <tr><td>New Hampshire</td><td>1.66%</td><td>$6,667</td></tr>
+            <tr><td>Vermont</td><td>1.59%</td><td>$5,039</td></tr>
+            <tr><td>New York</td><td>1.55%</td><td>$6,582</td></tr>
+            <tr><td>Texas</td><td>1.49%</td><td>$4,232</td></tr>
+            <tr><td>Nebraska</td><td>1.49%</td><td>$3,549</td></tr>
+            <tr><td>Wisconsin</td><td>1.42%</td><td>$3,792</td></tr>
+            <tr><td>Iowa</td><td>1.39%</td><td>$2,897</td></tr>
+            <tr><td>Ohio</td><td>1.31%</td><td>$2,822</td></tr>
+            <tr><td>Pennsylvania</td><td>1.3%</td><td>$3,311</td></tr>
+            <tr><td>Kansas</td><td>1.29%</td><td>$2,798</td></tr>
+            <tr><td>Michigan</td><td>1.25%</td><td>$2,904</td></tr>
+            <tr><td>Rhode Island</td><td>1.21%</td><td>$4,900</td></tr>
+            <tr><td>Alaska</td><td>1.11%</td><td>$3,901</td></tr>
+            <tr><td>Massachusetts</td><td>1.07%</td><td>$5,992</td></tr>
+            <tr><td>South Dakota</td><td>1.06%</td><td>$2,724</td></tr>
+            <tr><td>Maine</td><td>1.02%</td><td>$3,036</td></tr>
+            <tr><td>Minnesota</td><td>1.02%</td><td>$3,357</td></tr>
+            <tr><td>North Dakota</td><td>0.99%</td><td>$2,468</td></tr>
+            <tr><td>Maryland</td><td>0.97%</td><td>$4,093</td></tr>
+            <tr><td>Missouri</td><td>0.85%</td><td>$1,948</td></tr>
+            <tr><td>Oregon</td><td>0.81%</td><td>$3,876</td></tr>
+            <tr><td>Washington</td><td>0.81%</td><td>$4,556</td></tr>
+            <tr><td>Oklahoma</td><td>0.8%</td><td>$1,599</td></tr>
+            <tr><td>Georgia</td><td>0.77%</td><td>$2,341</td></tr>
+            <tr><td>Florida</td><td>0.76%</td><td>$2,730</td></tr>
+            <tr><td>Kentucky</td><td>0.75%</td><td>$1,544</td></tr>
+            <tr><td>Indiana</td><td>0.74%</td><td>$1,614</td></tr>
+            <tr><td>Virginia</td><td>0.73%</td><td>$2,790</td></tr>
+            <tr><td>Montana</td><td>0.72%</td><td>$2,693</td></tr>
+            <tr><td>Mississippi</td><td>0.72%</td><td>$1,215</td></tr>
+            <tr><td>New Mexico</td><td>0.7%</td><td>$1,731</td></tr>
+            <tr><td>California</td><td>0.7%</td><td>$5,124</td></tr>
+            <tr><td>North Carolina</td><td>0.66%</td><td>$1,896</td></tr>
+            <tr><td>District of Columbia</td><td>0.58%</td><td>$4,312</td></tr>
+            <tr><td>Wyoming</td><td>0.57%</td><td>$1,767</td></tr>
+            <tr><td>Arkansas</td><td>0.55%</td><td>$1,040</td></tr>
+            <tr><td>Louisiana</td><td>0.55%</td><td>$1,180</td></tr>
+            <tr><td>West Virginia</td><td>0.53%</td><td>$865</td></tr>
+            <tr><td>Utah</td><td>0.52%</td><td>$2,525</td></tr>
+            <tr><td>Tennessee</td><td>0.5%</td><td>$1,442</td></tr>
+            <tr><td>Delaware</td><td>0.5%</td><td>$1,768</td></tr>
+            <tr><td>Idaho</td><td>0.49%</td><td>$2,038</td></tr>
+            <tr><td>South Carolina</td><td>0.48%</td><td>$1,251</td></tr>
+            <tr><td>Colorado</td><td>0.48%</td><td>$2,602</td></tr>
+            <tr><td>Arizona</td><td>0.48%</td><td>$1,879</td></tr>
+            <tr><td>Nevada</td><td>0.47%</td><td>$2,027</td></tr>
+            <tr><td>Alabama</td><td>0.38%</td><td>$788</td></tr>
+            <tr><td>Hawaii</td><td>0.27%</td><td>$2,239</td></tr>
+          </tbody>
+        </table>
+        <p>Median tax paid and the rate it makes on the median home value, 2020–2024. The United States as a whole: 0.94% and $3,119.</p>
+        <p>To see the tax inside a monthly payment, use the <a href="/mortgage-calculator/">mortgage calculator</a>.</p>
+      </div>
+    </div>
+
+    <h2 id="ptFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How is property tax calculated?</summary><p>Take the assessed value, subtract any exemptions and multiply by the tax rate. On a $280,000 assessed value with a $25,000 exemption and 20 mills, the tax is $5,100 a year.</p></details>
+    <details class="faq"><summary>What is a mill?</summary><p>One mill is $1 of tax for every $1,000 of taxable value. A rate of 20 mills is the same as 2%.</p></details>
+    <details class="faq"><summary>What is the difference between market value and assessed value?</summary><p>Market value is what the home would sell for. Assessed value is the figure your tax is worked out on. Some places assess only part of the market value, set by an assessment ratio.</p></details>
+    <details class="faq"><summary>Which state has the highest property tax?</summary><p>On typical rates for 2020–2024, New Jersey is highest at 2.11% and Hawaii is lowest at 0.27%.</p></details>
+    <details class="faq"><summary>What is an effective tax rate?</summary><p>It is the yearly tax divided by the home value. It lets you compare places that assess and exempt in different ways.</p></details>
+    <details class="faq"><summary>How much is property tax a month?</summary><p>Divide the yearly bill by 12. A $5,100 bill is $425 a month. Lenders often collect it with the mortgage payment and hold it in escrow.</p></details>
+    <details class="faq"><summary>Why is the county rate not the same as my rate?</summary><p>The county figure is what homeowners there typically paid as a share of their home value. Your school district, city, exemptions and assessed value can move your own rate above or below it.</p></details>
+    <details class="faq"><summary>What is a homestead exemption?</summary><p>It lowers the taxable value of a home you live in. The amount and the rules differ from place to place, so ask your county assessor. Type it under Go advanced.</p></details>
+    <details class="faq"><summary>Will my property tax change after I buy?</summary><p>It can. Some states, California for one, reassess a home at its market value when it changes owner, so the new bill may differ from the seller’s. Type the seller’s assessed value under Go advanced to compare.</p></details>
+    <details class="faq"><summary>Can property tax go up if the rate stays the same?</summary><p>Yes. A higher assessed value raises the bill at the same rate. Some places cap how fast the assessed value may rise each year.</p></details>
+    <details class="faq"><summary>How do I know if my bill is high?</summary><p>Choose “Check my bill”, type your home value and the tax you pay, and choose your county. The result shows your effective rate and the difference from the typical rate.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-25">December 25, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/data/property-tax.js?v=387"></script>
+<script src="/assets/app.js?v=389"></script>
+<script>CalcThis.initPropTaxCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

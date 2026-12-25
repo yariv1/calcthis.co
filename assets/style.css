@@ -4950,3 +4950,49 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-be .be-rm{margin:-8px 0 12px;text-align:right}
 .p-be .be-add{margin:0 0 15px}
 /* BREAKEVEN:CSS END */
+/* PROPTAX:CSS ---- property tax calculator (page class p-pt, also p-cc) ---- */
+.p-pt .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-pt .sl-head .card-h2{margin:0}
+.p-pt .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-pt .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-pt .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}
+.p-pt .av-note:empty{display:none}
+.p-pt .av-note,.p-pt .cb-note{margin-bottom:15px}
+.p-pt .pt-none{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:14px;color:var(--ink-soft);align-items:center}
+.p-pt #ptBody > div{min-width:0}
+.p-pt #ptBody .dtable{width:100%}
+.p-pt #ptBody .dtable td,.p-pt #ptBody .dtable th{font-size:14px;overflow-wrap:anywhere;padding-left:4px;padding-right:4px}
+.p-pt #ptBody .dtable td:nth-child(n+2),.p-pt #ptBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-pt #ptBody tr.pt-on td{background:#EAF1EC}
+.p-pt #ptBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-pt #ptBody .dtable td:first-child,.p-pt #ptBody .dtable th:first-child{overflow-wrap:normal}
+.p-pt #ptBody .dtable.pt-tight td,.p-pt #ptBody .dtable.pt-tight th{font-size:13px;padding-left:2px;padding-right:2px}
+.p-pt #ptBody .dtable.pt-stack,.p-pt #ptBody .dtable.pt-stack tbody,.p-pt #ptBody .dtable.pt-stack tr{display:block;width:100%}
+.p-pt #ptBody .dtable.pt-stack thead{display:none}
+.p-pt #ptBody .dtable.pt-stack tr{border-bottom:1px solid var(--line);padding:6px 0}
+.p-pt #ptBody .dtable.pt-stack td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border:0;padding:2px 4px;text-align:left;font-size:14px}
+.p-pt #ptBody .dtable.pt-stack td:first-child{font-weight:600}
+.p-pt #ptBody .dtable.pt-stack td[data-l]:nth-child(n+2)::before{content:attr(data-l);color:var(--ink-soft)}
+.p-pt #ptBody .dtable.pt-stack td:nth-child(n+2){white-space:normal}
+@media print{.p-pt header,.p-pt .hero,.p-pt .related-calcs,.p-pt .content,.p-pt .site-footer,.p-pt .mbar,.p-pt .cc-tools,.p-pt #fbBtn{display:none!important}.p-pt .grid{display:block}.p-pt .grid > .card:first-child{display:none}}
+.p-pt .pt-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-pt .pt-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-pt .pt-key span{display:inline-flex;align-items:center;gap:6px}
+.p-pt .pt-sw{display:inline-block;flex:0 0 auto}
+.p-pt .pt-k-tick{width:2px;height:14px;background:#9C8F7D}
+.p-pt .pt-k-place{width:4px;height:14px;background:#B5761F}
+.p-pt .pt-k-us{width:16px;height:3px;background:repeating-linear-gradient(90deg,#37503F 0 5px,transparent 5px 8px)}
+.p-pt .pt-row{margin:0 0 10px}
+.p-pt .pt-row p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0 0 4px;font-size:14px;color:var(--ink-soft)}
+.p-pt .pt-row p b{color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.p-pt .pt-row i{display:block;height:12px;background:#F3EADA;border-radius:6px;overflow:hidden}
+.p-pt .pt-row u{display:block;height:100%;min-width:3px;background:#37503F;border-radius:6px}
+.p-pt .pt-row.pt-tax u{background:#B5761F}
+.p-pt .st-ta{position:relative}
+.p-pt .st-ta-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;max-height:320px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:7px;scrollbar-color:var(--amber) transparent;scrollbar-width:thin}
+.p-pt .st-ta-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink-soft);background:none;border:0;border-radius:8px;padding:9px 11px;cursor:pointer;transition:.12s}
+.p-pt .st-ta-opt:hover{background:#F5EFE4;color:var(--ink)}
+.p-pt .st-ta-opt.on{background:#F3EADA;color:var(--ink);font-weight:600}
+.p-pt .st-ta-opt.kb{background:#F5EFE4;color:var(--ink)}
+.p-pt .st-ta-none{font-size:14px;color:var(--muted);padding:9px 11px;line-height:1.45}
+/* PROPTAX:CSS END */

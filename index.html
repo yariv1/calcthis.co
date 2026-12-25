@@ -140,6 +140,7 @@
         { "@type": "WebApplication", "name": "Rule of 72 Calculator", "url": "https://calcthis.co/rule-of-72-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Raise Calculator", "url": "https://calcthis.co/raise-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Break Even Calculator", "url": "https://calcthis.co/break-even-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "Property Tax Calculator", "url": "https://calcthis.co/property-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Simple Interest Calculator", "url": "https://calcthis.co/simple-interest-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Credit Card Payoff Calculator", "url": "https://calcthis.co/credit-card-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Loan Payoff Calculator", "url": "https://calcthis.co/loan-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -183,7 +184,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=387">
+<link rel="stylesheet" href="/assets/style.css?v=389">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -362,6 +363,7 @@
           <a href="/rule-of-72-calculator/">Rule of 72</a>
           <a href="/raise-calculator/">Raise</a>
           <a href="/break-even-calculator/">Break Even</a>
+          <a href="/property-tax-calculator/">Property Tax</a>
           <a href="/simple-interest-calculator/">Simple Interest</a>
           <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
           <a href="/loan-payoff-calculator/">Loan Payoff</a>
@@ -2253,6 +2255,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/property-tax-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M4 15L16 5l12 10M8 13v14h16V13" stroke="#37503F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 23l8-8" stroke="#B5761F" stroke-width="2.4" stroke-linecap="round"/><circle cx="12.5" cy="16.5" r="1.8" fill="#8F5C13"/><circle cx="19.5" cy="21.5" r="1.8" fill="#8F5C13"/></svg>
+      </span>
+      <h3>Property Tax Calculator</h3>
+      <p>What a home pays in a year by state and county, or check the rate on your own bill.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/break-even-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22M5 27V5" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><path d="M5 24L27 6" stroke="#37503F" stroke-width="2.6" stroke-linecap="round"/><path d="M5 18l22-6" stroke="#B5761F" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="14" r="2.6" fill="#8F5C13"/></svg>
@@ -2644,6 +2657,7 @@
           <li><a href="/rule-of-72-calculator/">Rule of 72</a><span> — how long money takes to double, the rate you need, or when inflation halves it</span></li>
           <li><a href="/raise-calculator/">Raise</a><span> — your new pay after a raise, what you keep after tax and what it adds up to</span></li>
           <li><a href="/break-even-calculator/">Break Even</a><span> — the units and sales that cover your costs, the price you need and your safety margin</span></li>
+          <li><a href="/property-tax-calculator/">Property Tax</a><span> — what a home pays in a year by state and county, or your own rate checked against it</span></li>
           <li><a href="/simple-interest-calculator/">Simple Interest</a><span> — interest, total, principal, rate or time, between two dates and with part payments</span></li>
           <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff</a><span> — debt-free date and interest for one card or several, with a balance transfer check</span></li>
           <li><a href="/loan-payoff-calculator/">Loan Payoff</a><span> — when your current loan ends, what extra payments save and today’s payoff amount</span></li>
@@ -2771,6 +2785,7 @@
           <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
           <li><a href="/raise-calculator/">Raise Calculator</a></li>
           <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
           <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
           <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
           <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
@@ -3030,7 +3045,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=387"></script>
+<script src="/assets/app.js?v=389"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>
