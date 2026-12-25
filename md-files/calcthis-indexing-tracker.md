@@ -2,6 +2,8 @@
 
 _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.md §10. Next batch = /auto-loan-calculator/ + the "not checked yet" list below, ~10 per day._
 
+**2026-12-25 (v389): NEW PAGE /property-tax-calculator/. DEPLOYED v389 (commit d6ee68df, Pages built, URL 200, IndexNow 271 URLs HTTP 200). Bing manual submit DONE. GSC on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, property-tax, then the queue below.**
+
 **2026-12-25 (v387): NEW PAGE /break-even-calculator/. DEPLOYED v387 (commit c4b98e88, Pages built, URL 200, IndexNow 270 URLs HTTP 200). Bing manual submit DONE. GSC on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, then the queue below.**
 
 ## ===== GSC STATUS — consolidated 2026-11-07 (THIS BLOCK IS AUTHORITATIVE; the dated notes below are history) =====

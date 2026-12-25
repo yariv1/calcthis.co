@@ -1,5 +1,13 @@
 **NEWEST (2026-12-10, SESSION #32): v384 live; auto loan refinance + cash-out refinance DEPLOYED (c6891670). Read §000000000000002r first. Every other banner is history.**
 
+## 000000000000002v. SESSION #36 HANDOFF (2026-12-25) - READ FIRST
+- LIVE v389, 271 pages. Property tax /property-tax-calculator/ deployed (d6ee68df, Pages built, URL 200, IndexNow + Bing done).
+- Code: md-files/pt-block.js + pt-splice.js (run after edits), gen-propertytax-page.js, data assets/data/property-tax.js (Census ACS 2020-2024, B25103 / B25077; refresh when a new 5-year release is out); research calcthis-propertytax-research.md.
+- GSC only on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, property-tax, then the older queue in the tracker.
+- Not verified: real phone, other browsers, print, real clipboard, county figures vs assessor bills, calculator.net.
+- NEXT: roadmap 13e #16 onward (overtime tax refund, mortgage payoff, present value), research report + approval first, or ask him.
+- First reply: "Synced: v389 live; property tax deployed; next calculator needs your pick from roadmap §13e."
+
 ## 000000000000002u. SESSION #35 HANDOFF (2026-12-25) - READ FIRST
 - LIVE v387, 270 pages. Break even /break-even-calculator/ deployed (c4b98e88, Pages built, URL 200, IndexNow + Bing done). Same release fixed chart labels / large figures / currency spacing on raise, rule of 72, profit margin, and the currency symbol overlap while typing (global .inp input transition).
 - Code: md-files/be-block.js + be-splice.js (run after edits), gen-breakeven-page.js; research calcthis-breakeven-research.md.

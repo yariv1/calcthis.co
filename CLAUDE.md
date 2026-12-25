@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #35; full detail in `HANDOFF.md` §000000000000002u, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #36; full detail in `HANDOFF.md` §000000000000002v, read it before replying)
 
-- **State:** LIVE v387 (asset version v387), 270 pages, break even calculator deployed (commit c4b98e88, Pages built, URL 200) with fixes to raise, rule of 72, profit margin and the currency symbol overlap. Bing done; GSC only on "Start queue".
-- **Next job:** ask him, or roadmap §13e #15 onward (property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
-- **First reply:** exactly "Synced: v387 live; break even deployed; next calculator needs your pick from roadmap §13e." Then work silently.
+- **State:** LIVE v389 (asset version v389), 271 pages, property tax calculator deployed (commit d6ee68df, Pages built, URL 200). Bing done; GSC only on "Start queue".
+- **Next job:** ask him, or roadmap §13e #16 onward (overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
+- **First reply:** exactly "Synced: v389 live; property tax deployed; next calculator needs your pick from roadmap §13e." Then work silently.
 - **Never offer deploy while any known fault is open** (his words, twice, 2026-12-25); stress-check every calculator built that day (huge values, several currencies, phone width) before handoff.
 - Never commit `calcthis logo.png` / `listings images/`. Preflight for two new pages: run both slugs in ONE command.
 
@@ -243,8 +243,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v387 (live; break even calculator 2026-12-25)
-- **Total pages:** 270 stamped at v387
+- **Asset version:** v389 (live; property tax calculator 2026-12-25)
+- **Total pages:** 271 stamped at v389
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -347,6 +347,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 72 (2026-12-25, DEPLOYED v389 d6ee68df, Pages built, URL 200; Bing submitted, GSC pending): PROPERTY TAX `/property-tax-calculator/` (#15 money roadmap)
+Research `md-files/calcthis-propertytax-research.md` ("Approve all"; PDF/JPG, embed, presets, map, metro table, county pages, automatic exemptions dropped). Census ACS 2020-2024 county and state medians in `assets/data/property-tax.js` (medians of tax above 10,000 are a floor: page says "at least"). Source `md-files/pt-block.js` + `pt-splice.js`, generator `md-files/gen-propertytax-page.js`, currency `ptCur` (added to `checkPickerDesign`). Gates PASS (run 255 oracle runs, final 212/40/40, viewed, parity, preflight). Census figures always shown in US dollars. `build.js` bumps `.assetver` itself: do not edit it by hand. Not verified: real phone, other browsers, print, real clipboard.
 
 ## Last session addendum 71 (2026-12-25, DEPLOYED v387 c4b98e88, Pages built, URL 200; Bing submitted, GSC pending): BREAK EVEN `/break-even-calculator/` (#14 money roadmap)
 Research `md-files/calcthis-breakeven-research.md` ("approve all"; share link, save/open, cite, embed, AI analysis dropped). Source `md-files/be-block.js` + `be-splice.js`, generator `md-files/gen-breakeven-page.js`. Same release: chart labels, large figures and currency spacing on raise / rule of 72 / profit margin; `.inp input` no longer animates padding (symbol overlapped the number while typing). **User furious twice: deploy was offered while faults were open and the day's other calculators unchecked.** Not verified: real phone, other browsers, print, real clipboard; older pages not stress-swept.
