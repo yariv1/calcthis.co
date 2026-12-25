@@ -1,0 +1,37 @@
+{
+ "slug": "break-even-calculator",
+ "bodyClass": "p-be",
+ "blocks": ["BREAKEVEN"],
+ "result": { "big": "beBig", "body": "beBody", "hint": "beHint" },
+ "required": ["beFixed", "bePrice", "beVar", "beMargin", "beMarkup", "beUnits"],
+ "fill": [["click", "beClear"], ["set", "beFixed", "8000"], ["set", "bePrice", "5"], ["set", "beVar", "1.8"]],
+ "optionalSamples": {
+  "beUnits": ["3,500", "2000"], "beTarget": ["4,000", "500"], "beTax": ["21", "30"], "beStart": ["12,000"], "beWord": ["cup", "hour"], "beMix": ["3", "1"],
+  "befx1n": ["Rent"], "befx1a": ["1,200"], "bevr1n": ["Box"], "bevr1a": ["0.50"], "bepr1n": ["Large"], "bepr1p": ["40", "4"], "bepr1v": ["22", "1"], "bepr1w": ["2"]
+ },
+ "variants": [
+  [["set", "beUnits", "3500"], ["set", "beTarget", "4000"], ["set", "beStart", "12000"]],
+  [["click", "beAddFix"], ["click", "beAddVar"], ["click", "beAddProd"]],
+  [["click", "beAddProd"], ["set", "bepr1p", "4"], ["set", "bepr1v", "1"], ["set", "beUnits", "3500"]],
+  [["seg", "beHow", "margin"], ["set", "beMargin", "64"]],
+  [["seg", "beHow", "markup"], ["set", "beMarkup", "150"]],
+  [["set", "beFind", "price"], ["set", "beUnits", "2000"]],
+  [["set", "beFind", "var"], ["set", "beUnits", "3000"]],
+  [["set", "beFind", "fixed"], ["set", "beUnits", "3000"]]
+ ],
+ "scrollTo": "beBody",
+ "errorState": [["set", "beFixed", "abc"]],
+ "pools": {
+  "beFixed": ["0", "1", "8000", "250000", "1000000000000"],
+  "bePrice": ["0", "0.01", "5", "99", "1000000000000"],
+  "beVar": ["0", "1.8", "4.99", "5", "200"],
+  "beMargin": ["0", "64", "99.99", "100"],
+  "beMarkup": ["0", "150", "100000", "200000"],
+  "beUnits": ["0", "1", "3500", "1000000000000"],
+  "beTarget": ["0", "4000", "1000000000000"],
+  "beTax": ["0", "21", "99", "100"],
+  "beStart": ["0", "12000", "1000000000000"],
+  "beWord": ["cup", "seats", "1", "<b>"],
+  "beMix": ["0", "1", "1000000000"]
+ }
+}

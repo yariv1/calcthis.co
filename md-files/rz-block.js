@@ -36,17 +36,19 @@ CalcThis.initRaiseCalc = function () {
   function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
   function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
   function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  /* compact figure with the currency symbol on the same side and spacing as every other amount */
+  function withSym(s) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: s }]; }, format: function () { return s; } }, st.cur, 0); }
   function money(x) {
-    if (!isFinite(x) || Math.abs(x) >= 1e15) return 'more than ' + money(999999999999999);
+    if (!isFinite(x) || Math.abs(x) >= 1e15) return 'over ' + withSym('999T');
     if (Math.abs(x) < 0.005) x = 0;
-    var d = Math.abs(x) >= 1e5 || Math.abs(x - Math.round(x)) < 0.005 ? 0 : st.dec, k = st.cur + d;
+    var d = Math.abs(x) >= 1e5 || Math.abs(x - Math.round(x)) < 0.005 ? 0 : st.dec || (Math.abs(x) < 1000 ? 2 : 0), k = st.cur + d; /* yen and the like: a 1.80 amount must not read as 2 */
     if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
     return (x < 0 ? '−' : '') + CalcThis.fmtMoney(NF[k], st.cur, Math.abs(x));
   }
   function diff(x) { return (x > 0.004 ? '+' : '') + money(x); }
   function n2(x) {
     if (!isFinite(x)) return '—';
-    if (Math.abs(x) >= 1e12) return x.toExponential(2).replace('e+', 'e');
+    if (Math.abs(x) >= 1e15) return 'over 999 trillion';
     if (Math.abs(x) < 0.005) x = 0;
     return x.toLocaleString('en-US', { maximumFractionDigits: 2 }).replace('-', '−');
   }
@@ -192,13 +194,15 @@ CalcThis.initRaiseCalc = function () {
       }
     });
   }
-  function short(x) { var a = Math.abs(x), c = sym(st.cur); if (a >= 1e9) return c + n2(Math.round(x / 1e7) / 100) + 'B'; if (a >= 1e6) return c + n2(Math.round(x / 1e4) / 100) + 'M'; if (a >= 1e4) return c + n2(Math.round(x / 100) / 10) + 'K'; return c + n2(Math.round(x)); }
+  function short(x) { var a = Math.abs(x); if (a >= 1e9) return withSym(n2(Math.round(x / 1e7) / 100) + 'B'); if (a >= 1e6) return withSym(n2(Math.round(x / 1e4) / 100) + 'M'); if (a >= 1e4) return withSym(n2(Math.round(x / 100) / 10) + 'K'); return withSym(n2(Math.round(x))); }
   function txt(x, y, s, anchor) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (anchor || 'start') + '" font-size="14" fill="#6B5F52">' + s + '</text>'; }
 
+  function room(min, labels) { return Math.max(min, Math.max.apply(null, labels.map(function (s) { return String(s).length; })) * 9 + 8); }
   function drawYears(lines) {
     var n = lines[0].v.length, W = 340, Ht = 230, L = 66, R = 12, Tp = 12, B = 46, pw = W - L - R, ph = Ht - Tp - B, lo = Infinity, hi = -Infinity, i;
     lines.forEach(function (l) { l.v.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); });
     var pad = (hi - lo) * 0.08 || hi * 0.05 || 1; lo = Math.max(0, lo - pad); hi += pad;
+    L = room(L, [short(lo), short((lo + hi) / 2), short(hi)]); pw = W - L - R;
     function X(i) { return L + i / n * pw; }
     function Y(v) { return Tp + (hi - v) / (hi - lo) * ph; }
     /* each year is a flat step */

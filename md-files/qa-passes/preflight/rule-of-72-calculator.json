@@ -2,11 +2,11 @@
  "slug": "rule-of-72-calculator",
  "pass": true,
  "failed": [],
- "hash": "045d4746b2ff8d44",
- "at": "2026-12-25T08:17:40.665Z",
+ "hash": "743087b574388dfb",
+ "at": "2026-12-25T12:18:18.153Z",
  "results": {
   "silent": "ok   rule-of-72-calculator  fields 10",
   "duplicate": "most overlap 0.1% with /cups-to-grams/ (limit 12%)",
-  "registration": "sitemap urls 268 | rule-of-72-calculator cards 1 inbound 267 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+  "registration": "sitemap urls 270 | raise-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | rule-of-72-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | break-even-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
  }
 }

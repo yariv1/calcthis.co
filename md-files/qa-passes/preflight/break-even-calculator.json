@@ -1,0 +1,12 @@
+{
+ "slug": "break-even-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "cb5bbf14ecf84be0",
+ "at": "2026-12-25T12:18:36.521Z",
+ "results": {
+  "silent": "ok   break-even-calculator  fields 8",
+  "duplicate": "most overlap 0.0% with // (limit 12%)",
+  "registration": "sitemap urls 270 | raise-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | rule-of-72-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | break-even-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

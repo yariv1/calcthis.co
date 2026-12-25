@@ -1,8 +1,8 @@
 {
  "slug": "rule-of-72-calculator",
  "pass": true,
- "at": "2026-12-25T08:16:01.282Z",
- "passHash": "045d4746b2ff8d44",
+ "at": "2026-12-25T12:08:07.334Z",
+ "passHash": "743087b574388dfb",
  "scriptHash": "6b13d0b36561f691",
  "cats": {
   "textVsTool": 154,

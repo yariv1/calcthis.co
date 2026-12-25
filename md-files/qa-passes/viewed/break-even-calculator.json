@@ -1,0 +1,19 @@
+{
+ "slug": "break-even-calculator",
+ "hash": "cb5bbf14ecf84be0",
+ "shots": [
+  "break-even-calculator-1-empty-mobile.png",
+  "break-even-calculator-2-filled-mobile.png",
+  "break-even-calculator-3-result-mobile.png",
+  "break-even-calculator-4-advanced-mobile.png",
+  "break-even-calculator-5-error-mobile.png",
+  "break-even-calculator-6-after-chaos-mobile.png",
+  "break-even-calculator-1-empty-desktop.png",
+  "break-even-calculator-2-filled-desktop.png",
+  "break-even-calculator-3-result-desktop.png",
+  "break-even-calculator-4-advanced-desktop.png",
+  "break-even-calculator-5-error-desktop.png",
+  "break-even-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-25T12:10:39.173Z"
+}

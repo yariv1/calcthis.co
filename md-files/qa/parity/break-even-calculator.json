@@ -1,0 +1,307 @@
+{
+ "slug": "break-even-calculator",
+ "research": "md-files/calcthis-breakeven-research.md",
+ "competitors": [
+  {
+   "name": "Omnicalculator",
+   "url": "https://www.omnicalculator.com/finance/break-even",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "revenue per unit",
+    "cost per unit",
+    "fixed costs",
+    "margin",
+    "markup",
+    "currency",
+    "units you need to sell",
+    "revenue to break even",
+    "work from any side",
+    "examples",
+    "share / reload / clear"
+   ]
+  },
+  {
+   "name": "GigaCalculator",
+   "url": "https://www.gigacalculator.com/calculators/break-even-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "fixed costs",
+    "cost per unit",
+    "expecting to sell units per month",
+    "revenue per unit or margin or markup",
+    "break-even units, revenue, margin and markup",
+    "time to break even",
+    "break-even chart",
+    "share, embed and cite"
+   ]
+  },
+  {
+   "name": "LivePlan",
+   "url": "https://www.liveplan.com/free-tools/break-even-calculator",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "monthly fixed costs",
+    "variable cost per unit",
+    "selling price per unit",
+    "break-even units and revenue",
+    "contribution margin and ratio",
+    "fixed costs as share of break-even sales",
+    "revenue against total cost chart",
+    "generated analysis"
+   ]
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/break-even-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "fixed costs, price, variable cost",
+    "target profit",
+    "business presets",
+    "contribution margin and ratio",
+    "chart with loss and profit zones",
+    "scenarios from 25% to 200% of break-even",
+    "embed widget"
+   ]
+  },
+  {
+   "name": "AccurateCalculators",
+   "url": "https://accuratecalculators.com/break-even-calculator",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "selling price per unit and unit of your choosing (hours, cases)",
+    "fixed cost lines",
+    "variable period cost lines",
+    "component costs per unit lines",
+    "break-even units and sales",
+    "percent of sales table",
+    "currency and period",
+    "save and open a file",
+    "print preview",
+    "clear all"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "Omnicalculator: revenue per unit",
+    "LivePlan: selling price per unit",
+    "LivePlan: monthly fixed costs",
+    "LivePlan: variable cost per unit",
+    "Omnicalculator: cost per unit",
+    "Omnicalculator: fixed costs",
+    "GigaCalculator: fixed costs",
+    "GigaCalculator: cost per unit",
+    "MiniWebtool: fixed costs, price, variable cost"
+   ],
+   "status": "match",
+   "ids": [
+    "beFixed",
+    "bePrice",
+    "beVar"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator: margin",
+    "Omnicalculator: markup",
+    "GigaCalculator: revenue per unit or margin or markup"
+   ],
+   "status": "match",
+   "ids": [
+    "beHow",
+    "beMargin",
+    "beMarkup"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator: currency",
+    "AccurateCalculators: currency and period"
+   ],
+   "status": "exceed",
+   "ids": [
+    "beCur",
+    "bePer"
+   ]
+  },
+  {
+   "covers": [
+    "GigaCalculator: expecting to sell units per month"
+   ],
+   "status": "match",
+   "ids": [
+    "beUnits"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator: units you need to sell",
+    "Omnicalculator: revenue to break even",
+    "LivePlan: break-even units and revenue",
+    "AccurateCalculators: break-even units and sales",
+    "GigaCalculator: break-even units, revenue, margin and markup"
+   ],
+   "status": "match",
+   "ids": [
+    "beBig",
+    "beSub",
+    "beNumT"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator: work from any side"
+   ],
+   "status": "exceed",
+   "ids": [
+    "beFind"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator: examples",
+    "MiniWebtool: business presets"
+   ],
+   "status": "match",
+   "ids": [
+    "beEx"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator: share / reload / clear",
+    "AccurateCalculators: clear all"
+   ],
+   "status": "match",
+   "ids": [
+    "beClear",
+    "beCopyTxt"
+   ]
+  },
+  {
+   "covers": [
+    "GigaCalculator: time to break even"
+   ],
+   "status": "exceed",
+   "ids": [
+    "beNumT",
+    "beStart"
+   ]
+  },
+  {
+   "covers": [
+    "GigaCalculator: break-even chart",
+    "LivePlan: revenue against total cost chart",
+    "MiniWebtool: chart with loss and profit zones"
+   ],
+   "status": "exceed",
+   "ids": [
+    "beChart",
+    "beSlide"
+   ]
+  },
+  {
+   "covers": [
+    "LivePlan: contribution margin and ratio",
+    "MiniWebtool: contribution margin and ratio"
+   ],
+   "status": "match",
+   "ids": [
+    "beNumT"
+   ]
+  },
+  {
+   "covers": [
+    "LivePlan: fixed costs as share of break-even sales",
+    "AccurateCalculators: percent of sales table"
+   ],
+   "status": "exceed",
+   "ids": [
+    "beStmtT"
+   ]
+  },
+  {
+   "covers": [
+    "LivePlan: generated analysis"
+   ],
+   "status": "match",
+   "ids": [
+    "beTip",
+    "beSteps",
+    "beWhatT"
+   ]
+  },
+  {
+   "covers": [
+    "MiniWebtool: target profit"
+   ],
+   "status": "exceed",
+   "ids": [
+    "beTarget",
+    "beTax"
+   ]
+  },
+  {
+   "covers": [
+    "MiniWebtool: scenarios from 25% to 200% of break-even"
+   ],
+   "status": "match",
+   "ids": [
+    "beVolT",
+    "beSlide"
+   ]
+  },
+  {
+   "covers": [
+    "AccurateCalculators: selling price per unit and unit of your choosing (hours, cases)"
+   ],
+   "status": "match",
+   "ids": [
+    "bePrice",
+    "beWord"
+   ]
+  },
+  {
+   "covers": [
+    "AccurateCalculators: fixed cost lines",
+    "AccurateCalculators: variable period cost lines",
+    "AccurateCalculators: component costs per unit lines"
+   ],
+   "status": "match",
+   "ids": [
+    "beFixRows",
+    "beVarRows",
+    "beAddFix",
+    "beAddVar"
+   ]
+  },
+  {
+   "covers": [
+    "AccurateCalculators: print preview"
+   ],
+   "status": "match",
+   "ids": [
+    "beBody"
+   ]
+  },
+  {
+   "covers": [
+    "GigaCalculator: share, embed and cite",
+    "MiniWebtool: embed widget",
+    "AccurateCalculators: save and open a file"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "approve all AND do not finish the build before 100% of QA and debugging",
+    "date": "2026-12-25"
+   }
+  }
+ ]
+}

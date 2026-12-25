@@ -1,0 +1,14 @@
+{
+ "slug": "break-even-calculator",
+ "pass": true,
+ "at": "2026-12-25T12:09:14.808Z",
+ "passHash": "cb5bbf14ecf84be0",
+ "scriptHash": "5f813af8bd957297",
+ "cats": {
+  "textVsTool": 158,
+  "extremes": 36,
+  "visual": 42
+ },
+ "runs": 104,
+ "fails": []
+}

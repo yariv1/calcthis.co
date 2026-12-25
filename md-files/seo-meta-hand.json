@@ -242,6 +242,10 @@
     "t": "Simple Interest Calculator: Daily, Monthly, Yearly",
     "d": "Simple interest calculator: interest, total, principal, rate or time. By days, months or years, between two dates, with part payments. Free."
   },
+  "/break-even-calculator/": {
+    "t": "Break Even Calculator: Units, Sales and Profit",
+    "d": "Break even calculator: the units and sales that cover your costs, profit at your sales, safety margin, the price you need and several products. Free."
+  },
   "/raise-calculator/": {
     "t": "Raise Calculator: New Pay, Percent and Take-Home",
     "d": "Raise calculator: your new pay or raise percent by hour, month and year, what you keep after tax by state, inflation and years of raises. Free."

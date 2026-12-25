@@ -1,8 +1,8 @@
 {
  "slug": "rule-of-72-calculator",
  "pass": true,
- "at": "2026-12-25T08:15:02.881Z",
- "hash": "045d4746b2ff8d44",
+ "at": "2026-12-25T12:07:08.369Z",
+ "hash": "743087b574388dfb",
  "viewports": {
   "mobile": {
    "steps": 3727,

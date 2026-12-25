@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break Even Calculator: Units, Sales and Profit</title>
+<meta name="description" content="Break even calculator: the units and sales that cover your costs, profit at your sales, safety margin, the price you need and several products. Free.">
+<link rel="canonical" href="https://calcthis.co/break-even-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Break Even Calculator: Units, Sales and Profit">
+<meta property="og:description" content="Break even calculator: the units and sales that cover your costs, profit at your sales, safety margin, the price you need and several products. Free.">
+<meta property="og:url" content="https://calcthis.co/break-even-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=387">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Break Even Calculator",
+  "url": "https://calcthis.co/break-even-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free break even calculator: break-even units and sales, the price, unit cost or fixed cost that breaks even, profit at expected sales, safety margin, target profit, several products and a profit and loss chart."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate the break-even point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the fixed costs by what each unit leaves after its own cost. $8,000 ÷ ($5.00 − $1.80) = 2,500 units."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get break-even sales in dollars?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the break-even units by the price, or divide fixed costs by the contribution margin ratio. At a 64% ratio, $8,000 of fixed costs need $12,500 in sales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the contribution margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the price minus the cost of one unit. A $5.00 cup that costs $1.80 to make leaves $3.20 toward the fixed costs, and after break-even toward profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a fixed cost and what as a unit cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fixed cost stays the same however much you sell: rent, salaries, insurance. A unit cost arrives with each sale: materials, packaging, card fees, shipping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the margin of safety?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is how far sales can fall before you make a loss: expected sales minus break-even sales. Selling 3,500 cups against a break-even of 2,500 leaves 1,000 cups, or 28.57% of sales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many units do I need for a target profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the profit to the fixed costs before dividing. For $4,000 a month, ($8,000 + $4,000) ÷ $3.20 = 3,750 cups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What price do I need to break even?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the fixed costs by the units you expect to sell and add the unit cost. At 2,000 cups that is $8,000 ÷ 2,000 + $1.80 = $5.80. Choose “Price to charge” in the first box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does break-even work with several products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weight each price and unit cost by its share of the units sold, then divide the fixed costs by the average contribution. Add the products under Go advanced with their mix."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is operating leverage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the contribution margin divided by the profit. A value of 3 means a 1% change in sales moves profit by about 3%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does tax change the break-even point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. At break-even there is no profit to tax. Tax matters when you want a set profit after tax: the calculator divides that profit by 1 minus the tax rate first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long until I earn back a startup cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the one-time cost by the profit in each period. A $12,000 cost and $3,200 of monthly profit take 3.75 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a service business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Count billable hours, seats or jobs as the unit, and type its name under Go advanced so the results use it."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Break Even Calculator",
+      "item": "https://calcthis.co/break-even-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Break Even Calculator: Units, Sales and Profit">
+<meta name="twitter:description" content="Break even calculator: the units and sales that cover your costs, profit at your sales, safety margin, the price you need and several products. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-be">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/">Raise</a>
+          <a href="/break-even-calculator/" class="current">Break Even</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Break-even point · units · sales · price</div>
+    <h1>Break Even Calculator</h1>
+    <p>Type your <strong>fixed costs</strong>, the <strong>price</strong> and the <strong>cost of one unit</strong> to see how many units you must sell. A coffee stand with $8,000 of monthly costs, a $5 cup and $1.80 of cost per cup breaks even at 2,500 cups, or $12,500 in sales. Add your expected sales to see profit and how far sales can fall.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="sl-head"><h2 class="card-h2">Your costs and price</h2><div class="csel sl-cur" id="beCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you want to find?</span><div class="csel" id="beFind" data-value="units"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="What do you want to find?"><span class="csel-val">Break-even sales</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="units">Break-even sales</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="price">Price to charge</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="var">Most one unit can cost</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="fixed">Most fixed costs can be</button></div></div></div>
+        <p class="av-note" id="beFindNote" style="display:none"></p>
+        <div class="fld"><span class="lab">Count costs and sales per</span><div class="csel" id="bePer" data-value="month"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Count costs and sales per"><span class="csel-val">Month</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="month">Month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="week">Week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="year">Year</button></div></div></div>
+        <p class="av-note" id="bePerNote" style="display:none"></p>
+        <div id="beFixedF"><div class="fld"><label class="lab" for="beFixed"><span id="beFixedLab">Fixed costs a month</span> <span class="unit">$</span></label><div class="inp"><input id="beFixed" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8,000"></div></div><p class="av-note" id="beFixedNote" style="display:none"></p></div>
+        <div id="beHowF"><div class="fld"><span class="lab">I know the</span><div class="seg cc-seg" id="beHow" role="group" aria-label="I know the"><button type="button" data-v="price" aria-pressed="true" class="on">Price</button><button type="button" data-v="margin" aria-pressed="false">Margin %</button><button type="button" data-v="markup" aria-pressed="false">Markup %</button></div></div></div>
+        <div id="bePriceF"><div class="fld"><label class="lab" for="bePrice">Price per unit <span class="unit">$</span></label><div class="inp"><input id="bePrice" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="bePriceNote" style="display:none"></p></div>
+        <div id="beMarginF"><div class="fld"><label class="lab" for="beMargin">Margin on each unit <span class="unit">%</span></label><div class="inp"><input id="beMargin" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 64"></div></div><p class="av-note" id="beMarginNote" style="display:none"></p></div>
+        <div id="beMarkupF"><div class="fld"><label class="lab" for="beMarkup">Markup on the unit cost <span class="unit">%</span></label><div class="inp"><input id="beMarkup" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 150"></div></div><p class="av-note" id="beMarkupNote" style="display:none"></p></div>
+        <div id="beVarF"><div class="fld"><label class="lab" for="beVar">Cost of one unit <span class="unit">$</span></label><div class="inp"><input id="beVar" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1.80"></div></div><p class="av-note" id="beVarNote" style="display:none"></p></div>
+        <div class="fld"><label class="lab" for="beUnits"><span id="beUnitsLab">Units you expect to sell a month</span></label><div class="inp"><input id="beUnits" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,500"></div></div><p class="av-note" id="beUnitsNote" style="display:none"></p>
+        <div class="res-hint" id="beHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="beAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Profit you want</p>
+          <div class="fld"><label class="lab" for="beTarget"><span id="beTargetLab">Profit you want a month</span> <span class="unit">$</span></label><div class="inp"><input id="beTarget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4,000"></div></div><p class="av-note" id="beTargetNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="beTax">Tax on profit <span class="unit">%</span></label><div class="inp"><input id="beTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 21"></div></div><p class="av-note" id="beTaxNote" style="display:none"></p>
+          <p class="zs-sech">Build up your costs</p>
+          <div id="beFixRows"></div>
+          <p class="be-add"><button class="linkbtn" id="beAddFix" type="button">+ Add a fixed cost line</button></p>
+          <div id="beVarRows"></div>
+          <p class="be-add"><button class="linkbtn" id="beAddVar" type="button">+ Add a unit cost line</button></p>
+          <div id="beProdBlock">
+          <p class="zs-sech">Several products</p>
+          <div id="beMixF"><div class="fld"><label class="lab" for="beMix">Units of the main product in the mix</label><div class="inp"><input id="beMix" type="text" inputmode="decimal" autocomplete="off" placeholder="1"></div></div><p class="av-note" id="beMixNote" style="display:none"></p></div>
+          <div id="beProdRows"></div>
+          <p class="be-add"><button class="linkbtn" id="beAddProd" type="button">+ Add a product</button></p>
+          </div>
+          <p class="zs-sech">More</p>
+          <div class="fld"><label class="lab" for="beStart">Startup costs to earn back <span class="unit">$</span></label><div class="inp"><input id="beStart" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,000"></div></div><p class="av-note" id="beStartNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="beWord">What is one unit called?</label><div class="inp"><input id="beWord" type="text" autocomplete="off" maxlength="30" placeholder="e.g. cup"></div></div><p class="av-note" id="beWordNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="beClear" type="button">Clear fields</button>
+          <button class="advbtn" id="beAdvBtn" type="button">
+            <span id="beAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="be-ex" id="beEx">Try: <button class="linkbtn" type="button" data-ex="8000:5:1.8:3500">a coffee stand</button><button class="linkbtn" type="button" data-ex="3000:40:12:200">an online store</button><button class="linkbtn" type="button" data-ex="20000:99:9:250">a software subscription</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="beLab">Break-even units a month</div>
+          <div class="res-big"><span id="beBig">—</span></div>
+          <div class="res-sub" id="beSub">Type your fixed costs to see the result.</div>
+        </div>
+        <div id="beBody" style="display:none">
+          <p class="res-tip adv-tip" id="beTip"></p>
+          <div id="beChartWrap">
+            <p class="bm-h">Where loss turns into profit</p>
+            <div id="beChart"></div>
+            <input class="be-range" id="beSlide" type="range" min="0" max="1000" step="1" value="500" aria-label="Units sold to look at">
+            <p class="cb-note" id="beSlideOut"></p>
+          </div>
+          <div id="beNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="beNumT"></table></div>
+          </div>
+          <div id="beStmtWrap">
+            <p class="bm-h">Where the sales money goes</p>
+            <div class="cc-tbl"><table class="dtable" id="beStmtT"></table></div>
+            <p class="cb-note" id="beStmtKey"></p>
+          </div>
+          <div id="beMixWrap">
+            <p class="bm-h">Product by product at break-even</p>
+            <div class="cc-tbl"><table class="dtable" id="beMixT"></table></div>
+          </div>
+          <div id="beWhatWrap">
+            <p class="bm-h">What moves the break-even</p>
+            <div class="cc-tbl"><table class="dtable" id="beWhatT"></table></div>
+          </div>
+          <div id="beVolWrap">
+            <p class="bm-h">Profit at other sales levels</p>
+            <div class="cc-tbl"><table class="dtable" id="beVolT"></table></div>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="beCopyTxt">Copy result</button></div>
+          <div id="beCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="beSteps"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="beMLab">Break-even units</span>
+    <div class="mbar-vals"><b id="beMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/profit-margin-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v9l6 6"/></svg>
+        Profit Margin Calculator
+      </a>
+      <a class="pill" href="/markup-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+        Markup Calculator
+      </a>
+      <a class="pill" href="/roi-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM12 10v4"/></svg>
+        ROI Calculator
+      </a>
+      <a class="pill" href="/discount-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M8 7h.01M16 17h.01"/></svg>
+        Discount Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the break even calculator</h2>
+        <p>Type your fixed costs for a month, week or year, the price of one unit and what that one unit costs you. You can give a margin or a markup instead of the price. The units you expect to sell are optional: add them to see your profit and safety margin.</p>
+        <p>The first box also works backwards: the price you need, the most one unit may cost, or the most your fixed costs may be. Under <strong>Go advanced</strong> you can set a profit you want, add cost lines, add more products and enter a startup cost.</p>
+
+        <h2 id="beFormula">Break-even formulas</h2>
+        <div class="formula">
+          Break-even units = fixed costs ÷ (price − unit cost)
+          <small>Break-even sales = fixed costs ÷ contribution margin ratio · Units for a profit = (fixed costs + profit) ÷ (price − unit cost) · Safety margin = expected sales − break-even sales</small>
+        </div>
+
+        <h2 id="beExample">Worked example: a coffee stand</h2>
+        <table class="dtable">
+          <thead><tr><th>A month</th><th>At break-even</th><th>At 3,500 cups</th></tr></thead>
+          <tbody>
+            <tr><td>Sales</td><td>$12,500</td><td>$17,500</td></tr>
+            <tr><td>Cost of the cups</td><td>$4,500</td><td>$6,300</td></tr>
+            <tr><td>Fixed costs</td><td>$8,000</td><td>$8,000</td></tr>
+            <tr><td>Profit</td><td>$0</td><td>$3,200</td></tr>
+          </tbody>
+        </table>
+        <p>Each cup leaves $3.20. The first 2,500 cups pay the fixed costs; the 1,000 after that are profit.</p>
+
+        <h2 id="beMixEx">Two products, one break-even</h2>
+        <p>Sell three $5.00 coffees (cost $1.80) for every $4.00 pastry (cost $1.00). The average unit leaves $3.15, so $8,000 of fixed costs need 2,540 items a month.</p>
+      </div>
+
+      <div>
+        <h2 id="beTable">Break-even units table</h2>
+        <table class="dtable">
+          <thead><tr><th>Fixed costs</th><th>$5 left a unit</th><th>$10</th><th>$25</th></tr></thead>
+          <tbody>
+            <tr><td>$1,000</td><td>200</td><td>100</td><td>40</td></tr>
+            <tr><td>$5,000</td><td>1,000</td><td>500</td><td>200</td></tr>
+            <tr><td>$10,000</td><td>2,000</td><td>1,000</td><td>400</td></tr>
+            <tr><td>$25,000</td><td>5,000</td><td>2,500</td><td>1,000</td></tr>
+            <tr><td>$50,000</td><td>10,000</td><td>5,000</td><td>2,000</td></tr>
+            <tr><td>$100,000</td><td>20,000</td><td>10,000</td><td>4,000</td></tr>
+          </tbody>
+        </table>
+        <p>“Left a unit” is the price minus the cost of one unit.</p>
+
+        <h2 id="beRatio">Break-even sales by margin</h2>
+        <table class="dtable">
+          <thead><tr><th>Contribution margin</th><th>$5,000 fixed</th><th>$20,000 fixed</th></tr></thead>
+          <tbody>
+            <tr><td>20%</td><td>$25,000</td><td>$100,000</td></tr>
+            <tr><td>30%</td><td>$16,667</td><td>$66,667</td></tr>
+            <tr><td>40%</td><td>$12,500</td><td>$50,000</td></tr>
+            <tr><td>50%</td><td>$10,000</td><td>$40,000</td></tr>
+            <tr><td>60%</td><td>$8,333</td><td>$33,333</td></tr>
+            <tr><td>80%</td><td>$6,250</td><td>$25,000</td></tr>
+          </tbody>
+        </table>
+        <p>To work out a margin or a price on its own, use the <a href="/profit-margin-calculator/">profit margin calculator</a> or the <a href="/markup-calculator/">markup calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Formulas: OpenStax, Principles of Accounting, Volume 2: Managerial Accounting, sections 3.2 (break-even point and target profit), 3.4 (several products) and 3.5 (margin of safety and operating leverage).</li>
+          <li>The feature set was checked against the break-even calculators of Omnicalculator, GigaCalculator, LivePlan, MiniWebtool and AccurateCalculators, opened on 2026-12-25.</li>
+        </ul>
+        <p><small>A break-even figure assumes the price and the cost of one unit stay the same at every volume and that fixed costs do not move. Real businesses change in steps, so treat it as a guide.</small></p>
+      </div>
+    </div>
+
+    <h2 id="beFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do I calculate the break-even point?</summary><p>Divide the fixed costs by what each unit leaves after its own cost. $8,000 ÷ ($5.00 − $1.80) = 2,500 units.</p></details>
+    <details class="faq"><summary>How do I get break-even sales in dollars?</summary><p>Multiply the break-even units by the price, or divide fixed costs by the contribution margin ratio. At a 64% ratio, $8,000 of fixed costs need $12,500 in sales.</p></details>
+    <details class="faq"><summary>What is the contribution margin?</summary><p>It is the price minus the cost of one unit. A $5.00 cup that costs $1.80 to make leaves $3.20 toward the fixed costs, and after break-even toward profit.</p></details>
+    <details class="faq"><summary>What counts as a fixed cost and what as a unit cost?</summary><p>A fixed cost stays the same however much you sell: rent, salaries, insurance. A unit cost arrives with each sale: materials, packaging, card fees, shipping.</p></details>
+    <details class="faq"><summary>What is the margin of safety?</summary><p>It is how far sales can fall before you make a loss: expected sales minus break-even sales. Selling 3,500 cups against a break-even of 2,500 leaves 1,000 cups, or 28.57% of sales.</p></details>
+    <details class="faq"><summary>How many units do I need for a target profit?</summary><p>Add the profit to the fixed costs before dividing. For $4,000 a month, ($8,000 + $4,000) ÷ $3.20 = 3,750 cups.</p></details>
+    <details class="faq"><summary>What price do I need to break even?</summary><p>Divide the fixed costs by the units you expect to sell and add the unit cost. At 2,000 cups that is $8,000 ÷ 2,000 + $1.80 = $5.80. Choose “Price to charge” in the first box.</p></details>
+    <details class="faq"><summary>How does break-even work with several products?</summary><p>Weight each price and unit cost by its share of the units sold, then divide the fixed costs by the average contribution. Add the products under Go advanced with their mix.</p></details>
+    <details class="faq"><summary>What is operating leverage?</summary><p>It is the contribution margin divided by the profit. A value of 3 means a 1% change in sales moves profit by about 3%.</p></details>
+    <details class="faq"><summary>Does tax change the break-even point?</summary><p>No. At break-even there is no profit to tax. Tax matters when you want a set profit after tax: the calculator divides that profit by 1 minus the tax rate first.</p></details>
+    <details class="faq"><summary>How long until I earn back a startup cost?</summary><p>Divide the one-time cost by the profit in each period. A $12,000 cost and $3,200 of monthly profit take 3.75 months.</p></details>
+    <details class="faq"><summary>Can I use it for a service business?</summary><p>Yes. Count billable hours, seats or jobs as the unit, and type its name under Go advanced so the results use it.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-25">December 25, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=387"></script>
+<script>CalcThis.initBreakEvenCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

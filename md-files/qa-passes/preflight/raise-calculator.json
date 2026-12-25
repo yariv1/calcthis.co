@@ -2,11 +2,11 @@
  "slug": "raise-calculator",
  "pass": true,
  "failed": [],
- "hash": "968f43812eb3befd",
- "at": "2026-12-25T09:07:13.728Z",
+ "hash": "170593364699fa9d",
+ "at": "2026-12-25T12:17:44.291Z",
  "results": {
   "silent": "ok   raise-calculator  fields 12",
   "duplicate": "most overlap 0.0% with // (limit 12%)",
-  "registration": "sitemap urls 269 | raise-calculator cards 1 inbound 268 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+  "registration": "sitemap urls 270 | raise-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | rule-of-72-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | break-even-calculator cards 1 inbound 269 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
  }
 }

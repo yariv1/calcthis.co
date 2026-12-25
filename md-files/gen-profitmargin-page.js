@@ -148,7 +148,7 @@ function build() {
   const left = `
         <h2>How to use the profit margin calculator</h2>
         <p>Type any <strong>two</strong> of the four boxes — <strong>revenue</strong>, <strong>cost of goods sold</strong>, <strong>gross profit</strong> or <strong>gross margin</strong> — and the other two fill in; the markup is shown with the answer. The line under the boxes says which two were used. Type a third value and it replaces the other one you typed, never the cost of goods sold, so changing the margin or the profit moves the revenue.</p>
-        <p>Need the price for a margin you want? Type the cost of goods sold and the margin, and the revenue appears; click a row of the ladder to try another margin. Open <strong>Go advanced</strong> to add operating expenses, other costs, fees, interest and a tax rate: the picture and the table then show your gross, operating and net margin, and the break-even revenue.</p>
+        <p>Need the price for a margin you want? Type the cost of goods sold and the margin, and the revenue appears; click a row of the ladder to try another margin. Open <strong>Go advanced</strong> to add operating expenses, other costs, fees, interest and a tax rate: the picture and the table then show your gross, operating and net margin, and the break-even revenue. To count break-even in units sold, use the <a href="/break-even-calculator/">break even calculator</a>.</p>
 
         <h2>The formulas</h2>
         <div class="formula">

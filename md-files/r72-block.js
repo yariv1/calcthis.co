@@ -30,9 +30,11 @@ CalcThis.initR72Calc = function () {
   function curName(c) { try { var n = DN && DN.of(c); return (n && n !== c) ? n : (CN[c] || c); } catch (e) { return CN[c] || c; } }
   function decOf(c) { try { return Math.min(2, new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits); } catch (e) { return 2; } }
   function sym(c) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(0).replace(/[0-9.,\s]/g, ''); } catch (e) { return c; } }
+  /* compact figure with the currency symbol on the same side and spacing as every other amount */
+  function withSym(s) { return CalcThis.fmtMoney({ formatToParts: function () { return [{ type: 'integer', value: s }]; }, format: function () { return s; } }, st.cur, 0); }
   function money(x) {
-    if (!isFinite(x) || Math.abs(x) >= 1e15) return 'more than ' + money(999999999999999);
-    var d = Math.abs(x) >= 1e6 || Math.abs(x - Math.round(x)) < 0.005 ? 0 : st.dec, k = st.cur + d;
+    if (!isFinite(x) || Math.abs(x) >= 1e15) return 'over ' + withSym('999T');
+    var d = Math.abs(x) >= 1e6 || Math.abs(x - Math.round(x)) < 0.005 ? 0 : st.dec || (Math.abs(x) < 1000 ? 2 : 0), k = st.cur + d; /* yen and the like: a 1.80 amount must not read as 2 */
     if (!NF[k]) NF[k] = new Intl.NumberFormat('en-US', { style: 'currency', currency: st.cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: d, maximumFractionDigits: d });
     return CalcThis.fmtMoney(NF[k], st.cur, x);
   }
@@ -45,7 +47,7 @@ CalcThis.initR72Calc = function () {
   }
   function n2(x) {
     if (!isFinite(x)) return '—';
-    if (Math.abs(x) >= 1e12) return x.toExponential(2).replace('e+', 'e');
+    if (Math.abs(x) >= 1e15) return 'over 999 trillion';
     var s = x.toLocaleString('en-US', { maximumFractionDigits: Math.abs(x) >= 1e6 ? 0 : (x !== 0 && Math.abs(x) < 0.01 ? 6 : 2) });
     return s.replace('-', '−');
   }
@@ -162,10 +164,21 @@ CalcThis.initR72Calc = function () {
     $('r72Stair').innerHTML = s;
   }
 
+  function room(min, labels) { return Math.max(min, Math.max.apply(null, labels.map(function (s) { return String(s).length; })) * 9 + 8); }
+  /* a table whose figures would break in the middle is shown one figure per line instead */
+  function fit(t) {
+    t.classList.remove('r72-stack');
+    var heads = [].map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent; });
+    var cells = [].slice.call(t.querySelectorAll('tbody td'));
+    cells.forEach(function (td) { td.setAttribute('data-h', heads[td.cellIndex] || ''); });
+    if (cells.some(function (td) { var rg = document.createRange(); rg.selectNodeContents(td); return rg.getClientRects().length > 1; })) t.classList.add('r72-stack');
+  }
+
   function drawCurve(o) {
     var r0 = o.rate, rmax = Math.max(20, Math.min(1000, Math.ceil(r0 * 1.3 / 5) * 5)), rmin = Math.max(1, rmax / 20);
     var W = 340, Ht = 230, L = 46, R = 14, Tp = 12, B = 46, pw = W - L - R, ph = Ht - Tp - B, i, ex = [], ru = [];
     var yTop = Math.max(E.exactTime(rmin, o.m, o.comp), E.ruleTime(72, rmin, o.m), r0 < rmin ? o.t : 0) * 1.05;
+    L = room(L, [0, 0.5, 1].map(function (fr) { return short(Math.round(yTop / 1.05 * fr * 10) / 10); })); pw = W - L - R;
     function X(r) { return L + (r - 0) / rmax * pw; }
     function Y(t) { return Tp + ph - Math.min(t, yTop) / yTop * ph; }
     for (i = 0; i <= 80; i++) { var r = rmin + (rmax - rmin) * i / 80; ex.push([X(r), Y(E.exactTime(r, o.m, o.comp))]); ru.push([X(r), Y(E.ruleTime(72, r, o.m))]); }
@@ -186,6 +199,7 @@ CalcThis.initR72Calc = function () {
     var lo = 0, hi = 0, ks = [[72, '#B5761F', ''], [70, '#37503F', ' stroke-dasharray="6 4"'], [69.3, '#6B5F52', ' stroke-dasharray="2 4"']];
     ks.forEach(function (k) { [rmin, rmax, r0].forEach(function (r) { var v = err(k[0], r); lo = Math.min(lo, v); hi = Math.max(hi, v); }); });
     var pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    L = room(L, ['0%', n2(Math.round((hi - pad) * 10) / 10) + '%', n2(Math.round((lo + pad) * 10) / 10) + '%']); pw = W - L - R;
     function X(r) { return L + r / rmax * pw; }
     function Y(v) { return Tp + (hi - v) / (hi - lo) * ph; }
     var s = '<svg class="r72-svg" viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="How far off each rule is at different rates">';
@@ -324,6 +338,7 @@ CalcThis.initR72Calc = function () {
       $('r72AgeT1').textContent = 'From age ' + n2(a) + ' to ' + n2(b) + ' is ' + per(yrs) + ': ' + n2(nd) + ' doublings at ' + pct(o.rate) + ', so money grows ' + (isFinite(mult) && mult < 1e12 ? n2(mult) + ' times' : 'more than 1,000,000,000,000 times') + (o.amt ? ', to ' + money(o.amt * mult) : '') + '.';
       show('r72AgeT', ar.length > 0);
       tbl('r72AgeT', ['Grown to', 'At age'].concat(o.amt ? ['Amount'] : []), ar);
+      fit($('r72AgeT'));
     }
 
     /* compare */

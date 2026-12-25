@@ -1,6 +1,6 @@
 {
  "slug": "rule-of-72-calculator",
- "hash": "045d4746b2ff8d44",
+ "hash": "743087b574388dfb",
  "shots": [
   "rule-of-72-calculator-1-empty-mobile.png",
   "rule-of-72-calculator-2-filled-mobile.png",
@@ -15,5 +15,5 @@
   "rule-of-72-calculator-5-error-desktop.png",
   "rule-of-72-calculator-6-after-chaos-desktop.png"
  ],
- "at": "2026-12-25T08:16:21.020Z"
+ "at": "2026-12-25T12:10:31.568Z"
 }

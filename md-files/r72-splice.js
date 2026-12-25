@@ -38,6 +38,11 @@ P #r72Body .dtable{width:100%}
 P #r72Body .dtable td,P #r72Body .dtable th{font-size:14px;overflow-wrap:anywhere;padding-left:5px;padding-right:5px}
 P #r72Body .dtable td:nth-child(n+2),P #r72Body .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
 P #r72Body .dtable td:nth-child(3){white-space:nowrap}
+P #r72Body .dtable.r72-stack,P #r72Body .dtable.r72-stack tbody,P #r72Body .dtable.r72-stack tr{display:block;width:100%}
+P #r72Body .dtable.r72-stack thead{display:none}
+P #r72Body .dtable.r72-stack tr{padding:7px 0;border-bottom:1px solid var(--line)}
+P #r72Body .dtable.r72-stack td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding-top:2px;padding-bottom:2px;white-space:normal;text-align:right}
+P #r72Body .dtable.r72-stack td::before{content:attr(data-h);text-align:left;color:var(--muted)}
 P .r72-track i{min-width:4px}
 P #r72Body tr.r72-best td{background:#EAF1EC}
 P #r72Body tr.r72-exact td{font-weight:700;color:var(--ink)}

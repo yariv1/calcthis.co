@@ -92,7 +92,7 @@
   .inp input{
     width:100%;height:var(--field-h);font:inherit;font-size:16px;font-weight:500;color:var(--ink);
     background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;
-    padding:11px 44px 11px 13px;transition:.15s;font-variant-numeric:tabular-nums;
+    padding:11px 44px 11px 13px;transition:border-color .15s,background-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums;
   }
   .inp input:focus{outline:none;border-color:var(--amber);background:#fff;box-shadow:0 0 0 3px rgba(181,118,31,.13)}
   .inp .suf{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);font-weight:600;pointer-events:none}
@@ -3327,6 +3327,13 @@
 .p-pm .bm-key i.pm-ky.rev{width:3px;background:var(--ink)}
 .p-pm #pmWi td,.p-pm #pmPl td{overflow-wrap:anywhere}
 .p-pm .pm-strong td{font-weight:700;color:var(--ink)}
+@media (max-width:520px){.p-pm #pmLad td,.p-pm #pmLad th{font-size:12.5px;padding-left:2px;padding-right:2px}}
+.p-pm .dtable.pm-stack,.p-pm .dtable.pm-stack tbody,.p-pm .dtable.pm-stack tr{display:block;width:100%}
+.p-pm .dtable.pm-stack thead{display:none}
+.p-pm .dtable.pm-stack tr{padding:7px 0;border-bottom:1px solid var(--line)}
+.p-pm .dtable.pm-stack td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding-top:2px;padding-bottom:2px;text-align:right}
+.p-pm .dtable.pm-stack td:first-child{display:block;text-align:left;font-weight:600}
+.p-pm .dtable.pm-stack td:nth-child(n+2)::before{content:attr(data-h);text-align:left;color:var(--muted)}
 /* GLOBAL: an explanation directly under a field sits close to it (field 15px bottom spacing - 6px = about 9px) so it clearly belongs to the field above (user 2026-11-08) */
 body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 /* ---- DISCOUNT calculator (.p-dc) — reuses .p-bmr result look, .dtable, .seg, the salary page's searchable currency .csel ---- */
@@ -4851,6 +4858,11 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-r72 #r72Body .dtable td,.p-r72 #r72Body .dtable th{font-size:14px;overflow-wrap:anywhere;padding-left:5px;padding-right:5px}
 .p-r72 #r72Body .dtable td:nth-child(n+2),.p-r72 #r72Body .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
 .p-r72 #r72Body .dtable td:nth-child(3){white-space:nowrap}
+.p-r72 #r72Body .dtable.r72-stack,.p-r72 #r72Body .dtable.r72-stack tbody,.p-r72 #r72Body .dtable.r72-stack tr{display:block;width:100%}
+.p-r72 #r72Body .dtable.r72-stack thead{display:none}
+.p-r72 #r72Body .dtable.r72-stack tr{padding:7px 0;border-bottom:1px solid var(--line)}
+.p-r72 #r72Body .dtable.r72-stack td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding-top:2px;padding-bottom:2px;white-space:normal;text-align:right}
+.p-r72 #r72Body .dtable.r72-stack td::before{content:attr(data-h);text-align:left;color:var(--muted)}
 .p-r72 .r72-track i{min-width:4px}
 .p-r72 #r72Body tr.r72-best td{background:#EAF1EC}
 .p-r72 #r72Body tr.r72-exact td{font-weight:700;color:var(--ink)}
@@ -4897,3 +4909,44 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-rz #rzBody .dtable.rz-stack td:nth-child(n+2){white-space:normal}
 @media print{.p-rz header,.p-rz .hero,.p-rz .related-calcs,.p-rz .content,.p-rz .site-footer,.p-rz .mbar,.p-rz .cc-tools,.p-rz #fbBtn{display:none!important}.p-rz .grid{display:block}.p-rz .grid > .card:first-child{display:none}}
 /* RAISE:CSS END */
+/* BREAKEVEN:CSS ---- break even calculator (page class p-be, also p-cc) ---- */
+.p-be .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-be .sl-head .card-h2{margin:0}
+.p-be .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-be .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-be .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}
+.p-be .av-note:empty{display:none}
+.p-be .av-note,.p-be .cb-note{margin-bottom:15px}
+.p-be .be-ex{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:14px;color:var(--ink-soft);align-items:center}
+.p-be #beBody > div{min-width:0}
+.p-be #beBody .dtable{width:100%}
+.p-be #beBody .dtable td,.p-be #beBody .dtable th{font-size:14px;overflow-wrap:anywhere;padding-left:4px;padding-right:4px}
+.p-be #beBody .dtable td:nth-child(n+2),.p-be #beBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-be #beBody tr.be-on td{background:#EAF1EC}
+.p-be #beBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-be #beBody .dtable td:first-child,.p-be #beBody .dtable th:first-child{overflow-wrap:normal}
+.p-be #beBody .dtable.be-tight td,.p-be #beBody .dtable.be-tight th{font-size:13px;padding-left:2px;padding-right:2px}
+.p-be #beBody .dtable.be-stack,.p-be #beBody .dtable.be-stack tbody,.p-be #beBody .dtable.be-stack tr{display:block;width:100%}
+.p-be #beBody .dtable.be-stack thead{display:none}
+.p-be #beBody .dtable.be-stack tr{border-bottom:1px solid var(--line);padding:6px 0}
+.p-be #beBody .dtable.be-stack td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border:0;padding:2px 4px;text-align:left;font-size:14px}
+.p-be #beBody .dtable.be-stack td:first-child{font-weight:600}
+.p-be #beBody .dtable.be-stack td[data-l]:nth-child(n+2)::before{content:attr(data-l);color:var(--ink-soft)}
+.p-be #beBody .dtable.be-stack td:nth-child(n+2){white-space:normal}
+@media print{.p-be header,.p-be .hero,.p-be .related-calcs,.p-be .content,.p-be .site-footer,.p-be .mbar,.p-be .cc-tools,.p-be #fbBtn{display:none!important}.p-be .grid{display:block}.p-be .grid > .card:first-child{display:none}}
+.p-be .be-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-be .be-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-be .be-key span{display:inline-flex;align-items:center;gap:6px}
+.p-be .be-sw{display:inline-block;width:16px;height:4px;border-radius:2px;flex:0 0 auto}
+.p-be .be-sw.be-sales{background:#37503F}
+.p-be .be-sw.be-cost{background:#B5761F}
+.p-be .be-sw.be-fix{background:repeating-linear-gradient(90deg,#6B5F52 0 2px,transparent 2px 6px)}
+.p-be .be-sw.be-exp{background:repeating-linear-gradient(90deg,#8F5C13 0 7px,transparent 7px 11px)}
+.p-be .be-sw.be-safe{height:6px;background:#37503F}
+.p-be .be-sw.be-loss,.p-be .be-sw.be-gain{width:12px;height:12px;border-radius:3px;background:#F4D9CF}
+.p-be .be-sw.be-gain{background:#DCE9DF}
+.p-be .be-range{width:100%;accent-color:#B5761F;margin:2px 0 4px}
+.p-be .be-row{border-top:1px solid var(--line);padding-top:12px}
+.p-be .be-rm{margin:-8px 0 12px;text-align:right}
+.p-be .be-add{margin:0 0 15px}
+/* BREAKEVEN:CSS END */

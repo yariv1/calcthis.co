@@ -1,0 +1,35 @@
+{
+ "slug": "break-even-calculator",
+ "pass": true,
+ "at": "2026-12-25T12:08:41.231Z",
+ "hash": "cb5bbf14ecf84be0",
+ "viewports": {
+  "mobile": {
+   "steps": 2095,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 2095,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 269,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/break-even-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/break-even-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/break-even-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/break-even-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/break-even-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/break-even-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/break-even-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/break-even-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/break-even-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/break-even-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/break-even-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/break-even-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

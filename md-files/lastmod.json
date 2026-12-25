@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "7a30030a4dac70bc",
+  "hash": "7a335d738cb809b2",
   "date": "2026-12-25"
  },
  "/board-foot-calculator/": {
@@ -256,8 +256,8 @@
   "date": "2026-11-09"
  },
  "/profit-margin-calculator/": {
-  "hash": "f0ad39756f25e8b2",
-  "date": "2026-11-08"
+  "hash": "4e1266869826483f",
+  "date": "2026-12-25"
  },
  "/discount-calculator/": {
   "hash": "540fe15121116605",
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "2f874d7ce6319afd",
+  "hash": "833bb5160a6748db",
   "date": "2026-12-25"
  },
  "/contact/": {
@@ -1073,6 +1073,10 @@
  },
  "/raise-calculator/": {
   "hash": "3e5abe6f3043156d",
+  "date": "2026-12-25"
+ },
+ "/break-even-calculator/": {
+  "hash": "5e093b3890e867c9",
   "date": "2026-12-25"
  }
 }

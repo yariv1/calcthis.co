@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-25",
+ "competitors": [
+  {
+   "name": "Omnicalculator",
+   "url": "https://www.omnicalculator.com/finance/break-even",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "GigaCalculator",
+   "url": "https://www.gigacalculator.com/calculators/break-even-calculator.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "LivePlan",
+   "url": "https://www.liveplan.com/free-tools/break-even-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/break-even-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "AccurateCalculators",
+   "url": "https://accuratecalculators.com/break-even-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: chart with loss and profit areas, your sales and safety margin marked, and a slider to read profit at any volume (no slider or safety mark seen on the five pages opened)",
+  "Visual: statement table of where the sales money goes at break-even and at your sales",
+  "Functional: solves price, unit cost or fixed cost backwards; several products with a sales mix; target profit after tax; startup payback; what moves the break-even; named units"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitor results for typed inputs rechecked from their first screen and text plus the earlier 2026-12-25 full read",
+  "share, embed, cite, save file and AI analysis dropped with his Approve all"
+ ]
+}
