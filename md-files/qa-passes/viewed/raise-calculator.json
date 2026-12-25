@@ -1,0 +1,19 @@
+{
+ "slug": "raise-calculator",
+ "hash": "968f43812eb3befd",
+ "shots": [
+  "raise-calculator-1-empty-mobile.png",
+  "raise-calculator-2-filled-mobile.png",
+  "raise-calculator-3-result-mobile.png",
+  "raise-calculator-4-advanced-mobile.png",
+  "raise-calculator-5-error-mobile.png",
+  "raise-calculator-6-after-chaos-mobile.png",
+  "raise-calculator-1-empty-desktop.png",
+  "raise-calculator-2-filled-desktop.png",
+  "raise-calculator-3-result-desktop.png",
+  "raise-calculator-4-advanced-desktop.png",
+  "raise-calculator-5-error-desktop.png",
+  "raise-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-25T09:05:35.996Z"
+}

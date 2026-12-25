@@ -1,0 +1,35 @@
+{
+ "slug": "raise-calculator",
+ "pass": true,
+ "at": "2026-12-25T09:04:23.972Z",
+ "hash": "968f43812eb3befd",
+ "viewports": {
+  "mobile": {
+   "steps": 3958,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 3958,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 238,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/raise-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/raise-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/raise-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/raise-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/raise-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/raise-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/raise-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/raise-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/raise-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/raise-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/raise-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/raise-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

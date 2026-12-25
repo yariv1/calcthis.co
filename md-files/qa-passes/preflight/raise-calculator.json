@@ -1,0 +1,12 @@
+{
+ "slug": "raise-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "968f43812eb3befd",
+ "at": "2026-12-25T09:07:13.728Z",
+ "results": {
+  "silent": "ok   raise-calculator  fields 12",
+  "duplicate": "most overlap 0.0% with // (limit 12%)",
+  "registration": "sitemap urls 269 | raise-calculator cards 1 inbound 268 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "raise-calculator",
+ "pass": true,
+ "at": "2026-12-25T09:05:03.100Z",
+ "passHash": "968f43812eb3befd",
+ "scriptHash": "1fcef3503c8a143b",
+ "cats": {
+  "textVsTool": 144,
+  "extremes": 26,
+  "visual": 26
+ },
+ "runs": 86,
+ "fails": []
+}

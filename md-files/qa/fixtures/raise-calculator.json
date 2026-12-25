@@ -1,0 +1,300 @@
+{
+ "slug": "raise-calculator",
+ "bodyClass": "p-rz",
+ "blocks": [
+  "RAISE"
+ ],
+ "result": {
+  "big": "rzBig",
+  "body": "rzBody",
+  "hint": "rzHint"
+ },
+ "required": [
+  "rzPay",
+  "rzNew",
+  "rzRaise"
+ ],
+ "fill": [
+  [
+   "click",
+   "rzClear"
+  ],
+  [
+   "seg",
+   "rzFind",
+   "new"
+  ],
+  [
+   "set",
+   "rzPay",
+   "54000"
+  ],
+  [
+   "set",
+   "rzRaise",
+   "5"
+  ]
+ ],
+ "optionalSamples": {
+  "rzHpw": [
+   "37.5",
+   "20"
+  ],
+  "rzWpy": [
+   "48",
+   "50"
+  ],
+  "rzDpw": [
+   "4",
+   "5"
+  ],
+  "rzInfl": [
+   "3",
+   "2.5"
+  ],
+  "rzYears": [
+   "10",
+   "3"
+  ],
+  "rzLater": [
+   "3",
+   "4, 3, 2"
+  ],
+  "rzB": [
+   "8",
+   "2"
+  ],
+  "rzBLater": [
+   "2",
+   "1, 6"
+  ],
+  "rzBonus": [
+   "2,000",
+   "500"
+  ],
+  "rzTarget": [
+   "2,000",
+   "5000"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "rzFind",
+    "pct"
+   ],
+   [
+    "set",
+    "rzNew",
+    "56700"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "rzFind",
+    "old"
+   ],
+   [
+    "set",
+    "rzNew",
+    "56700"
+   ]
+  ],
+  [
+   [
+    "set",
+    "rzPer",
+    "month"
+   ],
+   [
+    "set",
+    "rzPay",
+    "4500"
+   ]
+  ],
+  [
+   [
+    "set",
+    "rzPer",
+    "hour"
+   ],
+   [
+    "set",
+    "rzPay",
+    "20"
+   ],
+   [
+    "set",
+    "rzRaise",
+    "3"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "rzType",
+    "amt"
+   ],
+   [
+    "set",
+    "rzRaise",
+    "2700"
+   ]
+  ],
+  [
+   [
+    "set",
+    "rzInfl",
+    "3"
+   ],
+   [
+    "set",
+    "rzBonus",
+    "2000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "rzB",
+    "8"
+   ],
+   [
+    "set",
+    "rzBLater",
+    "2"
+   ]
+  ],
+  [
+   [
+    "set",
+    "rzState",
+    "PA"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "rzStatus",
+    "married"
+   ],
+   [
+    "set",
+    "rzTarget",
+    "3000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "rzCur",
+    "EUR"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "rzFind",
+    "new"
+   ],
+   [
+    "set",
+    "rzRaise",
+    "-10"
+   ]
+  ]
+ ],
+ "scrollTo": "rzBody",
+ "errorState": [
+  [
+   "set",
+   "rzPay",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "rzPay": [
+   "0",
+   "20",
+   "4500",
+   "54000",
+   "1000000",
+   "1000000000"
+  ],
+  "rzNew": [
+   "0",
+   "22",
+   "5000",
+   "60000"
+  ],
+  "rzRaise": [
+   "-100",
+   "-99",
+   "-5",
+   "0",
+   "3",
+   "5",
+   "50",
+   "1000",
+   "5000"
+  ],
+  "rzHpw": [
+   "1",
+   "37.5",
+   "40",
+   "168"
+  ],
+  "rzWpy": [
+   "1",
+   "48",
+   "52"
+  ],
+  "rzDpw": [
+   "0.5",
+   "5",
+   "7"
+  ],
+  "rzInfl": [
+   "0",
+   "3",
+   "100"
+  ],
+  "rzYears": [
+   "1",
+   "2",
+   "5",
+   "40"
+  ],
+  "rzLater": [
+   "-99",
+   "0",
+   "3",
+   "4, 3, 2",
+   "100"
+  ],
+  "rzB": [
+   "-99",
+   "0",
+   "8",
+   "1000"
+  ],
+  "rzBLater": [
+   "2",
+   "1, 6"
+  ],
+  "rzBonus": [
+   "0",
+   "500",
+   "2000",
+   "100000000"
+  ],
+  "rzTarget": [
+   "0",
+   "1000",
+   "3000",
+   "999999999"
+  ]
+ }
+}

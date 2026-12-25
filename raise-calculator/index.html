@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raise Calculator: New Pay, Percent and Take-Home</title>
+<meta name="description" content="Raise calculator: your new pay or raise percent by hour, month and year, what you keep after tax by state, inflation and years of raises. Free.">
+<link rel="canonical" href="https://calcthis.co/raise-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Raise Calculator: New Pay, Percent and Take-Home">
+<meta property="og:description" content="Raise calculator: your new pay or raise percent by hour, month and year, what you keep after tax by state, inflation and years of raises. Free.">
+<meta property="og:url" content="https://calcthis.co/raise-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=386">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Raise Calculator",
+  "url": "https://calcthis.co/raise-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free raise calculator: new pay, raise percent or pay before the raise for any pay period, take-home change by state, inflation, years of raises, two offers, raise against bonus."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a raise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply your pay by 1 plus the raise. A 5% raise on $54,000 is $54,000 × 1.05 = $56,700, which is $2,700 more a year and $225 more a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out my raise percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the old pay from the new pay, divide by the old pay and multiply by 100. From $50,000 to $53,000 is $3,000 ÷ $50,000 = 6%. Pick “Raise %” in the first row."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find my pay before the raise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the new pay by 1 plus the raise. $56,700 after a 5% raise was $56,700 ÷ 1.05 = $54,000. Taking 5% off $56,700 gives the wrong answer, $53,865."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is a 3% raise on $20 an hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is 60 cents an hour, taking you to $20.60. At 40 hours a week for 52 weeks that is $1,248 more a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much of a raise do I keep after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your bracket and state. For a single person going from $54,000 to $56,700, with federal tax and no state tax, about $2,169 of the $2,700 is left."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a raise ever lower my take-home pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not through tax brackets: a higher rate applies only to the money above the bracket line, not to all your pay. Benefits or credits with income limits are a different matter and are not part of this calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a real raise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the raise after inflation: (1 + raise) ÷ (1 + inflation) − 1. A 5% raise with 3% inflation is a real raise of 1.94%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do raises add up over several years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each raise builds on the last. Starting at $54,000 with 5% a year, the fifth year pays $68,919, and the five years together pay $43,303 more than staying at $54,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a bonus better than a raise?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A bonus is paid once; a raise repeats and later raises build on it. A $2,000 bonus is passed by a $2,700 raise in about 9 months. Type a bonus under Go advanced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two offers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Go advanced type a second raise percent as offer B, with its later raises if they differ. The chart shows both, shades the gap and totals the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an hourly raise worth a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 40 hours a week and 52 weeks, multiply the hourly raise by 2,080. $1 more an hour is $2,080 more a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work outside the United States?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for the pay figures: pick your currency. The take-home estimate uses US federal and state rules, so it shows for US dollars only."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Raise Calculator",
+      "item": "https://calcthis.co/raise-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Raise Calculator: New Pay, Percent and Take-Home">
+<meta name="twitter:description" content="Raise calculator: your new pay or raise percent by hour, month and year, what you keep after tax by state, inflation and years of raises. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-rz">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/" class="current">Raise</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Pay raise · salary raise · take-home after tax</div>
+    <h1>Raise Calculator</h1>
+    <p>Type your <strong>pay</strong> and the <strong>raise</strong> to see your new pay by the hour, month and year. A 5% raise on $4,500 a month adds $225, taking the year from $54,000 to $56,700. The calculator also shows how much of the raise you keep after tax, and what it is worth after inflation.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="sl-head"><h2 class="card-h2">Your raise</h2><div class="csel sl-cur" id="rzCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you want to find?</span><div class="seg cc-seg" id="rzFind" role="group" aria-label="What do you want to find?"><button type="button" data-v="new" aria-pressed="true" class="on">New pay</button><button type="button" data-v="pct" aria-pressed="false">Raise %</button><button type="button" data-v="old" aria-pressed="false">Old pay</button></div></div>
+        <p class="av-note" id="rzFindNote" style="display:none"></p>
+        <div id="rzPayF"><div class="fld"><label class="lab" for="rzPay">Current pay <span class="unit">$</span></label><div class="inp"><input id="rzPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 54,000"></div></div><p class="av-note" id="rzPayNote" style="display:none"></p></div>
+        <div id="rzNewF"><div class="fld"><label class="lab" for="rzNew">New pay <span class="unit">$</span></label><div class="inp"><input id="rzNew" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 56,700"></div></div><p class="av-note" id="rzNewNote" style="display:none"></p></div>
+        <div class="fld"><span class="lab">Pay is per</span><div class="csel" id="rzPer" data-value="year"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Pay is per"><span class="csel-val">Year</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="year">Year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="hour">Hour</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="day">Day</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="week">Week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="biweek">2 weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="semimonth">Half month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="month">Month</button></div></div></div>
+        <p class="av-note" id="rzPerNote" style="display:none"></p>
+        <div id="rzRaiseF"><div class="fld"><span class="lab">The raise is given as</span><div class="seg cc-seg" id="rzType" role="group" aria-label="The raise is given as"><button type="button" data-v="pct" aria-pressed="true" class="on">Percent</button><button type="button" data-v="amt" aria-pressed="false">Amount</button></div></div><div class="fld"><label class="lab" for="rzRaise"><span id="rzRaiseLab">Raise percent</span></label><div class="inp"><input id="rzRaise" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="rzRaiseNote" style="display:none"></p></div>
+        <div id="rzAmtPerF"><div class="fld"><span class="lab">Raise amount is per</span><div class="csel" id="rzAmtPer" data-value="same"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Raise amount is per"><span class="csel-val">Same as the pay</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="same">Same as the pay</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="hour">Hour</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="week">Week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="month">Month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="year">Year</button></div></div></div><p class="av-note" id="rzAmtPerNote" style="display:none"></p></div>
+        <div class="two"><div><div class="fld"><label class="lab" for="rzHpw">Hours per week</label><div class="inp"><input id="rzHpw" type="text" inputmode="decimal" autocomplete="off" placeholder="40"></div></div><p class="av-note" id="rzHpwNote" style="display:none"></p></div><div><div class="fld"><label class="lab" for="rzWpy">Weeks per year</label><div class="inp"><input id="rzWpy" type="text" inputmode="decimal" autocomplete="off" placeholder="52"></div></div><p class="av-note" id="rzWpyNote" style="display:none"></p></div></div>
+        <div class="res-hint" id="rzHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="rzAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <div class="fld"><label class="lab" for="rzDpw">Days per week</label><div class="inp"><input id="rzDpw" type="text" inputmode="decimal" autocomplete="off" placeholder="5"></div></div><p class="av-note" id="rzDpwNote" style="display:none"></p>
+          <div id="rzTakeIn">
+          <p class="zs-sech">Take-home after tax</p>
+          <div class="fld"><span class="lab">Filing status</span><div class="seg cc-seg" id="rzStatus" role="group" aria-label="Filing status"><button type="button" data-v="single" aria-pressed="true" class="on">Single</button><button type="button" data-v="married" aria-pressed="false">Married, joint</button><button type="button" data-v="hoh" aria-pressed="false">Head of household</button></div></div>
+          <p class="av-note" id="rzStatusNote" style="display:none"></p>
+          <div class="fld"><span class="lab">State</span><div class="st-ta"><div class="inp"><input id="rzStateIn" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="rzStateList" aria-label="State" placeholder="Type to pick a state"><input id="rzState" type="hidden" value=""></div><div class="st-ta-list" id="rzStateList" role="listbox" style="display:none"></div></div></div>
+          <p class="av-note" id="rzStateNote" style="display:none"></p>
+          <div class="fld"><span class="lab">Paid</span><div class="csel" id="rzPpy" data-value="biweek"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Paid"><span class="csel-val">Every 2 weeks</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="biweek">Every 2 weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="week">Every week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="semimonth">Twice a month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="month">Once a month</button></div></div></div>
+          <p class="av-note" id="rzPpyNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rzTarget">Take-home you want per paycheck <span class="unit">$</span></label><div class="inp"><input id="rzTarget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,000"></div></div><p class="av-note" id="rzTargetNote" style="display:none"></p>
+          </div>
+          <p class="zs-sech">Inflation and the years ahead</p>
+          <div class="fld"><label class="lab" for="rzInfl">Inflation each year <span class="unit">%</span></label><div class="inp"><input id="rzInfl" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="rzInflNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rzYears">Number of years</label><div class="inp"><input id="rzYears" type="text" inputmode="decimal" autocomplete="off" placeholder="5"></div></div><p class="av-note" id="rzYearsNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rzLater">Raise in later years <span class="unit">%</span></label><div class="inp"><input id="rzLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3 or 4, 3, 2"></div></div><p class="av-note" id="rzLaterNote" style="display:none"></p>
+          <p class="zs-sech">A second offer or a bonus</p>
+          <div class="fld"><label class="lab" for="rzB">Offer B raise <span class="unit">%</span></label><div class="inp"><input id="rzB" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8"></div></div><p class="av-note" id="rzBNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rzBLater">Offer B raise in later years <span class="unit">%</span></label><div class="inp"><input id="rzBLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2"></div></div><p class="av-note" id="rzBLaterNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="rzBonus">One-time bonus <span class="unit">$</span></label><div class="inp"><input id="rzBonus" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,000"></div></div><p class="av-note" id="rzBonusNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="rzClear" type="button">Clear fields</button>
+          <button class="advbtn" id="rzAdvBtn" type="button">
+            <span id="rzAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="rz-ex">Try: <button class="linkbtn" type="button" data-ex="new:month:4500:5">5% on $4,500 a month</button><button class="linkbtn" type="button" data-ex="new:hour:20:3">3% on $20 an hour</button><button class="linkbtn" type="button" data-ex="pct:year:50000:53000">$50,000 to $53,000</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="rzLab">Your new pay</div>
+          <div class="res-big"><span id="rzBig">—</span></div>
+          <div class="res-sub" id="rzSub">Type your current pay to see the result.</div>
+        </div>
+        <div id="rzBody" style="display:none">
+          <p class="res-tip adv-tip" id="rzTip"></p>
+          <div id="rzPerWrap">
+            <p class="bm-h">Every pay period, before tax</p>
+            <div class="cc-tbl"><table class="dtable" id="rzPerT"></table></div>
+          </div>
+          <div id="rzTakeWrap">
+            <p class="bm-h" id="rzTakeH">Where each raise dollar goes</p>
+            <div class="rz-bar" id="rzBar"></div>
+            <div class="rz-key" id="rzBarKey"></div>
+            <div class="cc-tbl"><table class="dtable" id="rzTakeT"></table></div>
+            <p class="cb-note" id="rzTakeKey"></p>
+          </div>
+          <p class="cb-note" id="rzNoTax" style="display:none">Take-home after tax is shown for US dollars only.</p>
+          <div id="rzInflWrap">
+            <p class="bm-h">Against inflation</p>
+            <div class="cc-tbl"><table class="dtable" id="rzInflT"></table></div>
+            <p class="cb-note" id="rzInflKey"></p>
+          </div>
+          <div id="rzTargetWrap">
+            <p class="bm-h">Raise needed for your take-home</p>
+            <div class="cc-tbl"><table class="dtable" id="rzTargetT"></table></div>
+            <p class="cb-note" id="rzTargetKey"></p>
+          </div>
+          <div id="rzYearsWrap">
+            <p class="bm-h" id="rzYearsH">Your pay over 5 years</p>
+            <div id="rzChart"></div>
+            <div class="cc-tbl"><table class="dtable" id="rzYearsT"></table></div>
+            <p class="cb-note" id="rzYearsKey"></p>
+          </div>
+          <div id="rzBonusWrap">
+            <p class="bm-h">Raise or bonus</p>
+            <div class="cc-tbl"><table class="dtable" id="rzBonusT"></table></div>
+            <p class="cb-note" id="rzBonusKey"></p>
+          </div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="rzCopyTxt">Copy result</button></div>
+          <div id="rzCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="rzHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="rzMLab">Your new pay</span>
+    <div class="mbar-vals"><b id="rzMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/salary-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4zM12 10v4"/></svg>
+        Salary Calculator
+      </a>
+      <a class="pill" href="/paycheck-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+        Paycheck Calculator
+      </a>
+      <a class="pill" href="/percentage-change-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+        Percentage Change Calculator
+      </a>
+      <a class="pill" href="/overtime-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Overtime Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the raise calculator</h2>
+        <p>Type your current pay, choose what it is per (hour, day, week, 2 weeks, half month, month or year) and type the raise as a percent or an amount. Pick <strong>Raise %</strong> to type your pay before and after, or <strong>Old pay</strong> to work backwards from your new pay.</p>
+        <p>Under <strong>Go advanced</strong> you can add your state and filing status, inflation, later raises, a second offer, a one-time bonus and a take-home target.</p>
+
+        <h2 id="rzFormula">Raise formulas</h2>
+        <div class="formula">
+          New pay = pay × (1 + raise ÷ 100)
+          <small>Raise percent = (new − old) ÷ old × 100 · Pay before = new ÷ (1 + raise ÷ 100) · Real raise = (1 + raise) ÷ (1 + inflation) − 1</small>
+        </div>
+
+        <h2 id="rzExample">Worked example: 5% on $54,000</h2>
+        <table class="dtable">
+          <thead><tr><th>Yearly figure</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>Pay</td><td>$54,000</td><td>$56,700</td></tr>
+            <tr><td>Federal income tax</td><td>$4,300</td><td>$4,624</td></tr>
+            <tr><td>Social Security and Medicare</td><td>$4,131</td><td>$4,338</td></tr>
+            <tr><td>Take-home</td><td>$45,569</td><td>$47,738</td></tr>
+          </tbody>
+        </table>
+        <p>Single, federal tax only, 2026. The raise is $2,700 and about $2,169 of it reaches your account.</p>
+      </div>
+
+      <div>
+        <h2 id="rzTable">Raise table: new yearly pay</h2>
+        <table class="dtable">
+          <thead><tr><th>Pay now</th><th>3%</th><th>5%</th><th>10%</th></tr></thead>
+          <tbody>
+            <tr><td>$30,000</td><td>$30,900</td><td>$31,500</td><td>$33,000</td></tr>
+            <tr><td>$40,000</td><td>$41,200</td><td>$42,000</td><td>$44,000</td></tr>
+            <tr><td>$50,000</td><td>$51,500</td><td>$52,500</td><td>$55,000</td></tr>
+            <tr><td>$60,000</td><td>$61,800</td><td>$63,000</td><td>$66,000</td></tr>
+            <tr><td>$75,000</td><td>$77,250</td><td>$78,750</td><td>$82,500</td></tr>
+            <tr><td>$100,000</td><td>$103,000</td><td>$105,000</td><td>$110,000</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="rzHourly">Hourly raises in a year</h2>
+        <table class="dtable">
+          <thead><tr><th>Raise an hour</th><th>A month</th><th>A year</th></tr></thead>
+          <tbody>
+            <tr><td>$0.50</td><td>$86.67</td><td>$1,040</td></tr>
+            <tr><td>$1.00</td><td>$173.33</td><td>$2,080</td></tr>
+            <tr><td>$1.50</td><td>$260.00</td><td>$3,120</td></tr>
+            <tr><td>$2.00</td><td>$346.67</td><td>$4,160</td></tr>
+            <tr><td>$3.00</td><td>$520.00</td><td>$6,240</td></tr>
+            <tr><td>$5.00</td><td>$866.67</td><td>$10,400</td></tr>
+          </tbody>
+        </table>
+        <p>At 40 hours a week for 52 weeks. For other pay conversions see the <a href="/salary-calculator/">salary calculator</a>; for one full payslip see the <a href="/paycheck-calculator/">paycheck calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Take-home figures: IRS Publication 15-T (2026) percentage method and the 2026 Social Security wage base of $184,500, the same engine as our paycheck calculator. State figures follow each state’s withholding formula as built there.</li>
+          <li>The feature set was checked against the pay raise calculators of Omnicalculator, Inch Calculator, TheCalculatorSite, calculator.academy, RemoteLaws and pay-raise-calculator.pages.dev, opened on 2026-12-25.</li>
+        </ul>
+        <p><small>Take-home figures are estimates of withholding with a standard W-4 and no other deductions. Your payslip can differ.</small></p>
+      </div>
+    </div>
+
+    <h2 id="rzFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do I calculate a raise?</summary><p>Multiply your pay by 1 plus the raise. A 5% raise on $54,000 is $54,000 × 1.05 = $56,700, which is $2,700 more a year and $225 more a month.</p></details>
+    <details class="faq"><summary>How do I work out my raise percentage?</summary><p>Subtract the old pay from the new pay, divide by the old pay and multiply by 100. From $50,000 to $53,000 is $3,000 ÷ $50,000 = 6%. Pick “Raise %” in the first row.</p></details>
+    <details class="faq"><summary>How do I find my pay before the raise?</summary><p>Divide the new pay by 1 plus the raise. $56,700 after a 5% raise was $56,700 ÷ 1.05 = $54,000. Taking 5% off $56,700 gives the wrong answer, $53,865.</p></details>
+    <details class="faq"><summary>How much is a 3% raise on $20 an hour?</summary><p>It is 60 cents an hour, taking you to $20.60. At 40 hours a week for 52 weeks that is $1,248 more a year.</p></details>
+    <details class="faq"><summary>How much of a raise do I keep after tax?</summary><p>It depends on your bracket and state. For a single person going from $54,000 to $56,700, with federal tax and no state tax, about $2,169 of the $2,700 is left.</p></details>
+    <details class="faq"><summary>Can a raise ever lower my take-home pay?</summary><p>Not through tax brackets: a higher rate applies only to the money above the bracket line, not to all your pay. Benefits or credits with income limits are a different matter and are not part of this calculator.</p></details>
+    <details class="faq"><summary>What is a real raise?</summary><p>It is the raise after inflation: (1 + raise) ÷ (1 + inflation) − 1. A 5% raise with 3% inflation is a real raise of 1.94%.</p></details>
+    <details class="faq"><summary>How do raises add up over several years?</summary><p>Each raise builds on the last. Starting at $54,000 with 5% a year, the fifth year pays $68,919, and the five years together pay $43,303 more than staying at $54,000.</p></details>
+    <details class="faq"><summary>Is a bonus better than a raise?</summary><p>A bonus is paid once; a raise repeats and later raises build on it. A $2,000 bonus is passed by a $2,700 raise in about 9 months. Type a bonus under Go advanced.</p></details>
+    <details class="faq"><summary>How do I compare two offers?</summary><p>Under Go advanced type a second raise percent as offer B, with its later raises if they differ. The chart shows both, shades the gap and totals the difference.</p></details>
+    <details class="faq"><summary>What is an hourly raise worth a year?</summary><p>At 40 hours a week and 52 weeks, multiply the hourly raise by 2,080. $1 more an hour is $2,080 more a year.</p></details>
+    <details class="faq"><summary>Does this work outside the United States?</summary><p>Yes for the pay figures: pick your currency. The take-home estimate uses US federal and state rules, so it shows for US dollars only.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-25">December 25, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=386"></script>
+<script>CalcThis.initRaiseCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

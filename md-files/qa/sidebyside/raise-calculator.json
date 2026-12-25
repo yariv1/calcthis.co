@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-25",
+ "competitors": [
+  {
+   "name": "Omnicalculator",
+   "url": "https://www.omnicalculator.com/finance/pay-raise",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Inch Calculator",
+   "url": "https://www.inchcalculator.com/pay-raise-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "TheCalculatorSite",
+   "url": "https://www.thecalculatorsite.com/finance/calculators/pay-raise.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "calculator.academy",
+   "url": "https://calculator.academy/salary-increase-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "RemoteLaws",
+   "url": "https://remotelaws.com/tools/pay-raise-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "pay-raise-calculator.pages.dev",
+   "url": "https://pay-raise-calculator.pages.dev/raise-calculator-over-time/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: where each raise dollar goes (federal tax, Social Security and Medicare, state, what you keep), not seen on the six pages opened",
+  "Visual: offer A against offer B over the years with the gap shaded and an inflation line",
+  "Functional: take-home change per paycheck by state from the paycheck engine (the two competitors seen with tax use a flat or federal bracket)",
+  "Functional: second offer with total difference, raise against a one-time bonus, raise needed for a target take-home, a different raise each year, solve the pay before the raise"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitor pages rechecked from their first screen plus the earlier 2026-12-25 full read",
+  "email alerts, cite, saved history, share link and embed dropped with his Approve all"
+ ]
+}

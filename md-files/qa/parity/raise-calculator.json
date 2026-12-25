@@ -1,0 +1,286 @@
+{
+ "slug": "raise-calculator",
+ "research": "md-files/calcthis-raise-research.md",
+ "competitors": [
+  {
+   "name": "Omnicalculator",
+   "url": "https://www.omnicalculator.com/finance/pay-raise",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "hours per week",
+    "pay before raise hourly/weekly/monthly/annual",
+    "raise percentage",
+    "raise amount per hour/week/month/year",
+    "pay after raise hourly/weekly/monthly/annual",
+    "solve in any direction",
+    "currency selector",
+    "share / reload / clear"
+   ]
+  },
+  {
+   "name": "Inch Calculator",
+   "url": "https://www.inchcalculator.com/pay-raise-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "pay rate per hour/week/month/year",
+    "hours per week",
+    "raise by percentage / amount / new pay rate",
+    "current / raise / after table hourly to annual with bi-weekly and semi-monthly",
+    "percent increase",
+    "share and add to your site"
+   ]
+  },
+  {
+   "name": "TheCalculatorSite",
+   "url": "https://www.thecalculatorsite.com/finance/calculators/pay-raise.php",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "currency",
+    "pay rate per hour/week/month/year",
+    "raise by % / by amount / new pay rate",
+    "hours per week",
+    "monthly increase and before/after/increase table"
+   ]
+  },
+  {
+   "name": "calculator.academy",
+   "url": "https://calculator.academy/salary-increase-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "solve for new pay / percent change / original pay",
+    "pay per year/month/2 weeks/week/workday/work hour",
+    "change as percentage or flat amount",
+    "raise or decrease",
+    "hours per workweek, workdays per week, workweeks per year",
+    "additional projection years",
+    "share and embed"
+   ]
+  },
+  {
+   "name": "RemoteLaws",
+   "url": "https://remotelaws.com/tools/pay-raise-calculator/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "hourly or annual salary with hours per week",
+    "raise by percentage / dollar amount / new salary",
+    "filing status for tax estimate",
+    "after-tax estimate",
+    "2026 inflation rate and real raise",
+    "multi-year projection: salary, annual raise, years, inflation, chart",
+    "table of 2-10% raises on $30k-$100k",
+    "copy link / share",
+    "email alerts and cite"
+   ]
+  },
+  {
+   "name": "pay-raise-calculator.pages.dev",
+   "url": "https://pay-raise-calculator.pages.dev/raise-calculator-over-time/",
+   "openedLive": true,
+   "date": "2026-12-25",
+   "inputs": [
+    "currency",
+    "current salary and pay period",
+    "raise as % / flat amount / new salary",
+    "inflation percent",
+    "tax rate bracket select",
+    "year-by-year compounding over time",
+    "saved calculation history"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "status": "match",
+   "ids": [
+    "rzHpw"
+   ],
+   "covers": [
+    "Omnicalculator: hours per week",
+    "Inch Calculator: hours per week",
+    "TheCalculatorSite: hours per week"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzPay",
+    "rzPer",
+    "rzPerT"
+   ],
+   "covers": [
+    "Omnicalculator: pay before raise hourly/weekly/monthly/annual",
+    "Inch Calculator: pay rate per hour/week/month/year",
+    "TheCalculatorSite: pay rate per hour/week/month/year",
+    "calculator.academy: pay per year/month/2 weeks/week/workday/work hour"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzType",
+    "rzRaise"
+   ],
+   "covers": [
+    "Omnicalculator: raise percentage",
+    "calculator.academy: change as percentage or flat amount",
+    "calculator.academy: raise or decrease"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzAmtPer",
+    "rzRaise"
+   ],
+   "covers": [
+    "Omnicalculator: raise amount per hour/week/month/year"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzNew",
+    "rzPerT"
+   ],
+   "covers": [
+    "Omnicalculator: pay after raise hourly/weekly/monthly/annual"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzFind",
+    "rzNew"
+   ],
+   "covers": [
+    "Omnicalculator: solve in any direction",
+    "calculator.academy: solve for new pay / percent change / original pay",
+    "Inch Calculator: raise by percentage / amount / new pay rate",
+    "TheCalculatorSite: raise by % / by amount / new pay rate",
+    "RemoteLaws: raise by percentage / dollar amount / new salary",
+    "pay-raise-calculator.pages.dev: raise as % / flat amount / new salary"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzCur"
+   ],
+   "covers": [
+    "Omnicalculator: currency selector",
+    "TheCalculatorSite: currency",
+    "pay-raise-calculator.pages.dev: currency"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzClear"
+   ],
+   "covers": [
+    "Omnicalculator: share / reload / clear"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzPerT",
+    "rzSub"
+   ],
+   "covers": [
+    "Inch Calculator: current / raise / after table hourly to annual with bi-weekly and semi-monthly",
+    "TheCalculatorSite: monthly increase and before/after/increase table",
+    "Inch Calculator: percent increase"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzHpw",
+    "rzDpw",
+    "rzWpy"
+   ],
+   "covers": [
+    "calculator.academy: hours per workweek, workdays per week, workweeks per year",
+    "RemoteLaws: hourly or annual salary with hours per week"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzYears",
+    "rzLater",
+    "rzYearsT",
+    "rzChart"
+   ],
+   "covers": [
+    "calculator.academy: additional projection years",
+    "RemoteLaws: multi-year projection: salary, annual raise, years, inflation, chart",
+    "pay-raise-calculator.pages.dev: year-by-year compounding over time"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzStatus",
+    "rzState",
+    "rzTakeT"
+   ],
+   "covers": [
+    "RemoteLaws: filing status for tax estimate",
+    "RemoteLaws: after-tax estimate",
+    "pay-raise-calculator.pages.dev: tax rate bracket select"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "rzInfl",
+    "rzInflT"
+   ],
+   "covers": [
+    "RemoteLaws: 2026 inflation rate and real raise",
+    "pay-raise-calculator.pages.dev: inflation percent"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzPay",
+    "rzPer"
+   ],
+   "covers": [
+    "pay-raise-calculator.pages.dev: current salary and pay period"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "rzTable",
+    "rzHourly"
+   ],
+   "covers": [
+    "RemoteLaws: table of 2-10% raises on $30k-$100k"
+   ]
+  },
+  {
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-25"
+   },
+   "covers": [
+    "Inch Calculator: share and add to your site",
+    "calculator.academy: share and embed",
+    "RemoteLaws: copy link / share",
+    "RemoteLaws: email alerts and cite",
+    "pay-raise-calculator.pages.dev: saved calculation history"
+   ]
+  }
+ ]
+}

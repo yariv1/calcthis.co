@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "57f702e4d0e5cc08",
+  "hash": "7a30030a4dac70bc",
   "date": "2026-12-25"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "222ffba76a25b2ce",
+  "hash": "2f874d7ce6319afd",
   "date": "2026-12-25"
  },
  "/contact/": {
@@ -1069,6 +1069,10 @@
  },
  "/rule-of-72-calculator/": {
   "hash": "16f5d4887cfc0693",
+  "date": "2026-12-25"
+ },
+ "/raise-calculator/": {
+  "hash": "3e5abe6f3043156d",
   "date": "2026-12-25"
  }
 }

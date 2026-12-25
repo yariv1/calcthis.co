@@ -5,6 +5,7 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-25', 'December 25, 2026', [
+    'New: ' + A('raise-calculator', 'Raise Calculator') + ' — your new pay by the hour, week, month and year, the raise percent or the old pay, take-home after tax by state, what each raise dollar goes to, inflation, a multi-year chart of two offers, a raise against a one-time bonus and the raise needed for a target paycheck.',
     'New: ' + A('rule-of-72-calculator', 'Rule of 72 Calculator') + ' — how long money takes to double, the rate you need, or when inflation halves what it buys, with the exact figure beside the shortcut, a chart of how far off each rule is, any multiple or target amount, fees and inflation, and two rates to compare.',
   ]],
   ['2026-12-10', 'December 10, 2026', [
