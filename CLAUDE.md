@@ -220,11 +220,12 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #33; full detail in `HANDOFF.md` §000000000000002t, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #35; full detail in `HANDOFF.md` §000000000000002u, read it before replying)
 
-- **State:** LIVE v386 (asset version v386), 269 pages, raise calculator deployed (commit ec07300d, Pages built, URL 200). Bing manual submit done for it; GSC only on "Start queue".
-- **Next job:** ask him, or roadmap §13e #14 onward (break even, property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
-- **First reply:** exactly "Synced: v386 live; raise calculator deployed; next calculator needs your pick from roadmap §13e." Then work silently.
+- **State:** LIVE v387 (asset version v387), 270 pages, break even calculator deployed (commit c4b98e88, Pages built, URL 200) with fixes to raise, rule of 72, profit margin and the currency symbol overlap. Bing done; GSC only on "Start queue".
+- **Next job:** ask him, or roadmap §13e #15 onward (property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
+- **First reply:** exactly "Synced: v387 live; break even deployed; next calculator needs your pick from roadmap §13e." Then work silently.
+- **Never offer deploy while any known fault is open** (his words, twice, 2026-12-25); stress-check every calculator built that day (huge values, several currencies, phone width) before handoff.
 - Never commit `calcthis logo.png` / `listings images/`. Preflight for two new pages: run both slugs in ONE command.
 
 ### Standing rules (still in force)
@@ -242,8 +243,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v386 (live; raise calculator 2026-12-25)
-- **Total pages:** 269 stamped at v386
+- **Asset version:** v387 (live; break even calculator 2026-12-25)
+- **Total pages:** 270 stamped at v387
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -346,6 +347,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 71 (2026-12-25, DEPLOYED v387 c4b98e88, Pages built, URL 200; Bing submitted, GSC pending): BREAK EVEN `/break-even-calculator/` (#14 money roadmap)
+Research `md-files/calcthis-breakeven-research.md` ("approve all"; share link, save/open, cite, embed, AI analysis dropped). Source `md-files/be-block.js` + `be-splice.js`, generator `md-files/gen-breakeven-page.js`. Same release: chart labels, large figures and currency spacing on raise / rule of 72 / profit margin; `.inp input` no longer animates padding (symbol overlapped the number while typing). **User furious twice: deploy was offered while faults were open and the day's other calculators unchecked.** Not verified: real phone, other browsers, print, real clipboard; older pages not stress-swept.
 
 ## Last session addendum 70 (2026-12-25, DEPLOYED v386 ec07300d, Pages built, URL 200; Bing submitted, GSC pending): RAISE `/raise-calculator/` (#13 money roadmap)
 Research `md-files/calcthis-raise-research.md` ("Approve all"; email alerts, cite, saved history, share link, embed dropped). Source `md-files/rz-block.js` (engine `CalcThis.rzEngine`, init `CalcThis.initRaiseCalc`, ids `rz*`, take-home via `salaryEngine.takeHome`) + styles in `md-files/rz-splice.js` (run it after edits), generator `md-files/gen-raise-page.js`, currency picker `rzCur`. A pay cut is applied once in the multi-year view (not repeated). Gates PASS (238 oracle runs, final 144/26/26, viewed 12/12, parity, preflight dup 0.0%). Not verified: real phone, other browsers, print, real clipboard, state tax vs official calculators. No in-text link from the salary page yet. NEXT: ask him (#14 break even).

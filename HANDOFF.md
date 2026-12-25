@@ -1,5 +1,14 @@
 **NEWEST (2026-12-10, SESSION #32): v384 live; auto loan refinance + cash-out refinance DEPLOYED (c6891670). Read §000000000000002r first. Every other banner is history.**
 
+## 000000000000002u. SESSION #35 HANDOFF (2026-12-25) - READ FIRST
+- LIVE v387, 270 pages. Break even /break-even-calculator/ deployed (c4b98e88, Pages built, URL 200, IndexNow + Bing done). Same release fixed chart labels / large figures / currency spacing on raise, rule of 72, profit margin, and the currency symbol overlap while typing (global .inp input transition).
+- Code: md-files/be-block.js + be-splice.js (run after edits), gen-breakeven-page.js; research calcthis-breakeven-research.md.
+- GSC only on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, then the older queue in the tracker.
+- His rule, stated twice this session: never offer deploy while any known fault is open; check every calculator built that day, not only the latest, with huge values, several currencies and phone width.
+- Not verified: real phone, other browsers, print, real clipboard. Older pages not stress-swept.
+- NEXT: roadmap 13e #15 property tax onward (research report + approval first), or ask him.
+- First reply: "Synced: v387 live; break even deployed; next calculator needs your pick from roadmap §13e."
+
 ## 000000000000002t. SESSION #34 HANDOFF (2026-12-25) - READ FIRST
 - LIVE v386, 269 pages. Raise calculator /raise-calculator/ deployed (ec07300d, Pages built, URL 200, IndexNow + Bing done). GSC only on "Start queue" (cash-out-refinance, rule-of-72, raise, then the older queue in md-files/calcthis-indexing-tracker.md).
 - Code: md-files/rz-block.js + rz-splice.js (run after edits), gen-raise-page.js; research calcthis-raise-research.md; QA files md-files/qa/*/raise-calculator.*.
