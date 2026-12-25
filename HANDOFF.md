@@ -1,5 +1,11 @@
 **NEWEST (2026-12-10, SESSION #32): v384 live; auto loan refinance + cash-out refinance DEPLOYED (c6891670). Read §000000000000002r first. Every other banner is history.**
 
+## 000000000000002t. SESSION #34 HANDOFF (2026-12-25) - READ FIRST
+- LIVE v386, 269 pages. Raise calculator /raise-calculator/ deployed (ec07300d, Pages built, URL 200, IndexNow + Bing done). GSC only on "Start queue" (cash-out-refinance, rule-of-72, raise, then the older queue in md-files/calcthis-indexing-tracker.md).
+- Code: md-files/rz-block.js + rz-splice.js (run after edits), gen-raise-page.js; research calcthis-raise-research.md; QA files md-files/qa/*/raise-calculator.*.
+- NEXT: roadmap 13e #14 break even (research report + approval first), or ask him.
+- First reply: "Synced: v386 live; raise calculator deployed; next calculator needs your pick from roadmap §13e."
+
 ## 000000000000002s. START HERE — 2026-12-25 SESSION #33: RULE OF 72 LIVE v385 — AUTHORITATIVE; every section and banner below is history
 
 - LIVE v385, 268 pages. `/rule-of-72-calculator/` commit 4e123948, Pages built, URL 200, IndexNow 268 URLs, Bing manual submit done.

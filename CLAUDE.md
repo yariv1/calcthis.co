@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #33; full detail in `HANDOFF.md` §000000000000002s, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #33; full detail in `HANDOFF.md` §000000000000002t, read it before replying)
 
-- **State:** LIVE v385 (asset version v385), 268 pages, rule of 72 deployed (commit 4e123948, Pages built, URL 200). Bing manual submit done for it; GSC only on "Start queue".
-- **Next job:** ask him, or roadmap §13e #13 onward (raise, break even, property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
-- **First reply:** exactly "Synced: v385 live; rule of 72 deployed; next calculator needs your pick from roadmap §13e." Then work silently.
+- **State:** LIVE v386 (asset version v386), 269 pages, raise calculator deployed (commit ec07300d, Pages built, URL 200). Bing manual submit done for it; GSC only on "Start queue".
+- **Next job:** ask him, or roadmap §13e #14 onward (break even, property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
+- **First reply:** exactly "Synced: v386 live; raise calculator deployed; next calculator needs your pick from roadmap §13e." Then work silently.
 - Never commit `calcthis logo.png` / `listings images/`. Preflight for two new pages: run both slugs in ONE command.
 
 ### Standing rules (still in force)
@@ -242,8 +242,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v385 (live; rule of 72 2026-12-25)
-- **Total pages:** 268 stamped at v385
+- **Asset version:** v386 (live; raise calculator 2026-12-25)
+- **Total pages:** 269 stamped at v386
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -346,6 +346,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 70 (2026-12-25, DEPLOYED v386 ec07300d, Pages built, URL 200; Bing submitted, GSC pending): RAISE `/raise-calculator/` (#13 money roadmap)
+Research `md-files/calcthis-raise-research.md` ("Approve all"; email alerts, cite, saved history, share link, embed dropped). Source `md-files/rz-block.js` (engine `CalcThis.rzEngine`, init `CalcThis.initRaiseCalc`, ids `rz*`, take-home via `salaryEngine.takeHome`) + styles in `md-files/rz-splice.js` (run it after edits), generator `md-files/gen-raise-page.js`, currency picker `rzCur`. A pay cut is applied once in the multi-year view (not repeated). Gates PASS (238 oracle runs, final 144/26/26, viewed 12/12, parity, preflight dup 0.0%). Not verified: real phone, other browsers, print, real clipboard, state tax vs official calculators. No in-text link from the salary page yet. NEXT: ask him (#14 break even).
 
 ## Last session addendum 69 (2026-12-25, DEPLOYED v385 4e123948, Pages built, URL 200; Bing submitted, GSC pending): RULE OF 72 `/rule-of-72-calculator/` (#12 money roadmap)
 Research `md-files/calcthis-rule72-research.md` ("Approve all"; share link, embed, cite dropped). Source `md-files/r72-block.js` (engine `CalcThis.r72Engine`, init `CalcThis.initR72Calc`, ids `r72*`) + styles in `md-files/r72-splice.js` (run it after edits), generator `md-files/gen-rule72-page.js`. Gates PASS (217 oracle runs, final 154/42/56, viewed 12/12, parity, preflight dup 0.1%). He asked "100%?": checking states outside the gate screenshots found huge amounts splitting mid-number in the doubling table; fixed. Not verified: real phone, other browsers, print, real clipboard. NEXT: ask him (#13 raise).

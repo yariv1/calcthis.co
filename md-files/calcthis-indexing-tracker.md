@@ -249,3 +249,4 @@ BING 2026-11-22 (second batch): 89 URLs submitted manually, all appear as "Today
 - 2026-12-03: roth-ira-calculator deployed v372 (IndexNow done); Bing manual submit + GSC request pending.
 
 - 2026-12-25 DEPLOYED v385 (4e123948, Pages built, URL 200, IndexNow 268 URLs HTTP 200): /rule-of-72-calculator/. Bing manual submit DONE 2026-12-25 (success). GSC pending: queue after cash-out-refinance.
+- 2026-12-25 DEPLOYED v386 (ec07300d, Pages built, URL 200, IndexNow 269 URLs HTTP 200): /raise-calculator/. Bing manual submit DONE 2026-12-25 (success). GSC pending: queue after rule-of-72.
