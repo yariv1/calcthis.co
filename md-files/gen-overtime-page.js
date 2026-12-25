@@ -46,8 +46,8 @@ const faqs = [
   ['Is a bonus included when overtime is calculated?', `Yes, a non-discretionary bonus (one promised for hours, production or staying) is part of your regular rate, so overtime is owed on it too. The federal method divides the bonus by the total hours worked in the week and pays half of that extra rate for each overtime hour. A ${m0(200)} bonus in the ${hh(h1.total)}-hour example adds ${m2(pBon.bonusPrem)} of overtime on top of the bonus itself (total pay ${m2(pBon.gross)}). Enter the bonus under Go advanced. California computes some bonuses differently, so the bonus box is for the federal rule.`],
   ['How many hours before overtime starts?', `Under federal law overtime starts after 40 hours in a workweek for covered employees; some states and employers use a daily limit or a lower weekly one. The calculator's "Overtime starts after" box defaults to 40 and can be changed, and the day-by-day mode applies California's daily rules. A few other states have their own rules; check your state labor department. Employees classified as exempt are not entitled to overtime.`]
 ];
-const title = 'Overtime Calculator — Pay, Take-Home & No Tax on Overtime';
-const desc = 'Free overtime calculator: your hourly rate and hours give overtime pay, take-home after tax, California daily rules and the no-tax-on-overtime deduction.';
+const title = 'Overtime Calculator: Time and a Half Pay and Take-Home';
+const desc = 'Free overtime calculator: your hourly rate and hours give overtime pay at time and a half or double time, take-home after tax and California daily rules.';
 if (title.length > 60 || desc.length > 158) { console.error('SEO length fail', title.length, desc.length); process.exit(1); }
 const url = 'https://calcthis.co/overtime-calculator/';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -85,7 +85,7 @@ const body = `<body class="p-bmr p-avg p-ot">
 ${hdr}
 
   <section class="hero">
-    <div class="eyebrow">Pay · take-home · no tax on overtime</div>
+    <div class="eyebrow">Time and a half · double time · take-home</div>
     <h1>Overtime Calculator</h1>
     <p>Enter your <strong>hourly rate and hours</strong> to see your overtime pay, the week's total and what you keep after tax. Type total hours, regular plus overtime hours, or <strong>each day</strong> — with the federal weekly rule or <strong>California's daily rules</strong>. At ${m2(RATE)} an hour, ${hh(h1.total)} hours is <strong>${m2(p1.gross)}</strong>, and the overtime part qualifies for the <strong>no-tax-on-overtime</strong> deduction.</p>
   </section>
@@ -161,6 +161,7 @@ ${hdr}
           <p class="bm-h">No tax on overtime (2025–2028)</p>
           <table class="dtable" id="otNoTaxTbl"></table>
           <p class="av-note" id="otNoTaxNote"></p>
+          <p class="cb-note"><a href="/no-tax-on-overtime-calculator/">Work out your overtime tax refund from a pay stub or W-2</a></p>
           <div class="proj-sep"></div>
           <p class="bm-h">The working</p>
           <ul class="ot-steps" id="otSteps"></ul>
@@ -234,7 +235,7 @@ ${pill('/percentage-calculator/', 'Percentage Calculator', '<path d="M19 5L5 19"
             <tr><td>$45.00 an hour, 70 hours a week, married filing jointly, 52 weeks</td><td>${m0(ntCap.ded)}</td><td>${m0(ntCap.saving)}</td></tr>
           </tbody>
         </table>
-        <p>It lowers <strong>federal income tax only</strong>: Social Security and Medicare are still taken from the whole check, and state tax is not changed here. The estimate takes your income as this week's pay × the weeks you enter unless you type your own, and uses the 2026 standard deduction and tax brackets. You claim it on Schedule 1-A; for 2025 employers did not have to show it separately on your W-2, and the IRS explains how to work it out from your pay records. Sources: <a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction" rel="noopener">IRS: What to know about the No Tax on Overtime deduction</a> (March 5, 2026) and <a href="https://www.law.cornell.edu/uscode/text/26/225" rel="noopener">26 U.S.C. § 225</a>.</p>
+        <p>It lowers <strong>federal income tax only</strong>: Social Security and Medicare are still taken from the whole check, and state tax is not changed here. The estimate takes your income as this week's pay × the weeks you enter unless you type your own, and uses the 2026 standard deduction and tax brackets. You claim it on Schedule 1-A; for 2025 employers did not have to show it separately on your W-2, and the IRS explains how to work it out from your pay records. Sources: <a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction" rel="noopener">IRS: What to know about the No Tax on Overtime deduction</a> (March 5, 2026) and <a href="https://www.law.cornell.edu/uscode/text/26/225" rel="noopener">26 U.S.C. § 225</a>. For the deduction from your pay stub or W-2, your refund and the Form W-4 amount, use the <a href="/no-tax-on-overtime-calculator/">no tax on overtime calculator</a>.</p>
 
         <h2>Bonuses and the regular rate</h2>
         <p>A non-discretionary bonus counts as part of your regular rate, so overtime is owed on it. Under Go advanced, the bonus is divided by the week's total hours and half of that extra rate is paid for each overtime hour: ${m0(200)} in the ${hh(h1.total)}-hour example adds ${m2(pBon.bonusPrem)}. Use the <a href="/hours-calculator/">hours calculator</a> to total shifts and breaks first, and the <a href="/percentage-calculator/">percentage calculator</a> for a raise. For a yearly, monthly or hourly figure and take-home pay, use the <a href="/salary-calculator/">salary calculator</a>.</p>

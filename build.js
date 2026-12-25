@@ -86,6 +86,7 @@ const PAGES = [
   { file: 'minutes-to-hours-calculator/index.html',          slug: '/minutes-to-hours-calculator/' },
   { file: 'seconds-to-minutes-calculator/index.html',          slug: '/seconds-to-minutes-calculator/' },
   { file: 'overtime-calculator/index.html',    slug: '/overtime-calculator/' },
+  { file: 'no-tax-on-overtime-calculator/index.html',          slug: '/no-tax-on-overtime-calculator/' },
   { file: 'no-tax-on-tips-calculator/index.html',          slug: '/no-tax-on-tips-calculator/' },
   { file: 'roth-ira-calculator/index.html',          slug: '/roth-ira-calculator/' },
   { file: 'roi-calculator/index.html',          slug: '/roi-calculator/' },

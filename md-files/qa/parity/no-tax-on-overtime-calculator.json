@@ -1,0 +1,393 @@
+{
+ "slug": "no-tax-on-overtime-calculator",
+ "research": "md-files/calcthis-overtimerefund-research.md",
+ "competitors": [
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "TurboTax",
+   "url": "https://blog.turbotax.intuit.com/wp-content/themes/intuitturbotaxblog/template/calculators/overtime-calc/index.html",
+   "inputs": [
+    "filing status: single, joint, separate, head of household, not sure",
+    "exempt employee yes or no",
+    "W-2 box 14 overtime premium yes or no",
+    "year-end stub total time-and-a-half pay",
+    "year-end stub total double-time pay",
+    "result: estimated qualified overtime"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "realtakehomepay.com",
+   "url": "https://www.realtakehomepay.com/no-tax-on-overtime-calculator",
+   "inputs": [
+    "mode: my hours",
+    "hourly rate",
+    "overtime hours a week",
+    "weeks worked",
+    "overtime rate 1.5 or 2",
+    "mode: my W-2 or pay stub",
+    "total wages W-2 box 1",
+    "figure type: code TT, total at 1.5, total at 2",
+    "filing status",
+    "children under 17",
+    "federal tax withheld W-2 box 2",
+    "result: added refund",
+    "result: overtime premium",
+    "result: tax with and without",
+    "result: FICA still owed",
+    "W-4 note",
+    "W-2 box map"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "overtimetaxcalc.com",
+   "url": "https://www.overtimetaxcalc.com/overtime-tax-savings-calculator.html",
+   "inputs": [
+    "hourly rate",
+    "overtime hours a week",
+    "weeks",
+    "tax year",
+    "filing status",
+    "income (MAGI)",
+    "pay frequency",
+    "result: total overtime pay",
+    "result: premium",
+    "result: phaseout reduction",
+    "result: final deduction",
+    "result: tax saved",
+    "scenario tables",
+    "worked example",
+    "share link"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "clockspot.com",
+   "url": "https://www.clockspot.com/tools/no-tax-on-overtime-calculator",
+   "inputs": [
+    "filing status",
+    "hourly rate",
+    "overtime hours a week",
+    "weeks",
+    "income (MAGI)",
+    "result: savings",
+    "result: step by step maths",
+    "result: W-2 code TT amount",
+    "three preset scenarios"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "calculateyogi.com",
+   "url": "https://calculateyogi.com/finance/no-tax-on-overtime-calculator",
+   "inputs": [
+    "tax year",
+    "hourly rate",
+    "hours a week",
+    "weeks",
+    "total income",
+    "filing status",
+    "pre-tax deductions",
+    "state tax rate",
+    "example presets"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "keepmathcalc.com",
+   "url": "https://keepmathcalc.com/no-tax-on-overtime-calculator.html",
+   "inputs": [
+    "filing status",
+    "total income",
+    "premium or rate, hours and weeks",
+    "result: tax with and without",
+    "result: tax saved",
+    "result: tax bar",
+    "print or PDF"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-25",
+   "name": "obbbacalculators.com",
+   "url": "https://obbbacalculators.com/overtime/",
+   "inputs": [
+    "filing status",
+    "hourly rate",
+    "yearly overtime hours",
+    "income (MAGI)",
+    "result: deduction",
+    "result: savings",
+    "result: tax bracket"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "overtimetaxcalc.com: share link",
+    "clockspot.com: three preset scenarios",
+    "calculateyogi.com: example presets",
+    "keepmathcalc.com: print or PDF"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "approve all + you do not handoff without 100% QA and debug and all error findings fixed!!",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "covers": [
+    "TurboTax: filing status: single, joint, separate, head of household, not sure",
+    "realtakehomepay.com: filing status",
+    "overtimetaxcalc.com: filing status",
+    "clockspot.com: filing status",
+    "calculateyogi.com: filing status",
+    "keepmathcalc.com: filing status",
+    "obbbacalculators.com: filing status"
+   ],
+   "status": "match",
+   "ids": [
+    "noStatus"
+   ]
+  },
+  {
+   "covers": [
+    "TurboTax: exempt employee yes or no"
+   ],
+   "status": "match",
+   "ids": [
+    "noExempt"
+   ]
+  },
+  {
+   "covers": [
+    "TurboTax: W-2 box 14 overtime premium yes or no"
+   ],
+   "status": "match",
+   "ids": [
+    "noTT"
+   ]
+  },
+  {
+   "covers": [
+    "TurboTax: year-end stub total time-and-a-half pay",
+    "TurboTax: year-end stub total double-time pay",
+    "realtakehomepay.com: mode: my W-2 or pay stub",
+    "realtakehomepay.com: figure type: code TT, total at 1.5, total at 2"
+   ],
+   "status": "exceed",
+   "ids": [
+    "noSt15",
+    "noSt2",
+    "noTT",
+    "noMonth",
+    "noMode"
+   ]
+  },
+  {
+   "covers": [
+    "TurboTax: result: estimated qualified overtime",
+    "realtakehomepay.com: result: overtime premium",
+    "overtimetaxcalc.com: result: premium",
+    "clockspot.com: result: W-2 code TT amount"
+   ],
+   "status": "match",
+   "ids": [
+    "noSplit"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: mode: my hours",
+    "realtakehomepay.com: hourly rate",
+    "realtakehomepay.com: overtime hours a week",
+    "realtakehomepay.com: weeks worked",
+    "overtimetaxcalc.com: hourly rate",
+    "overtimetaxcalc.com: overtime hours a week",
+    "overtimetaxcalc.com: weeks",
+    "clockspot.com: hourly rate",
+    "clockspot.com: overtime hours a week",
+    "clockspot.com: weeks",
+    "calculateyogi.com: hourly rate",
+    "calculateyogi.com: hours a week",
+    "calculateyogi.com: weeks",
+    "keepmathcalc.com: premium or rate, hours and weeks",
+    "obbbacalculators.com: hourly rate",
+    "obbbacalculators.com: yearly overtime hours"
+   ],
+   "status": "match",
+   "ids": [
+    "noRate",
+    "noHours",
+    "noWeeks"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: overtime rate 1.5 or 2"
+   ],
+   "status": "match",
+   "ids": [
+    "noMult"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: total wages W-2 box 1",
+    "overtimetaxcalc.com: income (MAGI)",
+    "clockspot.com: income (MAGI)",
+    "calculateyogi.com: total income",
+    "keepmathcalc.com: total income",
+    "obbbacalculators.com: income (MAGI)"
+   ],
+   "status": "match",
+   "ids": [
+    "noIncome"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: children under 17"
+   ],
+   "status": "match",
+   "ids": [
+    "noKids"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: federal tax withheld W-2 box 2",
+    "realtakehomepay.com: result: added refund"
+   ],
+   "status": "exceed",
+   "ids": [
+    "noWith",
+    "noRef"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: result: tax with and without",
+    "overtimetaxcalc.com: result: final deduction",
+    "overtimetaxcalc.com: result: tax saved",
+    "clockspot.com: result: savings",
+    "keepmathcalc.com: result: tax with and without",
+    "keepmathcalc.com: result: tax saved",
+    "keepmathcalc.com: result: tax bar",
+    "obbbacalculators.com: result: deduction",
+    "obbbacalculators.com: result: savings",
+    "obbbacalculators.com: result: tax bracket"
+   ],
+   "status": "exceed",
+   "ids": [
+    "noRet",
+    "noBig"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: result: FICA still owed"
+   ],
+   "status": "match",
+   "ids": [
+    "noSplitKey"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: W-4 note",
+    "overtimetaxcalc.com: pay frequency"
+   ],
+   "status": "exceed",
+   "ids": [
+    "noPay",
+    "noPayKey"
+   ]
+  },
+  {
+   "covers": [
+    "realtakehomepay.com: W-2 box map",
+    "overtimetaxcalc.com: worked example"
+   ],
+   "status": "match",
+   "ids": [
+    "noW2",
+    "noExample"
+   ]
+  },
+  {
+   "covers": [
+    "overtimetaxcalc.com: tax year",
+    "calculateyogi.com: tax year"
+   ],
+   "status": "match",
+   "ids": [
+    "noYear"
+   ]
+  },
+  {
+   "covers": [
+    "overtimetaxcalc.com: result: total overtime pay"
+   ],
+   "status": "match",
+   "ids": [
+    "noSplit"
+   ]
+  },
+  {
+   "covers": [
+    "overtimetaxcalc.com: result: phaseout reduction"
+   ],
+   "status": "exceed",
+   "ids": [
+    "noChk",
+    "noCurve"
+   ]
+  },
+  {
+   "covers": [
+    "overtimetaxcalc.com: scenario tables"
+   ],
+   "status": "exceed",
+   "ids": [
+    "noTab",
+    "noBy"
+   ]
+  },
+  {
+   "covers": [
+    "clockspot.com: result: step by step maths"
+   ],
+   "status": "match",
+   "ids": [
+    "noHow"
+   ]
+  },
+  {
+   "covers": [
+    "calculateyogi.com: pre-tax deductions"
+   ],
+   "status": "match",
+   "ids": [
+    "noPretax"
+   ]
+  },
+  {
+   "covers": [
+    "calculateyogi.com: state tax rate"
+   ],
+   "status": "match",
+   "ids": [
+    "noStRate"
+   ]
+  }
+ ]
+}

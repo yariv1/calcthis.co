@@ -5,6 +5,9 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-25', 'December 25, 2026', [
+    'New: ' + A('no-tax-on-overtime-calculator', 'No Tax on Overtime Calculator') + ' — the federal tax you save on overtime for 2025 and 2026 from your hours, a pay stub or your W-2, with your refund or amount owed, the income limit on a chart and the extra per paycheck if you update your W-4.',
+    'Changed: the ' + A('overtime-calculator', 'Overtime Calculator') + ' is now about overtime pay and take-home, and links to the new tax page.',
+    'Fixed: amounts in tables no longer break in the middle on phones, two content tables fit the screen, and a script error on the ' + A('final-grade-calculator', 'Final Grade Calculator') + ' is gone.',
     'New: ' + A('property-tax-calculator', 'Property Tax Calculator') + ' — the yearly and monthly bill from your home value with typical rates for every US state and county or your own rate in percent or mills, a check of the bill you pay, exemptions, future years with a value cap and a comparison with the seller.',
     'New: ' + A('break-even-calculator', 'Break Even Calculator') + ' — how many units or how much in sales covers your fixed costs, from the price, margin or markup, with a loss-and-profit chart, expected profit and safety margin, and the price or sales needed for a target.',
     'Fixed: the ' + A('raise-calculator', 'Raise') + ' and ' + A('rule-of-72-calculator', 'Rule of 72') + ' calculators no longer cut off chart labels in some currencies or break large numbers on phones, the ' + A('profit-margin-calculator', 'Profit Margin') + ' tables fit large figures, and currency symbols no longer overlap the number while you type.',

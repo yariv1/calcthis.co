@@ -1,0 +1,14 @@
+{
+ "slug": "no-tax-on-overtime-calculator",
+ "pass": true,
+ "at": "2026-12-25T17:17:14.243Z",
+ "passHash": "dc153867443efca1",
+ "scriptHash": "77b8729714c70804",
+ "cats": {
+  "textVsTool": 33,
+  "extremes": 34,
+  "visual": 24
+ },
+ "runs": 75,
+ "fails": []
+}

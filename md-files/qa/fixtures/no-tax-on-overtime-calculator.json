@@ -1,0 +1,281 @@
+{
+ "slug": "no-tax-on-overtime-calculator",
+ "bodyClass": "p-no",
+ "blocks": [
+  "NOOT"
+ ],
+ "result": {
+  "big": "noBig",
+  "body": "noBody",
+  "hint": "noHint"
+ },
+ "required": [
+  "noRate",
+  "noHours",
+  "noSt15",
+  "noStHalf",
+  "noTT",
+  "noIncome"
+ ],
+ "fill": [
+  [
+   "click",
+   "noClear"
+  ],
+  [
+   "seg",
+   "noYear",
+   "2026"
+  ],
+  [
+   "seg",
+   "noMode",
+   "hours"
+  ],
+  [
+   "seg",
+   "noMult",
+   "1.5"
+  ],
+  [
+   "set",
+   "noStatus",
+   "single"
+  ],
+  [
+   "set",
+   "noRate",
+   "25"
+  ],
+  [
+   "set",
+   "noHours",
+   "8"
+  ]
+ ],
+ "optionalSamples": {
+  "noWeeks": [
+   "40",
+   "50"
+  ],
+  "noWith": [
+   "7000",
+   "0"
+  ],
+  "noPretax": [
+   "3000",
+   "6000"
+  ],
+  "noKids": [
+   "2",
+   "2.5"
+  ],
+  "noStRate": [
+   "4.5",
+   "25"
+  ],
+  "noSpouse": [
+   "4000",
+   "30000"
+  ],
+  "noTTStub": [
+   "15000",
+   "100"
+  ],
+  "noSt2": [
+   "2000",
+   "4,000"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "noMode",
+    "stub"
+   ],
+   [
+    "set",
+    "noSt15",
+    "9000"
+   ],
+   [
+    "set",
+    "noIncome",
+    "60000"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "noMode",
+    "stub"
+   ],
+   [
+    "seg",
+    "noKind",
+    "half"
+   ],
+   [
+    "set",
+    "noStHalf",
+    "3000"
+   ],
+   [
+    "set",
+    "noIncome",
+    "60000"
+   ],
+   [
+    "set",
+    "noMonth",
+    "6"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "noMode",
+    "w2"
+   ],
+   [
+    "set",
+    "noTT",
+    "5000"
+   ],
+   [
+    "set",
+    "noTTStub",
+    "18000"
+   ],
+   [
+    "set",
+    "noIncome",
+    "70000"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "noYear",
+    "2025"
+   ]
+  ],
+  [
+   [
+    "set",
+    "noStatus",
+    "mfj"
+   ],
+   [
+    "set",
+    "noSpouse",
+    "9000"
+   ],
+   [
+    "set",
+    "noIncome",
+    "320000"
+   ],
+   [
+    "set",
+    "noWith",
+    "50000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "noStatus",
+    "mfs"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "noMult",
+    "2"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "noExempt",
+    "yes"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "noSsn",
+    "no"
+   ]
+  ]
+ ],
+ "scrollTo": "noBody",
+ "errorState": [
+  [
+   "set",
+   "noKids",
+   "2.5"
+  ]
+ ],
+ "pools": {
+  "noRate": [
+   "7.25",
+   "25",
+   "90",
+   "999",
+   "100000"
+  ],
+  "noHours": [
+   "1",
+   "8",
+   "40",
+   "128"
+  ],
+  "noWeeks": [
+   "1",
+   "50",
+   "53"
+  ],
+  "noIncome": [
+   "0",
+   "45000",
+   "150000",
+   "400000",
+   "999999999"
+  ],
+  "noWith": [
+   "0",
+   "5000",
+   "90000"
+  ],
+  "noSt15": [
+   "300",
+   "15000",
+   "999999999"
+  ],
+  "noSt2": [
+   "0",
+   "2000"
+  ],
+  "noStHalf": [
+   "100",
+   "9000"
+  ],
+  "noTT": [
+   "100",
+   "12500",
+   "40000"
+  ],
+  "noTTStub": [
+   "300",
+   "15000"
+  ],
+  "noSpouse": [
+   "0",
+   "20000"
+  ]
+ }
+}

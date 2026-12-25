@@ -1,0 +1,12 @@
+{
+ "slug": "no-tax-on-overtime-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "dc153867443efca1",
+ "at": "2026-12-25T17:23:19.133Z",
+ "results": {
+  "silent": "ok   no-tax-on-overtime-calculator  fields 8",
+  "duplicate": "most overlap 3.5% with /no-tax-on-tips-calculator/ (limit 12%)",
+  "registration": "sitemap urls 272 | no-tax-on-overtime-calculator cards 1 inbound 271 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

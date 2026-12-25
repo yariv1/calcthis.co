@@ -4996,3 +4996,37 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-pt .st-ta-opt.kb{background:#F5EFE4;color:var(--ink)}
 .p-pt .st-ta-none{font-size:14px;color:var(--muted);padding:9px 11px;line-height:1.45}
 /* PROPTAX:CSS END */
+
+/* NOOT:CSS ---- no tax on overtime calculator (page class p-no, also p-cc) ---- */
+.p-no .av-note:empty{display:none}
+.p-no .av-note,.p-no .cb-note{margin-bottom:15px}
+.p-no #noBody > div{min-width:0}
+.p-no .no-bar{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#F1EADD;margin:0 0 10px}
+.p-no .no-bar i{display:block;height:100%;min-width:2px}
+.p-no .no-leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:baseline;margin:0 0 6px}
+.p-no .no-dot{width:12px;height:12px;border-radius:3px;align-self:center}
+.p-no .no-k{font-size:14px;color:var(--ink-soft);line-height:1.35}
+.p-no .no-v{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.p-no .no-base{background:#8A8F99}
+.p-no .no-ded{background:#37503F}
+.p-no .no-extra{background:#D4AC6C}
+.p-no .no-svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.p-no #noBody .dtable{width:100%}
+.p-no #noBody .dtable td:nth-child(n+2),.p-no #noBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-no #noBody .dtable td:nth-child(n+2){white-space:nowrap}
+.p-no #noBody #noChk.dtable td:nth-child(n+2){white-space:normal;word-break:break-word}
+.p-no #noBody tr.cc-flag td{background:#FBF1DC}
+.p-no #noBody tr.no-sum td{font-weight:700}
+.p-no #noBody table.no-tight{table-layout:fixed}
+@media (max-width:430px){.p-no #noRef td,.p-no #noRef th,.p-no #noRet td,.p-no #noRet th{padding-left:3px;padding-right:3px;font-size:13px}}
+.p-no #noBody table.no-tight td,.p-no #noBody table.no-tight th,.p-no #noBody table.no-tight td:first-child{font-size:12px;white-space:normal;overflow-wrap:anywhere;padding-left:2px;padding-right:2px}
+.p-no .no-ex-t td:nth-child(n+2),.p-no .no-ex-t th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-no .no-ex-t td:nth-child(n+2){white-space:nowrap}
+.p-no .cb-note a,.p-no .av-note a,.p-ot .cb-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+/* NOOT:CSSEND */
+
+/* short amounts in tables stay on one line on phones (class set by app.js NUMCELL) */
+@media (max-width:480px){table td.num-cell{white-space:nowrap!important;overflow-wrap:normal!important}}
+@media (max-width:480px){table.se-ex-t td,table.se-ex-t th{padding-left:2px!important;padding-right:2px!important;font-size:12.5px!important}}
+/* two content tables were wider than a 375px screen */
+@media (max-width:480px){section.prose table.dtable,.blog-content table.dtable{width:100%;font-size:12.5px}section.prose table.dtable th,section.prose table.dtable td,.blog-content table.dtable th,.blog-content table.dtable td{padding-left:3px!important;padding-right:3px!important;white-space:normal}section.prose table.dtable th,.blog-content table.dtable th{overflow-wrap:normal;letter-spacing:0;font-size:12px}.blog-content table.dtable td{overflow-wrap:normal}}

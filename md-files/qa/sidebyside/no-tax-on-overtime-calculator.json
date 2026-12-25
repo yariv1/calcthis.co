@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-25",
+ "competitors": [
+  {
+   "name": "TurboTax",
+   "url": "https://blog.turbotax.intuit.com/wp-content/themes/intuitturbotaxblog/template/calculators/overtime-calc/index.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "realtakehomepay.com",
+   "url": "https://www.realtakehomepay.com/no-tax-on-overtime-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "overtimetaxcalc.com",
+   "url": "https://www.overtimetaxcalc.com/overtime-tax-savings-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "clockspot.com",
+   "url": "https://www.clockspot.com/tools/no-tax-on-overtime-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "calculateyogi.com",
+   "url": "https://calculateyogi.com/finance/no-tax-on-overtime-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "keepmathcalc.com",
+   "url": "https://keepmathcalc.com/no-tax-on-overtime-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "obbbacalculators.com",
+   "url": "https://obbbacalculators.com/overtime/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: the overtime pay split into the taxed normal rate and the deductible half, and a phase-out curve with a You dot (no checked competitor draws either; keepmathcalc draws only a small tax bar)",
+  "Functional: a pay stub from any month projected to a full year, a W-2 amount checked against the year-end stub, one shared limit for both spouses, refund or amount still owed from withholding, the amount per paycheck and for Form W-4",
+  "Published example figures match ours: overtimetaxcalc 216 and 1,375, keepmathcalc 480 and 1,070, clockspot 715, obbbacalculators 6,250 at 22% = 1,375"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print",
+  "real clipboard",
+  "thefinancebuff not opened (bot check)",
+  "state treatment of overtime not looked up",
+  "preset examples, share link, print/PDF dropped with sign-off"
+ ]
+}

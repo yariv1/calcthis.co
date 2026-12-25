@@ -37,5 +37,6 @@
  "rule-of-72-calculator",
  "raise-calculator",
  "break-even-calculator",
- "property-tax-calculator"
+ "property-tax-calculator",
+ "no-tax-on-overtime-calculator"
 ]

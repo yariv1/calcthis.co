@@ -1,0 +1,19 @@
+{
+ "slug": "no-tax-on-overtime-calculator",
+ "hash": "dc153867443efca1",
+ "shots": [
+  "no-tax-on-overtime-calculator-1-empty-mobile.png",
+  "no-tax-on-overtime-calculator-2-filled-mobile.png",
+  "no-tax-on-overtime-calculator-3-result-mobile.png",
+  "no-tax-on-overtime-calculator-4-advanced-mobile.png",
+  "no-tax-on-overtime-calculator-5-error-mobile.png",
+  "no-tax-on-overtime-calculator-6-after-chaos-mobile.png",
+  "no-tax-on-overtime-calculator-1-empty-desktop.png",
+  "no-tax-on-overtime-calculator-2-filled-desktop.png",
+  "no-tax-on-overtime-calculator-3-result-desktop.png",
+  "no-tax-on-overtime-calculator-4-advanced-desktop.png",
+  "no-tax-on-overtime-calculator-5-error-desktop.png",
+  "no-tax-on-overtime-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-25T17:17:09.857Z"
+}

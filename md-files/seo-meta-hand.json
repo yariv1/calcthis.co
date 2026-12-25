@@ -286,9 +286,13 @@
     "t": "No Tax on Tips Calculator: 2026 Tax Savings",
     "d": "No tax on tips calculator: your tips deduction, the federal tax it saves, the IRS list of 71 jobs and which tips count. Free, 2025 and 2026."
   },
+  "/no-tax-on-overtime-calculator/": {
+    "t": "No Tax on Overtime Calculator: Tax Refund 2026",
+    "d": "No tax on overtime calculator: your overtime tax refund from hours, a pay stub or W-2 box 12 code TT. Deduction and tax saved, 2025 and 2026."
+  },
   "/overtime-calculator/": {
-    "t": "Overtime Calculator — Pay, Take-Home & No Tax on Overtime",
-    "d": "Free overtime calculator: your hourly rate and hours give overtime pay, take-home after tax, California daily rules and the no-tax-on-overtime deduction."
+    "t": "Overtime Calculator: Time and a Half Pay and Take-Home",
+    "d": "Free overtime calculator: your hourly rate and hours give overtime pay at time and a half or double time, take-home after tax and California daily rules."
   },
   "/serial-dilution-calculator/": {
     "t": "Serial Dilution Calculator: Tubes, Volumes, Titer",
