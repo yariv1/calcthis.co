@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "df84ba3644b87619",
-  "date": "2026-12-09"
+  "hash": "57f702e4d0e5cc08",
+  "date": "2026-12-25"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "746527a93dcc234a",
-  "date": "2026-12-09"
+  "hash": "222ffba76a25b2ce",
+  "date": "2026-12-25"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1066,5 +1066,9 @@
  "/cash-out-refinance-calculator/": {
   "hash": "43b1a85cd795a450",
   "date": "2026-12-09"
+ },
+ "/rule-of-72-calculator/": {
+  "hash": "16f5d4887cfc0693",
+  "date": "2026-12-25"
  }
 }

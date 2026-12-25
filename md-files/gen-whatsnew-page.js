@@ -4,6 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-25', 'December 25, 2026', [
+    'New: ' + A('rule-of-72-calculator', 'Rule of 72 Calculator') + ' — how long money takes to double, the rate you need, or when inflation halves what it buys, with the exact figure beside the shortcut, a chart of how far off each rule is, any multiple or target amount, fees and inflation, and two rates to compare.',
+  ]],
   ['2026-12-10', 'December 10, 2026', [
     'New: ' + A('auto-loan-refinance-calculator', 'Auto Loan Refinance Calculator') + ' — the new payment, savings and break-even when you refinance a car loan, with a chart of your current loan against the new one, fees rolled in or paid in cash, the payoff amount on a date, the shortest term that keeps your payment and the rate needed for a savings goal.',
     'New: ' + A('cash-out-refinance-calculator', 'Cash-Out Refinance Calculator') + ' — how much cash you can take at your loan-to-value limit, the cash left after closing costs, the new payment, the true cost of the cash and a comparison with a home equity loan.',

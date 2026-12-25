@@ -93,6 +93,7 @@ const PAGES = [
   { file: 'capital-gains-tax-calculator/index.html',          slug: '/capital-gains-tax-calculator/' },
   { file: '401k-calculator/index.html',          slug: '/401k-calculator/' },
   { file: 'cagr-calculator/index.html',          slug: '/cagr-calculator/' },
+  { file: 'rule-of-72-calculator/index.html',  slug: '/rule-of-72-calculator/' },
   { file: 'simple-interest-calculator/index.html',          slug: '/simple-interest-calculator/' },
   { file: 'credit-card-payoff-calculator/index.html',          slug: '/credit-card-payoff-calculator/' },
   { file: 'loan-payoff-calculator/index.html',          slug: '/loan-payoff-calculator/' },
@@ -521,7 +522,7 @@ try { fs.readdirSync(path.join(__dirname, 'paycheck-calculator'), { withFileType
       while ((m = re.exec(h))) {
         if (!/data-search/.test(m[0])) continue;
         const id = (/id="([^"]+)"/.exec(m[0]) || [])[1];
-        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur' && id !== 'fvCur' && id !== 'roCur' && id !== 'siCur' && id !== 'cdCur' && id !== 'lpCur' && id !== 'nwCur' && id !== 'rfCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
+        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur' && id !== 'fvCur' && id !== 'roCur' && id !== 'siCur' && id !== 'cdCur' && id !== 'lpCur' && id !== 'nwCur' && id !== 'rfCur' && id !== 'r72Cur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
       }
     });
   })(ROOT);

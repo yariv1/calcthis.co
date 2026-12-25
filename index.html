@@ -137,6 +137,7 @@
         { "@type": "WebApplication", "name": "Capital Gains Tax Calculator", "url": "https://calcthis.co/capital-gains-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "401(k) Calculator", "url": "https://calcthis.co/401k-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "CAGR Calculator", "url": "https://calcthis.co/cagr-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "Rule of 72 Calculator", "url": "https://calcthis.co/rule-of-72-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Simple Interest Calculator", "url": "https://calcthis.co/simple-interest-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Credit Card Payoff Calculator", "url": "https://calcthis.co/credit-card-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Loan Payoff Calculator", "url": "https://calcthis.co/loan-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -180,7 +181,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=384">
+<link rel="stylesheet" href="/assets/style.css?v=385">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -356,6 +357,7 @@
           <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
           <a href="/401k-calculator/">401(k)</a>
           <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
           <a href="/simple-interest-calculator/">Simple Interest</a>
           <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
           <a href="/loan-payoff-calculator/">Loan Payoff</a>
@@ -2247,6 +2249,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/rule-of-72-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><path d="M7 24h5v-3h5v-6h5V8h4" stroke="#B5761F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.4" fill="#8F5C13"/></svg>
+      </span>
+      <h3>Rule of 72 Calculator</h3>
+      <p>How long money takes to double at a given rate, the rate you need, or when inflation halves it.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/cagr-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 27h22" stroke="#37503F" stroke-width="2" stroke-linecap="round"/><path d="M6 23l7-7 5 4 8-11" stroke="#B5761F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.4" fill="#8F5C13"/></svg>
@@ -2602,6 +2615,7 @@
           <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax</a><span> — the tax on selling stocks, crypto or a home, short or long-term</span></li>
           <li><a href="/401k-calculator/">401(k)</a><span> — your balance at retirement with the match, the IRS limits and what you can take out each month</span></li>
           <li><a href="/cagr-calculator/">CAGR</a><span> — the compound annual growth rate, the end value, the start value or the time needed</span></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72</a><span> — how long money takes to double, the rate you need, or when inflation halves it</span></li>
           <li><a href="/simple-interest-calculator/">Simple Interest</a><span> — interest, total, principal, rate or time, between two dates and with part payments</span></li>
           <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff</a><span> — debt-free date and interest for one card or several, with a balance transfer check</span></li>
           <li><a href="/loan-payoff-calculator/">Loan Payoff</a><span> — when your current loan ends, what extra payments save and today’s payoff amount</span></li>
@@ -2726,6 +2740,7 @@
           <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
           <li><a href="/401k-calculator/">401(k) Calculator</a></li>
           <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
           <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
           <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
           <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
@@ -2965,7 +2980,7 @@
       <span aria-hidden="true">·</span>
       <a href="/privacy-policy/">Privacy policy</a>
     </nav>
-    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-09">December 9, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-25">December 25, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
   </footer>
 <!--FOOTER:END-->
 
@@ -2985,7 +3000,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=384"></script>
+<script src="/assets/app.js?v=385"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

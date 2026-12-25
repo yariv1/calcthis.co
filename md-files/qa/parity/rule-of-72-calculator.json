@@ -1,0 +1,36 @@
+{
+ "slug": "rule-of-72-calculator",
+ "research": "md-files/calcthis-rule72-research.md",
+ "competitors": [
+  { "name": "Omnicalculator", "url": "https://www.omnicalculator.com/finance/rule-of-72", "openedLive": true, "date": "2026-12-25",
+    "inputs": ["increase rate per period", "doubling time in periods", "two linked boxes (solve either)", "exact result", "any period unit", "share / reload / clear", "embed and cite"] },
+  { "name": "CalculatorSoup", "url": "https://www.calculatorsoup.com/calculators/financial/rule-of-72-calculator.php", "openedLive": true, "date": "2026-12-25",
+    "inputs": ["choose years or rate", "rule of 72 result", "exact result", "clear", "share link", "embed"] },
+  { "name": "Inch Calculator", "url": "https://www.inchcalculator.com/rule-of-72-calculator/", "openedLive": true, "date": "2026-12-25",
+    "inputs": ["Time and Rate tabs", "rate of return", "optional initial amount", "72 and actual result", "growth chart", "growth table", "reference table of rates 1-100%: actual vs 72 vs 69.3", "share / embed"] },
+  { "name": "Clark", "url": "https://clark.com/rule-of-72-calculator/", "openedLive": true, "date": "2026-12-25",
+    "inputs": ["rate to years", "years to rate", "72 and exact"] },
+  { "name": "MiniWebtool", "url": "https://miniwebtool.com/rule-of-72-calculator/", "openedLive": true, "date": "2026-12-25",
+    "inputs": ["years or rate", "optional initial amount", "example chips", "72 vs 70 vs 69.3 vs exact with error", "rule of 115 tripling", "growth chart", "doubling milestones table 2x to 32x", "rate capped at 100%", "embed"] },
+  { "name": "Good Calculators", "url": "https://goodcalculators.com/rule-of-72-calculator/", "openedLive": true, "date": "2026-12-25",
+    "inputs": ["rate or years", "72 and exact", "rate against years chart"] }
+ ],
+ "features": [
+  { "status": "exceed", "ids": ["r72Find", "r72Rate", "r72Years"], "covers": ["Omnicalculator: two linked boxes (solve either)", "CalculatorSoup: choose years or rate", "Inch Calculator: Time and Rate tabs", "MiniWebtool: years or rate", "Good Calculators: rate or years", "Clark: rate to years", "Clark: years to rate"] },
+  { "status": "match", "ids": ["r72Rate"], "covers": ["Omnicalculator: increase rate per period", "Inch Calculator: rate of return"] },
+  { "status": "match", "ids": ["r72Years"], "covers": ["Omnicalculator: doubling time in periods"] },
+  { "status": "exceed", "ids": ["r72Big", "r72Sub", "r72RulesT"], "covers": ["Omnicalculator: exact result", "CalculatorSoup: rule of 72 result", "CalculatorSoup: exact result", "Inch Calculator: 72 and actual result", "Clark: 72 and exact", "Good Calculators: 72 and exact"] },
+  { "status": "exceed", "ids": ["r72Unit", "r72Comp"], "covers": ["Omnicalculator: any period unit"] },
+  { "status": "match", "ids": ["r72Clear"], "covers": ["CalculatorSoup: clear"] },
+  { "status": "exceed", "ids": ["r72Amt"], "covers": ["Inch Calculator: optional initial amount", "MiniWebtool: optional initial amount"] },
+  { "status": "exceed", "ids": ["r72Stair", "r72Curve"], "covers": ["Inch Calculator: growth chart", "MiniWebtool: growth chart"] },
+  { "status": "match", "ids": ["r72MileT"], "covers": ["Inch Calculator: growth table", "MiniWebtool: doubling milestones table 2x to 32x"] },
+  { "status": "match", "ids": ["r72RateT"], "covers": ["Inch Calculator: reference table of rates 1-100%: actual vs 72 vs 69.3"] },
+  { "status": "exceed", "ids": ["r72RulesT", "r72Err"], "covers": ["MiniWebtool: 72 vs 70 vs 69.3 vs exact with error"] },
+  { "status": "exceed", "ids": ["r72Mult", "r72RulesT"], "covers": ["MiniWebtool: rule of 115 tripling"] },
+  { "status": "match", "ids": ["r72Clear"], "covers": ["MiniWebtool: example chips"] },
+  { "status": "exceed", "ids": ["r72Rate"], "covers": ["MiniWebtool: rate capped at 100%"] },
+  { "status": "match", "ids": ["r72Curve"], "covers": ["Good Calculators: rate against years chart"] },
+  { "status": "dropped", "signoff": { "quote": "Approve all", "date": "2026-12-25" }, "covers": ["Omnicalculator: share / reload / clear", "Omnicalculator: embed and cite", "CalculatorSoup: share link", "CalculatorSoup: embed", "Inch Calculator: share / embed", "MiniWebtool: embed"] }
+ ]
+}

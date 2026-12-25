@@ -1,0 +1,52 @@
+{
+ "slug": "rule-of-72-calculator",
+ "bodyClass": "p-r72",
+ "blocks": ["R72"],
+ "result": { "big": "r72Big", "body": "r72Body", "hint": "r72Hint" },
+ "required": ["r72Rate", "r72Years"],
+ "fill": [
+  ["click", "r72Clear"],
+  ["seg", "r72Find", "time"],
+  ["set", "r72Rate", "8"]
+ ],
+ "optionalSamples": {
+  "r72Mult": ["3", "10"],
+  "r72Amt": ["10,000", "2500"],
+  "r72Goal": ["50,000", "75000"],
+  "r72Infl": ["3", "2.5"],
+  "r72Fee": ["1", "0.5"],
+  "r72Age": ["30", "45"],
+  "r72Until": ["65", "70"],
+  "r72B": ["6", "4.5"],
+  "r72C": ["10", "12"]
+ },
+ "variants": [
+  [["seg", "r72Find", "rate"], ["set", "r72Years", "10"]],
+  [["seg", "r72Find", "halve"], ["set", "r72Rate", "3"]],
+  [["set", "r72Mult", "3"], ["set", "r72Amt", "10000"]],
+  [["seg", "r72Unit", "month"], ["set", "r72Rate", "2"]],
+  [["seg", "r72Unit", "day"], ["set", "r72Rate", "0.05"]],
+  [["set", "r72Comp", "month"]],
+  [["set", "r72Comp", "cont"]],
+  [["set", "r72Amt", "10000"], ["set", "r72Goal", "50000"]],
+  [["set", "r72Infl", "3"], ["set", "r72Fee", "1"]],
+  [["set", "r72Age", "30"], ["set", "r72Until", "65"], ["set", "r72Amt", "5000"]],
+  [["set", "r72B", "6"], ["set", "r72C", "12"]],
+  [["set", "r72Cur", "EUR"], ["set", "r72Amt", "10000"]]
+ ],
+ "scrollTo": "r72Body",
+ "errorState": [["set", "r72Rate", "abc"]],
+ "pools": {
+  "r72Rate": ["-5", "0", "0.5", "3", "8", "20", "100", "1000"],
+  "r72Years": ["0", "0.5", "1", "7", "10", "40"],
+  "r72Mult": ["1", "2", "3", "10", "1000000"],
+  "r72Amt": ["0", "1000", "10000", "2500000"],
+  "r72Goal": ["5000", "50000", "1000000000"],
+  "r72Infl": ["0", "3", "10"],
+  "r72Fee": ["0", "1", "20"],
+  "r72Age": ["0", "30", "70"],
+  "r72Until": ["25", "65", "120"],
+  "r72B": ["0", "6", "50"],
+  "r72C": ["1", "12", "200"]
+ }
+}

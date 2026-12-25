@@ -1,0 +1,19 @@
+{
+ "slug": "rule-of-72-calculator",
+ "hash": "045d4746b2ff8d44",
+ "shots": [
+  "rule-of-72-calculator-1-empty-mobile.png",
+  "rule-of-72-calculator-2-filled-mobile.png",
+  "rule-of-72-calculator-3-result-mobile.png",
+  "rule-of-72-calculator-4-advanced-mobile.png",
+  "rule-of-72-calculator-5-error-mobile.png",
+  "rule-of-72-calculator-6-after-chaos-mobile.png",
+  "rule-of-72-calculator-1-empty-desktop.png",
+  "rule-of-72-calculator-2-filled-desktop.png",
+  "rule-of-72-calculator-3-result-desktop.png",
+  "rule-of-72-calculator-4-advanced-desktop.png",
+  "rule-of-72-calculator-5-error-desktop.png",
+  "rule-of-72-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-25T08:16:21.020Z"
+}

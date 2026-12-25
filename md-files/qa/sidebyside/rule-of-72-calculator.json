@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-25",
+ "competitors": [
+  {
+   "name": "Omnicalculator",
+   "url": "https://www.omnicalculator.com/finance/rule-of-72",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "CalculatorSoup",
+   "url": "https://www.calculatorsoup.com/calculators/financial/rule-of-72-calculator.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Inch Calculator",
+   "url": "https://www.inchcalculator.com/rule-of-72-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Clark",
+   "url": "https://clark.com/rule-of-72-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "MiniWebtool",
+   "url": "https://miniwebtool.com/rule-of-72-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Good Calculators",
+   "url": "https://goodcalculators.com/rule-of-72-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a curve of how far off the 72, 70 and 69.3 rules are at every rate with a marker at the typed rate (none of the six pages opened shows this)",
+  "Visual: a doubling staircase and an exact-time against rule-of-72 chart (a doubling table and growth charts exist at MiniWebtool and Inch, so those two are parity)",
+  "Functional: any multiple (not only 2 or 3), a target amount, halving by inflation, fees and real buying power, doublings before a target age, two extra rates ranked, the best rule number for the typed rate",
+  "Functional: rates per year, month or day, four compounding choices, currency"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitor pages compared from their first screen plus the earlier 2026-12-25 full read",
+  "share link, embed and cite dropped with his Approve all"
+ ]
+}
