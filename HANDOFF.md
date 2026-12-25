@@ -1,6 +1,17 @@
-**NEWEST (2026-12-10, SESSION #32): v384 live; auto loan refinance + cash-out refinance DEPLOYED (c6891670). Read §000000000000002r first. Every other banner is history.**
+**NEWEST (2026-12-25, SESSION #37): v390 live. Read §000000000000002w first. Every other banner is history.**
 
-## 000000000000002v. SESSION #36 HANDOFF (2026-12-25) - READ FIRST
+## 000000000000002w. SESSION #37 HANDOFF (2026-12-25) - START HERE, everything below is history
+- LIVE v390, 272 pages. No Tax on Overtime /no-tax-on-overtime-calculator/ deployed (4e3ebbfd, Pages built, URL 200, IndexNow 272 + Bing manual done for it and /overtime-calculator/). Overtime page retitled to pay only.
+- Same release: app.js NUMCELL block + global CSS keep short amounts in tables on one line on phones; two content tables narrowed; final grade script error fixed.
+- Code: md-files/no-block.js + no-splice.js (run after edits), gen-noot-page.js; research calcthis-overtimerefund-research.md.
+- GSC only on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, property-tax, no-tax-on-overtime, overtime, then the older queue in the tracker.
+- Known, not fixed: some wide tables on older pages still scroll or reach past their box on phones; very large made-up numbers can wrap.
+- QA lesson: the gates do not catch amounts splitting in table cells or default-blue links; check both by script at 375px before the first handoff.
+- Not verified: real phone, other browsers, print, real clipboard, state treatment of overtime.
+- NEXT: roadmap 13e #17 mortgage payoff (check overlap first) or #18 present value, research report + approval first, or ask him.
+- First reply: "Synced: v390 live; no tax on overtime deployed; next calculator needs your pick from roadmap §13e."
+
+## 000000000000002v. SESSION #36 HANDOFF (2026-12-25)
 - LIVE v389, 271 pages. Property tax /property-tax-calculator/ deployed (d6ee68df, Pages built, URL 200, IndexNow + Bing done).
 - Code: md-files/pt-block.js + pt-splice.js (run after edits), gen-propertytax-page.js, data assets/data/property-tax.js (Census ACS 2020-2024, B25103 / B25077; refresh when a new 5-year release is out); research calcthis-propertytax-research.md.
 - GSC only on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, property-tax, then the older queue in the tracker.
