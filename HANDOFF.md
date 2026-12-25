@@ -1,6 +1,15 @@
 **NEWEST (2026-12-10, SESSION #32): v384 live; auto loan refinance + cash-out refinance DEPLOYED (c6891670). Read §000000000000002r first. Every other banner is history.**
 
-## 000000000000002r. START HERE — 2026-12-10 SESSION #32: REFINANCE PAGES LIVE v384
+## 000000000000002s. START HERE — 2026-12-25 SESSION #33: RULE OF 72 LIVE v385 — AUTHORITATIVE; every section and banner below is history
+
+- LIVE v385, 268 pages. `/rule-of-72-calculator/` commit 4e123948, Pages built, URL 200, IndexNow 268 URLs, Bing manual submit done.
+- GSC queue only on "Start queue": cash-out-refinance, then rule-of-72, then the older queue in md-files/calcthis-indexing-tracker.md.
+- Code: md-files/r72-block.js + r72-splice.js (styles live in the splice file) + gen-rule72-page.js.
+- Not verified: real phone, other browsers, print, real clipboard.
+- NEXT: ask him; roadmap §13e #13 raise onward, research report and approval first.
+- First reply: "Synced: v385 live; rule of 72 deployed; next calculator needs your pick from roadmap §13e."
+
+## 000000000000002r. (older, superseded) START HERE — 2026-12-10 SESSION #32: REFINANCE PAGES LIVE v384
 Both pages built, all gates passed, deployed, Pages built, URLs 200. Details: CLAUDE.md addendum 68 and md-files/calcthis-refinance-research.md. Pending: Bing manual submit (his sign-in), GSC queue on his word. NEXT: ask him which calculator (roadmap §13e #12 onward); research report first. Never commit calcthis logo.png / listings images/.
 
 **NEWEST (2026-12-09, SESSION #31): v383 asset version live (net worth v382 deployed). Refinance research approved ("i approve all"); NEXT = BUILD auto loan refinance then cash-out refinance. Read `HANDOFF.md` §000000000000002q (first numbered section below). Every other banner here is history.**

@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-10, session #32; full detail in `HANDOFF.md` §000000000000002r, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #33; full detail in `HANDOFF.md` §000000000000002s, read it before replying)
 
-- **State:** LIVE v384 release (asset version v384), 267 pages, auto loan refinance + cash-out refinance deployed (commit c6891670, Pages built, URLs 200). Bing manual submit pending (his sign-in); GSC only on "Start queue".
-- **Next job:** ask him, or roadmap §13e #12 onward (rule of 72, raise, break even, property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
-- **First reply:** exactly "Synced: v384 live; refinance pages deployed; next calculator needs your pick from roadmap §13e." Then work silently.
+- **State:** LIVE v385 (asset version v385), 268 pages, rule of 72 deployed (commit 4e123948, Pages built, URL 200). Bing manual submit done for it; GSC only on "Start queue".
+- **Next job:** ask him, or roadmap §13e #13 onward (raise, break even, property tax, overtime tax refund, mortgage payoff, present value). Each needs a research report and approval first.
+- **First reply:** exactly "Synced: v385 live; rule of 72 deployed; next calculator needs your pick from roadmap §13e." Then work silently.
 - Never commit `calcthis logo.png` / `listings images/`. Preflight for two new pages: run both slugs in ONE command.
 
 ### Standing rules (still in force)
@@ -242,8 +242,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v383 (v382 deploy) (live; loan payoff + car loan payoff 2026-12-08, 264 pages)
-- **Total pages:** 264 stamped at v381
+- **Asset version:** v385 (live; rule of 72 2026-12-25)
+- **Total pages:** 268 stamped at v385
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -346,6 +346,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 69 (2026-12-25, DEPLOYED v385 4e123948, Pages built, URL 200; Bing submitted, GSC pending): RULE OF 72 `/rule-of-72-calculator/` (#12 money roadmap)
+Research `md-files/calcthis-rule72-research.md` ("Approve all"; share link, embed, cite dropped). Source `md-files/r72-block.js` (engine `CalcThis.r72Engine`, init `CalcThis.initR72Calc`, ids `r72*`) + styles in `md-files/r72-splice.js` (run it after edits), generator `md-files/gen-rule72-page.js`. Gates PASS (217 oracle runs, final 154/42/56, viewed 12/12, parity, preflight dup 0.1%). He asked "100%?": checking states outside the gate screenshots found huge amounts splitting mid-number in the doubling table; fixed. Not verified: real phone, other browsers, print, real clipboard. NEXT: ask him (#13 raise).
 
 ## Last session addendum 68 (2026-12-10, DEPLOYED v384 c6891670, Pages built, URLs 200; Bing + GSC pending): AUTO LOAN REFINANCE `/auto-loan-refinance-calculator/` + CASH-OUT REFINANCE `/cash-out-refinance-calculator/` (#11 money roadmap)
 Research `md-files/calcthis-refinance-research.md` ("i approve all"). Engine `REFI-ENGINE` (`CalcThis.rfEngine`), init `CalcThis.initRefiCalc('auto'|'cash')` (ids `rf*`, block in app.js), css `REFI:CSS` (`p-rf`), generator `md-files/gen-refinance-pages.js`, source `md-files/rf-engine.js` + `rf-ui.js` (run `node md-files/rf-splice.js` after edits). Two-line balance chart with break-even, where-the-money-goes bar, clickable term ladder; auto: payoff on a date, shortest term keeping payment, rate for a savings goal, car value; cash: cash after closing, true cost, home equity loan comparison, max cash at LTV. Gates PASS (159/168 oracle runs, final 30/34/26 and 22/40/26, viewed 12/12, preflight dup 10.5%/10.9%; preflight of two pages needs ONE command). Not verified: real phone, other browsers, print, real clipboard; LTV program limits not built in; field-symbol overlap after a currency switch seen once in a screenshot (global component). NEXT: ask him.

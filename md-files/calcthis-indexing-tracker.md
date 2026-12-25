@@ -247,3 +247,5 @@ BING 2026-11-22 (second batch): 89 URLs submitted manually, all appear as "Today
 - GSC 2026-11-28 "Start queue": 11 REQUESTED and confirmed ("Indexing requested"): unit-price-calculator, anova-calculator, self-employment-tax-calculator, income-tax-calculator, income-tax-calculator/california, income-tax-calculator/texas, a1c-calculator, gmi-calculator, dog-age-calculator, cat-age-calculator, calories-burned-calculator. calories-burned-walking-calculator (Discovered - currently not indexed) -> Quota Exceeded. NEXT: calories-burned-walking-calculator, calories-burned-running-calculator, keto, net-carb, intermittent-fasting, bsa, dog-food, ffmi, bulking, weight-loss, weight-loss-percentage, max-heart-rate, caffeine-half-life, caffeine, fiber, creatine, vitamin-d, body-recomposition (all /<slug>-calculator/), inspect first.
 
 - 2026-12-03: roth-ira-calculator deployed v372 (IndexNow done); Bing manual submit + GSC request pending.
+
+- 2026-12-25 DEPLOYED v385 (4e123948, Pages built, URL 200, IndexNow 268 URLs HTTP 200): /rule-of-72-calculator/. Bing manual submit DONE 2026-12-25 (success). GSC pending: queue after cash-out-refinance.
