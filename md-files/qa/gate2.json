@@ -42,5 +42,6 @@
  "mortgage-payoff-calculator",
  "present-value-calculator",
  "net-present-value-calculator",
- "cd-calculator"
+ "cd-calculator",
+ "fers-retirement-calculator"
 ]

@@ -105,6 +105,7 @@ const PAGES = [
   { file: 'present-value-calculator/index.html',          slug: '/present-value-calculator/' },
   { file: 'net-present-value-calculator/index.html',          slug: '/net-present-value-calculator/' },
   { file: 'cd-calculator/index.html',          slug: '/cd-calculator/' },
+  { file: 'fers-retirement-calculator/index.html',          slug: '/fers-retirement-calculator/' },
   { file: 'car-loan-payoff-calculator/index.html',          slug: '/car-loan-payoff-calculator/' },
   { file: 'net-worth-calculator/index.html',          slug: '/net-worth-calculator/' },
   { file: 'auto-loan-refinance-calculator/index.html',          slug: '/auto-loan-refinance-calculator/' },

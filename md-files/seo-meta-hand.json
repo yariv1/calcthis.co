@@ -230,6 +230,10 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/fers-retirement-calculator/": {
+    "t": "FERS Retirement Calculator: Pension, Supplement, MRA",
+    "d": "FERS retirement calculator: type your birth date, service and high-3 to see your monthly annuity, supplement, MRA+10 reduction and survivor cost."
+  },
   "/cd-calculator/": {
     "t": "CD Calculator: APY, Interest, Early Withdrawal, Ladder",
     "d": "CD calculator: type the deposit, APY and term to see your balance at maturity, interest, early withdrawal cost and a CD ladder. Compare up to 3 CDs."

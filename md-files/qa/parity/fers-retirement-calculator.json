@@ -1,0 +1,371 @@
+{
+ "slug": "fers-retirement-calculator",
+ "research": "md-files/calcthis-fers-research.md",
+ "competitors": [
+  {
+   "name": "fedtools.com",
+   "url": "https://www.fedtools.com/calculators/fers-retirement-calculator",
+   "inputs": [
+    "high-3 salary",
+    "date of birth",
+    "Social Security at 62 monthly",
+    "retirement timing: specific date",
+    "retirement timing: target age",
+    "years of service: start date",
+    "years of service: total years",
+    "years of service: current plus future",
+    "retirement scenario: immediate",
+    "retirement scenario: MRA+10 reduced or postponed",
+    "retirement scenario: deferred",
+    "survivor benefit none 25% 50%",
+    "unused sick leave hours",
+    "military service with paid deposit",
+    "estimate my Social Security for me",
+    "decision planner: birth date",
+    "decision planner: service computation date",
+    "decision planner: planned retirement date",
+    "decision planner: three dates side by side",
+    "result: annual pension",
+    "result: monthly pension",
+    "result: multiplier applied",
+    "result: income replaced percent of high-3",
+    "result: early retirement reduction",
+    "result: survivor reduction",
+    "result: service credit and sick leave credit",
+    "result: minimum retirement age",
+    "result: eligibility verdict",
+    "share this result",
+    "free workbook by email"
+   ],
+   "openedLive": true,
+   "date": "2026-12-26"
+  },
+  {
+   "name": "fedpayscale.org",
+   "url": "https://fedpayscale.org/retirement/fers-calculator/",
+   "inputs": [
+    "year you were born",
+    "high-3 average salary",
+    "age at retirement years and months",
+    "years of creditable service and months",
+    "unused sick leave hours",
+    "survivor benefit none partial full",
+    "Social Security estimate at 62",
+    "result: annual annuity",
+    "result: monthly annuity",
+    "result: eligibility rule",
+    "result: your MRA",
+    "result: multiplier",
+    "result: service counted",
+    "result: early retirement reduction",
+    "result: FERS supplement",
+    "work out your salary link",
+    "print this estimate",
+    "MRA table by birth year",
+    "when you can retire table",
+    "cost-of-living text and FAQ"
+   ],
+   "openedLive": true,
+   "date": "2026-12-26"
+  },
+  {
+   "name": "fedratecalc.com",
+   "url": "https://fedratecalc.com/fers-retirement-calculator/",
+   "inputs": [
+    "date of birth",
+    "federal service start date",
+    "planned retirement date",
+    "high-3 average salary",
+    "high-3 helper from last three years of salary",
+    "military service years and months with deposit",
+    "unused sick leave hours",
+    "survivor benefit full partial none",
+    "special category tick box (1.7%)",
+    "Social Security benefit at 62",
+    "expected earnings after retirement",
+    "result: type of retirement",
+    "result: gross annual and monthly annuity",
+    "result: net monthly before taxes and FEHB",
+    "result: step by step computation",
+    "result: survivor monthly amount",
+    "result: supplement with earnings test and end date",
+    "result: compare retiring at MRA 60 and 62",
+    "result: earliest dates you qualify",
+    "result: cost-of-living note"
+   ],
+   "openedLive": true,
+   "date": "2026-12-26"
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "fedtools.com: high-3 salary",
+    "fedpayscale.org: high-3 average salary",
+    "fedratecalc.com: high-3 average salary"
+   ],
+   "status": "match",
+   "ids": [
+    "frsH3"
+   ]
+  },
+  {
+   "covers": [
+    "fedratecalc.com: high-3 helper from last three years of salary"
+   ],
+   "status": "match",
+   "ids": [
+    "frsY1",
+    "frsY2",
+    "frsY3",
+    "frsUse"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: date of birth",
+    "fedtools.com: decision planner: birth date",
+    "fedpayscale.org: year you were born",
+    "fedratecalc.com: date of birth"
+   ],
+   "status": "match",
+   "ids": [
+    "frsBirth"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: Social Security at 62 monthly",
+    "fedpayscale.org: Social Security estimate at 62",
+    "fedratecalc.com: Social Security benefit at 62"
+   ],
+   "status": "match",
+   "ids": [
+    "frsSSA"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: retirement timing: specific date",
+    "fedtools.com: retirement timing: target age",
+    "fedtools.com: decision planner: planned retirement date",
+    "fedpayscale.org: age at retirement years and months",
+    "fedratecalc.com: planned retirement date"
+   ],
+   "status": "match",
+   "ids": [
+    "frsRK",
+    "frsRet",
+    "frsRetAge"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: years of service: start date",
+    "fedtools.com: years of service: total years",
+    "fedtools.com: years of service: current plus future",
+    "fedtools.com: decision planner: service computation date",
+    "fedpayscale.org: years of creditable service and months",
+    "fedratecalc.com: federal service start date"
+   ],
+   "status": "match",
+   "ids": [
+    "frsSK",
+    "frsStart",
+    "frsYrs"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: retirement scenario: immediate",
+    "fedtools.com: retirement scenario: MRA+10 reduced or postponed",
+    "fedtools.com: retirement scenario: deferred",
+    "fedratecalc.com: result: type of retirement"
+   ],
+   "status": "exceed",
+   "ids": [
+    "frsTip",
+    "frsPost",
+    "frsPostT",
+    "frsNumT"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: survivor benefit none 25% 50%",
+    "fedpayscale.org: survivor benefit none partial full",
+    "fedratecalc.com: survivor benefit full partial none",
+    "fedtools.com: result: survivor reduction",
+    "fedratecalc.com: result: survivor monthly amount"
+   ],
+   "status": "exceed",
+   "ids": [
+    "frsSurv",
+    "frsSurvT"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: unused sick leave hours",
+    "fedpayscale.org: unused sick leave hours",
+    "fedratecalc.com: unused sick leave hours",
+    "fedtools.com: result: service credit and sick leave credit",
+    "fedpayscale.org: result: service counted"
+   ],
+   "status": "match",
+   "ids": [
+    "frsSick",
+    "frsNumT"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: military service with paid deposit",
+    "fedratecalc.com: military service years and months with deposit"
+   ],
+   "status": "match",
+   "ids": [
+    "frsMil"
+   ]
+  },
+  {
+   "covers": [
+    "fedratecalc.com: special category tick box (1.7%)"
+   ],
+   "status": "match",
+   "ids": [
+    "frsSpec"
+   ]
+  },
+  {
+   "covers": [
+    "fedratecalc.com: expected earnings after retirement",
+    "fedratecalc.com: result: supplement with earnings test and end date",
+    "fedpayscale.org: result: FERS supplement"
+   ],
+   "status": "exceed",
+   "ids": [
+    "frsEarn",
+    "frsExempt",
+    "frsNumT"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: decision planner: three dates side by side",
+    "fedratecalc.com: result: compare retiring at MRA 60 and 62",
+    "fedratecalc.com: result: earliest dates you qualify"
+   ],
+   "status": "exceed",
+   "ids": [
+    "frsEarlyT",
+    "frsChart2"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: result: annual pension",
+    "fedtools.com: result: monthly pension",
+    "fedtools.com: result: multiplier applied",
+    "fedtools.com: result: income replaced percent of high-3",
+    "fedtools.com: result: early retirement reduction",
+    "fedtools.com: result: minimum retirement age",
+    "fedtools.com: result: eligibility verdict",
+    "fedpayscale.org: result: annual annuity",
+    "fedpayscale.org: result: monthly annuity",
+    "fedpayscale.org: result: eligibility rule",
+    "fedpayscale.org: result: your MRA",
+    "fedpayscale.org: result: multiplier",
+    "fedpayscale.org: result: early retirement reduction",
+    "fedratecalc.com: result: gross annual and monthly annuity",
+    "fedratecalc.com: result: net monthly before taxes and FEHB"
+   ],
+   "status": "match",
+   "ids": [
+    "frsBig",
+    "frsNumT",
+    "frsTip"
+   ]
+  },
+  {
+   "covers": [
+    "fedratecalc.com: result: step by step computation"
+   ],
+   "status": "match",
+   "ids": [
+    "frsHow"
+   ]
+  },
+  {
+   "covers": [
+    "fedpayscale.org: print this estimate"
+   ],
+   "status": "match",
+   "ids": [
+    "frsPrint"
+   ]
+  },
+  {
+   "covers": [
+    "fedpayscale.org: MRA table by birth year",
+    "fedpayscale.org: when you can retire table"
+   ],
+   "status": "match",
+   "ids": [
+    "frsWhen"
+   ]
+  },
+  {
+   "covers": [
+    "fedpayscale.org: cost-of-living text and FAQ",
+    "fedratecalc.com: result: cost-of-living note"
+   ],
+   "status": "exceed",
+   "ids": [
+    "frsColaH",
+    "frsInf",
+    "frsColaT"
+   ]
+  },
+  {
+   "covers": [
+    "fedtools.com: estimate my Social Security for me"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "covers": [
+    "fedtools.com: share this result"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "covers": [
+    "fedtools.com: free workbook by email"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "covers": [
+    "fedpayscale.org: work out your salary link"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-26"
+   }
+  }
+ ]
+}

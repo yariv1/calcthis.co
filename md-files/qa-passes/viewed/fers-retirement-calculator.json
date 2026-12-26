@@ -1,0 +1,19 @@
+{
+ "slug": "fers-retirement-calculator",
+ "hash": "1aa3c27b488a4363",
+ "shots": [
+  "fers-retirement-calculator-1-empty-mobile.png",
+  "fers-retirement-calculator-2-filled-mobile.png",
+  "fers-retirement-calculator-3-result-mobile.png",
+  "fers-retirement-calculator-4-advanced-mobile.png",
+  "fers-retirement-calculator-5-error-mobile.png",
+  "fers-retirement-calculator-6-after-chaos-mobile.png",
+  "fers-retirement-calculator-1-empty-desktop.png",
+  "fers-retirement-calculator-2-filled-desktop.png",
+  "fers-retirement-calculator-3-result-desktop.png",
+  "fers-retirement-calculator-4-advanced-desktop.png",
+  "fers-retirement-calculator-5-error-desktop.png",
+  "fers-retirement-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-26T17:06:20.725Z"
+}

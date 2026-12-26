@@ -1,0 +1,12 @@
+{
+ "slug": "fers-retirement-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "1aa3c27b488a4363",
+ "at": "2026-12-26T17:09:05.184Z",
+ "results": {
+  "silent": "ok   fers-retirement-calculator  fields 14",
+  "duplicate": "most overlap 0.1% with /loan-payoff-calculator/ (limit 12%)",
+  "registration": "sitemap urls 277 | fers-retirement-calculator cards 1 inbound 276 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-26",
+ "competitors": [
+  {
+   "name": "fedtools.com",
+   "url": "https://www.fedtools.com/calculators/fers-retirement-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "fedpayscale.org",
+   "url": "https://fedpayscale.org/retirement/fers-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "fedratecalc.com",
+   "url": "https://fedratecalc.com/fers-retirement-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a timeline from age 50 to 72 marking your MRA, 60 and 62, your annuity bar, the supplement bar and the cost-of-living years, plus bars of the annuity at each date you first qualify; none of the three draws anything",
+  "Functional: what one more year does (up to 3 years later: age, type, annuity, supplement), the survivor benefit in dollars for no / 25% / 50% side by side with the spouse amount, the table of ages to start a reduced MRA+10 annuity, annuity with cost-of-living increases from your own inflation rate, and a monthly income table before and after 62 with Social Security and TSP; no checked competitor has these",
+  "Functional: three-year high-3 helper, earnings test on the supplement with the end date, special category with its early ages, military deposit, copy and print, every typed field explains itself",
+  "Anchor typed side by side with FedTools: 95,000 high-3, 30 years, age 62 = $31,350 a year; the same eligibility and MRA tables as FedPayscale and FedRateCalc"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "OPM Federal Ballpark Estimator wizard not driven (multi-step form, inputs not listed)",
+  "OPM rounds the monthly annuity down to whole dollars and counts age as reached the day before the birthday (both from FedRateCalc, not read on an OPM page): this page does not round and counts age on the last day",
+  "FedRateCalc paid planner (FEHB / FEGLI 5-year check) not matched",
+  "supplement for special categories not worked out",
+  "sick leave 2,087 hours = 1 year and the 2% COLA band are from competitors, not read on opm.gov",
+  "2027 Social Security earnings limit typed by the user (not read)"
+ ]
+}

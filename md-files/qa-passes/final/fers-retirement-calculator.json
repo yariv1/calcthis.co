@@ -1,0 +1,14 @@
+{
+ "slug": "fers-retirement-calculator",
+ "pass": true,
+ "at": "2026-12-26T17:06:25.503Z",
+ "passHash": "1aa3c27b488a4363",
+ "scriptHash": "f8fbd3351b23d2d0",
+ "cats": {
+  "textVsTool": 84,
+  "extremes": 36,
+  "visual": 42
+ },
+ "runs": 58,
+ "fails": []
+}
