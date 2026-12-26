@@ -244,8 +244,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v391 (live; mortgage payoff calculator 2026-12-26)
-- **Total pages:** 273 stamped at v391
+- **Asset version:** v392 (live; present value + net present value 2026-12-26)
+- **Total pages:** 275 stamped at v392
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -348,6 +348,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 75 (2026-12-26, DEPLOYED v392 7b1e90f1, Pages built, both URLs 200; Bing pending, GSC pending): PRESENT VALUE `/present-value-calculator/` + NET PRESENT VALUE `/net-present-value-calculator/` (#18)
+Research `md-files/calcthis-presentvalue-research.md` ("I approve all"; share, embed, save/reload dropped). Engines `CalcThis.prvEngine` (block PRESENTV, ids `prv*`, `md-files/prv-block.js` + `prv-splice.js`, generator `gen-presentvalue-page.js`) and `CalcThis.npvEngine` (block NETPV, ids `npv*`, `npv-block.js` + `npv-splice.js`, `gen-npv-page.js`); currency pickers `prvCur`/`npvCur`. PV: solve any of pv/fv/pmt/rate/n, lump + payments + perpetuity, inflation, cost of waiting, every-payment table. NPV: rows in years/quarters/months, all IRRs, MIRR, payback + discounted, PI, ROI, sensitivity, paste a column. Gates PASS both (270 / 248 oracle runs, final 80/32/38 and 86/32/42, viewed 12/12, preflight dup 1.5%). Not built: XNPV dated flows, compare projects, rows above 60. Not verified: real phone, other browsers, print, real clipboard. NEXT: ask him.
 
 ## Last session addendum 74 (2026-12-26, DEPLOYED v391 6089d637, Pages built, URL 200; Bing pending, GSC pending): MORTGAGE PAYOFF `/mortgage-payoff-calculator/` (#17)
 Research `md-files/calcthis-mortgagepayoff-research.md` ("approve all"; Omni share result, Ramsey ads and lead forms dropped). Engine `CalcThis.mpEngine` on `lpEngine` (block `MPAY`, ids `mp*`, css `p-mp`, currency `mpCur`), source `md-files/mp-block.js` + `mp-splice.js` (run after edits), generator `md-files/gen-mortgagepayoff-page.js`. PMI dates, full payment, recast, invest vs extra, refinance, extra start date via `ones`. Gates PASS (215 oracle runs, final 104/34/26, viewed 12/12, preflight dup 3.7%). Faults found by gates and fixed: duplicate ids, optional-looking required field, nowrap date columns, silent one-time-month field (placeholder equal to default), missing whole-loan totals. Not verified: real phone, other browsers, print, real clipboard, FHA/VA PMI, recast fees.
