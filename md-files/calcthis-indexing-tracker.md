@@ -8,6 +8,8 @@ _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.
 
 **2026-12-25 (v387): NEW PAGE /break-even-calculator/. DEPLOYED v387 (commit c4b98e88, Pages built, URL 200, IndexNow 270 URLs HTTP 200). Bing manual submit DONE. GSC on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, then the queue below.**
 
+**GSC 2026-12-26 "Start queue": 0 requested. /no-tax-on-overtime-calculator/ -> "Quota Exceeded" on the first request (status: URL unknown to Google, no referring sitemap detected). NEXT, when the quota resets: no-tax-on-overtime, overtime (re-request), property-tax + break-even (check status first), time-average, then the 2026-12-25 queue.**
+
 ## ===== GSC STATUS — consolidated 2026-11-07 (THIS BLOCK IS AUTHORITATIVE; the dated notes below are history) =====
 **DONE ("Indexing requested"):** tips + random numbers + sales tax (CA, TX, NYC, FL, car, chicago, los-angeles, las-vegas, michigan, virginia, north-carolina) + paycheck hub + new-york-city + 18 unit pairs + paycheck states new-jersey, ohio, massachusetts, maryland, wisconsin, indiana, oregon (the last 11 requested on 2026-11-07; quota hit on the 12th).
 **TODO, in this order:**

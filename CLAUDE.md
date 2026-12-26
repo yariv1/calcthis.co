@@ -220,13 +220,14 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-25, session #37; full detail in `HANDOFF.md` §000000000000002w, read it before replying)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #38; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v390 (asset version v390), 272 pages, No Tax on Overtime calculator deployed (commit 4e3ebbfd, Pages built, URL 200). Bing done; GSC only on "Start queue".
-- **Next job:** ask him, or roadmap §13e #17 onward (mortgage payoff, present value). Each needs a research report and approval first.
-- **First reply:** exactly "Synced: v390 live; no tax on overtime deployed; next calculator needs your pick from roadmap §13e." Then work silently.
-- **Never offer deploy while any known fault is open**; before the first handoff also script-check at 375px that no amount splits in a table cell and no table is wider than the screen, with worked-example and result tables filled.
-- Never commit `calcthis logo.png` / `listings images/`. Preflight for two new pages: run both slugs in ONE command.
+- **State:** LIVE v390, 272 pages. Nothing half-built, nothing waiting for deploy.
+- **THE JOB:** mortgage payoff calculator RESEARCH REPORT (roadmap §13e #17). The research is already approved (do not ask again); building is not. The report must solve the overlap with `/loan-payoff-calculator/`. Steps: HANDOFF.md §2.
+- **First reply:** exactly "Synced: v390 live; starting the mortgage payoff research." Then work silently until the report.
+- GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
+- **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
+- Never commit `calcthis logo.png` / `listings images/`.
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).
