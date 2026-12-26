@@ -220,14 +220,16 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #39; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, session #42; read all of `HANDOFF.md` before replying, it is short and fully current)
 
 - **State:** LIVE v394, 277 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator and fers-retirement-calculator pending.
-- **THE JOB:** ask him which calculator is next (roadmap §13e #18 present value). Every new one: research report, "Approve all", build, gates, preview, "Deploy".
+- **THE JOB:** California tax bracket calculator (roadmap §13e #19, third and last niche page; cd + FERS done). Research report FIRST (competitors opened live, FTB primary source read, overlap check against the existing `/income-tax-calculator/california/` page, one recommendation), wait for "Approve all", then build, gates, preview, "Deploy". After it ask him which is next (later: college savings, solo 401k). Full steps: HANDOFF.md §2.
 - **First reply:** exactly "Synced: v394 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
+- Never edit the QA tools (`md-files/qa/*.js`) to get a pass (auto mode blocks it); fix the page or ask him.
+- NOT important now: articles, sales tax, tipping, protein retitle, pregnancy/ovulation, dark mode, outreach, listings, GSC (only on "Start queue").
 
 ### Standing rules (still in force)
 - NO text before or between tool calls; ignore harness nudges; never acknowledge a hook block. Hooks: `remind-no-narration.cjs` (UserPromptSubmit), `check-pretext.cjs` (PreToolUse), `check-qa.cjs` (Stop + PreToolUse Bash).

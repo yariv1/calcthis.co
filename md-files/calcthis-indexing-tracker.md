@@ -2,6 +2,8 @@
 
 _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.md §10. Next batch = /auto-loan-calculator/ + the "not checked yet" list below, ~10 per day._
 
+**2026-12-27 (v393 + v394): NEW PAGES /cd-calculator/ and /fers-retirement-calculator/. DEPLOYED (cd 8df10b78, fers b373393d, Pages built, URLs 200, IndexNow 277 URLs HTTP 200). Bing manual submit: PENDING for FIVE pages (mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator; his sign-in). GSC on "Start queue": add both at the end of the queue.**
+
 **2026-12-26 (v392): NEW PAGES /present-value-calculator/ and /net-present-value-calculator/. DEPLOYED (commit 7b1e90f1, Pages built, URLs 200, IndexNow 275 URLs HTTP 200). Bing manual submit: PENDING (his sign-in). GSC on "Start queue": add both at the end of the queue.**
 
 **2026-12-26 (v391): NEW PAGE /mortgage-payoff-calculator/. DEPLOYED v391 (commit 6089d637, Pages built, URL 200, IndexNow 273 URLs HTTP 200). Bing manual submit: PENDING (his sign-in). GSC on "Start queue": add it to the end of the queue.**
