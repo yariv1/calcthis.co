@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #39; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v391, 273 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff pending.
+- **State:** LIVE v392, 275 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value and net-present-value pending.
 - **THE JOB:** ask him which calculator is next (roadmap §13e #18 present value). Every new one: research report, "Approve all", build, gates, preview, "Deploy".
-- **First reply:** exactly "Synced: v391 live; ready for the next calculator." Then work silently.
+- **First reply:** exactly "Synced: v392 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
