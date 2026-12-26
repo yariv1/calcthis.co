@@ -1,0 +1,255 @@
+{
+ "slug": "cd-calculator",
+ "research": "md-files/calcthis-cd-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/cd-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "initial deposit",
+    "interest rate",
+    "compound annually (APY)",
+    "compound semiannually",
+    "compound quarterly",
+    "compound monthly (APR)",
+    "compound continuously",
+    "term in years",
+    "term in months",
+    "marginal tax rate",
+    "result: end balance",
+    "result: total interest",
+    "bar of deposit versus interest",
+    "accumulation chart",
+    "annual schedule",
+    "monthly schedule",
+    "print",
+    "interest share of the balance percentage"
+   ]
+  },
+  {
+   "name": "nerdwallet.com",
+   "url": "https://www.nerdwallet.com/banking/calculators/cd-calculator",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "deposit amount",
+    "APY",
+    "term length",
+    "term unit months or years",
+    "result: total interest",
+    "result: ending balance",
+    "interest line",
+    "partner CD offers",
+    "glossary"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/cd",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "deposit amount",
+    "interest rate",
+    "term in weeks",
+    "term in months",
+    "term in years",
+    "term in years and months",
+    "compounding frequency yearly to daily",
+    "currency per box",
+    "result: final balance",
+    "result: interest earned",
+    "share result",
+    "reload calculator",
+    "clear all changes",
+    "compounding weekly"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net: initial deposit",
+    "nerdwallet.com: deposit amount",
+    "omnicalculator.com: deposit amount"
+   ],
+   "status": "match",
+   "ids": [
+    "cxDep"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: interest rate",
+    "nerdwallet.com: APY",
+    "omnicalculator.com: interest rate",
+    "calculator.net: compound annually (APY)",
+    "calculator.net: compound monthly (APR)"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cxRate",
+    "cxKind"
+   ],
+   "note": "APY by default, stated rate on a switch, both converted in the note under the box"
+  },
+  {
+   "covers": [
+    "calculator.net: compound semiannually",
+    "calculator.net: compound quarterly",
+    "calculator.net: compound continuously",
+    "omnicalculator.com: compounding frequency yearly to daily",
+    "omnicalculator.com: compounding weekly"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cxComp"
+   ],
+   "note": "six options including daily and continuous"
+  },
+  {
+   "covers": [
+    "calculator.net: term in years",
+    "calculator.net: term in months",
+    "nerdwallet.com: term length",
+    "nerdwallet.com: term unit months or years",
+    "omnicalculator.com: term in months",
+    "omnicalculator.com: term in years",
+    "omnicalculator.com: term in years and months"
+   ],
+   "status": "match",
+   "ids": [
+    "cxTerm",
+    "cxTU"
+   ],
+   "note": "any number in months or years, such as 18 months or 1.5 years"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: term in weeks"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "note": "months cover it",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-27"
+   }
+  },
+  {
+   "covers": [
+    "calculator.net: marginal tax rate"
+   ],
+   "status": "match",
+   "ids": [
+    "cxTax"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: end balance",
+    "nerdwallet.com: result: ending balance",
+    "omnicalculator.com: result: final balance"
+   ],
+   "status": "match",
+   "ids": [
+    "cxBig",
+    "cxSub"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: total interest",
+    "nerdwallet.com: result: total interest",
+    "omnicalculator.com: result: interest earned",
+    "nerdwallet.com: interest line"
+   ],
+   "status": "match",
+   "ids": [
+    "cxNumT",
+    "cxTip"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: bar of deposit versus interest",
+    "calculator.net: accumulation chart",
+    "calculator.net: interest share of the balance percentage"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cxChart"
+   ],
+   "note": "balance line with the deposit line, plus the cash-out penalty gap"
+  },
+  {
+   "covers": [
+    "calculator.net: annual schedule",
+    "calculator.net: monthly schedule"
+   ],
+   "status": "match",
+   "ids": [
+    "cxSchT",
+    "cxEvery"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: print"
+   ],
+   "status": "match",
+   "ids": [
+    "cxCopyTxt"
+   ],
+   "note": "Copy result button for the sentence; the browser prints the page"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency per box"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cxCur"
+   ],
+   "note": "one searchable picker for 150 currencies at the top of the card"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result",
+    "omnicalculator.com: reload calculator",
+    "omnicalculator.com: clear all changes"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "note": "share link dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-27"
+   }
+  },
+  {
+   "covers": [
+    "nerdwallet.com: partner CD offers"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "note": "partner offers dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-27"
+   }
+  },
+  {
+   "covers": [
+    "nerdwallet.com: glossary"
+   ],
+   "status": "exceed",
+   "ids": [
+    "cxFormula"
+   ],
+   "note": "formula, worked example and plain explanations in the text below the tool"
+  }
+ ]
+}

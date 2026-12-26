@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-27",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/cd-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "nerdwallet.com",
+   "url": "https://www.nerdwallet.com/banking/calculators/cd-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/cd",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a balance line over the term with the early-withdrawal penalty gap shaded and your cash-out month marked, and side-by-side bars comparing up to 3 CDs; calculator.net draws a plain accumulation chart, NerdWallet and Omnicalculator draw nothing",
+  "Functional: early withdrawal result with the penalty typed as months of interest and the break-even months for moving the money to a higher-rate CD; no competitor checked has it",
+  "Functional: up to 3 CDs of different length compared over the same time with the shorter ones renewed at a rate you pick, a CD ladder with blended APY, APY and stated rate both shown, deposit or APY needed for a goal, interest paid out monthly, inflation and tax, FDIC limit flag",
+  "Anchors typed side by side with calculator.net: 10,000 at 5% for 3 years = 11,576.25"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "Bankrate CD calculator unread (human-verification page, not bypassed)",
+  "legal minimum early-withdrawal penalty unread: the page takes it as typed months of interest",
+  "share link, partner offers and weeks term dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": [
+  "Omnicalculator offers weekly compounding: added",
+  "calculator.net shows the interest share of the balance: added as a row"
+ ]
+}

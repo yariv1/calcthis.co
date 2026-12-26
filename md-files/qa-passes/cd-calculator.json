@@ -1,0 +1,36 @@
+{
+ "slug": "cd-calculator",
+ "pass": true,
+ "at": "2026-12-26T13:17:49.922Z",
+ "hash": "c290b73acaf0f9aa",
+ "viewports": {
+  "mobile": {
+   "steps": 3154,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 3154,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 252,
+  "fails": [],
+  "cmp": 11238
+ },
+ "shots": [
+  "md-files/qa-passes/shots/cd-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/cd-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/cd-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/cd-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/cd-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/cd-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/cd-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/cd-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/cd-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/cd-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/cd-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/cd-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

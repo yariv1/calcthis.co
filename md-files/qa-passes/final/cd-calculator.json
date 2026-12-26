@@ -1,0 +1,14 @@
+{
+ "slug": "cd-calculator",
+ "pass": true,
+ "at": "2026-12-26T13:19:02.608Z",
+ "passHash": "c290b73acaf0f9aa",
+ "scriptHash": "f88631abdae89111",
+ "cats": {
+  "textVsTool": 78,
+  "extremes": 36,
+  "visual": 44
+ },
+ "runs": 46,
+ "fails": []
+}

@@ -148,6 +148,7 @@
         { "@type": "WebApplication", "name": "Mortgage Payoff Calculator", "url": "https://calcthis.co/mortgage-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Present Value Calculator", "url": "https://calcthis.co/present-value-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Net Present Value Calculator", "url": "https://calcthis.co/net-present-value-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "CD Calculator", "url": "https://calcthis.co/cd-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Car Loan Payoff Calculator", "url": "https://calcthis.co/car-loan-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Net Worth Calculator", "url": "https://calcthis.co/net-worth-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Auto Loan Refinance Calculator", "url": "https://calcthis.co/auto-loan-refinance-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -188,7 +189,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=392">
+<link rel="stylesheet" href="/assets/style.css?v=393">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -375,6 +376,7 @@
           <a href="/mortgage-payoff-calculator/">Mortgage Payoff</a>
           <a href="/present-value-calculator/">Present Value</a>
           <a href="/net-present-value-calculator/">Net Present Value</a>
+          <a href="/cd-calculator/">CD</a>
           <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
           <a href="/net-worth-calculator/">Net Worth</a>
           <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
@@ -2230,6 +2232,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/cd-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="18" rx="3" stroke="#37503F" stroke-width="2"/><path d="M5 13h22M10 20h5" stroke="#B5761F" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <h3>CD Calculator</h3>
+      <p>Balance, interest, early withdrawal and a CD ladder.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/net-present-value-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#37503F" stroke-width="2"/><path d="M16 9v7l5 3" stroke="#B5761F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2717,6 +2730,7 @@
           <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff</a><span> — when your mortgage ends, what extra payments save and the month PMI can be cancelled</span></li>
           <li><a href="/present-value-calculator/">Present Value</a><span> — what a future amount or stream of payments is worth today</span></li>
           <li><a href="/net-present-value-calculator/">Net Present Value</a><span> — net present value, IRR and payback of a project</span></li>
+          <li><a href="/cd-calculator/">CD</a><span> — certificate of deposit balance, early withdrawal and ladder</span></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff</a><span> — months left on your auto loan, today’s payoff and your car’s value against it</span></li>
           <li><a href="/net-worth-calculator/">Net Worth</a><span> — assets minus debts, liquid net worth, equity, a projection and a US comparison</span></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Refinance</a><span> — new car payment, interest saved, break-even and payoff amount</span></li>
@@ -2849,6 +2863,7 @@
           <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
           <li><a href="/present-value-calculator/">Present Value Calculator</a></li>
           <li><a href="/net-present-value-calculator/">Net Present Value Calculator</a></li>
+          <li><a href="/cd-calculator/">CD Calculator</a></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
           <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
@@ -3105,7 +3120,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=392"></script>
+<script src="/assets/app.js?v=393"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

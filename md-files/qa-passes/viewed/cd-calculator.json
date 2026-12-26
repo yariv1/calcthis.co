@@ -1,0 +1,19 @@
+{
+ "slug": "cd-calculator",
+ "hash": "c290b73acaf0f9aa",
+ "shots": [
+  "cd-calculator-1-empty-mobile.png",
+  "cd-calculator-2-filled-mobile.png",
+  "cd-calculator-3-result-mobile.png",
+  "cd-calculator-4-advanced-mobile.png",
+  "cd-calculator-5-error-mobile.png",
+  "cd-calculator-6-after-chaos-mobile.png",
+  "cd-calculator-1-empty-desktop.png",
+  "cd-calculator-2-filled-desktop.png",
+  "cd-calculator-3-result-desktop.png",
+  "cd-calculator-4-advanced-desktop.png",
+  "cd-calculator-5-error-desktop.png",
+  "cd-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-26T13:18:49.461Z"
+}

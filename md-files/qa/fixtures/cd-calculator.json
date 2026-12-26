@@ -1,0 +1,337 @@
+{
+ "slug": "cd-calculator",
+ "bodyClass": "p-cx",
+ "blocks": [
+  "CDEP"
+ ],
+ "result": {
+  "big": "cxBig",
+  "body": "cxBody",
+  "hint": "cxHint"
+ },
+ "required": [
+  "cxRate",
+  "cxDep",
+  "cxTerm"
+ ],
+ "fill": [
+  [
+   "click",
+   "cxClear"
+  ],
+  [
+   "seg",
+   "cxKind",
+   "apy"
+  ],
+  [
+   "seg",
+   "cxTU",
+   "months"
+  ],
+  [
+   "set",
+   "cxPay",
+   "comp"
+  ],
+  [
+   "set",
+   "cxComp",
+   "monthly"
+  ],
+  [
+   "set",
+   "cxRate",
+   "5"
+  ],
+  [
+   "set",
+   "cxDep",
+   "10000"
+  ],
+  [
+   "set",
+   "cxTerm",
+   "36"
+  ]
+ ],
+ "optionalSamples": {
+  "cxStart": [
+   "2027-01-15",
+   "1/15/2027"
+  ],
+  "cxTax": [
+   "24",
+   "0"
+  ],
+  "cxInf": [
+   "3"
+  ],
+  "cxGoal": [
+   "15000"
+  ],
+  "cxEw": [
+   "12",
+   "6"
+  ],
+  "cxPen": [
+   "3",
+   "0"
+  ],
+  "cxNew": [
+   "6"
+  ],
+  "cxRen": [
+   "3.5"
+  ],
+  "cxRenT": [
+   "12"
+  ],
+  "cxB": [
+   "4.5"
+  ],
+  "cxBT": [
+   "24"
+  ],
+  "cxC": [
+   "4.1"
+  ],
+  "cxCT": [
+   "6"
+  ],
+  "cxRoll": [
+   "3"
+  ],
+  "cxLadTot": [
+   "50000"
+  ],
+  "cxLadR": [
+   "4.2,4.1,4.0,3.9,3.8"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "cxKind",
+    "apr"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cxKind",
+    "apr"
+   ],
+   [
+    "set",
+    "cxComp",
+    "daily"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cxKind",
+    "apr"
+   ],
+   [
+    "set",
+    "cxComp",
+    "weekly"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cxKind",
+    "apr"
+   ],
+   [
+    "set",
+    "cxComp",
+    "cont"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "cxTU",
+    "years"
+   ],
+   [
+    "set",
+    "cxTerm",
+    "3"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "set",
+    "cxPay",
+    "out"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "set",
+    "cxStart",
+    "2027-01-31"
+   ],
+   [
+    "set",
+    "cxTax",
+    "24"
+   ],
+   [
+    "set",
+    "cxInf",
+    "3"
+   ],
+   [
+    "set",
+    "cxGoal",
+    "15000"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "set",
+    "cxEw",
+    "12"
+   ],
+   [
+    "set",
+    "cxPen",
+    "3"
+   ],
+   [
+    "set",
+    "cxNew",
+    "6"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "set",
+    "cxRen",
+    "3.5"
+   ],
+   [
+    "set",
+    "cxRenT",
+    "12"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "set",
+    "cxB",
+    "4.5"
+   ],
+   [
+    "set",
+    "cxBT",
+    "24"
+   ],
+   [
+    "set",
+    "cxC",
+    "4.1"
+   ],
+   [
+    "set",
+    "cxCT",
+    "6"
+   ],
+   [
+    "set",
+    "cxRoll",
+    "3"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "set",
+    "cxLadTot",
+    "50000"
+   ],
+   [
+    "set",
+    "cxLadN",
+    "4"
+   ],
+   [
+    "set",
+    "cxLadR",
+    "4.2,4.1,4.0,3.9"
+   ]
+  ],
+  [
+   [
+    "click",
+    "cxAdvBtn"
+   ],
+   [
+    "click",
+    "cxEvery"
+   ]
+  ]
+ ],
+ "scrollTo": "cxBody",
+ "errorState": [
+  [
+   "set",
+   "cxRate",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "cxRate": [
+   "0",
+   "0.5",
+   "4.25",
+   "5",
+   "12",
+   "100"
+  ],
+  "cxDep": [
+   "1",
+   "100",
+   "10000",
+   "250000",
+   "9999999"
+  ],
+  "cxTerm": [
+   "1",
+   "6",
+   "12",
+   "36",
+   "60"
+  ]
+ }
+}

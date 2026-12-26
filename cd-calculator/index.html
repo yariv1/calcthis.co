@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CD Calculator: APY, Interest, Early Withdrawal, Ladder</title>
+<meta name="description" content="CD calculator: type the deposit, APY and term to see your balance at maturity, interest, early withdrawal cost and a CD ladder. Compare up to 3 CDs.">
+<link rel="canonical" href="https://calcthis.co/cd-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CD Calculator: APY, Interest, Early Withdrawal, Ladder">
+<meta property="og:description" content="CD calculator: type the deposit, APY and term to see your balance at maturity, interest, early withdrawal cost and a CD ladder. Compare up to 3 CDs.">
+<meta property="og:url" content="https://calcthis.co/cd-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=393">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CD Calculator",
+  "url": "https://calcthis.co/cd-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free CD calculator: the balance at maturity and interest of a certificate of deposit from the deposit, APY or stated rate and term, the cost of withdrawing early with the break-even for moving the money, up to three CDs compared over the same time, a CD ladder, tax, inflation and the deposit or APY needed for a goal."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate CD interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Balance = deposit × (1 + APY)^(years). For $10,000 at 5% APY for 3 years that is $11,576.25, so the interest is $1,576.25. If you only know the stated rate, choose Stated rate and the compounding: 5% compounded monthly is 5.12% APY and gives $11,614.72."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between APY and the stated rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The stated rate (APR) is the yearly rate before compounding. The APY includes compounding, so it is the amount you actually earn in a year: 5% compounded monthly is 5.12% APY. Banks advertise the APY, which is why the calculator takes it by default."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost to withdraw from a CD early?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Banks usually keep some months of interest, and the number is in your account terms. The calculator takes it as a number of months of interest. For $10,000 at 5% APY for 3 years, cashing out after 12 months with a 3-month penalty gives you $10,377.78 instead of $11,576.25 at maturity. Closing before interest is credited can also forfeit it (CFPB)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it worth breaking a CD for a higher rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on how long the higher rate lasts. Type the month you cash out, the penalty and the new APY: in the example, moving to a 6% CD after the penalty needs about 14.8 months to catch up. If the time left is shorter than that, staying is better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a CD insured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CDs at FDIC-insured banks are covered up to $250,000 per depositor, per bank, per ownership category (FDIC). The calculator tells you when a USD deposit is over that limit at one bank."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to take the interest monthly or leave it in the CD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leaving it in earns interest on interest, so you end with more: $11,576.25 against $11,466.68 in total when $40.74 a month is paid out on $10,000. Paid-out interest is cash you can use while the CD runs. Choose it under Go advanced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a CD ladder work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You split the money into CDs with different terms, such as 1 to 5 years, so one CD matures every year. Splitting $50,000 into 5 equal CDs at 4.20%, 4.10%, 4.00%, 3.90%, 3.80% gives an average APY of 4.00% and $10,420.00 coming due after the first year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is better, a short or a long CD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare them over the same time. A 1-year CD at 5% renewed at 3% against a 2-year CD at 4.5% for $10,000 ends the 2 years at $10,815.00 and $10,920.25. The answer flips with the renewal rate, which you can change in Go advanced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a CD calculator and a compound interest calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CD has a fixed term, a fixed APY and a maturity date, and you may pay a penalty to leave early. This page is built around those. For deposits you keep adding to, use the compound interest calculator."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CD Calculator",
+      "item": "https://calcthis.co/cd-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="CD Calculator: APY, Interest, Early Withdrawal, Ladder">
+<meta name="twitter:description" content="CD calculator: type the deposit, APY and term to see your balance at maturity, interest, early withdrawal cost and a CD ladder. Compare up to 3 CDs.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-cx">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-overtime-calculator/">No Tax on Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/">Raise</a>
+          <a href="/break-even-calculator/">Break Even</a>
+          <a href="/property-tax-calculator/">Property Tax</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/mortgage-payoff-calculator/">Mortgage Payoff</a>
+          <a href="/present-value-calculator/">Present Value</a>
+          <a href="/net-present-value-calculator/">Net Present Value</a>
+          <a href="/cd-calculator/" class="current">CD</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">What will your CD be worth?</div>
+    <h1>CD Calculator</h1>
+    <p>Type the deposit, the APY and the term. $10,000 in a 3-year CD at 5% APY grows to <strong>$11,576.25</strong>, $1,576.25 of interest. Go advanced to see what cashing out early costs, compare up to 3 CDs and plan a CD ladder.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="sl-head"><h2 class="card-h2">Your CD</h2><div class="csel sl-cur" id="cxCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><label class="lab" for="cxDep">Deposit <span class="unit">$</span></label><div class="inp"><input id="cxDep" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div></div><p class="av-note" id="cxDepNote" style="display:none"></p>
+        <div class="fld"><label class="lab" for="cxRate">Interest rate <span class="unit">%</span></label><div class="inp"><input id="cxRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.25"></div></div><p class="av-note" id="cxRateNote" style="display:none"></p>
+        <div class="fld"><span class="lab">The rate is the</span><div class="seg cc-seg" id="cxKind" role="group" aria-label="The rate is the"><button type="button" data-v="apy" class="on">APY</button><button type="button" data-v="apr">Stated rate</button></div></div>
+        <div id="cxCompW" style="display:none"><div class="fld"><span class="lab">Interest is added</span><div class="csel" id="cxComp" data-value="monthly"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Interest is added"><span class="csel-val">Every month</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="annual">Once a year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="semi">Twice a year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarterly">Every quarter</button><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="monthly">Every month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="weekly">Every week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="daily">Every day</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="cont">Continuously</button></div></div></div></div>
+        <div class="fld"><label class="lab" for="cxTerm"><span id="cxTermLab">Term in months</span></label><div class="inp"><input id="cxTerm" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12"></div></div><p class="av-note" id="cxTermNote" style="display:none"></p>
+        <div class="fld"><span class="lab">Term is in</span><div class="seg cc-seg" id="cxTU" role="group" aria-label="Term is in"><button type="button" data-v="months" class="on">Months</button><button type="button" data-v="years">Years</button></div></div>
+        <div class="res-hint" id="cxHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="cxAdv" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Dates, tax and inflation</p>
+          <div class="fld"><label class="lab" for="cxStart">Opening date</label><div class="inp"><input id="cxStart" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 2027-01-15"></div></div><p class="av-note" id="cxStartNote" style="display:none"></p>
+          <div class="fld"><span class="lab">Interest is</span><div class="csel" id="cxPay" data-value="comp"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Interest is"><span class="csel-val">Left in the CD (compounds)</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="comp">Left in the CD (compounds)</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="out">Paid out to me every month</button></div></div></div>
+          <div class="fld"><label class="lab" for="cxTax">Tax rate on the interest <span class="unit">%</span></label><div class="inp"><input id="cxTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 24"></div></div><p class="av-note" id="cxTaxNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxInf">Inflation a year <span class="unit">%</span></label><div class="inp"><input id="cxInf" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="cxInfNote" style="display:none"></p>
+          <p class="zs-sech">A goal</p>
+          <div class="fld"><label class="lab" for="cxGoal">Balance you want at maturity <span class="unit">$</span></label><div class="inp"><input id="cxGoal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15,000"></div></div><p class="av-note" id="cxGoalNote" style="display:none"></p>
+          <p class="zs-sech">If you cash out early</p>
+          <div class="fld"><label class="lab" for="cxEw">Month you cash out</label><div class="inp"><input id="cxEw" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12"></div></div><p class="av-note" id="cxEwNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxPen">Penalty in months of interest</label><div class="inp"><input id="cxPen" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="cxPenNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxNew">APY of a new CD for the money <span class="unit">%</span></label><div class="inp"><input id="cxNew" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="cxNewNote" style="display:none"></p>
+          <p class="zs-sech">After the CD matures</p>
+          <div class="fld"><label class="lab" for="cxRen">APY when you renew <span class="unit">%</span></label><div class="inp"><input id="cxRen" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3.5"></div></div><p class="av-note" id="cxRenNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxRenT"><span id="cxRenTLab">Renewal term in months</span></label><div class="inp"><input id="cxRenT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12"></div></div><p class="av-note" id="cxRenTNote" style="display:none"></p>
+          <p class="zs-sech">Compare CDs</p>
+          <div class="fld"><label class="lab" for="cxB">CD B: APY <span class="unit">%</span></label><div class="inp"><input id="cxB" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.5"></div></div>
+          <div class="fld"><label class="lab" for="cxBT"><span id="cxBTLab">CD B term in months</span></label><div class="inp"><input id="cxBT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 24"></div></div><p class="av-note" id="cxBNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxC">CD C: APY <span class="unit">%</span></label><div class="inp"><input id="cxC" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4.1"></div></div>
+          <div class="fld"><label class="lab" for="cxCT"><span id="cxCTLab">CD C term in months</span></label><div class="inp"><input id="cxCT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="cxCNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxRoll">APY a shorter CD is renewed at <span class="unit">%</span></label><div class="inp"><input id="cxRoll" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="cxRollNote" style="display:none"></p>
+          <p class="zs-sech">CD ladder</p>
+          <div class="fld"><label class="lab" for="cxLadTot">Total to split into a ladder <span class="unit">$</span></label><div class="inp"><input id="cxLadTot" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"></div></div>
+          <div class="fld"><span class="lab">Rungs</span><div class="csel" id="cxLadN" data-value="5"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Rungs"><span class="csel-val">5 CDs: 1 to 5 years</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="2">2 CDs: 1 and 2 years</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="3">3 CDs: 1 to 3 years</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="4">4 CDs: 1 to 4 years</button><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="5">5 CDs: 1 to 5 years</button></div></div></div><p class="av-note" id="cxLadNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="cxLadR">APY of each CD, shortest first (optional)</label><div class="inp"><input id="cxLadR" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 4.2, 4.1, 4.0, 3.9, 3.8"></div></div><p class="av-note" id="cxLadRNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="cxClear" type="button">Clear fields</button>
+          <button class="advbtn" id="cxAdvBtn" type="button">
+            <span id="cxAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="prv-ex"><button class="linkbtn" id="cxEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="cxLab">Balance at maturity</div>
+          <div class="res-big"><span id="cxBig">—</span></div>
+          <div class="res-sub" id="cxSub">Type the APY, the deposit and the term.</div>
+        </div>
+        <div id="cxBody" style="display:none">
+          <p class="res-tip adv-tip" id="cxTip"></p>
+          <div id="cxChartWrap">
+            <p class="bm-h">Your balance over the term</p>
+            <div id="cxChart"></div>
+            <p class="cb-note" id="cxChartKey" style="display:none"></p>
+          </div>
+          <div id="cxEwWrap" style="display:none">
+            <p class="bm-h">If you cash out early</p>
+            <div class="cc-tbl"><table class="dtable" id="cxEwT"></table></div>
+            <p class="cb-note" id="cxEwKey" style="display:none"></p>
+          </div>
+          <div id="cxNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="cxNumT"></table></div>
+            <p class="cb-note" id="cxGoalKey" style="display:none"></p>
+          </div>
+          <div id="cxCmpWrap" style="display:none">
+            <p class="bm-h">Your CDs compared</p>
+            <div id="cxChart2"></div>
+            <div class="cc-tbl"><table class="dtable" id="cxCmpT"></table></div>
+            <p class="cb-note" id="cxCmpKey" style="display:none"></p>
+          </div>
+          <div id="cxLadWrap" style="display:none">
+            <p class="bm-h">Your CD ladder</p>
+            <div class="cc-tbl"><table class="dtable" id="cxLadT"></table></div>
+            <p class="cb-note" id="cxLadKey" style="display:none"></p>
+          </div>
+          <div id="cxSchWrap">
+            <p class="bm-h">Interest over time</p>
+            <div class="cc-tbl"><table class="dtable" id="cxSchT"></table></div>
+            <p class="cb-note" id="cxSchKey" style="display:none"></p>
+            <p class="prv-ex" id="cxEveryW" style="display:none"><button class="linkbtn" id="cxEvery" type="button">Show every month</button></p>
+          </div>
+          <div class="cc-tools prv-tools" id="cxTools"><button class="linkbtn" type="button" data-copy="cxCopyTxt">Copy result</button></div>
+          <div id="cxCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h" id="cxHowH">How it is worked out</p>
+          <ol class="prv-steps" id="cxHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="cxMLab">Balance at maturity</span>
+    <div class="mbar-vals"><b id="cxMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/simple-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Simple Interest Calculator
+      </a>
+      <a class="pill" href="/roi-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg>
+        ROI Calculator
+      </a>
+      <a class="pill" href="/cagr-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        CAGR Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the CD calculator</h2>
+        <p>Type the deposit, the interest rate and the term. The rate is the APY by default, the number banks advertise; choose Stated rate if you only have the rate before compounding. You get the balance at maturity, the interest and a chart of the balance over the term.</p>
+        <p><strong>Go advanced</strong> adds the opening date, interest paid out every month, tax and inflation, the cost of cashing out early, a second term after renewal, a comparison of up to three CDs, a CD ladder and the deposit or APY needed for a goal.</p>
+
+        <h2 id="cxFormula">How CD interest is calculated</h2>
+        <div class="formula">
+          Balance = deposit × (1 + APY)<sup>years</sup>
+          <small>a stated rate r compounded n times a year has APY = (1 + r ÷ n)<sup>n</sup> − 1</small>
+        </div>
+        <p>The APY already includes compounding, so the balance after a term of any length is the deposit times (1 + APY) raised to the number of years. Interest is the balance minus the deposit.</p>
+
+        <h2 id="cxExample">Worked example: $10,000 at 5% APY</h2>
+        <table class="dtable">
+          <thead><tr><th>Term</th><th>Interest</th><th>Balance</th></tr></thead>
+          <tbody>
+            <tr><td>1 year</td><td>$500.00</td><td>$10,500.00</td></tr>
+            <tr><td>2 years</td><td>$1,025.00</td><td>$11,025.00</td></tr>
+            <tr><td>3 years</td><td>$1,576.25</td><td>$11,576.25</td></tr>
+            <tr><td>5 years</td><td>$2,762.82</td><td>$12,762.82</td></tr>
+          </tbody>
+        </table>
+        <p>After 3 years the $10,000 is $11,576.25, so the CD earned $1,576.25. With a stated rate of 5% compounded monthly the APY is 5.12% and the balance is $11,614.72.</p>
+
+        <h2 id="cxGoalH">What it takes to reach a goal</h2>
+        <p>To end with $15,000 after 3 years at 5% APY you need to deposit $12,957.56. Starting with $10,000, you would need an APY of 14.47%. Type a goal under Go advanced to get both for your own numbers.</p>
+      </div>
+
+      <div>
+        <h2 id="cxEarlyH">Cashing out early</h2>
+        <p>Banks charge a penalty when you leave before maturity, usually some months of interest, and the number is in your account terms. For $10,000 at 5% APY for 3 years, cashing out after 12 months with a 3-month penalty pays $10,377.78 instead of $11,576.25 at maturity. If you move that money to a 6% CD it takes about 14.8 months to make up the penalty. Closing before interest is credited can forfeit that interest as well (<a href="https://www.consumerfinance.gov/ask-cfpb/i-closed-my-interest-bearing-account-but-the-bankcredit-union-did-not-pay-me-interest-up-until-the-day-i-withdrew-the-money-why-en-1013/" rel="nofollow noopener">CFPB</a>).</p>
+
+        <h2 id="cxAprH">APY, stated rate and compounding</h2>
+        <p>The stated rate is the rate before compounding; the APY is what you earn in a year. At 5% compounded monthly the APY is 5.12%, compounded daily 5.13% and compounded continuously 5.13%. Compare CDs by their APY.</p>
+
+        <h2 id="cxLadH">CD ladders and comparing CDs</h2>
+        <p>A ladder spreads the money over CDs of different lengths so one matures each year. $50,000 in five equal CDs of 1 to 5 years at 4.20%, 4.10%, 4.00%, 3.90%, 3.80% averages 4.00%, and $10,420.00 is available after the first year. To compare CDs of different lengths, the calculator renews the shorter ones at a rate you choose until the longest ends.</p>
+
+        <h2 id="cxInsH">Deposit insurance</h2>
+        <p>CDs at FDIC-insured banks are covered up to $250,000 per depositor, per bank, per ownership category (<a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" rel="nofollow noopener">FDIC</a>). The calculator flags a USD deposit above that amount.</p>
+
+        <h2>Related calculators</h2>
+        <p>For deposits you keep adding to, use the <a href="/compound-interest-calculator/">compound interest calculator</a>; for interest that does not compound, the <a href="/simple-interest-calculator/">simple interest calculator</a>.</p>
+
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" rel="nofollow noopener">FDIC: Understanding Deposit Insurance</a>: the $250,000 limit and that CDs are covered (read 27 December 2026).</li>
+          <li><a href="https://www.consumerfinance.gov/ask-cfpb/i-closed-my-interest-bearing-account-but-the-bankcredit-union-did-not-pay-me-interest-up-until-the-day-i-withdrew-the-money-why-en-1013/" rel="nofollow noopener">CFPB: closing an interest-bearing account</a>: interest not yet credited can be forfeited if you close early (read 27 December 2026).</li>
+          <li>The feature set was checked against the CD calculators of calculator.net, NerdWallet and Omnicalculator.</li>
+        </ul>
+        <p><small>An estimate from the numbers you type, not financial advice. Penalties, compounding and tax rules differ by bank and account.</small></p>
+      </div>
+    </div>
+
+    <h2 id="cxFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do you calculate CD interest?</summary><p>Balance = deposit × (1 + APY)^(years). For $10,000 at 5% APY for 3 years that is $11,576.25, so the interest is $1,576.25. If you only know the stated rate, choose Stated rate and the compounding: 5% compounded monthly is 5.12% APY and gives $11,614.72.</p></details>
+    <details class="faq"><summary>What is the difference between APY and the stated rate?</summary><p>The stated rate (APR) is the yearly rate before compounding. The APY includes compounding, so it is the amount you actually earn in a year: 5% compounded monthly is 5.12% APY. Banks advertise the APY, which is why the calculator takes it by default.</p></details>
+    <details class="faq"><summary>What does it cost to withdraw from a CD early?</summary><p>Banks usually keep some months of interest, and the number is in your account terms. The calculator takes it as a number of months of interest. For $10,000 at 5% APY for 3 years, cashing out after 12 months with a 3-month penalty gives you $10,377.78 instead of $11,576.25 at maturity. Closing before interest is credited can also forfeit it (<a href="https://www.consumerfinance.gov/ask-cfpb/i-closed-my-interest-bearing-account-but-the-bankcredit-union-did-not-pay-me-interest-up-until-the-day-i-withdrew-the-money-why-en-1013/" rel="nofollow noopener">CFPB</a>).</p></details>
+    <details class="faq"><summary>Is it worth breaking a CD for a higher rate?</summary><p>It depends on how long the higher rate lasts. Type the month you cash out, the penalty and the new APY: in the example, moving to a 6% CD after the penalty needs about 14.8 months to catch up. If the time left is shorter than that, staying is better.</p></details>
+    <details class="faq"><summary>Is a CD insured?</summary><p>CDs at FDIC-insured banks are covered up to $250,000 per depositor, per bank, per ownership category (<a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" rel="nofollow noopener">FDIC</a>). The calculator tells you when a USD deposit is over that limit at one bank.</p></details>
+    <details class="faq"><summary>Is it better to take the interest monthly or leave it in the CD?</summary><p>Leaving it in earns interest on interest, so you end with more: $11,576.25 against $11,466.68 in total when $40.74 a month is paid out on $10,000. Paid-out interest is cash you can use while the CD runs. Choose it under Go advanced.</p></details>
+    <details class="faq"><summary>How does a CD ladder work?</summary><p>You split the money into CDs with different terms, such as 1 to 5 years, so one CD matures every year. Splitting $50,000 into 5 equal CDs at 4.20%, 4.10%, 4.00%, 3.90%, 3.80% gives an average APY of 4.00% and $10,420.00 coming due after the first year.</p></details>
+    <details class="faq"><summary>Which is better, a short or a long CD?</summary><p>Compare them over the same time. A 1-year CD at 5% renewed at 3% against a 2-year CD at 4.5% for $10,000 ends the 2 years at $10,815.00 and $10,920.25. The answer flips with the renewal rate, which you can change in Go advanced.</p></details>
+    <details class="faq"><summary>What is the difference between a CD calculator and a compound interest calculator?</summary><p>A CD has a fixed term, a fixed APY and a maturity date, and you may pay a penalty to leave early. This page is built around those. For deposits you keep adding to, use the <a href="/compound-interest-calculator/">compound interest calculator</a>.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-overtime-calculator/">No Tax on Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+          <li><a href="/present-value-calculator/">Present Value Calculator</a></li>
+          <li><a href="/net-present-value-calculator/">Net Present Value Calculator</a></li>
+          <li><a href="/cd-calculator/">CD Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-26">December 26, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=393"></script>
+<script>CalcThis.initCxCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

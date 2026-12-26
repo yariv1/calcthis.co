@@ -1,0 +1,12 @@
+{
+ "slug": "cd-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "c290b73acaf0f9aa",
+ "at": "2026-12-26T13:26:50.580Z",
+ "results": {
+  "silent": "ok   cd-calculator  fields 19",
+  "duplicate": "most overlap 0.6% with /present-value-calculator/ (limit 12%)",
+  "registration": "sitemap urls 276 | cd-calculator cards 1 inbound 275 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

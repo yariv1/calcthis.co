@@ -1,4 +1,7 @@
-/* Generates /whats-new/ (release log + corrections). Copies the About page shell (header/footer markers, p-legal) and replaces head + main.
+/* Generates /wha  ['2026-12-27', 'December 27, 2026', [
+    'New: ' + A('cd-calculator', 'CD Calculator') + ' — the balance and interest of a certificate of deposit from the deposit, APY or stated rate and term, with a chart that shades what cashing out early costs, the months a higher-rate CD needs to make up the penalty, up to three CDs compared over the same period, a CD ladder, tax, inflation and the deposit or APY needed for a goal.',
+  ]],
+ts-new/ (release log + corrections). Copies the About page shell (header/footer markers, p-legal) and replaces head + main.
    Add a new entry at the TOP of ENTRIES for every release, then run: node md-files/gen-whatsnew-page.js && node build.js */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;

@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "bec939125c441343",
+  "hash": "3ca5d1b0ac85936c",
   "date": "2026-12-26"
  },
  "/board-foot-calculator/": {
@@ -1097,6 +1097,10 @@
  },
  "/net-present-value-calculator/": {
   "hash": "70c2de247ac957e8",
+  "date": "2026-12-26"
+ },
+ "/cd-calculator/": {
+  "hash": "cef774f992be8033",
   "date": "2026-12-26"
  }
 }
