@@ -1,0 +1,12 @@
+{
+ "slug": "present-value-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "a13a3181a4ad6ea6",
+ "at": "2026-12-26T12:21:21.661Z",
+ "results": {
+  "silent": "ok   present-value-calculator  fields 7",
+  "duplicate": "most overlap 1.5% with /net-present-value-calculator/ (limit 12%)",
+  "registration": "sitemap urls 275 | present-value-calculator cards 1 inbound 274 ld WebApplication,FAQPage,BreadcrumbList | net-present-value-calculator cards 1 inbound 274 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

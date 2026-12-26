@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Present Value Calculator: What Future Money Is Worth</title>
+<meta name="description" content="Present value calculator: what a future amount or stream of payments is worth today, with growing payments, perpetuities, inflation and a lump sum comparison.">
+<link rel="canonical" href="https://calcthis.co/present-value-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Present Value Calculator: What Future Money Is Worth">
+<meta property="og:description" content="Present value calculator: what a future amount or stream of payments is worth today, with growing payments, perpetuities, inflation and a lump sum comparison.">
+<meta property="og:url" content="https://calcthis.co/present-value-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=392">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Present Value Calculator",
+  "url": "https://calcthis.co/present-value-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free present value calculator: the value today of a future amount or a stream of payments, growing payments, perpetuities, payments at the start or end of each period, any compounding, inflation, solving for the future amount, payment, rate or time, and a comparison of a lump sum with payments."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate present value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the future amount by (1 + the rate) for every year it has to wait: PV = FV ÷ (1 + r)^n. For $1,000 received in 5 years at 10% a year that is $620.92. A stream of payments is the sum of each payment treated the same way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good discount rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the return you could earn on a similar safe or risky choice instead, or the rate of interest you pay on debt you could clear. A higher rate makes later money worth less today. The calculator shows the effect: $10,000 in 10 years is worth $5,583.95 at 6% and $3,855.43 at 10%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the present value of an annuity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The sum of every payment discounted to today. Payments of $500 a year for 10 years at 6% are worth $3,680.04 when they come at the end of each year and $3,900.85 when they come at the start, because each payment arrives a year sooner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the present value of payments that never end?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Forever under Go advanced. A payment of $2,000 a year at 5% is worth $40,000 (payment ÷ rate). If the payment rises 2% a year the value is $66,667, which needs a rate above the yearly rise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I take a lump sum or payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the lump sum with the value today of the payments at the rate you could earn. $100,000 now against $1,000 a month for 10 years: the payments are worth $94,765.59 at 5% and $83,432.39 at 8%, and the two are equal at about 3.8%. Above that rate the lump sum is worth more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between present value and net present value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Present value discounts money you will receive. Net present value adds the cost of getting it: it is the present value of all the inflows minus the money you put in. Use the net present value calculator for a project with an up-front cost and uneven cash flows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does inflation change present value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inflation lowers what money buys. Type the yearly price rise under Go advanced to see the same amount valued at that rate alone: $10,000 in 10 years at 3% inflation buys what $7,440.94 buys today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the amount I need in the future?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Future amount in the “What do you want to find?” box and type the value you want today. To have it worth $8,000 today at 6% over 10 years you would need $14,326.78 at the end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long until money is worth half?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Time. At 6% a year $10,000 received in the future is worth $5,000 today if it arrives in about 11.9 years."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Present Value Calculator",
+      "item": "https://calcthis.co/present-value-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Present Value Calculator: What Future Money Is Worth">
+<meta name="twitter:description" content="Present value calculator: what a future amount or stream of payments is worth today, with growing payments, perpetuities, inflation and a lump sum comparison.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-prv">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-overtime-calculator/">No Tax on Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/">Raise</a>
+          <a href="/break-even-calculator/">Break Even</a>
+          <a href="/property-tax-calculator/">Property Tax</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/mortgage-payoff-calculator/">Mortgage Payoff</a>
+          <a href="/present-value-calculator/" class="current">Present Value</a>
+          <a href="/net-present-value-calculator/">Net Present Value</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Discount future money to today</div>
+    <h1>Present Value Calculator</h1>
+    <p>Type the amount you will receive, the discount rate and the time to see what it is worth today. $10,000 received in 10 years is worth <strong>$5,583.95</strong> today at 6% a year. Add payments, a yearly rise, or a lump sum offer to compare.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="sl-head"><h2 class="card-h2">Your amounts</h2><div class="csel sl-cur" id="prvCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you want to find?</span><div class="csel" id="prvFind" data-value="pv"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="What do you want to find?"><span class="csel-val">Present value</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="pv">Present value</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="fv">Future amount</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="pmt">Payment</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="rate">Discount rate</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="n">Time</button></div></div></div><p class="av-note" id="prvFindNote" style="display:none"></p>
+        <div id="prvPVw"><div class="fld"><label class="lab" for="prvPV">Value today <span class="unit">$</span></label><div class="inp"><input id="prvPV" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8,000"></div></div><p class="av-note" id="prvPVNote" style="display:none"></p></div>
+        <div id="prvFVw"><div class="fld"><label class="lab" for="prvFV">Amount you will receive <span class="unit">$</span></label><div class="inp"><input id="prvFV" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div></div><p class="av-note" id="prvFVNote" style="display:none"></p></div>
+        <div id="prvRatew"><div class="fld"><label class="lab" for="prvRate">Discount rate a year <span class="unit">%</span></label><div class="inp"><input id="prvRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="prvRateNote" style="display:none"></p></div>
+        <div id="prvTw"><div class="fld"><label class="lab" for="prvT">Time until you receive it</label><div class="inp"><input id="prvT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"></div></div><p class="av-note" id="prvTNote" style="display:none"></p>
+        <div class="fld"><span class="lab">Time in</span><div class="csel" id="prvTU" data-value="years"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Time in"><span class="csel-val">Years</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="years">Years</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="months">Months</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="days">Days</button></div></div></div></div>
+        <div id="prvPmtw"><div class="fld"><label class="lab" for="prvPmt">Payment each time (optional) <span class="unit">$</span></label><div class="inp"><input id="prvPmt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></div></div><p class="av-note" id="prvPmtNote" style="display:none"></p></div>
+        <div class="fld"><span class="lab">How often does the payment come?</span><div class="csel" id="prvPF" data-value="annual"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="How often does the payment come?"><span class="csel-val">Every year</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="annual">Every year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarterly">Every quarter</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="monthly">Every month</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="biweekly">Every 2 weeks</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="weekly">Every week</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="none">No payments</button></div></div></div>
+        <div class="fld"><span class="lab">Payments come at the</span><div class="seg cc-seg" id="prvWhen" role="group" aria-label="Payments come at the"><button type="button" data-v="end" class="on">End of each period</button><button type="button" data-v="start">Start of each period</button></div></div>
+        <div class="res-hint" id="prvHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="prvAdv" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">More options</p>
+          <div class="fld"><span class="lab">Discount rate is added</span><div class="csel" id="prvComp" data-value="annual"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Discount rate is added"><span class="csel-val">Once a year</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="annual">Once a year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="semi">Twice a year</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="quarterly">Quarterly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="monthly">Monthly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="weekly">Weekly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="daily">Daily</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="cont">Continuously</button></div></div></div>
+          <div class="fld"><span class="lab">How long do the payments last?</span><div class="seg cc-seg" id="prvForever" role="group" aria-label="How long do the payments last?"><button type="button" data-v="fixed" class="on">For the time above</button><button type="button" data-v="forever">Forever</button></div></div>
+          <div class="fld"><label class="lab" for="prvGrow">Payment rises each year (optional) <span class="unit">%</span></label><div class="inp"><input id="prvGrow" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"></div></div><p class="av-note" id="prvGrowNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="prvInfl">Inflation a year (optional) <span class="unit">%</span></label><div class="inp"><input id="prvInfl" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.5"></div></div><p class="av-note" id="prvInflNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="prvLump">Lump sum offered today instead (optional) <span class="unit">$</span></label><div class="inp"><input id="prvLump" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8,000"></div></div><p class="av-note" id="prvLumpNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="prvClear" type="button">Clear fields</button>
+          <button class="advbtn" id="prvAdvBtn" type="button">
+            <span id="prvAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="prv-ex"><button class="linkbtn" id="prvEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="prvLab">Present value</div>
+          <div class="res-big"><span id="prvBig">—</span></div>
+          <div class="res-sub" id="prvSub">Type the discount rate, the time and the amount you will receive.</div>
+        </div>
+        <div id="prvBody" style="display:none">
+          <p class="res-tip adv-tip" id="prvTip"></p>
+          <div id="prvChartWrap">
+            <p class="bm-h">What each year's money is worth today</p>
+            <div id="prvChart"></div>
+            <p class="cb-note" id="prvChartKey" style="display:none"></p>
+          </div>
+          <div id="prvCmpWrap">
+            <p class="bm-h">Lump sum or payments</p>
+            <div class="cc-tbl"><table class="dtable" id="prvCmpT"></table></div>
+            <p class="cb-note" id="prvCmpNote" style="display:none"></p>
+          </div>
+          <div id="prvNumWrap">
+            <p class="bm-h">The numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="prvNumT"></table></div>
+          </div>
+          <div id="prvYearWrap">
+            <p class="bm-h">Year by year</p>
+            <div class="cc-tbl"><table class="dtable" id="prvYearT"></table></div>
+            <p class="cb-note" id="prvYearKey" style="display:none"></p>
+            <p class="prv-ex" id="prvEveryW" style="display:none"><button class="linkbtn" id="prvEvery" type="button">Show every payment</button></p>
+            <div class="cc-tbl"><table class="dtable" id="prvPayT"></table></div>
+            <p class="cb-note" id="prvPayKey" style="display:none"></p>
+          </div>
+          <div class="cc-tools prv-tools" id="prvTools"><button class="linkbtn" type="button" data-copy="prvCopyTxt">Copy result</button></div>
+          <div id="prvCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h" id="prvHowH">How it is worked out</p>
+          <ol class="prv-steps" id="prvHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="prvMLab">Present value</span>
+    <div class="mbar-vals"><b id="prvMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/future-value-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+        Future Value Calculator
+      </a>
+      <a class="pill" href="/net-present-value-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 10h16"/></svg>
+        Net Present Value Calculator
+      </a>
+      <a class="pill" href="/compound-interest-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg>
+        Compound Interest Calculator
+      </a>
+      <a class="pill" href="/loan-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg>
+        Loan Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the present value calculator</h2>
+        <p>Pick what you want to find. For the <strong>present value</strong>, type the discount rate, the time and the amount you will receive at the end, a payment that comes at regular times, or both. To find the future amount, payment, rate or time instead, type the value you want today and the other boxes.</p>
+        <p><strong>Go advanced</strong> adds how often the rate is compounded, payments that last forever, a yearly rise in the payment, inflation, and a lump sum offered today so you can see which is worth more.</p>
+
+        <h2 id="prvFormula">How present value is calculated</h2>
+        <div class="formula">
+          present value = future amount ÷ (1 + rate)<sup>years</sup>
+          <small>a stream of payments = the sum of every payment treated the same way</small>
+        </div>
+        <p>The rate is the yearly return you could earn instead. The <a href="https://en.wikipedia.org/wiki/Present_value" rel="nofollow noopener">standard compound interest model</a> divides by one factor per period; this calculator turns the yearly rate you type into the effective yearly rate for the compounding you pick, then into the rate for each payment period.</p>
+
+        <h2 id="prvExample">Worked example: $10,000 received later at 6% a year</h2>
+        <table class="dtable">
+          <thead><tr><th>Wait</th><th>Worth today</th><th>Lost to waiting</th></tr></thead>
+          <tbody>
+            <tr><td>1 year</td><td>$9,433.96</td><td>$566.04</td></tr>
+            <tr><td>5 years</td><td>$7,472.58</td><td>$2,527.42</td></tr>
+            <tr><td>10 years</td><td>$5,583.95</td><td>$4,416.05</td></tr>
+            <tr><td>20 years</td><td>$3,118.05</td><td>$6,881.95</td></tr>
+            <tr><td>30 years</td><td>$1,741.10</td><td>$8,258.90</td></tr>
+          </tbody>
+        </table>
+        <p>The same formula gives $620.92 for $1,000 in 5 years at 10%, the example used in the <a href="https://en.wikipedia.org/wiki/Present_value" rel="nofollow noopener">Wikipedia article</a>. The longer the wait and the higher the rate, the less the money is worth today.</p>
+
+        <h2 id="prvWays">Amounts, payments and perpetuities</h2>
+        <ul>
+          <li><strong>One amount.</strong> $10,000 in 10 years at 6%: $5,583.95.</li>
+          <li><strong>Payments at the end of each year.</strong> $500 a year for 10 years: $3,680.04.</li>
+          <li><strong>Payments at the start of each year.</strong> The same payments arrive a year sooner: $3,900.85, which is $3,680.04 × 1.06.</li>
+          <li><strong>Payments that rise.</strong> If the $500 rises 3% a year the value is $4,159.40.</li>
+          <li><strong>Amount plus payments.</strong> $10,000 at the end plus $500 a year: $9,263.99.</li>
+          <li><strong>Payments for ever.</strong> $2,000 a year at 5%: $40,000; rising 2% a year: $66,667.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 id="prvLumpH">Lump sum or payments</h2>
+        <p>A settlement, a lottery prize or a pension often offers a lump sum or a stream of payments. Type the lump sum under Go advanced and the calculator values the payments at your discount rate and shows which is worth more today, and the rate where the two are equal. For $100,000 now against $1,000 a month for 10 years ($120,000 in all), the payments are worth $94,765.59 at 5% and $83,432.39 at 8%; the two are equal at about 3.8% a year. If you could earn more than that, take the lump sum.</p>
+
+        <h2 id="prvRateH">Choosing the discount rate</h2>
+        <p>There is no single right rate. People use the return on a safe investment they could make instead, the cost of money they have borrowed, or a higher rate to cover risk that the money never arrives. Try two or three rates: the answer changes with the rate, so the range matters more than one figure.</p>
+
+        <h2 id="prvInflH">Inflation</h2>
+        <p>Inflation is a reason to discount. If prices rise 3% a year, $10,000 in 10 years buys what $7,440.94 buys today. Type the inflation rate under Go advanced to see the same money valued at inflation alone, and the real discount rate, which is the discount rate after inflation.</p>
+
+        <h2 id="prvNpvH">Present value and net present value</h2>
+        <p>Present value is the value today of money you will receive. <a href="https://en.wikipedia.org/wiki/Net_present_value" rel="nofollow noopener">Net present value</a> subtracts what you pay to get it, so it tells you whether a project or investment is worth doing. Use the <a href="/net-present-value-calculator/">net present value calculator</a> for a list of cash flows, and the <a href="/future-value-calculator/">future value calculator</a> for the other direction.</p>
+
+        <h2>Related tools</h2>
+        <p>Savings that grow over time: the <a href="/compound-interest-calculator/">compound interest calculator</a>. The rate that turns a start value into an end value: the <a href="/cagr-calculator/">CAGR calculator</a>. Debt: the <a href="/loan-calculator/">loan calculator</a>.</p>
+
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Present_value" rel="nofollow noopener">Wikipedia: Present value</a>: the lump sum formula and the $1,000 in 5 years at 10% example ($620.92), annuity immediate and due, and perpetuities (read 26 December 2026).</li>
+          <li>The feature set was checked against the present value calculators of calculator.net and Omnicalculator.</li>
+        </ul>
+        <p><small>An estimate from the numbers you type, not financial advice.</small></p>
+      </div>
+    </div>
+
+    <h2 id="prvFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How do you calculate present value?</summary><p>Divide the future amount by (1 + the rate) for every year it has to wait: PV = FV ÷ (1 + r)^n. For $1,000 received in 5 years at 10% a year that is $620.92. A stream of payments is the sum of each payment treated the same way.</p></details>
+    <details class="faq"><summary>What is a good discount rate?</summary><p>Use the return you could earn on a similar safe or risky choice instead, or the rate of interest you pay on debt you could clear. A higher rate makes later money worth less today. The calculator shows the effect: $10,000 in 10 years is worth $5,583.95 at 6% and $3,855.43 at 10%.</p></details>
+    <details class="faq"><summary>What is the present value of an annuity?</summary><p>The sum of every payment discounted to today. Payments of $500 a year for 10 years at 6% are worth $3,680.04 when they come at the end of each year and $3,900.85 when they come at the start, because each payment arrives a year sooner.</p></details>
+    <details class="faq"><summary>How do I find the present value of payments that never end?</summary><p>Choose Forever under Go advanced. A payment of $2,000 a year at 5% is worth $40,000 (payment ÷ rate). If the payment rises 2% a year the value is $66,667, which needs a rate above the yearly rise.</p></details>
+    <details class="faq"><summary>Should I take a lump sum or payments?</summary><p>Compare the lump sum with the value today of the payments at the rate you could earn. $100,000 now against $1,000 a month for 10 years: the payments are worth $94,765.59 at 5% and $83,432.39 at 8%, and the two are equal at about 3.8%. Above that rate the lump sum is worth more.</p></details>
+    <details class="faq"><summary>What is the difference between present value and net present value?</summary><p>Present value discounts money you will receive. Net present value adds the cost of getting it: it is the present value of all the inflows minus the money you put in. Use the <a href="/net-present-value-calculator/">net present value calculator</a> for a project with an up-front cost and uneven cash flows.</p></details>
+    <details class="faq"><summary>How does inflation change present value?</summary><p>Inflation lowers what money buys. Type the yearly price rise under Go advanced to see the same amount valued at that rate alone: $10,000 in 10 years at 3% inflation buys what $7,440.94 buys today.</p></details>
+    <details class="faq"><summary>How do I find the amount I need in the future?</summary><p>Choose Future amount in the “What do you want to find?” box and type the value you want today. To have it worth $8,000 today at 6% over 10 years you would need $14,326.78 at the end.</p></details>
+    <details class="faq"><summary>How long until money is worth half?</summary><p>Choose Time. At 6% a year $10,000 received in the future is worth $5,000 today if it arrives in about 11.9 years.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-overtime-calculator/">No Tax on Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+          <li><a href="/present-value-calculator/">Present Value Calculator</a></li>
+          <li><a href="/net-present-value-calculator/">Net Present Value Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-26">December 26, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=392"></script>
+<script>CalcThis.initPresentValueCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

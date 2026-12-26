@@ -1,0 +1,236 @@
+{
+ "slug": "present-value-calculator",
+ "bodyClass": "p-prv",
+ "blocks": [
+  "PRESENTVAL"
+ ],
+ "result": {
+  "big": "prvBig",
+  "body": "prvBody",
+  "hint": "prvHint"
+ },
+ "required": [
+  "prvPV",
+  "prvRate",
+  "prvT",
+  "prvFV",
+  "prvPmt"
+ ],
+ "fill": [
+  [
+   "click",
+   "prvClear"
+  ],
+  [
+   "set",
+   "prvTU",
+   "years"
+  ],
+  [
+   "set",
+   "prvPF",
+   "annual"
+  ],
+  [
+   "seg",
+   "prvWhen",
+   "end"
+  ],
+  [
+   "set",
+   "prvComp",
+   "annual"
+  ],
+  [
+   "set",
+   "prvFind",
+   "pv"
+  ],
+  [
+   "set",
+   "prvFV",
+   "10000"
+  ],
+  [
+   "set",
+   "prvRate",
+   "6"
+  ],
+  [
+   "set",
+   "prvT",
+   "10"
+  ]
+ ],
+ "optionalSamples": {
+  "prvPmt": [
+   "300",
+   "0"
+  ],
+  "prvGrow": [
+   "3",
+   "0"
+  ],
+  "prvInfl": [
+   "2.5",
+   "0"
+  ],
+  "prvLump": [
+   "8000"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "set",
+    "prvFind",
+    "fv"
+   ],
+   [
+    "set",
+    "prvPV",
+    "5000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "prvFind",
+    "rate"
+   ],
+   [
+    "set",
+    "prvPV",
+    "5000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "prvFind",
+    "n"
+   ],
+   [
+    "set",
+    "prvPV",
+    "5000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "prvFind",
+    "pmt"
+   ],
+   [
+    "set",
+    "prvPV",
+    "9000"
+   ],
+   [
+    "set",
+    "prvFV",
+    "0"
+   ]
+  ],
+  [
+   [
+    "set",
+    "prvTU",
+    "months"
+   ],
+   [
+    "set",
+    "prvT",
+    "30"
+   ]
+  ],
+  [
+   [
+    "set",
+    "prvPF",
+    "monthly"
+   ],
+   [
+    "set",
+    "prvPmt",
+    "100"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "prvWhen",
+    "start"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "prvForever",
+    "forever"
+   ],
+   [
+    "set",
+    "prvPmt",
+    "2000"
+   ]
+  ]
+ ],
+ "scrollTo": "prvBody",
+ "errorState": [
+  [
+   "set",
+   "prvRate",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "prvPV": [
+   "0",
+   "1",
+   "5000",
+   "9000",
+   "250000"
+  ],
+  "prvRate": [
+   "0",
+   "0.5",
+   "6",
+   "20",
+   "100"
+  ],
+  "prvT": [
+   "0.5",
+   "4",
+   "40",
+   "100"
+  ],
+  "prvPmt": [
+   "0",
+   "100",
+   "5000"
+  ],
+  "prvFV": [
+   "0",
+   "500",
+   "10000",
+   "1000000"
+  ],
+  "prvGrow": [
+   "0",
+   "3",
+   "50"
+  ],
+  "prvInfl": [
+   "0",
+   "2.5",
+   "20"
+  ],
+  "prvLump": [
+   "0",
+   "1000",
+   "80000"
+  ]
+ }
+}

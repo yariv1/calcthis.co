@@ -230,6 +230,14 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/net-present-value-calculator/": {
+    "t": "Net Present Value (NPV) Calculator with IRR and Payback",
+    "d": "Net present value calculator: type the cost and the cash flows to see NPV, IRR, payback and a chart of NPV at every discount rate. Worth doing or not?"
+  },
+  "/present-value-calculator/": {
+    "t": "Present Value Calculator: What Future Money Is Worth",
+    "d": "Present value calculator: what a future amount or stream of payments is worth today, with growing payments, perpetuities, inflation and a lump sum comparison."
+  },
   "/mortgage-payoff-calculator/": {
     "t": "Mortgage Payoff Calculator: Pay Off Early, Drop PMI",
     "d": "Mortgage payoff calculator: payoff date and interest saved with extra or biweekly payments, the extra needed for a date you choose, and when PMI can end."

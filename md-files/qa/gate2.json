@@ -39,5 +39,7 @@
  "break-even-calculator",
  "property-tax-calculator",
  "no-tax-on-overtime-calculator",
- "mortgage-payoff-calculator"
+ "mortgage-payoff-calculator",
+ "present-value-calculator",
+ "net-present-value-calculator"
 ]

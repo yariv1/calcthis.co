@@ -1,0 +1,195 @@
+{
+ "slug": "net-present-value-calculator",
+ "research": "md-files/calcthis-presentvalue-research.md",
+ "competitors": [
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/net-present-value",
+   "openedLive": true,
+   "date": "2026-12-26",
+   "inputs": [
+    "discount rate",
+    "initial costs",
+    "annual cash flows Year 1 to Year 5",
+    "currency picker per box",
+    "result: net present value",
+    "result: expected cash flows",
+    "share result button",
+    "reload calculator button",
+    "clear all changes button"
+   ]
+  },
+  {
+   "name": "inchcalculator.com",
+   "url": "https://www.inchcalculator.com/net-present-value-calculator/",
+   "openedLive": true,
+   "date": "2026-12-26",
+   "inputs": [
+    "initial investment",
+    "discount rate",
+    "cash flows Year 1 to Year 5",
+    "result: net present value (NPV)",
+    "result: net cash flow (NCF)",
+    "result: return on investment (ROI)",
+    "result: internal rate of return (IRR)",
+    "share results",
+    "embed on your site"
+   ]
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/npv-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-26",
+   "inputs": [
+    "initial investment",
+    "discount rate",
+    "how many years",
+    "cash flow for each year",
+    "result: NPV",
+    "result: internal rate of return (IRR)",
+    "result: gross return",
+    "result: net cash flow",
+    "share calculator",
+    "embed this tool"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "omnicalculator.com: discount rate",
+    "inchcalculator.com: discount rate",
+    "gigacalculator.com: discount rate"
+   ],
+   "status": "exceed",
+   "ids": [
+    "npvRate",
+    "npvTim"
+   ],
+   "note": "rate note shows the rate per period"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: initial costs",
+    "inchcalculator.com: initial investment",
+    "gigacalculator.com: initial investment"
+   ],
+   "status": "match",
+   "ids": [
+    "npvC0"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: annual cash flows Year 1 to Year 5",
+    "inchcalculator.com: cash flows Year 1 to Year 5",
+    "gigacalculator.com: cash flow for each year",
+    "gigacalculator.com: how many years"
+   ],
+   "status": "exceed",
+   "ids": [
+    "npvC1",
+    "npvAdd",
+    "npvDel",
+    "npvPU",
+    "npvPaste"
+   ],
+   "note": "up to 60 periods, years quarters or months, paste a column"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency picker per box"
+   ],
+   "status": "exceed",
+   "ids": [
+    "npvCur"
+   ],
+   "note": "one searchable picker for 150 currencies"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: result: net present value",
+    "inchcalculator.com: result: net present value (NPV)",
+    "gigacalculator.com: result: NPV"
+   ],
+   "status": "exceed",
+   "ids": [
+    "npvBig",
+    "npvSub",
+    "npvTip",
+    "npvChart"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: result: expected cash flows",
+    "inchcalculator.com: result: net cash flow (NCF)",
+    "gigacalculator.com: result: net cash flow",
+    "gigacalculator.com: result: gross return"
+   ],
+   "status": "exceed",
+   "ids": [
+    "npvNumT",
+    "npvFlowT"
+   ]
+  },
+  {
+   "covers": [
+    "inchcalculator.com: result: return on investment (ROI)"
+   ],
+   "status": "match",
+   "ids": [
+    "npvNumT"
+   ]
+  },
+  {
+   "covers": [
+    "inchcalculator.com: result: internal rate of return (IRR)",
+    "gigacalculator.com: result: internal rate of return (IRR)"
+   ],
+   "status": "exceed",
+   "ids": [
+    "npvNumT",
+    "npvChart"
+   ],
+   "note": "lists every IRR when there are several"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: reload calculator button",
+    "omnicalculator.com: clear all changes button"
+   ],
+   "status": "match",
+   "ids": [
+    "npvClear",
+    "npvEx"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result button",
+    "inchcalculator.com: share results",
+    "gigacalculator.com: share calculator"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "I approve all",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "covers": [
+    "inchcalculator.com: embed on your site",
+    "gigacalculator.com: embed this tool"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "I approve all",
+    "date": "2026-12-26"
+   }
+  }
+ ]
+}

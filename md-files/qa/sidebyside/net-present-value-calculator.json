@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-26",
+ "competitors": [
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/net-present-value",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "inchcalculator.com",
+   "url": "https://www.inchcalculator.com/net-present-value-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/npv-calculator.php",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a chart of NPV at every discount rate with your rate and every IRR marked, and a running-total chart that shows when the project pays back; none of the three draws anything",
+  "Functional: every IRR listed with a warning when a project has more than one (Wikipedia example -10, 21, -11 gives 0% and 10%); competitors show one IRR or none",
+  "Functional: payback, discounted payback, profitability index, modified IRR with own borrowing and reinvestment rates, NPV at nearby rates, up to 60 periods in years, quarters or months, mid or start of period timing and paste from a spreadsheet; the competitors stop at 5 to 25 yearly boxes",
+  "Same example as Inch Calculator to the cent: 5,000 cost and 5 x 1,300 at 10% = -71.98, net cash flow 1,500, ROI 30%"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "share and embed dropped with his 'I approve all' sign-off",
+  "dated cash flows (XNPV) and comparing two projects were in my research report but are not built"
+ ]
+}

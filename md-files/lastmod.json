@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "a94fa57802e38dee",
+  "hash": "bec939125c441343",
   "date": "2026-12-26"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "6ff4561101ff4b15",
+  "hash": "bd3a6b019c7d4989",
   "date": "2026-12-26"
  },
  "/contact/": {
@@ -1089,6 +1089,14 @@
  },
  "/mortgage-payoff-calculator/": {
   "hash": "84154ed5318f2779",
+  "date": "2026-12-26"
+ },
+ "/present-value-calculator/": {
+  "hash": "f89bab0fb8922a1a",
+  "date": "2026-12-26"
+ },
+ "/net-present-value-calculator/": {
+  "hash": "70c2de247ac957e8",
   "date": "2026-12-26"
  }
 }

@@ -1,0 +1,194 @@
+{
+ "slug": "net-present-value-calculator",
+ "bodyClass": "p-npv",
+ "blocks": [
+  "NETPV"
+ ],
+ "result": {
+  "big": "npvBig",
+  "body": "npvBody",
+  "hint": "npvHint"
+ },
+ "required": [
+  "npvRate",
+  "npvC0",
+  "npvC1"
+ ],
+ "fill": [
+  [
+   "click",
+   "npvClear"
+  ],
+  [
+   "set",
+   "npvPU",
+   "years"
+  ],
+  [
+   "set",
+   "npvTim",
+   "end"
+  ],
+  [
+   "set",
+   "npvRate",
+   "10"
+  ],
+  [
+   "set",
+   "npvC0",
+   "5000"
+  ],
+  [
+   "set",
+   "npvC1",
+   "1300"
+  ],
+  [
+   "set",
+   "npvC2",
+   "1300"
+  ],
+  [
+   "set",
+   "npvC3",
+   "1300"
+  ],
+  [
+   "set",
+   "npvC4",
+   "1300"
+  ],
+  [
+   "set",
+   "npvC5",
+   "1300"
+  ]
+ ],
+ "optionalSamples": {
+  "npvC3": [
+   "900",
+   "-250"
+  ],
+  "npvC5": [
+   "0",
+   "2000"
+  ],
+  "npvFin": [
+   "6",
+   "0"
+  ],
+  "npvRein": [
+   "12"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "set",
+    "npvPU",
+    "quarters"
+   ]
+  ],
+  [
+   [
+    "set",
+    "npvPU",
+    "months"
+   ]
+  ],
+  [
+   [
+    "set",
+    "npvTim",
+    "mid"
+   ]
+  ],
+  [
+   [
+    "set",
+    "npvTim",
+    "start"
+   ]
+  ],
+  [
+   [
+    "click",
+    "npvAdd"
+   ],
+   [
+    "set",
+    "npvC6",
+    "800"
+   ]
+  ],
+  [
+   [
+    "set",
+    "npvC0",
+    "-300"
+   ]
+  ],
+  [
+   [
+    "set",
+    "npvC2",
+    "-4000"
+   ],
+   [
+    "set",
+    "npvC3",
+    "9000"
+   ]
+  ]
+ ],
+ "scrollTo": "npvBody",
+ "errorState": [
+  [
+   "set",
+   "npvRate",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "npvRate": [
+   "0",
+   "0.5",
+   "10",
+   "50",
+   "100"
+  ],
+  "npvC0": [
+   "0",
+   "1",
+   "5000",
+   "-200",
+   "250000"
+  ],
+  "npvC1": [
+   "0",
+   "-500",
+   "1300",
+   "50000"
+  ],
+  "npvC2": [
+   "0",
+   "1300",
+   "-2000"
+  ],
+  "npvC3": [
+   "0",
+   "1300",
+   "90000"
+  ],
+  "npvC4": [
+   "0",
+   "1300"
+  ],
+  "npvC5": [
+   "0",
+   "1300",
+   "700000"
+  ]
+ }
+}

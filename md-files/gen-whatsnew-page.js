@@ -5,6 +5,8 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-26', 'December 26, 2026', [
+    'New: ' + A('present-value-calculator', 'Present Value Calculator') + ' — what future money is worth today for a lump sum or regular payments, solving for any one of present value, future value, payment, rate or time, with inflation, the cost of waiting, a chart of each year\'s money in today\'s terms and an every-payment table.',
+    'New: ' + A('net-present-value-calculator', 'Net Present Value Calculator') + ' — NPV of any series of cash flows in years, quarters or months with every IRR, payback and discounted payback, profitability index, modified IRR, NPV at nearby rates, and charts of NPV at every rate and of when the project pays back.',
     'New: ' + A('mortgage-payoff-calculator', 'Mortgage Payoff Calculator') + ' — when your mortgage ends and what extra payments save, with the dates PMI can be cancelled, the full payment with taxes and insurance, a recast against a shorter loan, paying extra against investing, a refinance beside the extras and a chart of what you still owe.',
   ]],
   ['2026-12-25', 'December 25, 2026', [

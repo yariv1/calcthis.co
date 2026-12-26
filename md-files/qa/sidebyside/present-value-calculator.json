@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-26",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/present-value-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/present-value",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: every year's money drawn as a gold bar with the part it is worth today in dark green, so the loss from waiting is seen year by year; calculator.net draws a pie and a plain balance chart, Omnicalculator draws nothing",
+  "Functional: solve any one of present value, future amount, payment, discount rate or time; the competitors only compute the present value",
+  "Functional: payments for ever (perpetuity) and rising payments, payment at the start or end, seven compounding options, inflation, and a lump sum against payments comparison with the discount rate where they are equal; no checked competitor has these",
+  "Same examples as calculator.net give the same figures to the cent: 1,000 at 6% for 10 periods = 558.39; 100 a period for 10 periods = 736.01 at the end and 780.17 at the start; stream future value 1,318.08"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "share result dropped with his 'I approve all' sign-off",
+  "calculator.net schedule is per compound period, ours is per year plus an every-payment table capped at 360 payments"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "net-present-value-calculator",
+ "pass": true,
+ "at": "2026-12-26T12:22:27.539Z",
+ "passHash": "a63f1138cdd49b6f",
+ "scriptHash": "c12383735f8aa084",
+ "cats": {
+  "textVsTool": 86,
+  "extremes": 32,
+  "visual": 42
+ },
+ "runs": 56,
+ "fails": []
+}

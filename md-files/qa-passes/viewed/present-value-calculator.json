@@ -1,0 +1,19 @@
+{
+ "slug": "present-value-calculator",
+ "hash": "a13a3181a4ad6ea6",
+ "shots": [
+  "present-value-calculator-1-empty-mobile.png",
+  "present-value-calculator-2-filled-mobile.png",
+  "present-value-calculator-3-result-mobile.png",
+  "present-value-calculator-4-advanced-mobile.png",
+  "present-value-calculator-5-error-mobile.png",
+  "present-value-calculator-6-after-chaos-mobile.png",
+  "present-value-calculator-1-empty-desktop.png",
+  "present-value-calculator-2-filled-desktop.png",
+  "present-value-calculator-3-result-desktop.png",
+  "present-value-calculator-4-advanced-desktop.png",
+  "present-value-calculator-5-error-desktop.png",
+  "present-value-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-26T12:19:34.761Z"
+}

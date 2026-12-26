@@ -1,0 +1,198 @@
+{
+ "slug": "present-value-calculator",
+ "research": "md-files/calcthis-presentvalue-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/present-value-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-26",
+   "inputs": [
+    "future value (FV)",
+    "number of periods (N)",
+    "interest rate (I/Y)",
+    "periodic deposit (PMT)",
+    "PMT at beginning or end of each compound period",
+    "result: present value of future money",
+    "result: total interest of future money",
+    "result: present value of periodic deposits",
+    "result: FV of the periodic deposits",
+    "result: total principal",
+    "result: total interest of the deposits",
+    "pie chart principal against interest",
+    "chart of accumulated deposits and interest",
+    "schedule table: deposits, interest and end balance per period",
+    "text: present value and net present value explanation"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/present-value",
+   "openedLive": true,
+   "date": "2026-12-26",
+   "inputs": [
+    "future value",
+    "number of periods",
+    "interest rate",
+    "currency picker (21 currencies)",
+    "result: present value",
+    "result: total interest",
+    "share result button",
+    "reload calculator button",
+    "clear all changes button",
+    "text: formula PV = FV / (1 + r)^n"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net: future value (FV)",
+    "omnicalculator.com: future value"
+   ],
+   "status": "match",
+   "ids": [
+    "prvFV"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: number of periods (N)",
+    "omnicalculator.com: number of periods"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvT",
+    "prvTU"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: interest rate (I/Y)",
+    "omnicalculator.com: interest rate"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvRate",
+    "prvComp"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: periodic deposit (PMT)"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvPmt",
+    "prvPF",
+    "prvGrow"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: PMT at beginning or end of each compound period"
+   ],
+   "status": "match",
+   "ids": [
+    "prvWhen"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: present value of future money",
+    "calculator.net: result: present value of periodic deposits",
+    "omnicalculator.com: result: present value"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvBig",
+    "prvFind"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: total interest of future money",
+    "omnicalculator.com: result: total interest"
+   ],
+   "status": "match",
+   "ids": [
+    "prvNumT"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: FV of the periodic deposits",
+    "calculator.net: result: total principal",
+    "calculator.net: result: total interest of the deposits"
+   ],
+   "status": "match",
+   "ids": [
+    "prvNumT"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: pie chart principal against interest",
+    "calculator.net: chart of accumulated deposits and interest"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvChart"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: schedule table: deposits, interest and end balance per period"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvYearT",
+    "prvPayT",
+    "prvEvery"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency picker (21 currencies)"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvCur"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: text: present value and net present value explanation",
+    "omnicalculator.com: text: formula PV = FV / (1 + r)^n"
+   ],
+   "status": "exceed",
+   "ids": [
+    "prvFormula",
+    "prvExample",
+    "prvNpvH"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: reload calculator button",
+    "omnicalculator.com: clear all changes button"
+   ],
+   "status": "match",
+   "ids": [
+    "prvClear",
+    "prvEx"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result button"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "I approve all",
+    "date": "2026-12-26"
+   }
+  }
+ ]
+}

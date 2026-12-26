@@ -1,0 +1,14 @@
+{
+ "slug": "present-value-calculator",
+ "pass": true,
+ "at": "2026-12-26T12:22:19.542Z",
+ "passHash": "a13a3181a4ad6ea6",
+ "scriptHash": "7a884dd737f4596d",
+ "cats": {
+  "textVsTool": 80,
+  "extremes": 32,
+  "visual": 38
+ },
+ "runs": 86,
+ "fails": []
+}
