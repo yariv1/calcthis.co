@@ -230,6 +230,10 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/california-tax-bracket-calculator/": {
+    "t": "California Tax Bracket Calculator 2026: Rate by Income",
+    "d": "California tax bracket calculator: your bracket, tax at each rate, marginal and effective rate, and room left before the next rate. 2026 and 2025. Free."
+  },
   "/fers-retirement-calculator/": {
     "t": "FERS Retirement Calculator: Pension, Supplement, MRA",
     "d": "FERS retirement calculator: type your birth date, service and high-3 to see your monthly annuity, supplement, MRA+10 reduction and survivor cost."

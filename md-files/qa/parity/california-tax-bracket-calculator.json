@@ -1,0 +1,30 @@
+{
+ "slug": "california-tax-bracket-calculator",
+ "research": "md-files/calcthis-cabracket-research.md",
+ "competitors": [
+  { "name": "SmartAsset California", "url": "https://smartasset.com/taxes/california-tax-calculator", "openedLive": true, "date": "2026-12-26",
+    "inputs": ["household income", "filing status (4)", "standard or itemized deduction", "401(k) and traditional IRA contribution", "other pre-tax deductions", "dependent deductions and tax credits", "location and local tax", "federal, FICA and state tax split", "marginal and effective rate", "take-home pay", "2026 bracket table for four filing statuses"] },
+  { "name": "TaxBracketCalc.com California", "url": "https://taxbracketcalc.com/income-tax/california-income-tax-calculator/", "openedLive": true, "date": "2026-12-26",
+    "inputs": ["annual gross income", "filing status (4)", "standard or itemized deduction", "salary chips", "California tax, effective and marginal rate", "after-tax income and monthly", "bracket-by-bracket breakdown table", "personal exemption credit", "California against federal comparison", "formula and worked example", "copy link and share"] },
+  { "name": "brackets.tax California 2026", "url": "https://www.brackets.tax/united-states/california/2026", "openedLive": true, "date": "2026-12-26",
+    "inputs": ["tax year", "employment income", "capital gains, dividends, self-employment and other income", "income presets", "federal and state bracket table and stacked chart", "marginal rate against income curve", "13.3% shown as a tenth bracket"] },
+  { "name": "NerdWallet tax calculator", "url": "https://www.nerdwallet.com/taxes/calculators/tax-calculator", "openedLive": true, "date": "2026-12-26",
+    "inputs": ["tax year", "filing status", "annual gross income", "age", "standard or itemized deductions", "taxes withheld", "effective and marginal rate (federal only)"] }
+ ],
+ "features": [
+  { "status": "match", "ids": ["cabAmt"], "covers": ["SmartAsset California: household income", "TaxBracketCalc.com California: annual gross income", "brackets.tax California 2026: employment income", "NerdWallet tax calculator: annual gross income"] },
+  { "status": "exceed", "ids": ["cabKind", "cabAmt"], "covers": ["TaxBracketCalc.com California: bracket-by-bracket breakdown table"] },
+  { "status": "match", "ids": ["cabStatus"], "covers": ["SmartAsset California: filing status (4)", "TaxBracketCalc.com California: filing status (4)", "NerdWallet tax calculator: filing status"] },
+  { "status": "match", "ids": ["cabYear"], "covers": ["brackets.tax California 2026: tax year", "NerdWallet tax calculator: tax year"] },
+  { "status": "match", "ids": ["cabDed", "cabItem"], "covers": ["SmartAsset California: standard or itemized deduction", "TaxBracketCalc.com California: standard or itemized deduction", "NerdWallet tax calculator: standard or itemized deductions"] },
+  { "status": "match", "ids": ["cabPre"], "covers": ["SmartAsset California: 401(k) and traditional IRA contribution", "SmartAsset California: other pre-tax deductions"] },
+  { "status": "match", "ids": ["cabCr", "cabDep"], "covers": ["SmartAsset California: dependent deductions and tax credits", "TaxBracketCalc.com California: personal exemption credit"] },
+  { "status": "match", "ids": ["cabEx"], "covers": ["TaxBracketCalc.com California: salary chips", "brackets.tax California 2026: income presets"] },
+  { "status": "exceed", "ids": ["cabBig", "cabSub"], "covers": ["SmartAsset California: marginal and effective rate", "TaxBracketCalc.com California: California tax, effective and marginal rate", "NerdWallet tax calculator: effective and marginal rate (federal only)"] },
+  { "status": "match", "ids": ["cabNumT"], "covers": ["SmartAsset California: take-home pay", "TaxBracketCalc.com California: after-tax income and monthly"] },
+  { "status": "exceed", "ids": ["cabBrT", "cabLadder"], "covers": ["SmartAsset California: 2026 bracket table for four filing statuses", "brackets.tax California 2026: federal and state bracket table and stacked chart", "brackets.tax California 2026: 13.3% shown as a tenth bracket"] },
+  { "status": "exceed", "ids": ["cabMoreT"], "covers": ["brackets.tax California 2026: marginal rate against income curve"] },
+  { "status": "match", "ids": ["cabHow"], "covers": ["TaxBracketCalc.com California: formula and worked example"] },
+  { "status": "dropped", "signoff": { "quote": "Approve all", "date": "2026-12-26" }, "covers": ["SmartAsset California: location and local tax", "SmartAsset California: federal, FICA and state tax split", "TaxBracketCalc.com California: California against federal comparison", "TaxBracketCalc.com California: copy link and share", "brackets.tax California 2026: capital gains, dividends, self-employment and other income", "NerdWallet tax calculator: age", "NerdWallet tax calculator: taxes withheld"] }
+ ]
+}

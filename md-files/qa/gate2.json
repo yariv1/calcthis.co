@@ -43,5 +43,6 @@
  "present-value-calculator",
  "net-present-value-calculator",
  "cd-calculator",
- "fers-retirement-calculator"
+ "fers-retirement-calculator",
+ "california-tax-bracket-calculator"
 ]

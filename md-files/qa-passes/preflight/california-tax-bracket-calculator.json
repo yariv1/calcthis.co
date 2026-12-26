@@ -1,0 +1,12 @@
+{
+ "slug": "california-tax-bracket-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "3c9abe8d3286c8b5",
+ "at": "2026-12-26T20:17:37.368Z",
+ "results": {
+  "silent": "ok   california-tax-bracket-calculator  fields 4",
+  "duplicate": "most overlap 0.1% with /income-tax-calculator/california/ (limit 12%)",
+  "registration": "sitemap urls 278 | california-tax-bracket-calculator cards 1 inbound 277 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

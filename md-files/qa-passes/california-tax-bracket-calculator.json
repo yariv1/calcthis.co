@@ -1,0 +1,35 @@
+{
+ "slug": "california-tax-bracket-calculator",
+ "pass": true,
+ "at": "2026-12-26T18:47:21.745Z",
+ "hash": "3c9abe8d3286c8b5",
+ "viewports": {
+  "mobile": {
+   "steps": 1413,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 1413,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 222,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/california-tax-bracket-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

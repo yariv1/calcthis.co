@@ -1,0 +1,19 @@
+{
+ "slug": "california-tax-bracket-calculator",
+ "hash": "3c9abe8d3286c8b5",
+ "shots": [
+  "california-tax-bracket-calculator-1-empty-mobile.png",
+  "california-tax-bracket-calculator-2-filled-mobile.png",
+  "california-tax-bracket-calculator-3-result-mobile.png",
+  "california-tax-bracket-calculator-4-advanced-mobile.png",
+  "california-tax-bracket-calculator-5-error-mobile.png",
+  "california-tax-bracket-calculator-6-after-chaos-mobile.png",
+  "california-tax-bracket-calculator-1-empty-desktop.png",
+  "california-tax-bracket-calculator-2-filled-desktop.png",
+  "california-tax-bracket-calculator-3-result-desktop.png",
+  "california-tax-bracket-calculator-4-advanced-desktop.png",
+  "california-tax-bracket-calculator-5-error-desktop.png",
+  "california-tax-bracket-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-26T20:16:09.799Z"
+}

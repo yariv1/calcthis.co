@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "2fd45ed6c6541c4b",
+  "hash": "7453ccfad0f34a0c",
   "date": "2026-12-26"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "bd3a6b019c7d4989",
+  "hash": "7a172ab1b4badc0e",
   "date": "2026-12-26"
  },
  "/contact/": {
@@ -1105,6 +1105,10 @@
  },
  "/fers-retirement-calculator/": {
   "hash": "446e20abaf3b2989",
+  "date": "2026-12-26"
+ },
+ "/california-tax-bracket-calculator/": {
+  "hash": "47ef6a1f5e647d1e",
   "date": "2026-12-26"
  }
 }

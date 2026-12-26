@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-26",
+ "competitors": [
+  { "name": "SmartAsset California", "url": "https://smartasset.com/taxes/california-tax-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "TaxBracketCalc.com California", "url": "https://taxbracketcalc.com/income-tax/california-income-tax-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "brackets.tax California 2026", "url": "https://www.brackets.tax/united-states/california/2026", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "NerdWallet tax calculator", "url": "https://www.nerdwallet.com/taxes/calculators/tax-calculator", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a ladder of the nine brackets with the user's own income filled in bracket by bracket and the marginal bracket marked (SmartAsset and TaxBracketCalc.com show a plain table, brackets.tax a chart of the rates only)",
+  "Functional: income left before the next rate starts, the tax a raise or extra income really adds at five amounts, all four filing statuses side by side, 2026 against 2025 in dollars, start from taxable income or from gross pay",
+  "Correct 2026 figures read from the FTB schedule (TaxBracketCalc.com shows a 5,540 standard deduction and old bracket tops)"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "federal tax, FICA, local tax, take-home pay and other income types are not on the page: dropped with his Approve all (see the parity file), the page links to the income tax page",
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitor pages compared from their first screen text after the build, not driven number by number",
+  "exemption credit limit for 2026 uses the 2025 income thresholds (2026 not yet published)"
+ ]
+}

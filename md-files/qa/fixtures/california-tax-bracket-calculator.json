@@ -1,0 +1,39 @@
+{
+ "slug": "california-tax-bracket-calculator",
+ "bodyClass": "p-cab",
+ "blocks": ["CABR"],
+ "result": { "big": "cabBig", "body": "cabBody", "hint": "cabHint" },
+ "required": ["cabAmt"],
+ "fill": [
+  ["click", "cabClear"],
+  ["seg", "cabKind", "gross"],
+  ["seg", "cabYear", "2026"],
+  ["set", "cabStatus", "single"],
+  ["set", "cabAmt", "85000"]
+ ],
+ "optionalSamples": {
+  "cabItem": ["14000", "20,000"],
+  "cabDep": ["1", "3"],
+  "cabPre": ["6000", "23,500"]
+ },
+ "variants": [
+  [["seg", "cabKind", "taxable"], ["set", "cabAmt", "120000"]],
+  [["set", "cabStatus", "joint"], ["set", "cabAmt", "150000"]],
+  [["set", "cabStatus", "sep"]],
+  [["set", "cabStatus", "head"], ["set", "cabAmt", "70000"]],
+  [["seg", "cabYear", "2025"]],
+  [["seg", "cabDed", "item"], ["set", "cabItem", "14000"]],
+  [["seg", "cabCr", "no"]],
+  [["set", "cabDep", "2"]],
+  [["seg", "cabKind", "taxable"], ["set", "cabAmt", "1200000"]],
+  [["set", "cabAmt", "600000"], ["set", "cabDep", "3"]]
+ ],
+ "scrollTo": "cabBody",
+ "errorState": [["set", "cabAmt", "abc"]],
+ "pools": {
+  "cabAmt": ["0", "5000", "11456", "30000", "85000", "250000", "384109", "768213", "1000000", "1200000", "5000000"],
+  "cabItem": ["0", "3000", "14000", "90000"],
+  "cabDep": ["0", "1", "2", "5", "20"],
+  "cabPre": ["0", "6000", "23500", "500000"]
+ }
+}

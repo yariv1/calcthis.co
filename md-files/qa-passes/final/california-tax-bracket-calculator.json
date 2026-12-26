@@ -1,0 +1,14 @@
+{
+ "slug": "california-tax-bracket-calculator",
+ "pass": true,
+ "at": "2026-12-26T20:16:00.571Z",
+ "passHash": "3c9abe8d3286c8b5",
+ "scriptHash": "2dbc53e27d59e653",
+ "cats": {
+  "textVsTool": 60,
+  "extremes": 90,
+  "visual": 64
+ },
+ "runs": 94,
+ "fails": []
+}
