@@ -38,5 +38,6 @@
  "raise-calculator",
  "break-even-calculator",
  "property-tax-calculator",
- "no-tax-on-overtime-calculator"
+ "no-tax-on-overtime-calculator",
+ "mortgage-payoff-calculator"
 ]

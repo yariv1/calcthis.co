@@ -1,0 +1,19 @@
+{
+ "slug": "mortgage-payoff-calculator",
+ "hash": "e7bca1e984aa8738",
+ "shots": [
+  "mortgage-payoff-calculator-1-empty-mobile.png",
+  "mortgage-payoff-calculator-2-filled-mobile.png",
+  "mortgage-payoff-calculator-3-result-mobile.png",
+  "mortgage-payoff-calculator-4-advanced-mobile.png",
+  "mortgage-payoff-calculator-5-error-mobile.png",
+  "mortgage-payoff-calculator-6-after-chaos-mobile.png",
+  "mortgage-payoff-calculator-1-empty-desktop.png",
+  "mortgage-payoff-calculator-2-filled-desktop.png",
+  "mortgage-payoff-calculator-3-result-desktop.png",
+  "mortgage-payoff-calculator-4-advanced-desktop.png",
+  "mortgage-payoff-calculator-5-error-desktop.png",
+  "mortgage-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-26T11:29:07.350Z"
+}

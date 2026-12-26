@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "9be8c52bb2fce6fc",
-  "date": "2026-12-25"
+  "hash": "a94fa57802e38dee",
+  "date": "2026-12-26"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "949f4cda33538fb4",
-  "date": "2026-12-25"
+  "hash": "6ff4561101ff4b15",
+  "date": "2026-12-26"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1086,5 +1086,9 @@
  "/no-tax-on-overtime-calculator/": {
   "hash": "2f10f36d32158575",
   "date": "2026-12-25"
+ },
+ "/mortgage-payoff-calculator/": {
+  "hash": "84154ed5318f2779",
+  "date": "2026-12-26"
  }
 }

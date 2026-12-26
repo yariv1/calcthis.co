@@ -4,6 +4,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-26', 'December 26, 2026', [
+    'New: ' + A('mortgage-payoff-calculator', 'Mortgage Payoff Calculator') + ' — when your mortgage ends and what extra payments save, with the dates PMI can be cancelled, the full payment with taxes and insurance, a recast against a shorter loan, paying extra against investing, a refinance beside the extras and a chart of what you still owe.',
+  ]],
   ['2026-12-25', 'December 25, 2026', [
     'New: ' + A('no-tax-on-overtime-calculator', 'No Tax on Overtime Calculator') + ' — the federal tax you save on overtime for 2025 and 2026 from your hours, a pay stub or your W-2, with your refund or amount owed, the income limit on a chart and the extra per paycheck if you update your W-4.',
     'Changed: the ' + A('overtime-calculator', 'Overtime Calculator') + ' is now about overtime pay and take-home, and links to the new tax page.',

@@ -230,6 +230,10 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/mortgage-payoff-calculator/": {
+    "t": "Mortgage Payoff Calculator: Pay Off Early, Drop PMI",
+    "d": "Mortgage payoff calculator: payoff date and interest saved with extra or biweekly payments, the extra needed for a date you choose, and when PMI can end."
+  },
   "/loan-payoff-calculator/": {
     "t": "Loan Payoff Calculator: Payoff Date and Extra Payments",
     "d": "Loan payoff calculator: payoff date and interest left on your balance, what extra payments save, the payment for a date you pick and today’s payoff amount."

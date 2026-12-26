@@ -5030,3 +5030,46 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 @media (max-width:480px){table.se-ex-t td,table.se-ex-t th{padding-left:2px!important;padding-right:2px!important;font-size:12.5px!important}}
 /* two content tables were wider than a 375px screen */
 @media (max-width:480px){section.prose table.dtable,.blog-content table.dtable{width:100%;font-size:12.5px}section.prose table.dtable th,section.prose table.dtable td,.blog-content table.dtable th,.blog-content table.dtable td{padding-left:3px!important;padding-right:3px!important;white-space:normal}section.prose table.dtable th,.blog-content table.dtable th{overflow-wrap:normal;letter-spacing:0;font-size:12px}.blog-content table.dtable td{overflow-wrap:normal}}
+
+/* MPAY:CSS ---- mortgage payoff calculator (page class p-mp, also p-cc) ---- */
+.p-mp .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-mp .sl-head .card-h2{margin:0}
+.p-mp .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-mp .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-mp .av-note:empty,.p-mp .cb-note:empty{display:none}
+.p-mp .av-note,.p-mp .cb-note{margin-bottom:15px}
+.p-mp .mp-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-mp .mp-chips > span{flex:1 0 100%}
+.p-mp .mp-ex{margin:10px 0 0;text-align:center}
+.p-mp #mpBody > div{min-width:0}
+.p-mp .mp-bar{display:flex;height:18px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-mp .mp-bar i{display:block;height:100%;min-width:2px}
+.p-mp .mp-p{background:#37503F}
+.p-mp .mp-i{background:#D4AC6C}
+.p-mp .mp-m{background:#B5761F}
+.p-mp .mp-t{background:#8A8F99}
+.p-mp .mp-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-mp .mp-key span{display:inline-flex;align-items:center;gap:6px}
+.p-mp .mp-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-mp .mp-svg{display:block;width:100%;height:auto;max-width:440px;margin:6px auto 0}
+.p-mp .mp-evs{margin:6px 0 15px;padding-left:22px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-mp .mp-evs li{margin:0 0 4px;overflow-wrap:anywhere}
+.p-mp .mp-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-mp .mp-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-mp #mpBody .dtable{width:100%}
+.p-mp #mpBody .dtable td:nth-child(n+2),.p-mp #mpBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-mp #mpBody tr.mp-sum td{background:#FBF1DC;font-weight:700}
+.p-mp #mpBody .dtable td,.p-mp #mpBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-mp #mpBody .dtable td:nth-child(n+2),.p-mp #mpBody #mpSchT td:first-child{white-space:nowrap}
+.p-mp #mpBody table.mp-tight td,.p-mp #mpBody table.mp-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-mp #mpBody table.mp-stack,.p-mp #mpBody table.mp-stack tbody,.p-mp #mpBody table.mp-stack tr{display:block;width:100%}
+.p-mp #mpBody table.mp-stack thead{display:none}
+.p-mp #mpBody table.mp-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-mp #mpBody table.mp-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-mp #mpBody table.mp-stack td,.p-mp #mpBody table.mp-stack td:nth-child(n+2){white-space:normal}
+.p-mp #mpBody table.mp-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-mp #mpBody table.mp-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-mp .mp-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media print{.p-mp header,.p-mp .hero,.p-mp .related-calcs,.p-mp .content,.p-mp .site-footer,.p-mp .mbar,.p-mp .cc-tools,.p-mp #fbBtn{display:none!important}.p-mp .grid{display:block}.p-mp .grid > .card:first-child{display:none}}
+.p-mp .cb-note a,.p-mp .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+/* MPAY:CSSEND */

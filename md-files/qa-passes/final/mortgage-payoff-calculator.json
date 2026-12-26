@@ -1,0 +1,14 @@
+{
+ "slug": "mortgage-payoff-calculator",
+ "pass": true,
+ "at": "2026-12-26T11:29:11.257Z",
+ "passHash": "e7bca1e984aa8738",
+ "scriptHash": "a85e90e66518461d",
+ "cats": {
+  "textVsTool": 104,
+  "extremes": 34,
+  "visual": 26
+ },
+ "runs": 52,
+ "fails": []
+}

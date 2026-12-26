@@ -1,0 +1,304 @@
+{
+ "slug": "mortgage-payoff-calculator",
+ "research": "md-files/calcthis-mortgagepayoff-research.md",
+ "competitors": [
+  {
+   "openedLive": true,
+   "date": "2026-12-26",
+   "name": "Calculator.net mortgage payoff",
+   "url": "https://www.calculator.net/mortgage-payoff-calculator.html",
+   "inputs": [
+    "original amount, term, rate, remaining term",
+    "unpaid balance, monthly payment, rate",
+    "payback altogether",
+    "extra per month",
+    "extra per year",
+    "extra one time",
+    "biweekly or normal",
+    "payoff time, time saved, interest saved",
+    "original vs with-payoff table",
+    "remaining balance",
+    "balance chart",
+    "amortization table",
+    "prepayment penalty text",
+    "opportunity cost text",
+    "refinance text"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-26",
+   "name": "Omnicalculator mortgage payoff",
+   "url": "https://www.omnicalculator.com/finance/mortgage-payoff",
+   "inputs": [
+    "amount, rate, term in years and months",
+    "capitalization monthly or semi-annual",
+    "start day",
+    "extra frequency (monthly, bi-weekly, accelerated bi-weekly, weekly, accelerated weekly)",
+    "extra amount and from day",
+    "one-time extra and day",
+    "21 currencies",
+    "payoff date, payment, number of payments, term, total interest, total payment",
+    "graph original vs accelerated",
+    "monthly or yearly table",
+    "share result"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-26",
+   "name": "Ramsey Solutions mortgage payoff",
+   "url": "https://www.ramseysolutions.com/real-estate/mortgage-payoff-calculator",
+   "inputs": [
+    "original loan or current balance",
+    "first payment date",
+    "term and rate",
+    "monthly payment shown",
+    "extra amount, frequency, start date",
+    "balance chart to payoff year",
+    "total principal and interest",
+    "ads and lead forms"
+   ]
+  },
+  {
+   "openedLive": true,
+   "date": "2026-12-26",
+   "name": "NerdWallet early mortgage payoff",
+   "url": "https://www.nerdwallet.com/mortgages/calculators/early-mortgage-payoff",
+   "inputs": [
+    "mortgage amount and outstanding balance",
+    "years from now to be paid off",
+    "extra principal per month needed",
+    "interest saved",
+    "text: 1/12 rule, 13th payment, biweekly, refinance"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: original amount, term, rate, remaining term",
+    "Calculator.net mortgage payoff: unpaid balance, monthly payment, rate",
+    "Omnicalculator mortgage payoff: amount, rate, term in years and months",
+    "Ramsey Solutions mortgage payoff: original loan or current balance",
+    "Ramsey Solutions mortgage payoff: term and rate",
+    "NerdWallet early mortgage payoff: mortgage amount and outstanding balance"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpKnow",
+    "mpBal",
+    "mpRate",
+    "mpPay",
+    "mpAmt",
+    "mpTerm",
+    "mpLeft"
+   ]
+  },
+  {
+   "covers": [
+    "Ramsey Solutions mortgage payoff: first payment date",
+    "Omnicalculator mortgage payoff: start day"
+   ],
+   "status": "match",
+   "ids": [
+    "mpFirst",
+    "mpStart"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: payback altogether"
+   ],
+   "status": "match",
+   "ids": [
+    "mpGoal",
+    "mpNowT"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: extra per month",
+    "Calculator.net mortgage payoff: extra per year",
+    "Calculator.net mortgage payoff: extra one time",
+    "Omnicalculator mortgage payoff: one-time extra and day",
+    "Omnicalculator mortgage payoff: extra amount and from day",
+    "Ramsey Solutions mortgage payoff: extra amount, frequency, start date"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpExtra",
+    "mpYA",
+    "mpYM",
+    "mpOne",
+    "mpOneM",
+    "mpExFrom",
+    "mpChips"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: biweekly or normal",
+    "Omnicalculator mortgage payoff: extra frequency (monthly, bi-weekly, accelerated bi-weekly, weekly, accelerated weekly)"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpFreq",
+    "mpAccel"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage payoff: capitalization monthly or semi-annual"
+   ],
+   "status": "match",
+   "ids": [
+    "mpComp"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage payoff: 21 currencies"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpCur"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: payoff time, time saved, interest saved",
+    "Omnicalculator mortgage payoff: payoff date, payment, number of payments, term, total interest, total payment",
+    "NerdWallet early mortgage payoff: interest saved",
+    "Ramsey Solutions mortgage payoff: total principal and interest",
+    "Ramsey Solutions mortgage payoff: monthly payment shown"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpBig",
+    "mpSub",
+    "mpTip",
+    "mpCmpT",
+    "mpDatesT"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: original vs with-payoff table"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpCmpT"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: remaining balance"
+   ],
+   "status": "match",
+   "ids": [
+    "mpLeftNote",
+    "mpBalNote"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: balance chart",
+    "Omnicalculator mortgage payoff: graph original vs accelerated",
+    "Ramsey Solutions mortgage payoff: balance chart to payoff year"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpChart",
+    "mpBar",
+    "mpBarKey"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: amortization table",
+    "Omnicalculator mortgage payoff: monthly or yearly table"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpSchT",
+    "mpView",
+    "mpCsv",
+    "mpPrint"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet early mortgage payoff: years from now to be paid off",
+    "NerdWallet early mortgage payoff: extra principal per month needed"
+   ],
+   "status": "match",
+   "ids": [
+    "mpBy",
+    "mpGoal"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: prepayment penalty text"
+   ],
+   "status": "match",
+   "ids": [
+    "mpPenalty"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: opportunity cost text"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpInvest",
+    "mpInvT",
+    "mpInv"
+   ]
+  },
+  {
+   "covers": [
+    "Calculator.net mortgage payoff: refinance text"
+   ],
+   "status": "exceed",
+   "ids": [
+    "mpRefi",
+    "mpRfT",
+    "mpRfRate"
+   ]
+  },
+  {
+   "covers": [
+    "NerdWallet early mortgage payoff: text: 1/12 rule, 13th payment, biweekly, refinance"
+   ],
+   "status": "match",
+   "ids": [
+    "mpWays"
+   ]
+  },
+  {
+   "covers": [
+    "Omnicalculator mortgage payoff: share result"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "Okay, I approve all. You go ahead",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "covers": [
+    "Ramsey Solutions mortgage payoff: ads and lead forms"
+   ],
+   "status": "dropped",
+   "ids": [],
+   "signoff": {
+    "quote": "Okay, I approve all. You go ahead",
+    "date": "2026-12-26"
+   }
+  }
+ ]
+}

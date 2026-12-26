@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-26",
+ "competitors": [
+  {
+   "name": "Calculator.net mortgage payoff",
+   "url": "https://www.calculator.net/mortgage-payoff-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Omnicalculator mortgage payoff",
+   "url": "https://www.omnicalculator.com/finance/mortgage-payoff",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "Ramsey Solutions mortgage payoff",
+   "url": "https://www.ramseysolutions.com/real-estate/mortgage-payoff-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "NerdWallet early mortgage payoff",
+   "url": "https://www.nerdwallet.com/mortgages/calculators/early-mortgage-payoff",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a house bar of what you still pay (principal, interest, PMI, taxes and insurance apart)",
+  "Visual: balance chart with the dates PMI can be cancelled, PMI ends by itself and payoff marked, and the 80% of value line",
+  "Functional: when PMI can be cancelled and when it ends by itself, with the PMI money saved by extra payments",
+  "Functional: full monthly payment today, after PMI and after payoff",
+  "Functional: a lump sum as a recast (lower payment) or kept payment (shorter loan)",
+  "Functional: paying extra against investing the money, with the break-even return",
+  "Functional: refinance beside your extra payments",
+  "Functional: extra needed to finish by a month, extra starting in a later month, 13 or 12 payments a year for biweekly and weekly",
+  "Functional: whole-loan interest and payments beside the original-loan comparison, like calculator.net, plus everything above"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy and CSV with a real clipboard and spreadsheet",
+  "Bankrate not opened (human check); Ramsey frequency options and NerdWallet widget outputs not run",
+  "FHA / VA PMI rules not modelled; recast fees and minimums are the servicer's"
+ ]
+}

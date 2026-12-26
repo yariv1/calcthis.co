@@ -1,0 +1,470 @@
+{
+  "slug": "mortgage-payoff-calculator",
+  "bodyClass": "p-mp",
+  "blocks": [
+    "MPAY"
+  ],
+  "result": {
+    "big": "mpBig",
+    "body": "mpBody",
+    "hint": "mpHint"
+  },
+  "required": [
+    "mpBal",
+    "mpAmt",
+    "mpTerm",
+    "mpLeft",
+    "mpRate",
+    "mpPay",
+    "mpBy",
+    "mpFirst"
+  ],
+  "fill": [
+    [
+      "click",
+      "mpClear"
+    ],
+    [
+      "seg",
+      "mpKnow",
+      "bal"
+    ],
+    [
+      "seg",
+      "mpGoal",
+      "when"
+    ],
+    [
+      "seg",
+      "mpFreq",
+      "month"
+    ],
+    [
+      "set",
+      "mpBal",
+      "250000"
+    ],
+    [
+      "set",
+      "mpRate",
+      "6.5"
+    ],
+    [
+      "set",
+      "mpPay",
+      "1800"
+    ]
+  ],
+  "optionalSamples": {
+    "mpExtra": [
+      "200",
+      "50"
+    ],
+    "mpYA": [
+      "2000",
+      "500"
+    ],
+    "mpOne": [
+      "10000",
+      "500"
+    ],
+    "mpOneM": [
+      "12",
+      "5"
+    ],
+    "mpVal": [
+      "320000",
+      "300000"
+    ],
+    "mpPmi": [
+      "150",
+      "90"
+    ],
+    "mpEsc": [
+      "600",
+      "350"
+    ],
+    "mpStart": [
+      "Jan 2027",
+      "June 2027"
+    ],
+    "mpInv": [
+      "7",
+      "4.5"
+    ],
+    "mpRfRate": [
+      "5",
+      "5.75"
+    ],
+    "mpRfTerm": [
+      "30",
+      "15"
+    ],
+    "mpRfCost": [
+      "4000",
+      "2500"
+    ],
+    "mpExFrom": [
+      "Mar 2028",
+      "June 2029"
+    ]
+  },
+  "variants": [
+    [
+      [
+        "seg",
+        "mpKnow",
+        "orig"
+      ],
+      [
+        "set",
+        "mpAmt",
+        "300000"
+      ],
+      [
+        "set",
+        "mpTerm",
+        "30"
+      ],
+      [
+        "set",
+        "mpLeft",
+        "25"
+      ],
+      [
+        "set",
+        "mpExtra",
+        "200"
+      ]
+    ],
+    [
+      [
+        "seg",
+        "mpKnow",
+        "orig"
+      ],
+      [
+        "set",
+        "mpAmt",
+        "300000"
+      ],
+      [
+        "set",
+        "mpTerm",
+        "30"
+      ],
+      [
+        "set",
+        "mpFirst",
+        "Jan 2020"
+      ],
+      [
+        "set",
+        "mpExtra",
+        "100"
+      ]
+    ],
+    [
+      [
+        "seg",
+        "mpGoal",
+        "date"
+      ],
+      [
+        "set",
+        "mpBy",
+        "15"
+      ]
+    ],
+    [
+      [
+        "seg",
+        "mpGoal",
+        "date"
+      ],
+      [
+        "set",
+        "mpBy",
+        "Jun 2040"
+      ],
+      [
+        "set",
+        "mpPay",
+        ""
+      ]
+    ],
+    [
+      [
+        "seg",
+        "mpGoal",
+        "now"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpExtra",
+        "200"
+      ],
+      [
+        "set",
+        "mpYA",
+        "2000"
+      ],
+      [
+        "set",
+        "mpOne",
+        "10000"
+      ],
+      [
+        "set",
+        "mpOneM",
+        "3"
+      ]
+    ],
+    [
+      [
+        "seg",
+        "mpFreq",
+        "two"
+      ],
+      [
+        "set",
+        "mpExtra",
+        "100"
+      ]
+    ],
+    [
+      [
+        "seg",
+        "mpFreq",
+        "week"
+      ],
+      [
+        "seg",
+        "mpAccel",
+        "no"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpVal",
+        "320000"
+      ],
+      [
+        "set",
+        "mpPmi",
+        "150"
+      ],
+      [
+        "set",
+        "mpEsc",
+        "600"
+      ],
+      [
+        "set",
+        "mpExtra",
+        "150"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpOne",
+        "20000"
+      ],
+      [
+        "set",
+        "mpInv",
+        "7"
+      ],
+      [
+        "set",
+        "mpExtra",
+        "300"
+      ],
+      [
+        "set",
+        "mpRfRate",
+        "5"
+      ],
+      [
+        "set",
+        "mpRfCost",
+        "4000"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpComp",
+        "six"
+      ],
+      [
+        "set",
+        "mpStart",
+        "Jan 2027"
+      ],
+      [
+        "seg",
+        "mpView",
+        "year"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpPay",
+        "100"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpBal",
+        "2500000"
+      ],
+      [
+        "set",
+        "mpPay",
+        "15000"
+      ],
+      [
+        "set",
+        "mpExtra",
+        "999999"
+      ]
+    ],
+    [
+      [
+        "set",
+        "mpExtra",
+        "200"
+      ],
+      [
+        "set",
+        "mpExFrom",
+        "Jan 2029"
+      ]
+    ]
+  ],
+  "scrollTo": "mpBody",
+  "errorState": [
+    [
+      "set",
+      "mpBal",
+      "abc"
+    ]
+  ],
+  "pools": {
+    "mpBal": [
+      "0",
+      "100",
+      "14000",
+      "250000",
+      "5000000"
+    ],
+    "mpAmt": [
+      "0",
+      "25000",
+      "900000"
+    ],
+    "mpTerm": [
+      "1",
+      "15",
+      "30",
+      "700"
+    ],
+    "mpLeft": [
+      "1",
+      "25",
+      "24y 4m",
+      "700"
+    ],
+    "mpFirst": [
+      "Jan 2020",
+      "x"
+    ],
+    "mpRate": [
+      "0",
+      "3",
+      "6.5",
+      "36",
+      "100"
+    ],
+    "mpPay": [
+      "0",
+      "10",
+      "1800",
+      "50000"
+    ],
+    "mpExtra": [
+      "0",
+      "100",
+      "100000"
+    ],
+    "mpYA": [
+      "0",
+      "2000"
+    ],
+    "mpOne": [
+      "0",
+      "10000",
+      "999999999"
+    ],
+    "mpOneM": [
+      "1",
+      "12",
+      "0",
+      "2000"
+    ],
+    "mpBy": [
+      "1",
+      "15",
+      "Jun 2040",
+      "Jan 2020",
+      "2040"
+    ],
+    "mpVal": [
+      "0",
+      "300000"
+    ],
+    "mpPmi": [
+      "0",
+      "150"
+    ],
+    "mpEsc": [
+      "0",
+      "600"
+    ],
+    "mpStart": [
+      "Jan 2027",
+      "x"
+    ],
+    "mpInv": [
+      "0",
+      "7",
+      "200"
+    ],
+    "mpRfRate": [
+      "0",
+      "5",
+      "300"
+    ],
+    "mpRfTerm": [
+      "15",
+      "30",
+      "x"
+    ],
+    "mpRfCost": [
+      "0",
+      "4000"
+    ],
+    "mpExFrom": [
+      "Jan 2028",
+      "x",
+      "Jan 2020"
+    ]
+  }
+}
