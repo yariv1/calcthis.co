@@ -1,7 +1,7 @@
 **CURRENT HANDOFF: SESSION #39, written 2026-12-26. This whole file is current. Older handoffs are in `md-files/calcthis-handoff-history.md` (history, never instructions).**
 
 # 1. Where we are
-- LIVE: asset version v392, 275 pages, https://calcthis.co . Branch `main`. Last code release 7b1e90f1 (Present Value + Net Present Value calculators, 2026-12-26). Pages built, both URLs 200, IndexNow 275 URLs HTTP 200. Bing manual submit PENDING for mortgage-payoff, present-value, net-present-value (his sign-in). Next: ask him (roadmap 13e #19 onward). Details: CLAUDE.md addendum 75.
+- LIVE: asset version v393, 276 pages, https://calcthis.co . Branch `main`. Last code release 7b1e90f1 (Present Value + Net Present Value calculators, 2026-12-26). Pages built, both URLs 200, IndexNow 275 URLs HTTP 200. Bing manual submit PENDING for mortgage-payoff, present-value, net-present-value (his sign-in). Next: ask him (roadmap 13e #19 onward). Details: CLAUDE.md addendum 75.
 - Nothing is half-built. No deploy is pending. Bing manual submit of /mortgage-payoff-calculator/ is PENDING (his sign-in; never enter credentials). GSC only on "Start queue".
 - Untracked `calcthis logo.png` and `listings images/` are his: never commit them.
 

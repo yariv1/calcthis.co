@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #39; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v392, 275 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value and net-present-value pending.
+- **State:** LIVE v393, 276 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value and cd-calculator pending.
 - **THE JOB:** ask him which calculator is next (roadmap §13e #18 present value). Every new one: research report, "Approve all", build, gates, preview, "Deploy".
-- **First reply:** exactly "Synced: v392 live; ready for the next calculator." Then work silently.
+- **First reply:** exactly "Synced: v393 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -244,8 +244,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v392 (live; present value + net present value 2026-12-26)
-- **Total pages:** 275 stamped at v392
+- **Asset version:** v393 (live; CD calculator 2026-12-27)
+- **Total pages:** 276 stamped at v393
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -348,6 +348,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 76 (2026-12-27, DEPLOYED v393 8df10b78, Pages built, URL 200; Bing pending, GSC pending): CD CALCULATOR `/cd-calculator/` (#19 first of three)
+Research `md-files/calcthis-cd-research.md` ("Approve all"; partner offers, share link, per-box currency, weeks term dropped). Engine `CalcThis.cdEngine` (block `CDEP`, ids `cx*`, css `p-cx`, currency `cxCur`), source `md-files/cd-block.js` + `cd-splice.js` (run after edits), generator `gen-cd-page.js`. APY or stated rate (7 compounding options), early withdrawal with penalty in months of interest and break-even, up to 3 CDs on one horizon with a renewal rate, CD ladder, goal solver, payout monthly, tax, inflation, FDIC flag. Gates PASS (252 oracle runs, final 78/36/44, viewed 12/12, preflight dup 0.6%). Reopening competitors found two gaps (weekly compounding, interest share) and both were added. Not verified: real phone, other browsers, print, real clipboard, Bankrate (blocked), legal minimum early-withdrawal penalty. NEXT: #19 FERS retirement (read OPM sources first) and California tax bracket; ask him.
 
 ## Last session addendum 75 (2026-12-26, DEPLOYED v392 7b1e90f1, Pages built, both URLs 200; Bing pending, GSC pending): PRESENT VALUE `/present-value-calculator/` + NET PRESENT VALUE `/net-present-value-calculator/` (#18)
 Research `md-files/calcthis-presentvalue-research.md` ("I approve all"; share, embed, save/reload dropped). Engines `CalcThis.prvEngine` (block PRESENTV, ids `prv*`, `md-files/prv-block.js` + `prv-splice.js`, generator `gen-presentvalue-page.js`) and `CalcThis.npvEngine` (block NETPV, ids `npv*`, `npv-block.js` + `npv-splice.js`, `gen-npv-page.js`); currency pickers `prvCur`/`npvCur`. PV: solve any of pv/fv/pmt/rate/n, lump + payments + perpetuity, inflation, cost of waiting, every-payment table. NPV: rows in years/quarters/months, all IRRs, MIRR, payback + discounted, PI, ROI, sensitivity, paste a column. Gates PASS both (270 / 248 oracle runs, final 80/32/38 and 86/32/42, viewed 12/12, preflight dup 1.5%). Not built: XNPV dated flows, compare projects, rows above 60. Not verified: real phone, other browsers, print, real clipboard. NEXT: ask him.
