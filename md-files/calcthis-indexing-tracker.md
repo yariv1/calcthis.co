@@ -2,6 +2,8 @@
 
 _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.md §10. Next batch = /auto-loan-calculator/ + the "not checked yet" list below, ~10 per day._
 
+**2026-12-26 (v391): NEW PAGE /mortgage-payoff-calculator/. DEPLOYED v391 (commit 6089d637, Pages built, URL 200, IndexNow 273 URLs HTTP 200). Bing manual submit: PENDING (his sign-in). GSC on "Start queue": add it to the end of the queue.**
+
 **2026-12-25 (v390): NEW PAGE /no-tax-on-overtime-calculator/ (+ /overtime-calculator/ retitled). DEPLOYED v390 (commit 4e3ebbfd, Pages built, URL 200, IndexNow 272 URLs HTTP 200). Bing manual submit DONE for both. GSC on "Start queue": add both to the end of the queue.**
 
 **2026-12-25 (v389): NEW PAGE /property-tax-calculator/. DEPLOYED v389 (commit d6ee68df, Pages built, URL 200, IndexNow 271 URLs HTTP 200). Bing manual submit DONE. GSC on "Start queue": cash-out-refinance, rule-of-72, raise, break-even, property-tax, then the queue below.**

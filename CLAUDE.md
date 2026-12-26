@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #38; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #39; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v390, 272 pages. Nothing half-built, nothing waiting for deploy.
-- **THE JOB:** mortgage payoff calculator RESEARCH REPORT (roadmap §13e #17). The research is already approved (do not ask again); building is not. The report must solve the overlap with `/loan-payoff-calculator/`. Steps: HANDOFF.md §2.
-- **First reply:** exactly "Synced: v390 live; starting the mortgage payoff research." Then work silently until the report.
+- **State:** LIVE v391, 273 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff pending.
+- **THE JOB:** ask him which calculator is next (roadmap §13e #18 present value). Every new one: research report, "Approve all", build, gates, preview, "Deploy".
+- **First reply:** exactly "Synced: v391 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -244,8 +244,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v390 (live; no tax on overtime calculator 2026-12-25)
-- **Total pages:** 272 stamped at v390
+- **Asset version:** v391 (live; mortgage payoff calculator 2026-12-26)
+- **Total pages:** 273 stamped at v391
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -348,6 +348,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 74 (2026-12-26, DEPLOYED v391 6089d637, Pages built, URL 200; Bing pending, GSC pending): MORTGAGE PAYOFF `/mortgage-payoff-calculator/` (#17)
+Research `md-files/calcthis-mortgagepayoff-research.md` ("approve all"; Omni share result, Ramsey ads and lead forms dropped). Engine `CalcThis.mpEngine` on `lpEngine` (block `MPAY`, ids `mp*`, css `p-mp`, currency `mpCur`), source `md-files/mp-block.js` + `mp-splice.js` (run after edits), generator `md-files/gen-mortgagepayoff-page.js`. PMI dates, full payment, recast, invest vs extra, refinance, extra start date via `ones`. Gates PASS (215 oracle runs, final 104/34/26, viewed 12/12, preflight dup 3.7%). Faults found by gates and fixed: duplicate ids, optional-looking required field, nowrap date columns, silent one-time-month field (placeholder equal to default), missing whole-loan totals. Not verified: real phone, other browsers, print, real clipboard, FHA/VA PMI, recast fees.
 
 ## Last session addendum 73 (2026-12-25, DEPLOYED v390 4e3ebbfd, Pages built, URL 200; Bing submitted, GSC pending): NO TAX ON OVERTIME `/no-tax-on-overtime-calculator/` (#16)
 Research `md-files/calcthis-overtimerefund-research.md` ("approve all"; share link, print/PDF, example presets dropped). Engine `CalcThis.ooEngine` / `initNoOtCalc` (ids `no*`) on `itEngine`; source `md-files/no-block.js` + `no-splice.js`, generator `gen-noot-page.js`. Overtime page retitled to pay only. **He asked "100%?" after the first handoff and real faults were found:** worked-example amounts split mid-number on phones, default-blue card links, and the same split on older pages. Fixed site-wide (app.js `NUMCELL` block, td.num-cell; narrow content tables; final-grade null `#yr` error). Gates PASS, 40 of 40 gated pages valid. Not verified: real phone, other browsers, print, real clipboard, state treatment of overtime.
