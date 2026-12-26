@@ -265,3 +265,5 @@ BING 2026-11-22 (second batch): 89 URLs submitted manually, all appear as "Today
 - 2026-12-25 DEPLOYED v386 (ec07300d, Pages built, URL 200, IndexNow 269 URLs HTTP 200): /raise-calculator/. Bing manual submit DONE 2026-12-25 (success). GSC pending: queue after rule-of-72.
 
 - 2026-12-27 v393: /cd-calculator/ deployed; Bing manual submit pending; GSC pending.
+
+- 2026-12-27 v394: /fers-retirement-calculator/ deployed (b373393d, Pages built, URL 200, IndexNow 277 URLs HTTP 200); Bing manual submit pending; GSC pending.

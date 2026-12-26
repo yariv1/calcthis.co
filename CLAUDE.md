@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #39; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v393, 276 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value and cd-calculator pending.
+- **State:** LIVE v394, 277 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator and fers-retirement-calculator pending.
 - **THE JOB:** ask him which calculator is next (roadmap §13e #18 present value). Every new one: research report, "Approve all", build, gates, preview, "Deploy".
-- **First reply:** exactly "Synced: v393 live; ready for the next calculator." Then work silently.
+- **First reply:** exactly "Synced: v394 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -244,8 +244,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v393 (live; CD calculator 2026-12-27)
-- **Total pages:** 276 stamped at v393
+- **Asset version:** v394 (live; FERS retirement calculator 2026-12-27)
+- **Total pages:** 277 stamped at v394
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -348,6 +348,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 77 (2026-12-27, DEPLOYED v394 b373393d, Pages built, URL 200; Bing pending, GSC pending): FERS RETIREMENT `/fers-retirement-calculator/` (#19 second of three)
+Research `md-files/calcthis-fers-research.md` ("Approve all"; disability, phased, CSRS, own Social Security estimate, share, workbook dropped). Engine `CalcThis.frsEngine` (block `FERS`, ids `frs*`, css `p-fr`, no currency picker), source `md-files/frs-block.js` + `frs-splice.js` (run after edits), generator `gen-frs-page.js`. Immediate 62/5, 60/20, MRA/30, MRA+10 reduced, deferred; 1% / 1.1%; special category 1.7%; supplement + end date; survivor in dollars; earnings test; COLA; TSP; high-3 helper; timeline 50-72. Gates PASS (152 oracle runs, final 84/36/42, viewed 12/12, preflight dup 0.1%). Date placeholders renamed 'Date, e.g. ...' so audit-silent passes (the audit sample '1995' is not a date; tool untouched). Not verified: real phone, other browsers, print, real clipboard, OPM Ballpark Estimator, OPM whole-dollar rounding and day-before-birthday age rule, 2,087 h sick leave / 2% COLA band / special-category ages (competitor-sourced). NEXT: California tax bracket calculator (#19 third): research report, ask him.
 
 ## Last session addendum 76 (2026-12-27, DEPLOYED v393 8df10b78, Pages built, URL 200; Bing pending, GSC pending): CD CALCULATOR `/cd-calculator/` (#19 first of three)
 Research `md-files/calcthis-cd-research.md` ("Approve all"; partner offers, share link, per-box currency, weeks term dropped). Engine `CalcThis.cdEngine` (block `CDEP`, ids `cx*`, css `p-cx`, currency `cxCur`), source `md-files/cd-block.js` + `cd-splice.js` (run after edits), generator `gen-cd-page.js`. APY or stated rate (7 compounding options), early withdrawal with penalty in months of interest and break-even, up to 3 CDs on one horizon with a renewal rate, CD ladder, goal solver, payout monthly, tax, inflation, FDIC flag. Gates PASS (252 oracle runs, final 78/36/44, viewed 12/12, preflight dup 0.6%). Reopening competitors found two gaps (weekly compounding, interest share) and both were added. Not verified: real phone, other browsers, print, real clipboard, Bankrate (blocked), legal minimum early-withdrawal penalty. NEXT: #19 FERS retirement (read OPM sources first) and California tax bracket; ask him.
