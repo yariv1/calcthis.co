@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-27",
+ "competitors": [
+  { "name": "calculator.net College Cost", "url": "https://www.calculator.net/college-cost-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "Saving for College 529 Calculator", "url": "https://www.savingforcollege.com/calculators/college-savings-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "Omnicalculator 529", "url": "https://www.omnicalculator.com/finance/529", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "The College Investor", "url": "https://thecollegeinvestor.com/47484/529-plan-and-college-savings-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "Schwab College Savings Estimator", "url": "https://www.schwab.com/saving-for-college/college-savings-calculator", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a timeline of the account against every year's bill, with the college-start marker and a red dot on the first year the money falls short (the competitors show a bare number or a plain table)",
+  "Functional: a year-by-year check of when the money fails, the monthly saving for 25%, 50%, 75% and 100% at once (plus your own share), 529 against a taxable account, the gap as a student loan, up to three children on one page, a gift-tax flag and a Roth rollover note for leftovers",
+  "College Board 2026-27 averages built in for four school types, each with its own price growth, so nobody has to know the cost to start"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "currency picker, share link, PDF, saved plan, 529 plan listings and ratings, school-name database, state tax deduction calculator, income-based average aid and K-12 years are not on the page: dropped with his Approve all 2026-12-27 (see the parity file)",
+  "Bankrate (bot check) and Fidelity (separate window or login) were not compared",
+  "Schwab calculator opens in a dialog that was not driven after the build; the Saving for College page was read, not every number driven",
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitor pages compared from their first screen after the build, not driven number by number",
+  "calculator.net's 'today's money' and monthly figure use a different method; this page shows today's prices instead",
+  "price growth and return defaults are assumptions, not forecasts"
+ ]
+}

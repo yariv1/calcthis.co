@@ -1,0 +1,358 @@
+{
+ "slug": "college-savings-calculator",
+ "bodyClass": "p-col",
+ "blocks": [
+  "COLLEGE"
+ ],
+ "result": {
+  "big": "colBig",
+  "body": "colBody",
+  "hint": "colHint"
+ },
+ "required": [
+  "colAge",
+  "colOwn"
+ ],
+ "fill": [
+  [
+   "click",
+   "colClear"
+  ],
+  [
+   "set",
+   "colType",
+   "inst"
+  ],
+  [
+   "seg",
+   "colAcct",
+   "p529"
+  ],
+  [
+   "seg",
+   "colKeep",
+   "no"
+  ],
+  [
+   "set",
+   "colAge",
+   "5"
+  ]
+ ],
+ "optionalSamples": {
+  "colSav": [
+   "10000",
+   "55,000"
+  ],
+  "colMon": [
+   "250",
+   "1,200"
+  ],
+  "colRet": [
+   "7",
+   "4.5"
+  ],
+  "colYrs": [
+   "3",
+   "5"
+  ],
+  "colStartAge": [
+   "19",
+   "20"
+  ],
+  "colGrow": [
+   "3.5",
+   "5"
+  ],
+  "colGrant": [
+   "8000",
+   "20,000"
+  ],
+  "colTax": [
+   "22",
+   "35"
+  ],
+  "colLoan": [
+   "7",
+   "9.5"
+  ],
+  "colLoanY": [
+   "15",
+   "20"
+  ],
+  "colGoal": [
+   "60",
+   "90"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "set",
+    "colType",
+    "outst"
+   ],
+   [
+    "set",
+    "colSav",
+    "5000"
+   ],
+   [
+    "set",
+    "colMon",
+    "300"
+   ]
+  ],
+  [
+   [
+    "set",
+    "colType",
+    "priv"
+   ],
+   [
+    "set",
+    "colAge",
+    "0"
+   ],
+   [
+    "set",
+    "colMon",
+    "400"
+   ]
+  ],
+  [
+   [
+    "set",
+    "colType",
+    "two"
+   ],
+   [
+    "set",
+    "colAge",
+    "12"
+   ]
+  ],
+  [
+   [
+    "set",
+    "colType",
+    "own"
+   ],
+   [
+    "set",
+    "colOwn",
+    "30000"
+   ],
+   [
+    "set",
+    "colMon",
+    "200"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "colAcct",
+    "taxable"
+   ],
+   [
+    "set",
+    "colTax",
+    "22"
+   ],
+   [
+    "set",
+    "colMon",
+    "250"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "colKeep",
+    "yes"
+   ],
+   [
+    "set",
+    "colAge",
+    "18"
+   ],
+   [
+    "set",
+    "colSav",
+    "20000"
+   ],
+   [
+    "set",
+    "colMon",
+    "300"
+   ]
+  ],
+  [
+   [
+    "set",
+    "colAge",
+    "11"
+   ],
+   [
+    "set",
+    "colMon",
+    "500"
+   ],
+   [
+    "set",
+    "colLoan",
+    "7"
+   ]
+  ],
+  [
+   [
+    "click",
+    "colAddKid"
+   ],
+   [
+    "set",
+    "colAge2",
+    "8"
+   ],
+   [
+    "set",
+    "colMon2",
+    "150"
+   ]
+  ],
+  [
+   [
+    "click",
+    "colAddKid"
+   ],
+   [
+    "click",
+    "colAddKid"
+   ],
+   [
+    "set",
+    "colAge2",
+    "8"
+   ],
+   [
+    "set",
+    "colAge3",
+    "2"
+   ],
+   [
+    "set",
+    "colType3",
+    "priv"
+   ]
+  ],
+  [
+   [
+    "set",
+    "colGrant",
+    "9000"
+   ],
+   [
+    "set",
+    "colGoal",
+    "60"
+   ],
+   [
+    "set",
+    "colMon",
+    "700"
+   ]
+  ]
+ ],
+ "scrollTo": "colBody",
+ "errorState": [
+  [
+   "set",
+   "colAge",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "colAge": [
+   "0",
+   "3",
+   "5",
+   "11",
+   "16",
+   "17",
+   "18"
+  ],
+  "colSav": [
+   "0",
+   "1000",
+   "10000",
+   "100000",
+   "5000000"
+  ],
+  "colMon": [
+   "0",
+   "100",
+   "250",
+   "1000",
+   "9000"
+  ],
+  "colRet": [
+   "0",
+   "3",
+   "6",
+   "9",
+   "30"
+  ],
+  "colOwn": [
+   "1",
+   "15000",
+   "60000",
+   "5000000"
+  ],
+  "colYrs": [
+   "1",
+   "2",
+   "4",
+   "8"
+  ],
+  "colStartAge": [
+   "18",
+   "19",
+   "25"
+  ],
+  "colGrow": [
+   "0",
+   "3",
+   "5",
+   "12"
+  ],
+  "colGrant": [
+   "0",
+   "5000",
+   "30000",
+   "9000000"
+  ],
+  "colTax": [
+   "0",
+   "15",
+   "37",
+   "60"
+  ],
+  "colLoan": [
+   "0",
+   "6",
+   "12",
+   "40"
+  ],
+  "colLoanY": [
+   "1",
+   "10",
+   "30"
+  ],
+  "colGoal": [
+   "1",
+   "50",
+   "100"
+  ]
+ }
+}

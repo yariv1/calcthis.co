@@ -7,6 +7,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-27', 'December 27, 2026', [
+    'New: ' + A('college-savings-calculator', 'College Savings Calculator') + ' — how much of the bill your savings cover, with built-in College Board 2026-27 prices for four school types, a timeline of the account against each year\'s bill, the year money runs out, the monthly amount for 25, 50, 75 and 100 percent, 529 against a taxable account, the gap as a student loan and up to three children.',
+  ]],
   ['2026-12-26', 'December 26, 2026', [
     'New: ' + A('california-tax-bracket-calculator', 'California Tax Bracket Calculator') + ' — your California tax bracket, tax in each bracket, effective and marginal rate from gross pay or taxable income for 2026 and 2025, with a ladder chart of the nine brackets, room before the next rate, the effect of a raise, all four filing statuses side by side and optional deductions, credits and pre-tax savings.',
     'New: ' + A('present-value-calculator', 'Present Value Calculator') + ' — what future money is worth today for a lump sum or regular payments, solving for any one of present value, future value, payment, rate or time, with inflation, the cost of waiting, a chart of each year\'s money in today\'s terms and an every-payment table.',

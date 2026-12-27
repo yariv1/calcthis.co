@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "7453ccfad0f34a0c",
-  "date": "2026-12-26"
+  "hash": "a4bb684b0a8f385b",
+  "date": "2026-12-27"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "7a172ab1b4badc0e",
-  "date": "2026-12-26"
+  "hash": "fd1f88334f9639ca",
+  "date": "2026-12-27"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1110,5 +1110,9 @@
  "/california-tax-bracket-calculator/": {
   "hash": "47ef6a1f5e647d1e",
   "date": "2026-12-26"
+ },
+ "/college-savings-calculator/": {
+  "hash": "e858451dbe8a6907",
+  "date": "2026-12-27"
  }
 }

@@ -1,0 +1,35 @@
+{
+ "slug": "college-savings-calculator",
+ "research": "md-files/calcthis-college-research.md",
+ "competitors": [
+  { "name": "calculator.net College Cost", "url": "https://www.calculator.net/college-cost-calculator.html", "openedLive": true, "date": "2026-12-27",
+    "inputs": ["today's annual cost (own number or average)", "cost increase rate", "years of college", "percent of costs from savings", "savings balance now", "return rate", "tax rate on return", "college starts in N years", "total college cost future and today's money", "equivalent monthly saving", "freshman-year cost"] },
+  { "name": "Saving for College 529 Calculator", "url": "https://www.savingforcollege.com/calculators/college-savings-calculator", "openedLive": true, "date": "2026-12-27",
+    "inputs": ["child's age", "household income for average aid", "years of college", "type of college", "scholarships and grants", "cost increase a year", "current savings", "monthly contribution", "rate of return", "percent of cost covered slider", "total cost, projected savings, gap and percent covered", "state 529 plan listing with ratings", "PDF download"] },
+  { "name": "Omnicalculator 529", "url": "https://www.omnicalculator.com/finance/529", "openedLive": true, "date": "2026-12-27",
+    "inputs": ["current age", "age at start of school", "number of school years including K-12", "current annual cost", "cost inflation", "initial investment", "annual investment return", "currency picker", "share result", "required monthly contribution"] },
+  { "name": "The College Investor", "url": "https://thecollegeinvestor.com/47484/529-plan-and-college-savings-calculator/", "openedLive": true, "date": "2026-12-27",
+    "inputs": ["child's age", "current savings", "monthly contribution", "rate of return", "future value"] },
+  { "name": "Schwab College Savings Estimator", "url": "https://www.schwab.com/saving-for-college/college-savings-calculator", "openedLive": true, "date": "2026-12-27",
+    "inputs": ["several children", "state of residence", "grade", "specific school name", "cost lines tuition room and board books", "tuition inflation", "savings goal slider", "current savings", "monthly contribution", "rate of return presets"] }
+ ],
+ "features": [
+  { "status": "match", "ids": ["colAge", "colAgeNote"], "covers": ["calculator.net College Cost: college starts in N years", "Saving for College 529 Calculator: child's age", "Omnicalculator 529: current age", "The College Investor: child's age", "Schwab College Savings Estimator: grade"] },
+  { "status": "exceed", "ids": ["colType", "colTypeNote", "colOwn"], "covers": ["calculator.net College Cost: today's annual cost (own number or average)", "Saving for College 529 Calculator: type of college", "Omnicalculator 529: current annual cost", "Schwab College Savings Estimator: cost lines tuition room and board books"] },
+  { "status": "match", "ids": ["colYrs", "colStartAge"], "covers": ["calculator.net College Cost: years of college", "Saving for College 529 Calculator: years of college", "Omnicalculator 529: age at start of school", "Omnicalculator 529: number of school years including K-12"] },
+  { "status": "exceed", "ids": ["colGrow", "colGrowNote"], "covers": ["calculator.net College Cost: cost increase rate", "Saving for College 529 Calculator: cost increase a year", "Omnicalculator 529: cost inflation", "Schwab College Savings Estimator: tuition inflation"] },
+  { "status": "match", "ids": ["colSav"], "covers": ["calculator.net College Cost: savings balance now", "Saving for College 529 Calculator: current savings", "Omnicalculator 529: initial investment", "The College Investor: current savings", "Schwab College Savings Estimator: current savings"] },
+  { "status": "match", "ids": ["colMon"], "covers": ["Saving for College 529 Calculator: monthly contribution", "The College Investor: monthly contribution", "Schwab College Savings Estimator: monthly contribution"] },
+  { "status": "match", "ids": ["colRet"], "covers": ["calculator.net College Cost: return rate", "Saving for College 529 Calculator: rate of return", "Omnicalculator 529: annual investment return", "The College Investor: rate of return", "Schwab College Savings Estimator: rate of return presets"] },
+  { "status": "exceed", "ids": ["colAcct", "colTax", "colAcctT"], "covers": ["calculator.net College Cost: tax rate on return"] },
+  { "status": "match", "ids": ["colGrant"], "covers": ["Saving for College 529 Calculator: scholarships and grants"] },
+  { "status": "exceed", "ids": ["colGoal", "colMonT"], "covers": ["calculator.net College Cost: percent of costs from savings", "Saving for College 529 Calculator: percent of cost covered slider", "Schwab College Savings Estimator: savings goal slider", "Omnicalculator 529: required monthly contribution", "calculator.net College Cost: equivalent monthly saving"] },
+  { "status": "exceed", "ids": ["colBig", "colSub", "colNumT", "colYearT", "colChart"], "covers": ["calculator.net College Cost: total college cost future and today's money", "calculator.net College Cost: freshman-year cost", "Saving for College 529 Calculator: total cost, projected savings, gap and percent covered", "The College Investor: future value"] },
+  { "status": "exceed", "ids": ["colAddKid", "colKid2", "colKid3"], "covers": ["Schwab College Savings Estimator: several children"] },
+  { "status": "dropped", "covers": ["Omnicalculator 529: currency picker"], "signoff": { "quote": "Approve all", "date": "2026-12-27" } },
+  { "status": "dropped", "covers": ["Omnicalculator 529: share result", "Saving for College 529 Calculator: PDF download"], "signoff": { "quote": "Approve all", "date": "2026-12-27" } },
+  { "status": "dropped", "covers": ["Saving for College 529 Calculator: state 529 plan listing with ratings"], "signoff": { "quote": "Approve all", "date": "2026-12-27" } },
+  { "status": "dropped", "covers": ["Schwab College Savings Estimator: specific school name", "Schwab College Savings Estimator: state of residence"], "signoff": { "quote": "Approve all", "date": "2026-12-27" } },
+  { "status": "dropped", "covers": ["Saving for College 529 Calculator: household income for average aid"], "signoff": { "quote": "Approve all", "date": "2026-12-27" } }
+ ]
+}

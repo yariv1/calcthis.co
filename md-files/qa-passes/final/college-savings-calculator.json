@@ -1,0 +1,14 @@
+{
+ "slug": "college-savings-calculator",
+ "pass": true,
+ "at": "2026-12-27T07:24:36.894Z",
+ "passHash": "474557363737347d",
+ "scriptHash": "42e5a0040720912a",
+ "cats": {
+  "textVsTool": 96,
+  "extremes": 48,
+  "visual": 40
+ },
+ "runs": 78,
+ "fails": []
+}

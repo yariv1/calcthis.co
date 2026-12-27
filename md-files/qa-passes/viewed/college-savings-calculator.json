@@ -1,0 +1,19 @@
+{
+ "slug": "college-savings-calculator",
+ "hash": "474557363737347d",
+ "shots": [
+  "college-savings-calculator-1-empty-mobile.png",
+  "college-savings-calculator-2-filled-mobile.png",
+  "college-savings-calculator-3-result-mobile.png",
+  "college-savings-calculator-4-advanced-mobile.png",
+  "college-savings-calculator-5-error-mobile.png",
+  "college-savings-calculator-6-after-chaos-mobile.png",
+  "college-savings-calculator-1-empty-desktop.png",
+  "college-savings-calculator-2-filled-desktop.png",
+  "college-savings-calculator-3-result-desktop.png",
+  "college-savings-calculator-4-advanced-desktop.png",
+  "college-savings-calculator-5-error-desktop.png",
+  "college-savings-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-27T07:24:32.763Z"
+}

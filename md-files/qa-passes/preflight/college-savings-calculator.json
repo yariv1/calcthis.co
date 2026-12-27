@@ -1,0 +1,12 @@
+{
+ "slug": "college-savings-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "474557363737347d",
+ "at": "2026-12-27T07:26:46.961Z",
+ "results": {
+  "silent": "ok   college-savings-calculator  fields 13",
+  "duplicate": "most overlap 0.1% with /roth-ira-calculator/ (limit 12%)",
+  "registration": "sitemap urls 279 | college-savings-calculator cards 1 inbound 278 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}
