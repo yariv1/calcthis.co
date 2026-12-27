@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo 401(k) Calculator: Max Contribution for 2026 and 2027</title>
+<meta name="description" content="Solo 401(k) calculator: your maximum employee and employer contribution for 2025, 2026 or 2027 with catch-up, Roth, tax saved and a SEP IRA comparison. Free.">
+<link rel="canonical" href="https://calcthis.co/solo-401k-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solo 401(k) Calculator: Max Contribution for 2026 and 2027">
+<meta property="og:description" content="Solo 401(k) calculator: your maximum employee and employer contribution for 2025, 2026 or 2027 with catch-up, Roth, tax saved and a SEP IRA comparison. Free.">
+<meta property="og:url" content="https://calcthis.co/solo-401k-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=397">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Solo 401(k) Calculator",
+  "url": "https://calcthis.co/solo-401k-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free solo 401(k) calculator: the maximum employee and employer contribution for 2025, 2026 and 2027 for sole proprietors, partners and S or C corporation owners, with catch-up, Roth, income tax saved, a SEP IRA comparison, a reverse goal and the Publication 560 steps."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much can I put in a solo 401(k) in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The employee part is up to $24,500 ($32,500 with the catch-up from age 50, $35,750 at ages 60 to 63). The employer part is added on top, and the two together cannot pass $72,000 before catch-up: $80,000 with the age 50 catch-up and $83,250 at 60 to 63. For 2027 the employee part is $25,500 and the overall limit $75,000 ($83,500 and $86,750 with catch-up). Your earnings set the real limit for most people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the employer part 20% and not 25%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The law lets a plan give the employer part of up to 25% of compensation. For a self-employed person the compensation is the profit after half of the self-employment tax and after the contribution itself, so 25% of that equals 20% of the net earnings: Publication 560 turns the plan rate of 25% into 0.25 ÷ 1.25 = 0.200000. With $100,000 of profit the net earnings are $92,935 and the employer part is $18,587."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the maximum worked out for a freelancer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For $100,000 of net profit: the self-employment tax is $14,130 and half of it, $7,065, comes off, leaving $92,935 of net earnings. The employer part is 20% of that, $18,587. The employee part is the full $24,500, since there are enough earnings. The total is $43,087. The calculator shows the same steps for your numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a solo 401(k) lower my self-employment tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The self-employment tax is figured on your profit before the contribution, so the tax is the same with or without it. What the contribution lowers is your income tax: a traditional (pre-tax) contribution is deducted, a Roth contribution is not. The calculator shows the income tax saved for your filing status."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is different for an S corporation owner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The employer part is up to 25% of your W-2 pay from the corporation, not of the profit, and distributions do not count. With $100,000 of W-2 pay the employee part is $24,500 and the employer part $25,000, $49,500 in all; with $50,000 of pay it is $37,000. A higher salary raises the limit and also raises payroll tax, so the salary is a trade-off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a solo 401(k) better than a SEP IRA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes, because a SEP IRA has only the employer part. At $100,000 of profit a SEP IRA allows $18,587 and a solo 401(k) $43,087, the difference being the $24,500 employee part. The trade-off is a little more paperwork: a solo 401(k) plan with more than $250,000 at the end of the year files Form 5500-EZ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a solo 401(k) if I have a job with a 401(k)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The employee limit is per person, not per plan, so what you defer at the job counts against it: with $10,000 deferred at the job the solo 401(k) allows $14,500 as the employee part ($33,087 in all at $100,000 of profit). The employer part is separate and depends on your business profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the deadlines for a solo 401(k)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The employer contribution can be made up to the due date of your tax return plus extensions, for 2026 April 15, 2027 or October 15, 2027 with an extension (Publication 560). Providers tell you to choose the employee deferral by December 31 of the year; your plan document has the rules. Form 5500-EZ is due only if the plan holds more than $250,000 at year end, and in the final year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make Roth contributions to a solo 401(k)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the plan allows it, the employee part and the catch-up can be Roth: no deduction now, tax-free later. From 2026 a catch-up must be Roth if you were paid more than $150,000 in W-2 wages by the sponsoring business the year before ($155,000 for 2027). Self-employed profit is not W-2 pay, so the rule mostly affects corporation owners. The calculator takes a Roth share and applies the rule for corporation owners."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I have employees and a solo 401(k)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A solo 401(k) is for an owner with no common-law employees, or the owner and a spouse. If you hire an employee who meets the plan’s eligibility rules, they must be included, and their deferrals are subject to testing unless the plan is a safe harbor plan (IRS). Then the plan is an ordinary 401(k)."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solo 401(k) Calculator",
+      "item": "https://calcthis.co/solo-401k-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Solo 401(k) Calculator: Max Contribution for 2026 and 2027">
+<meta name="twitter:description" content="Solo 401(k) calculator: your maximum employee and employer contribution for 2025, 2026 or 2027 with catch-up, Roth, tax saved and a SEP IRA comparison. Free.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-sk">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-overtime-calculator/">No Tax on Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/">Raise</a>
+          <a href="/break-even-calculator/">Break Even</a>
+          <a href="/property-tax-calculator/">Property Tax</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/mortgage-payoff-calculator/">Mortgage Payoff</a>
+          <a href="/present-value-calculator/">Present Value</a>
+          <a href="/net-present-value-calculator/">Net Present Value</a>
+          <a href="/cd-calculator/">CD</a>
+          <a href="/fers-retirement-calculator/">FERS Retirement</a>
+          <a href="/california-tax-bracket-calculator/">California Tax Bracket</a>
+          <a href="/college-savings-calculator/">College Savings</a>
+          <a href="/solo-401k-calculator/" class="current">Solo 401(k)</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Employee + employer contribution · catch-up · Roth · tax saved · SEP IRA compared</div>
+    <h1>Solo 401(k) Calculator</h1>
+    <p>Type your <strong>net profit</strong> to see the most you can put into a solo 401(k) for 2026. A freelancer with $100,000 of profit can put in <strong>$43,087</strong>: $24,500 as the employee and $18,587 as the employer. With $150,000 the total is $52,381.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="sl-head"><h2 class="card-h2">Your solo 401(k)</h2></div>
+        <div class="fld"><span class="lab">Your business</span><div class="seg cc-seg" id="skType" role="group" aria-label="Your business"><button type="button" data-v="self" aria-pressed="true" class="on">Self-employed</button><button type="button" data-v="corp" aria-pressed="false">Corporation owner</button></div></div>
+        <p class="av-note">Self-employed: sole proprietor, single-member LLC or partner (Schedule C or K-1). Corporation owner: an S or C corporation that pays you W-2 wages.</p>
+        <div class="fld"><span class="lab">Tax year</span><div class="seg cc-seg" id="skYear" role="group" aria-label="Tax year"><button type="button" data-v="2026" aria-pressed="true" class="on">2026</button><button type="button" data-v="2027" aria-pressed="false">2027</button><button type="button" data-v="2025" aria-pressed="false">2025</button></div></div>
+        <div class="fld"><label class="lab" for="skPay"><span id="skPayLab">Net profit from the business</span> <span class="unit" id="skPayUnit">$ a year</span></label><div class="inp"><input id="skPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100,000"></div></div><p class="av-note" id="skPayNote" style="display:none"></p>
+        <div class="fld"><label class="lab" for="skAge">Your age on December 31 <span class="unit">years</span></label><div class="inp"><input id="skAge" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 45"></div></div><p class="av-note" id="skAgeNote" style="display:none"></p>
+        <div class="res-hint" id="skHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="skAdv" style="display:none">
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Your other income and plans</p>
+          <div class="fld"><label class="lab" for="skOther">Deferred at another job’s 401(k) <span class="unit">$ a year</span></label><div class="inp"><input id="skOther" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div></div><p class="av-note" id="skOtherNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="skJob">W-2 wages from a job <span class="unit">$ a year</span></label><div class="inp"><input id="skJob" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 60,000"></div></div><p class="av-note" id="skJobNote" style="display:none"></p>
+          <div id="skK1W" style="display:none"><div class="fld"><label class="lab" for="skK1">Profit left after your pay (K-1) <span class="unit">$ a year</span></label><div class="inp"><input id="skK1" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"></div></div><p class="av-note" id="skK1Note" style="display:none"></p></div>
+          <div id="skPriorW" style="display:none"><div class="fld"><label class="lab" for="skPrior">Last year’s W-2 pay from the business <span class="unit">$</span></label><div class="inp"><input id="skPrior" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 160,000"></div></div><p class="av-note" id="skPriorNote" style="display:none"></p></div>
+          <div class="fld"><span class="lab">Filing status, for the tax saved</span><div class="csel" id="skStat" data-value="single"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filing status, for the tax saved"><span class="csel-val">Single</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"><button type="button" class="csel-opt on" role="option" aria-selected="true" data-value="single">Single</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="mfj">Married filing jointly</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="mfs">Married filing separately</button><button type="button" class="csel-opt" role="option" aria-selected="false" data-value="hoh">Head of household</button></div></div></div>
+          <p class="av-note" id="skStatNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="skState">State income tax rate <span class="unit">%</span></label><div class="inp"><input id="skState" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div></div><p class="av-note" id="skStateNote" style="display:none"></p>
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Your plan</p>
+          <div class="fld"><label class="lab" for="skRate">Employer part your plan allows <span class="unit">% of pay</span></label><div class="inp"><input id="skRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"></div></div><p class="av-note" id="skRateNote" style="display:none"></p>
+          <div class="fld"><span class="lab">Employee part</span><div class="seg cc-seg" id="skRoth" role="group" aria-label="Employee part"><button type="button" data-v="0" aria-pressed="true" class="on">Pre-tax</button><button type="button" data-v="0.5" aria-pressed="false">Half Roth</button><button type="button" data-v="1" aria-pressed="false">All Roth</button></div></div>
+          <p class="av-note" id="skRothNote" style="display:none"></p>
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Your spouse</p>
+          <div class="fld"><span class="lab">Spouse paid by the business</span><div class="seg cc-seg" id="skSp" role="group" aria-label="Spouse paid by the business"><button type="button" data-v="no" aria-pressed="true" class="on">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button></div></div>
+          <p class="av-note" id="skSpNote" style="display:none"></p>
+          <div id="skSpW" style="display:none"><div class="fld"><label class="lab" for="skSpPay">Spouse’s W-2 pay <span class="unit">$ a year</span></label><div class="inp"><input id="skSpPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40,000"></div></div><p class="av-note" id="skSpPayNote" style="display:none"></p><div class="fld"><label class="lab" for="skSpAge">Spouse’s age <span class="unit">years</span></label><div class="inp"><input id="skSpAge" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 45"></div></div><p class="av-note" id="skSpAgeNote" style="display:none"></p></div>
+          <div class="proj-sep"></div>
+          <p class="zs-sech">Goals and checks</p>
+          <div class="fld"><label class="lab" for="skWant">I want to put in <span class="unit">$ a year</span></label><div class="inp"><input id="skWant" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"></div></div><p class="av-note" id="skWantNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="skGrowY">See it grow for <span class="unit">years</span></label><div class="inp"><input id="skGrowY" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20"></div></div><p class="av-note" id="skGrowYNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="skGrowR">Return <span class="unit">% a year</span></label><div class="inp"><input id="skGrowR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="skGrowRNote" style="display:none"></p>
+          <div class="fld"><label class="lab" for="skBal">Plan balance at year end <span class="unit">$</span></label><div class="inp"><input id="skBal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 300,000"></div></div><p class="av-note" id="skBalNote" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="skClear" type="button">Clear fields</button>
+          <button class="advbtn" id="skAdvBtn" type="button">
+            <span id="skAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="prv-ex" id="skEx">Try: <button class="linkbtn" type="button" data-ex="self:100000:">Freelancer, 100,000</button><button class="linkbtn" type="button" data-ex="self:150000:55">Age 55, 150,000</button><button class="linkbtn" type="button" data-ex="corp:120000:45">S corp, 120,000 pay</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="skLab">You can put in for 2026</div>
+          <div class="res-big"><span id="skBig">—</span></div>
+          <div class="res-sub" id="skSub">Type your net profit to see how much you can put in.</div>
+        </div>
+        <div id="skBody" style="display:none">
+          <p class="res-tip adv-tip" id="skTip"></p>
+          <p class="bm-h">Where your contribution sits against the limit</p>
+          <div id="skBar"></div>
+          <div id="skNumW">
+            <p class="bm-h">Your plan in numbers</p>
+            <div class="cc-tbl"><table class="dtable" id="skNumT"></table></div>
+            <p class="cb-note" id="skNumKey"></p>
+          </div>
+          <p class="bm-h">What you could put in at other incomes</p>
+          <div id="skChart"></div>
+            <div class="cc-tbl"><table class="dtable" id="skTblT"></table></div>
+            <p class="cb-note" id="skTblKey"></p>
+          <div id="skRevW">
+            <p class="bm-h">If you want to put in a set amount</p>
+            <div class="cc-tbl"><table class="dtable" id="skRevT"></table></div>
+            <p class="cb-note" id="skRevKey"></p>
+          </div>
+          <div id="skSpResW">
+            <p class="bm-h">With your spouse</p>
+            <div class="cc-tbl"><table class="dtable" id="skSpT"></table></div>
+            <p class="cb-note" id="skSpKey"></p>
+          </div>
+          <div id="skGrowW">
+            <p class="bm-h">If you put it in every year</p>
+            <div class="cc-tbl"><table class="dtable" id="skGrowT"></table></div>
+            <p class="cb-note" id="skGrowKey"></p>
+          </div>
+          <div id="skDueW">
+            <p class="bm-h">Deadlines</p>
+            <div class="cc-tbl"><table class="dtable" id="skDueT"></table></div>
+          </div>
+          <div id="skNotesW"><p class="bm-h">Worth knowing</p><ul class="prv-steps" id="skNotes"></ul></div>
+          <div class="cc-tools"><button class="linkbtn" type="button" data-copy="skCopyTxt">Copy result</button></div>
+          <div id="skCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h">How it is worked out</p>
+          <ol class="cc-steps" id="skHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="skMLab">You can put in</span>
+    <div class="mbar-vals"><b id="skMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/self-employment-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg>
+        Self-Employment Tax Calculator
+      </a>
+      <a class="pill" href="/401k-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+        401(k) Calculator
+      </a>
+      <a class="pill" href="/roth-ira-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c4 0 5-8 8-8s4-6 8-8"/></svg>
+        Roth IRA Calculator
+      </a>
+      <a class="pill" href="/income-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM12 9.5v5M9.5 12h5"/></svg>
+        Income Tax Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the solo 401(k) calculator</h2>
+        <p>Pick <strong>self-employed</strong> or <strong>corporation owner</strong>, the <strong>tax year</strong>, then type your <strong>net profit</strong> (or your W-2 pay if a corporation pays you) and your <strong>age</strong>. The result is the most you can put in: the employee part, the employer part and any catch-up, with a bar that shows how close you are to the limit.</p>
+        <p>Under <strong>Go advanced</strong> you can add what you already defer at another job, wages from a job, your filing status for the tax saved, a Roth share, a spouse paid by the business, an amount you want to put in (the page shows the profit it takes), and a number of years to see the balance grow.</p>
+
+        <h2 id="skIdea">One person, two roles</h2>
+        <p>A solo 401(k) is an ordinary 401(k) for an owner with no employees. You put money in twice: as the <strong>employee</strong>, up to $24,500 in 2026 (more with catch-up), and as the <strong>employer</strong>, a share of your pay. The two parts together cannot pass $72,000 before catch-up. Because the employee part is a fixed amount, a modest income can already fill $24,500: a SEP IRA, which has only the employer part, cannot do that.</p>
+
+        <h2 id="skExample">Worked example: $100,000 of net profit, 2026</h2>
+        <table class="dtable">
+          <thead><tr><th>Step</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Net profit</td><td>$100,000</td></tr>
+            <tr><td>Self-employment tax (92.35% of profit, 15.3% up to the wage base)</td><td>$14,130</td></tr>
+            <tr><td>Half of it, deducted from profit</td><td>$7,065</td></tr>
+            <tr><td>Net earnings</td><td>$92,935</td></tr>
+            <tr><td>Employer part: 20% of net earnings</td><td>$18,587</td></tr>
+            <tr><td>Employee part (full limit)</td><td>$24,500</td></tr>
+            <tr><td>Total you can put in</td><td>$43,087</td></tr>
+            <tr><td>A SEP IRA would allow</td><td>$18,587</td></tr>
+          </tbody>
+        </table>
+        <p>With $150,000 the total is $52,381; at age 55 the catch-up of $8,000 brings it to $60,381, and at ages 60 to 63 the catch-up of $11,250 makes it $63,631. In 2027 the same $100,000 allows $44,087. To put in $50,000 you need about $137,190 of net profit.</p>
+      </div>
+
+      <div>
+        <h2 id="skTable">The most you can put in by net profit (2026, under 50)</h2>
+        <table class="dtable">
+          <thead><tr><th>Net profit</th><th>Solo 401(k)</th><th>SEP IRA</th></tr></thead>
+          <tbody>
+            <tr><td>$20,000</td><td>$18,587</td><td>$3,717</td></tr>
+            <tr><td>$40,000</td><td>$30,837</td><td>$7,435</td></tr>
+            <tr><td>$60,000</td><td>$35,652</td><td>$11,152</td></tr>
+            <tr><td>$80,000</td><td>$39,370</td><td>$14,870</td></tr>
+            <tr><td>$100,000</td><td>$43,087</td><td>$18,587</td></tr>
+            <tr><td>$150,000</td><td>$52,381</td><td>$27,881</td></tr>
+            <tr><td>$200,000</td><td>$61,677</td><td>$37,177</td></tr>
+            <tr><td>$300,000</td><td>$72,000</td><td>$56,909</td></tr>
+            <tr><td>$400,000</td><td>$72,000</td><td>$72,000</td></tr>
+          </tbody>
+        </table>
+        <p><small>The solo 401(k) reaches its $72,000 limit at about $252,316 of net profit, $72,000 at $300,000.</small></p>
+
+        <h2 id="skLimits">Limits for 2025, 2026 and 2027</h2>
+        <table class="dtable">
+          <thead><tr><th>Limit</th><th>2025</th><th>2026</th><th>2027</th></tr></thead>
+          <tbody>
+            <tr><td>Employee deferral</td><td>$23,500</td><td>$24,500</td><td>$25,500</td></tr>
+            <tr><td>Catch-up, age 50 and over</td><td>$7,500</td><td>$8,000</td><td>$8,500</td></tr>
+            <tr><td>Catch-up, ages 60 to 63</td><td>$11,250</td><td>$11,250</td><td>$11,750</td></tr>
+            <tr><td>Overall limit, before catch-up</td><td>$70,000</td><td>$72,000</td><td>$75,000</td></tr>
+            <tr><td>Pay counted, at most</td><td>$350,000</td><td>$360,000</td><td>$375,000</td></tr>
+            <tr><td>Social Security wage base</td><td>$176,100</td><td>$184,500</td><td>$192,300</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="skCorp">If a corporation pays you</h2>
+        <p>S and C corporation owners get the employer part from their W-2 pay, up to 25%, and distributions do not count. The salary decision therefore sets the limit (2026, under 50):</p>
+        <table class="dtable">
+          <thead><tr><th>W-2 pay</th><th>Employee</th><th>Employer</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>$30,000</td><td>$24,500</td><td>$5,500</td><td>$30,000</td></tr>
+            <tr><td>$50,000</td><td>$24,500</td><td>$12,500</td><td>$37,000</td></tr>
+            <tr><td>$75,000</td><td>$24,500</td><td>$18,750</td><td>$43,250</td></tr>
+            <tr><td>$100,000</td><td>$24,500</td><td>$25,000</td><td>$49,500</td></tr>
+            <tr><td>$150,000</td><td>$24,500</td><td>$37,500</td><td>$62,000</td></tr>
+            <tr><td>$200,000</td><td>$24,500</td><td>$47,500</td><td>$72,000</td></tr>
+            <tr><td>$300,000</td><td>$24,500</td><td>$47,500</td><td>$72,000</td></tr>
+          </tbody>
+        </table>
+        <p><small>A higher salary lets you put in more but also raises payroll tax: weigh both with your tax adviser.</small></p>
+
+        <h2 id="skLeaves">What this page leaves out</h2>
+        <p>It does not include state tax rules beyond a rate you type, the qualified business income deduction for corporation owners, solo plan loans or the rules for rolling after-tax money into a Roth. The after-tax room shown is only usable if your plan document allows after-tax contributions. See the <a href="/self-employment-tax-calculator/">self-employment tax calculator</a> for your whole tax bill.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>IRS Publication 560 (2025), Retirement Plans for Small Business, read 2026-12-27: the Rate Table and Rate Worksheet for the Self-Employed (a plan rate of 25% becomes 0.200000), the Deduction Worksheet for Self-Employed steps 1 to 21, the contribution deadline (the due date of your return plus extensions) and Form 5500-EZ for one-participant plans (more than $250,000 at the end of the year, and in the final year).</li>
+          <li>IRS, “One-participant 401(k) plans”, read 2026-12-27: the two roles of the owner, the 100% of compensation limit on employee deferrals, the 25% of compensation limit on the employer part and the special computation for the self-employed, deferral limits per person across plans, no nondiscrimination testing without employees.</li>
+          <li>IRS Notice 2025-67 (2026 limits) and Notice 2026-66 (2027 limits), and the IRS 401(k) and profit-sharing plan limits page (read 2026-12-07): employee deferral, catch-up, overall limit, pay cap and the wage threshold for Roth catch-up contributions. Publication 560 (2025) for the 2025 figures.</li>
+          <li>Social Security Administration, “Contribution and Benefit Base”, read 2026-12-27: $176,100 for 2025, $184,500 for 2026 and $192,300 for 2027, used for the Social Security part of the self-employment tax.</li>
+          <li>The feature set was checked against the solo 401(k) calculators of FedRateCalc, FreeFinCalc, Coast FIRE Calculator, Taxstra, BestSolo401k and IRA Financial, opened on 2026-12-27, and Carry on 2026-12-07. Bankrate was blocked by a bot check; Fidelity and Schwab were not opened.</li>
+        </ul>
+        <p><small>This is an estimate for planning, not tax advice. Your plan document sets what the plan allows (catch-up, Roth deferrals, after-tax money), and your tax return decides what you can deduct. State tax rules, the qualified business income deduction for corporation owners, solo plan loans and after-tax rollover rules were not modelled. The tax saved uses the 2026 tax tables for every year.</small></p>
+      </div>
+    </div>
+
+    <h2 id="skFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How much can I put in a solo 401(k) in 2026?</summary><p>The employee part is up to $24,500 ($32,500 with the catch-up from age 50, $35,750 at ages 60 to 63). The employer part is added on top, and the two together cannot pass $72,000 before catch-up: $80,000 with the age 50 catch-up and $83,250 at 60 to 63. For 2027 the employee part is $25,500 and the overall limit $75,000 ($83,500 and $86,750 with catch-up). Your earnings set the real limit for most people.</p></details>
+    <details class="faq"><summary>Why is the employer part 20% and not 25%?</summary><p>The law lets a plan give the employer part of up to 25% of compensation. For a self-employed person the compensation is the profit after half of the self-employment tax and after the contribution itself, so 25% of that equals 20% of the net earnings: Publication 560 turns the plan rate of 25% into 0.25 ÷ 1.25 = 0.200000. With $100,000 of profit the net earnings are $92,935 and the employer part is $18,587.</p></details>
+    <details class="faq"><summary>How is the maximum worked out for a freelancer?</summary><p>For $100,000 of net profit: the self-employment tax is $14,130 and half of it, $7,065, comes off, leaving $92,935 of net earnings. The employer part is 20% of that, $18,587. The employee part is the full $24,500, since there are enough earnings. The total is $43,087. The calculator shows the same steps for your numbers.</p></details>
+    <details class="faq"><summary>Does a solo 401(k) lower my self-employment tax?</summary><p>No. The self-employment tax is figured on your profit before the contribution, so the tax is the same with or without it. What the contribution lowers is your income tax: a traditional (pre-tax) contribution is deducted, a Roth contribution is not. The calculator shows the income tax saved for your filing status.</p></details>
+    <details class="faq"><summary>What is different for an S corporation owner?</summary><p>The employer part is up to 25% of your W-2 pay from the corporation, not of the profit, and distributions do not count. With $100,000 of W-2 pay the employee part is $24,500 and the employer part $25,000, $49,500 in all; with $50,000 of pay it is $37,000. A higher salary raises the limit and also raises payroll tax, so the salary is a trade-off.</p></details>
+    <details class="faq"><summary>Is a solo 401(k) better than a SEP IRA?</summary><p>Usually yes, because a SEP IRA has only the employer part. At $100,000 of profit a SEP IRA allows $18,587 and a solo 401(k) $43,087, the difference being the $24,500 employee part. The trade-off is a little more paperwork: a solo 401(k) plan with more than $250,000 at the end of the year files Form 5500-EZ.</p></details>
+    <details class="faq"><summary>Can I use a solo 401(k) if I have a job with a 401(k)?</summary><p>Yes. The employee limit is per person, not per plan, so what you defer at the job counts against it: with $10,000 deferred at the job the solo 401(k) allows $14,500 as the employee part ($33,087 in all at $100,000 of profit). The employer part is separate and depends on your business profit.</p></details>
+    <details class="faq"><summary>What are the deadlines for a solo 401(k)?</summary><p>The employer contribution can be made up to the due date of your tax return plus extensions, for 2026 April 15, 2027 or October 15, 2027 with an extension (Publication 560). Providers tell you to choose the employee deferral by December 31 of the year; your plan document has the rules. Form 5500-EZ is due only if the plan holds more than $250,000 at year end, and in the final year.</p></details>
+    <details class="faq"><summary>Can I make Roth contributions to a solo 401(k)?</summary><p>If the plan allows it, the employee part and the catch-up can be Roth: no deduction now, tax-free later. From 2026 a catch-up must be Roth if you were paid more than $150,000 in W-2 wages by the sponsoring business the year before ($155,000 for 2027). Self-employed profit is not W-2 pay, so the rule mostly affects corporation owners. The calculator takes a Roth share and applies the rule for corporation owners.</p></details>
+    <details class="faq"><summary>Can I have employees and a solo 401(k)?</summary><p>A solo 401(k) is for an owner with no common-law employees, or the owner and a spouse. If you hire an employee who meets the plan’s eligibility rules, they must be included, and their deferrals are subject to testing unless the plan is a safe harbor plan (IRS). Then the plan is an ordinary 401(k).</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-overtime-calculator/">No Tax on Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+          <li><a href="/present-value-calculator/">Present Value Calculator</a></li>
+          <li><a href="/net-present-value-calculator/">Net Present Value Calculator</a></li>
+          <li><a href="/cd-calculator/">CD Calculator</a></li>
+          <li><a href="/fers-retirement-calculator/">FERS Retirement Calculator</a></li>
+          <li><a href="/california-tax-bracket-calculator/">California Tax Bracket Calculator</a></li>
+          <li><a href="/college-savings-calculator/">College Savings Calculator</a></li>
+          <li><a href="/solo-401k-calculator/">Solo 401(k) Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-27">December 27, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=397"></script>
+<script>CalcThis.initSoloCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

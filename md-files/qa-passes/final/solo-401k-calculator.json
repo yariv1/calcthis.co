@@ -1,0 +1,14 @@
+{
+ "slug": "solo-401k-calculator",
+ "pass": true,
+ "at": "2026-12-27T10:07:29.574Z",
+ "passHash": "aa09150a3bbb7724",
+ "scriptHash": "e71d593f486ed2fb",
+ "cats": {
+  "textVsTool": 90,
+  "extremes": 94,
+  "visual": 44
+ },
+ "runs": 146,
+ "fails": []
+}

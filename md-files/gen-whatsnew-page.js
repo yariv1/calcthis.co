@@ -8,6 +8,7 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-27', 'December 27, 2026', [
+    'New: ' + A('solo-401k-calculator', 'Solo 401(k) Calculator') + ' — the most you can put in as the employee and the employer for 2025, 2026 or 2027, with catch-up, Roth, income tax saved, a SEP IRA comparison, a ladder bar against the overall limit, a curve by profit, the profit needed for a goal, a spouse in the plan and deadlines.',
     'New: ' + A('college-savings-calculator', 'College Savings Calculator') + ' — how much of the bill your savings cover, with built-in College Board 2026-27 prices for four school types, a timeline of the account against each year\'s bill, the year money runs out, the monthly amount for 25, 50, 75 and 100 percent, 529 against a taxable account, the gap as a student loan and up to three children.',
   ]],
   ['2026-12-26', 'December 26, 2026', [

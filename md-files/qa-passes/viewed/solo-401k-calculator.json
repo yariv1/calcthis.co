@@ -1,0 +1,19 @@
+{
+ "slug": "solo-401k-calculator",
+ "hash": "aa09150a3bbb7724",
+ "shots": [
+  "solo-401k-calculator-1-empty-mobile.png",
+  "solo-401k-calculator-2-filled-mobile.png",
+  "solo-401k-calculator-3-result-mobile.png",
+  "solo-401k-calculator-4-advanced-mobile.png",
+  "solo-401k-calculator-5-error-mobile.png",
+  "solo-401k-calculator-6-after-chaos-mobile.png",
+  "solo-401k-calculator-1-empty-desktop.png",
+  "solo-401k-calculator-2-filled-desktop.png",
+  "solo-401k-calculator-3-result-desktop.png",
+  "solo-401k-calculator-4-advanced-desktop.png",
+  "solo-401k-calculator-5-error-desktop.png",
+  "solo-401k-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-27T10:07:24.364Z"
+}

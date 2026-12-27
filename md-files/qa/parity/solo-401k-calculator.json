@@ -1,0 +1,309 @@
+{
+ "slug": "solo-401k-calculator",
+ "research": "md-files/calcthis-solo401k-research.md",
+ "competitors": [
+  {
+   "name": "FedRateCalc Solo 401(k)",
+   "url": "https://fedratecalc.com/solo-401k-calculator",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "tax year 2026 or 2027",
+    "business type sole prop or S or C corp",
+    "net profit",
+    "age at year end",
+    "deferrals already made to other plans",
+    "total, employee, employer, catch-up outputs",
+    "self-employment tax, half of it, net earnings",
+    "limits table 2026 vs 2027",
+    "a loss as negative net profit",
+    "wages from a job are not used (page says so)"
+   ]
+  },
+  {
+   "name": "FreeFinCalc Solo 401(k)",
+   "url": "https://freefincalc.net/solo-401k-calculator",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "tax year 2026 or 2027",
+    "sole prop or S-corp",
+    "net income",
+    "age",
+    "federal bracket chips",
+    "estimated federal tax savings and net cost",
+    "vs SEP IRA line",
+    "limits by age table",
+    "Copy results",
+    "Share and PDF",
+    "FAQ with loans, Form 5500, mega backdoor, Roth, deadline, other job plan"
+   ]
+  },
+  {
+   "name": "Coast FIRE Calculator Solo 401(k)",
+   "url": "https://coastfirecalculator.io/solo-401k-calculator",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "sole prop or S or C corp",
+    "net profit",
+    "age",
+    "deferred to other plans",
+    "W-2 wages from a job",
+    "binding limit output",
+    "Publication 560 worksheet steps table",
+    "limits 2026 vs 2025"
+   ]
+  },
+  {
+   "name": "Taxstra Solo 401(k)",
+   "url": "https://taxstra.com/resources/solo-401k-calculator",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "sole prop or S-corp",
+    "net income",
+    "age",
+    "already deferred at day job",
+    "marginal tax rate chips",
+    "federal tax saved",
+    "Schedule SE steps",
+    "book a call",
+    "mega backdoor Roth guide link"
+   ]
+  },
+  {
+   "name": "BestSolo401k Contribution Calculator",
+   "url": "https://bestsolo401k.com/tools/contribution-calculator",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "year 2026 or 2027",
+    "sole prop or S or C corp",
+    "age",
+    "net profit",
+    "self-employment tax deduction and earned income outputs",
+    "Copy link",
+    "deadlines",
+    "provider affiliate links"
+   ]
+  },
+  {
+   "name": "IRA Financial Solo 401(k)",
+   "url": "https://www.irafinancial.com/resources/calculators/solo-401k-calculator/",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "age",
+    "income",
+    "entity corporation, partnership or sole proprietorship",
+    "plan year 2026 or 2025",
+    "PDF summary",
+    "provider lead form",
+    "name"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "status": "match",
+   "ids": [
+    "skYear"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): tax year 2026 or 2027",
+    "FreeFinCalc Solo 401(k): tax year 2026 or 2027",
+    "BestSolo401k Contribution Calculator: year 2026 or 2027",
+    "IRA Financial Solo 401(k): plan year 2026 or 2025",
+    "Coast FIRE Calculator Solo 401(k): limits 2026 vs 2025"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "skType",
+    "skK1",
+    "skPrior"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): business type sole prop or S or C corp",
+    "FreeFinCalc Solo 401(k): sole prop or S-corp",
+    "Coast FIRE Calculator Solo 401(k): sole prop or S or C corp",
+    "Taxstra Solo 401(k): sole prop or S-corp",
+    "BestSolo401k Contribution Calculator: sole prop or S or C corp",
+    "IRA Financial Solo 401(k): entity corporation, partnership or sole proprietorship"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skPay",
+    "skPayLab",
+    "skPayNote"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): net profit",
+    "FreeFinCalc Solo 401(k): net income",
+    "Coast FIRE Calculator Solo 401(k): net profit",
+    "Taxstra Solo 401(k): net income",
+    "BestSolo401k Contribution Calculator: net profit",
+    "IRA Financial Solo 401(k): income",
+    "FedRateCalc Solo 401(k): a loss as negative net profit"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skAge",
+    "skAgeNote"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): age at year end",
+    "FreeFinCalc Solo 401(k): age",
+    "Coast FIRE Calculator Solo 401(k): age",
+    "Taxstra Solo 401(k): age",
+    "BestSolo401k Contribution Calculator: age",
+    "IRA Financial Solo 401(k): age"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skOther",
+    "skOtherNote"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): deferrals already made to other plans",
+    "Coast FIRE Calculator Solo 401(k): deferred to other plans",
+    "Taxstra Solo 401(k): already deferred at day job"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skJob",
+    "skJobNote"
+   ],
+   "covers": [
+    "Coast FIRE Calculator Solo 401(k): W-2 wages from a job",
+    "FedRateCalc Solo 401(k): wages from a job are not used (page says so)"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "skStat",
+    "skStatNote",
+    "skState",
+    "skStateNote",
+    "skNumT"
+   ],
+   "covers": [
+    "FreeFinCalc Solo 401(k): federal bracket chips",
+    "Taxstra Solo 401(k): marginal tax rate chips",
+    "FreeFinCalc Solo 401(k): estimated federal tax savings and net cost",
+    "Taxstra Solo 401(k): federal tax saved"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "skBig",
+    "skSub",
+    "skNumT",
+    "skBar",
+    "skTip"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): total, employee, employer, catch-up outputs",
+    "FedRateCalc Solo 401(k): self-employment tax, half of it, net earnings",
+    "Coast FIRE Calculator Solo 401(k): binding limit output",
+    "BestSolo401k Contribution Calculator: self-employment tax deduction and earned income outputs",
+    "Taxstra Solo 401(k): mega backdoor Roth guide link"
+   ]
+  },
+  {
+   "status": "exceed",
+   "ids": [
+    "skTblT",
+    "skTblKey",
+    "skChart"
+   ],
+   "covers": [
+    "FreeFinCalc Solo 401(k): vs SEP IRA line"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skHow"
+   ],
+   "covers": [
+    "Coast FIRE Calculator Solo 401(k): Publication 560 worksheet steps table",
+    "Taxstra Solo 401(k): Schedule SE steps"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skDueT"
+   ],
+   "covers": [
+    "BestSolo401k Contribution Calculator: deadlines"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skCopyTxt"
+   ],
+   "covers": [
+    "FreeFinCalc Solo 401(k): Copy results",
+    "BestSolo401k Contribution Calculator: Copy link"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skFaq"
+   ],
+   "covers": [
+    "FreeFinCalc Solo 401(k): FAQ with loans, Form 5500, mega backdoor, Roth, deadline, other job plan"
+   ]
+  },
+  {
+   "status": "match",
+   "ids": [
+    "skLimits"
+   ],
+   "covers": [
+    "FedRateCalc Solo 401(k): limits table 2026 vs 2027",
+    "FreeFinCalc Solo 401(k): limits by age table"
+   ]
+  },
+  {
+   "status": "dropped",
+   "covers": [
+    "FreeFinCalc Solo 401(k): Share and PDF",
+    "IRA Financial Solo 401(k): PDF summary"
+   ],
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-27"
+   }
+  },
+  {
+   "status": "dropped",
+   "covers": [
+    "BestSolo401k Contribution Calculator: provider affiliate links",
+    "IRA Financial Solo 401(k): provider lead form",
+    "Taxstra Solo 401(k): book a call",
+    "IRA Financial Solo 401(k): name"
+   ],
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-27"
+   }
+  }
+ ]
+}

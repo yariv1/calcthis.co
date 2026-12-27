@@ -1,0 +1,12 @@
+{
+ "slug": "solo-401k-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "aa09150a3bbb7724",
+ "at": "2026-12-27T10:10:16.684Z",
+ "results": {
+  "silent": "ok   solo-401k-calculator  fields 10",
+  "duplicate": "most overlap 0.3% with /401k-calculator/ (limit 12%)",
+  "registration": "sitemap urls 280 | solo-401k-calculator cards 1 inbound 279 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

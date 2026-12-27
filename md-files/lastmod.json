@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "a4bb684b0a8f385b",
+  "hash": "ec5c09cd2a37b868",
   "date": "2026-12-27"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "fd1f88334f9639ca",
+  "hash": "6fe7f0a3ed26d850",
   "date": "2026-12-27"
  },
  "/contact/": {
@@ -1113,6 +1113,10 @@
  },
  "/college-savings-calculator/": {
   "hash": "e858451dbe8a6907",
+  "date": "2026-12-27"
+ },
+ "/solo-401k-calculator/": {
+  "hash": "e96bb5a880137726",
   "date": "2026-12-27"
  }
 }

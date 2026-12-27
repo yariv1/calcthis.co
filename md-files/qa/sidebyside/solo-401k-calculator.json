@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-27",
+ "competitors": [
+  { "name": "FedRateCalc Solo 401(k)", "url": "https://fedratecalc.com/solo-401k-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "FreeFinCalc Solo 401(k)", "url": "https://freefincalc.net/solo-401k-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "Coast FIRE Calculator Solo 401(k)", "url": "https://coastfirecalculator.io/solo-401k-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "Taxstra Solo 401(k)", "url": "https://taxstra.com/resources/solo-401k-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "BestSolo401k Contribution Calculator", "url": "https://bestsolo401k.com/tools/contribution-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "IRA Financial Solo 401(k)", "url": "https://www.irafinancial.com/resources/calculators/solo-401k-contribution-calculator/", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a ladder bar that draws the employee part, the employer part, the catch-up and the room left against the overall limit, and a curve of what the plan allows at every profit with the SEP IRA line and a dot at your own profit (the competitors show bare numbers and tables)",
+  "Functional: the income tax saved from your own filing status, job wages and state instead of a typed bracket guess, with the note that self-employment tax is not reduced; Roth share and the mandatory Roth catch-up check; a goal box that gives the profit needed for an amount; spouse in the plan; other-plan deferrals and job wages; a table of the same plan at other incomes; deadlines; a Form 5500-EZ balance check; growth over the years",
+  "Every competitor field is covered (year, business type, profit or W-2 pay, age, other-plan deferrals, job wages, tax bracket, Roth, limits tables, worksheet steps, deadlines, Copy), FedRateCalc's limit that wages from a job are not used is handled by us"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "Share link, PDF, provider links, name field and book-a-call are not on the page: dropped with his Approve all 2026-12-27 (see the parity file)",
+  "Bankrate, Fidelity and Schwab were not compared (Bankrate blocked by a bot check, the others not opened)",
+  "competitor pages were reopened and read from their first screen after the build; only the 100,000 and 150,000 profit anchors were compared number by number",
+  "a loss is explained in words ($0), not shown as a $0 result like FedRateCalc",
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "S corporation 25% pay base wording read from competitors and the IRS one-participant page, not from Publication 560 chapter 4",
+  "after-tax (mega backdoor) room, Form 5500-EZ and the mandatory Roth catch-up rule come from IRS notices and competitor text, not from the plan document or the final regulations",
+  "income tax saved uses the 2026 tax tables for every year and the engine's qualified business income rules (including the 400 minimum), state tax is a typed rate"
+ ]
+}
