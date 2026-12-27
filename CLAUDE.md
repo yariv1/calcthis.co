@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-26, session #43; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, session #44; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v395, 278 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator and california-tax-bracket-calculator pending.
-- **THE JOB:** #19 niche pages are all done (cd, FERS, California tax bracket). Ask him which calculator is next (candidates: college savings, solo 401k; never the all-Hard list). Research report FIRST, wait for "Approve all". Full steps: HANDOFF.md §2.
-- **First reply:** exactly "Synced: v395 live; ready for the next calculator." Then work silently.
+- **State:** LIVE v396, 279 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator and college-savings-calculator pending.
+- **THE JOB:** college savings is done. Ask him which calculator is next (candidate: solo 401k; never the all-Hard list). Research report FIRST, wait for "Approve all". Full steps: HANDOFF.md §2.
+- **First reply:** exactly "Synced: v396 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -246,8 +246,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v395 (live; California tax bracket calculator 2026-12-26)
-- **Total pages:** 278 stamped at v395
+- **Asset version:** v396 (live; college savings calculator 2026-12-27)
+- **Total pages:** 279 stamped at v396
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,6 +350,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 79 (2026-12-27, DEPLOYED v396 5fad52e9, Pages built, URL 200; Bing pending, GSC pending): COLLEGE SAVINGS `/college-savings-calculator/` (#13e)
+Research `md-files/calcthis-college-research.md` ("Approve all"; currency picker, share/PDF/saved plan, 529 plan listings, school-name database, state tax deduction, income-based aid, K-12 dropped). Engine `CalcThis.colEngine` (block `COLLEGE`, ids `col*`, css `p-col`), source `md-files/col-block.js` + `col-splice.js` (run after edits), generator `gen-col-page.js`. College Board 2026-27 averages (public in-state 32,030, out-of-state 52,470, private 67,610, two-year 22,000) with one-year price growth, return default 6% (assumption), 529 vs taxable, gap as loan, up to 3 children, gift-tax and Roth-rollover notes. Timeline chart with first-shortfall dot, year-by-year table, monthly saving for 25/50/75/100%. Gates PASS (227 oracle runs, final 96/48/40, viewed 12/12, preflight dup 0.1%). Not verified: real phone, other browsers, print, real clipboard; Bankrate and Fidelity unread; calculator.net "today's money" method not reproduced; FAFSA/aid and state deductions not built. Dated: College Board and IRS figures refresh each autumn; Florida surtaxes expire 2026-12-31; CA 2026 CalEITC tables due late December. NEXT: ask him (solo 401k candidate).
 
 ## Last session addendum 78 (2026-12-26, DEPLOYED v395 ffc58721, Pages built, URL 200; Bing pending, GSC pending): CALIFORNIA TAX BRACKET `/california-tax-bracket-calculator/` (#19 third and last)
 Research `md-files/calcthis-cabracket-research.md` ("Approve all"; federal + FICA + local take-home, other income types, share link, age and withheld taxes dropped). Engine `CalcThis.cabEngine` (block `CABR`, ids `cab*`, css `p-cab`), source `md-files/cabr-block.js` + `cabr-splice.js` (run after edits), generator `gen-cabr-page.js`. FTB 2026 rate schedules, standard deduction 5,900 / 11,800, exemption credit 158 / 316, dependent 491; 2025 booklet figures; 1% mental health tax. Gross pay or taxable income, four statuses, 2026 | 2025, itemized, credits, dependents, pre-tax savings (added to match SmartAsset). Ladder chart of 9 brackets, room before next rate, raise table, four statuses side by side, 2026 vs 2025. Gates PASS (222 oracle runs, final 60/90/64, viewed 12/12, preflight dup 0.1%). Not verified: real phone, other browsers, print, real clipboard; competitors compared from first-screen text; 2026 exemption phase-out uses 2025 limits (said on page); printed FTB table at or under 100,000 differs by a few dollars (said on page). Dated: CA 2026 CalEITC / young child credit tables due late December; Florida surtaxes expire 2026-12-31 (refresh not done); yearly IRS refresh. NEXT: ask him (college savings, solo 401k).
