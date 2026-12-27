@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, session #45; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, end of session #45 for session #46; read all of `HANDOFF.md` before replying, it is short and fully current)
 
 - **State:** LIVE v397, 280 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
-- **THE JOB:** solo 401(k) is done. Ask him which calculator is next (never the all-Hard list). Research report FIRST, wait for "Approve all". Full steps: HANDOFF.md §2.
-- **First reply:** exactly "Synced: v397 live; ready for the next calculator." Then work silently.
+- **THE JOB:** the Money & Finance roadmap (§13e) is FINISHED (answered him: no calculators left on it). He moved to a new session to CONTINUE THE RESEARCH FOR NEW CALCULATORS; nothing is chosen. Read HANDOFF.md §2: ask ONE short question (new Money & Finance batch / new vertical / he sends fresh Ahrefs numbers), check the sitemap so nothing existing is proposed, offer Ahrefs phrase lists if useful; never the all-Hard list. Research report FIRST, wait for "Approve all".
+- **First reply:** exactly "Synced: v397 live; the money roadmap is finished; ready to research new calculators." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.

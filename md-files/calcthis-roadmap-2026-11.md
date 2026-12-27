@@ -152,6 +152,8 @@ Groups still to check by him: work and pay, other.
 | O1 | net worth calculator | >10K Medium | future net worth Easy >100, ramsey Easy >100, liquid Medium >100; assets + debts lists, no YMYL source risk |
 SKIP (Hard): hourly to salary calculator (>10K Hard; texas/florida/ohio/washington Easy but <100 or >100 only; our salary page already converts hourly to salary, check later if a state-variant page is worth it), rent vs buy calculator (>10K Hard, all variants Hard or N/A).
 
+> **STATUS 2026-12-27: EVERYTHING BELOW IS LIVE (items 1-19, college savings, solo 401(k), v397). No Money & Finance calculators are left on this roadmap; the NEVER list stays unbuilt. The next batch needs new Ahrefs numbers from him (session #46 research).**
+
 ## 13e. MASTER BUILD ORDER, MONEY & FINANCE (his rule 2026-12-03: start with the EASY and most searched, across groups; all groups above merged; each page still needs research report -> "Approve all" -> build -> gates)
 | Order | Page | Numbers |
 |---|---|---|
