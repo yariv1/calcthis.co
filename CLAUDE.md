@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, session #44; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, session #45; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v396, 279 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator and college-savings-calculator pending.
-- **THE JOB:** college savings is done. Ask him which calculator is next (candidate: solo 401k; never the all-Hard list). Research report FIRST, wait for "Approve all". Full steps: HANDOFF.md §2.
-- **First reply:** exactly "Synced: v396 live; ready for the next calculator." Then work silently.
+- **State:** LIVE v397, 280 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
+- **THE JOB:** solo 401(k) is done. Ask him which calculator is next (never the all-Hard list). Research report FIRST, wait for "Approve all". Full steps: HANDOFF.md §2.
+- **First reply:** exactly "Synced: v397 live; ready for the next calculator." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -246,8 +246,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v396 (live; college savings calculator 2026-12-27)
-- **Total pages:** 279 stamped at v396
+- **Asset version:** v397 (live; solo 401(k) calculator 2026-12-27)
+- **Total pages:** 280 stamped at v397
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,6 +350,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 80 (2026-12-27, DEPLOYED v397 e2973307, Pages built, URL 200; Bing pending, GSC pending): SOLO 401(k) `/solo-401k-calculator/` (#13e)
+Research `md-files/calcthis-solo401k-research.md` ("Approve all"; Share/PDF, provider links, name field, book a call, currency picker, loans dropped). Engine `CalcThis.skEngine` (block `SOLO401K`, ids `sk*`, css `p-sk`), source `md-files/sk-block.js` + `sk-splice.js` (run after edits), generator `gen-sk-page.js`. Pub 560 deduction worksheet for the self-employed (employer part 20% of net earnings), W-2 corporation owners (25% of pay), limits 2025-2027 (Notices 2025-67 / 2026-66, SSA wage base), catch-up 50+ and 60-63, other-plan deferrals, job wages, Roth share + mandatory Roth catch-up check, tax saved from filing status (seEngine tables, 2026 for all years), SEP IRA comparison, goal solver, spouse, growth, deadlines, 5500-EZ check. Catch-up exists only above the regular deferral limit (oracle lesson). Gates PASS (253 oracle runs, final 90/94/44, viewed 12/12, preflight dup 0.3%). Not verified: real phone, other browsers, print, clipboard; Bankrate/Fidelity/Schwab unread; S-corp 25% base, after-tax room, 5500-EZ and Roth catch-up rule from notices/competitors; loss shows words not $0; tax saved uses 2026 tables for every year and the engine QBI rules. Dated: IRS limits refresh each November. NEXT: ask him.
 
 ## Last session addendum 79 (2026-12-27, DEPLOYED v396 5fad52e9, Pages built, URL 200; Bing pending, GSC pending): COLLEGE SAVINGS `/college-savings-calculator/` (#13e)
 Research `md-files/calcthis-college-research.md` ("Approve all"; currency picker, share/PDF/saved plan, 529 plan listings, school-name database, state tax deduction, income-based aid, K-12 dropped). Engine `CalcThis.colEngine` (block `COLLEGE`, ids `col*`, css `p-col`), source `md-files/col-block.js` + `col-splice.js` (run after edits), generator `gen-col-page.js`. College Board 2026-27 averages (public in-state 32,030, out-of-state 52,470, private 67,610, two-year 22,000) with one-year price growth, return default 6% (assumption), 529 vs taxable, gap as loan, up to 3 children, gift-tax and Roth-rollover notes. Timeline chart with first-shortfall dot, year-by-year table, monthly saving for 25/50/75/100%. Gates PASS (227 oracle runs, final 96/48/40, viewed 12/12, preflight dup 0.1%). Not verified: real phone, other browsers, print, real clipboard; Bankrate and Fidelity unread; calculator.net "today's money" method not reproduced; FAFSA/aid and state deductions not built. Dated: College Board and IRS figures refresh each autumn; Florida surtaxes expire 2026-12-31; CA 2026 CalEITC tables due late December. NEXT: ask him (solo 401k candidate).
