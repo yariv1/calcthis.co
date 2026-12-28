@@ -274,3 +274,4 @@ BING 2026-11-22 (second batch): 89 URLs submitted manually, all appear as "Today
 - 2026-12-27 v396: /college-savings-calculator/ deployed (5fad52e9, Pages built, URL 200, IndexNow 279 URLs HTTP 200); Bing manual submit pending; GSC pending.
 - 2026-12-26 v395: /california-tax-bracket-calculator/ deployed (ffc58721, Pages built, URL 200, IndexNow 278 URLs HTTP 200); Bing manual submit pending; GSC pending.
 - 2026-12-27 v394: /fers-retirement-calculator/ deployed (b373393d, Pages built, URL 200, IndexNow 277 URLs HTTP 200); Bing manual submit pending; GSC pending.
+- 2026-12-28 v398: /heloc-calculator/ and /dividend-calculator/ deployed (e63c6914, Pages built, URLs 200, IndexNow 282 URLs HTTP 200); Bing manual submit pending; GSC pending.

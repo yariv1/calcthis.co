@@ -222,7 +222,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, end of session #45 for session #46; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v397, 280 pages. Nothing half-built, nothing waiting for deploy. Bing submit of mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
+- **State:** LIVE v398, 282 pages (HELOC + dividend added 2026-12-28). Nothing half-built, nothing waiting for deploy. Bing submit of heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
 - **THE JOB:** the Money & Finance roadmap (§13e) is FINISHED (answered him: no calculators left on it). He moved to a new session to CONTINUE THE RESEARCH FOR NEW CALCULATORS; nothing is chosen. Read HANDOFF.md §2: ask ONE short question (new Money & Finance batch / new vertical / he sends fresh Ahrefs numbers), check the sitemap so nothing existing is proposed, offer Ahrefs phrase lists if useful; never the all-Hard list. Research report FIRST, wait for "Approve all".
 - **First reply:** exactly "Synced: v397 live; the money roadmap is finished; ready to research new calculators." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
@@ -246,8 +246,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v397 (live; solo 401(k) calculator 2026-12-27)
-- **Total pages:** 280 stamped at v397
+- **Asset version:** v398 (live; HELOC + dividend calculators 2026-12-28)
+- **Total pages:** 282 stamped at v398
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,6 +350,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 81 (2026-12-28, DEPLOYED v398 e63c6914, Pages built, URLs 200; Bing pending, GSC pending): HELOC `/heloc-calculator/` + DIVIDEND `/dividend-calculator/`
+Research `md-files/calcthis-heloc-research.md` and `calcthis-dividend-research.md` ("Approve all"; dividend drops: ticker lookup, saved results, share). Engines `hcEngine` (block HELOC, ids `hc*`, `hc-block.js`+`hc-splice.js`, `gen-heloc-page.js`) and `dvEngine` (block DIVIDEND, ids `dv*`, `dv-block.js`+`dv-splice.js`, `gen-dividend-page.js`, currency `dvCur` in checkPickerDesign). Dividend: reinvest vs cash, income goal solver, cut test, yield on cost, today money, every-four-weeks, average yearly growth. Gates PASS both (256 / 260 oracle runs, viewed 12/12, preflight dup 0.2%). Not verified: real phone, other browsers, print, clipboard; MarketBeat 1,248,101.26 example not reproduced (timing model differs); tax rules not built in. NEXT: IRR, down payment, then Hard heads (home affordability, DTI, debt payoff), RMD last (read IRS sources), car lease, student loan payoff; research report first.
 
 ## Last session addendum 80 (2026-12-27, DEPLOYED v397 e2973307, Pages built, URL 200; Bing pending, GSC pending): SOLO 401(k) `/solo-401k-calculator/` (#13e)
 Research `md-files/calcthis-solo401k-research.md` ("Approve all"; Share/PDF, provider links, name field, book a call, currency picker, loans dropped). Engine `CalcThis.skEngine` (block `SOLO401K`, ids `sk*`, css `p-sk`), source `md-files/sk-block.js` + `sk-splice.js` (run after edits), generator `gen-sk-page.js`. Pub 560 deduction worksheet for the self-employed (employer part 20% of net earnings), W-2 corporation owners (25% of pay), limits 2025-2027 (Notices 2025-67 / 2026-66, SSA wage base), catch-up 50+ and 60-63, other-plan deferrals, job wages, Roth share + mandatory Roth catch-up check, tax saved from filing status (seEngine tables, 2026 for all years), SEP IRA comparison, goal solver, spouse, growth, deadlines, 5500-EZ check. Catch-up exists only above the regular deferral limit (oracle lesson). Gates PASS (253 oracle runs, final 90/94/44, viewed 12/12, preflight dup 0.3%). Not verified: real phone, other browsers, print, clipboard; Bankrate/Fidelity/Schwab unread; S-corp 25% base, after-tax room, 5500-EZ and Roth catch-up rule from notices/competitors; loss shows words not $0; tax saved uses 2026 tables for every year and the engine QBI rules. Dated: IRS limits refresh each November. NEXT: ask him.
