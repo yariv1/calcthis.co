@@ -1,0 +1,12 @@
+{
+ "slug": "heloc-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "932010f6112fe4d9",
+ "at": "2026-12-27T12:03:57.583Z",
+ "results": {
+  "silent": "ok   heloc-calculator  fields 19",
+  "duplicate": "most overlap 0.2% with /present-value-calculator/ (limit 12%)",
+  "registration": "sitemap urls 281 | heloc-calculator cards 1 inbound 280 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

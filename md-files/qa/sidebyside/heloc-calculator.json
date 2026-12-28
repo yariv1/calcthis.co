@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-27",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/heloc-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/heloc", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: one chart of what you owe and the monthly payment across the draw and repayment periods, with the payment jump marked and the payment if the rate reaches its cap as a dashed line; calculator.net draws separate pie and bar charts, Omnicalculator a balance chart",
+  "Functional: payment shock in dollars and percent next to the worst case at the rate cap, extra draws, extra principal, the largest line with the payment on it, debt-to-income and a home equity loan comparison; no competitor checked has all of these",
+  "Anchors typed side by side with calculator.net: 50,000 at 8%, 5 years draw, 15 years repayment = 333.33 and 477.83, total interest 56,008.69; largest line 500,000 / 210,000 / 80% = 190,000"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "Bankrate, NerdWallet and Citizens Bank HELOC calculators unread (blocked or not found)",
+  "lender limits (80-85% loan-to-value, 43% debt-to-income) are competitor text and rules of thumb",
+  "rate cap behaviour differs by lender",
+  "share result dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": []
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "heloc-calculator",
+ "hash": "932010f6112fe4d9",
+ "shots": [
+  "heloc-calculator-1-empty-mobile.png",
+  "heloc-calculator-2-filled-mobile.png",
+  "heloc-calculator-3-result-mobile.png",
+  "heloc-calculator-4-advanced-mobile.png",
+  "heloc-calculator-5-error-mobile.png",
+  "heloc-calculator-6-after-chaos-mobile.png",
+  "heloc-calculator-1-empty-desktop.png",
+  "heloc-calculator-2-filled-desktop.png",
+  "heloc-calculator-3-result-desktop.png",
+  "heloc-calculator-4-advanced-desktop.png",
+  "heloc-calculator-5-error-desktop.png",
+  "heloc-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-27T11:56:30.956Z"
+}

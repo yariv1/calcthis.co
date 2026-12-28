@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "ec5c09cd2a37b868",
-  "date": "2026-12-27"
+  "hash": "5efd368f5759c270",
+  "date": "2026-12-28"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "6fe7f0a3ed26d850",
-  "date": "2026-12-27"
+  "hash": "3dbb2def749b49d7",
+  "date": "2026-12-28"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1118,5 +1118,13 @@
  "/solo-401k-calculator/": {
   "hash": "e96bb5a880137726",
   "date": "2026-12-27"
+ },
+ "/heloc-calculator/": {
+  "hash": "6c3f933136ecfda2",
+  "date": "2026-12-27"
+ },
+ "/dividend-calculator/": {
+  "hash": "b0b09134360034cc",
+  "date": "2026-12-28"
  }
 }

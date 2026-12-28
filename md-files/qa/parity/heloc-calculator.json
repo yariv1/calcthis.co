@@ -1,0 +1,70 @@
+{
+ "slug": "heloc-calculator",
+ "research": "md-files/calcthis-heloc-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/heloc-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "loan amount",
+    "interest rate",
+    "draw period in years",
+    "repayment period in years",
+    "include closing costs and fees",
+    "result: monthly payment in the draw period",
+    "result: monthly payment in the repayment period",
+    "result: total of payments",
+    "result: total interest",
+    "pie chart of principal and interest",
+    "balance, interest and payment chart",
+    "annual schedule",
+    "monthly schedule",
+    "maximum line: home value",
+    "maximum line: mortgage balance",
+    "maximum line: loan-to-value percent choice",
+    "result: maximum line"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/heloc",
+   "openedLive": true,
+   "date": "2026-12-27",
+   "inputs": [
+    "current HELOC balance",
+    "currency picker",
+    "draw period",
+    "repayment term in months or years",
+    "interest rate",
+    "up-front fee as a percent",
+    "up-front fee as an amount",
+    "annual fee",
+    "rate adjustment: expected change",
+    "rate adjustment: first adjustment after",
+    "rate adjustment: periods between adjustments",
+    "rate adjustment: rate cap",
+    "result: draw, repayment and total table of payment",
+    "result: APR",
+    "result: paid interest",
+    "result: additional costs",
+    "result: total payments",
+    "balance, principal and interest chart"
+   ]
+  }
+ ],
+ "features": [
+  { "covers": ["calculator.net: loan amount", "omnicalculator.com: current HELOC balance"], "status": "match", "ids": ["hcBal"] },
+  { "covers": ["calculator.net: interest rate", "omnicalculator.com: interest rate"], "status": "match", "ids": ["hcRate"] },
+  { "covers": ["calculator.net: draw period in years", "omnicalculator.com: draw period", "calculator.net: repayment period in years", "omnicalculator.com: repayment term in months or years"], "status": "exceed", "ids": ["hcDraw", "hcRep", "hcTU"] },
+  { "covers": ["omnicalculator.com: currency picker"], "status": "match", "ids": ["hcCur"] },
+  { "covers": ["calculator.net: include closing costs and fees", "omnicalculator.com: up-front fee as a percent", "omnicalculator.com: up-front fee as an amount", "omnicalculator.com: annual fee"], "status": "exceed", "ids": ["hcFeeP", "hcFee", "hcAnn"] },
+  { "covers": ["omnicalculator.com: rate adjustment: expected change", "omnicalculator.com: rate adjustment: first adjustment after", "omnicalculator.com: rate adjustment: periods between adjustments", "omnicalculator.com: rate adjustment: rate cap"], "status": "exceed", "ids": ["hcAdj", "hcAdjF", "hcAdjE", "hcCap", "hcShockT"] },
+  { "covers": ["calculator.net: result: monthly payment in the draw period", "calculator.net: result: monthly payment in the repayment period", "omnicalculator.com: result: draw, repayment and total table of payment"], "status": "exceed", "ids": ["hcBig", "hcSub", "hcNumT", "hcTip"] },
+  { "covers": ["calculator.net: result: total of payments", "calculator.net: result: total interest", "omnicalculator.com: result: paid interest", "omnicalculator.com: result: additional costs", "omnicalculator.com: result: total payments", "omnicalculator.com: result: APR"], "status": "match", "ids": ["hcNumT"] },
+  { "covers": ["calculator.net: pie chart of principal and interest", "calculator.net: balance, interest and payment chart", "omnicalculator.com: balance, principal and interest chart"], "status": "exceed", "ids": ["hcChart"] },
+  { "covers": ["calculator.net: annual schedule", "calculator.net: monthly schedule"], "status": "match", "ids": ["hcSchT", "hcEvery"] },
+  { "covers": ["calculator.net: maximum line: home value", "calculator.net: maximum line: mortgage balance", "calculator.net: maximum line: loan-to-value percent choice", "calculator.net: result: maximum line"], "status": "exceed", "ids": ["hcVal", "hcMort", "hcLtv", "hcLineT"] }
+ ]
+}

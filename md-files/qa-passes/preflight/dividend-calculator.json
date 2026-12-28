@@ -1,0 +1,12 @@
+{
+ "slug": "dividend-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "83ab971e1b01792d",
+ "at": "2026-12-28T14:59:48.611Z",
+ "results": {
+  "silent": "ok   dividend-calculator  fields 12",
+  "duplicate": "most overlap 0.2% with /heloc-calculator/ (limit 12%)",
+  "registration": "sitemap urls 282 | dividend-calculator cards 1 inbound 281 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

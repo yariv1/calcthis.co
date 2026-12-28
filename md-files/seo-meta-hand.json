@@ -230,6 +230,14 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/dividend-calculator/": {
+    "t": "Dividend Calculator: Income, DRIP and Yield on Cost",
+    "d": "Dividend calculator: the income your dividends pay, with reinvesting (DRIP), growth, tax, yield on cost and how much to invest for an income goal. Free."
+  },
+  "/heloc-calculator/": {
+    "t": "HELOC Calculator: Payment, Payment Shock, Max Line",
+    "d": "HELOC calculator: your interest-only draw payment, the repayment payment, payment shock, fees and APR, a rate cap and the largest line you can get. Free."
+  },
   "/solo-401k-calculator/": {
     "t": "Solo 401(k) Calculator: Max Contribution for 2026 and 2027",
     "d": "Solo 401(k) calculator: your maximum employee and employer contribution for 2025, 2026 or 2027 with catch-up, Roth, tax saved and a SEP IRA comparison. Free."

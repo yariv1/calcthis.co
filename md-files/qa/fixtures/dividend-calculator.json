@@ -1,0 +1,48 @@
+{
+ "slug": "dividend-calculator",
+ "bodyClass": "p-dv",
+ "blocks": ["DIVIDEND"],
+ "result": { "big": "dvBig", "body": "dvBody", "hint": "dvHint" },
+ "required": ["dvAmt", "dvYld", "dvPrice", "dvDiv", "dvYears"],
+ "fill": [
+  ["click", "dvClear"],
+  ["seg", "dvMode", "yield"],
+  ["seg", "dvDrip", "on"],
+  ["set", "dvFreq", "4"],
+  ["set", "dvAddF", "12"],
+  ["set", "dvAmt", "10000"],
+  ["set", "dvYld", "4"],
+  ["set", "dvYears", "20"]
+ ],
+ "optionalSamples": {
+  "dvDG": ["5", "-2", "0", "20"],
+  "dvPG": ["3", "-5", "0"],
+  "dvAdd": ["200", "0"],
+  "dvTax": ["15", "0"],
+  "dvAllow": ["1000", "0"],
+  "dvGoal": ["1000", "250.5"],
+  "dvCutP": ["50", "100"],
+  "dvCutY": ["6", "1"],
+  "dvInfl": ["2.5", "-1", "0"]
+ },
+ "variants": [
+  [["seg", "dvMode", "share"], ["set", "dvPrice", "50"], ["set", "dvDiv", "2"]],
+  [["seg", "dvDrip", "off"], ["set", "dvFreq", "12"]],
+  [["set", "dvFreq", "52"], ["set", "dvAdd", "200"], ["set", "dvAddF", "12"]],
+  [["set", "dvAdd", "50"], ["set", "dvAddF", "4"]],
+  [["set", "dvFreq", "13"]],
+  [["set", "dvTax", "15"], ["set", "dvAllow", "1000"]],
+  [["set", "dvDG", "5"], ["set", "dvGoal", "1000"]],
+  [["set", "dvDG", "5"], ["set", "dvCutP", "50"], ["set", "dvCutY", "6"]],
+  [["set", "dvInfl", "2.5"], ["set", "dvPG", "3"]]
+ ],
+ "scrollTo": "dvBody",
+ "errorState": [["set", "dvYld", "abc"]],
+ "pools": {
+  "dvAmt": ["1", "100", "10000", "250000", "99999999"],
+  "dvYld": ["0", "0.5", "4", "8", "30", "100"],
+  "dvYears": ["1", "5", "20", "60"],
+  "dvDG": ["5", "-2", "100"],
+  "dvAdd": ["200", "100000"]
+ }
+}

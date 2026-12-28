@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-28",
+ "competitors": [
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/dividend",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "marketbeat.com",
+   "url": "https://www.marketbeat.com/dividends/calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "dripcalc.com",
+   "url": "https://www.dripcalc.com/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "dividenddata.com",
+   "url": "https://www.dividenddata.com/dividend-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: one chart of what you have each year (money paid in, dividends, price growth) with the yearly dividend line, the income goal line and the year it is reached, and a dashed line for a dividend cut; MarketBeat draws three separate bar charts, DripCalc one balance bar chart, Omnicalculator and DividendData none",
+  "Functional: reinvest and take-the-cash side by side for every number (MarketBeat and DripCalc make you switch), a monthly income goal that gives the starting amount, the monthly saving and the first year it is reached (DividendData gives only a fixed table), a dividend cut test and the year yield on cost doubles, income in today's money; no competitor checked has these",
+  "Anchors typed side by side: 10,000 at 4% quarterly for 20 years = 22,167.15 equals the Omnicalculator formula P(1+y/n)^(nt); 1,000 a month at a 4% yield needs 300,000 equals DividendData"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "M1, TipRanks, Calcinum, SmarterDividends, MerryDiv, Finlo and InsiderFinance unread (search snippets only)",
+  "MarketBeat example 1,248,101.26 not reproduced: its price growth lifts the whole balance at the end of each year and its contribution timing differs from this page; the page raises price and dividend once a year and adds savings at the end of each saving period (said under the result)",
+  "tax rules and rates are not built in, the user types the rate",
+  "ticker lookup, saved results and share result dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": [
+  "added every four weeks frequency (MarketBeat) and average yearly growth (MarketBeat average annual return) after reopening"
+ ]
+}

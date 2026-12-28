@@ -1,0 +1,19 @@
+{
+ "slug": "dividend-calculator",
+ "hash": "83ab971e1b01792d",
+ "shots": [
+  "dividend-calculator-1-empty-mobile.png",
+  "dividend-calculator-2-filled-mobile.png",
+  "dividend-calculator-3-result-mobile.png",
+  "dividend-calculator-4-advanced-mobile.png",
+  "dividend-calculator-5-error-mobile.png",
+  "dividend-calculator-6-after-chaos-mobile.png",
+  "dividend-calculator-1-empty-desktop.png",
+  "dividend-calculator-2-filled-desktop.png",
+  "dividend-calculator-3-result-desktop.png",
+  "dividend-calculator-4-advanced-desktop.png",
+  "dividend-calculator-5-error-desktop.png",
+  "dividend-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-28T14:56:39.685Z"
+}

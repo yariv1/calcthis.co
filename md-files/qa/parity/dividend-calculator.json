@@ -1,0 +1,331 @@
+{
+ "slug": "dividend-calculator",
+ "research": "md-files/calcthis-dividend-research.md",
+ "competitors": [
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/dividend",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "share price",
+    "annual dividend per share",
+    "money invested",
+    "number of years",
+    "compound frequency (yearly to daily)",
+    "currency picker",
+    "result: dividend yield",
+    "result: final balance",
+    "result: overall growth",
+    "result: profit from dividends",
+    "share result"
+   ]
+  },
+  {
+   "name": "marketbeat.com",
+   "url": "https://www.marketbeat.com/dividends/calculator/",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "choose a stock to populate dividend data",
+    "investment type: portfolio or individual stock",
+    "distribution frequency (annually to weekly, every four weeks)",
+    "DRIP yes or no",
+    "starting principal",
+    "annual contribution",
+    "dividend tax rate",
+    "tax-exempt dividend income allowed per year",
+    "initial annual dividend yield",
+    "expected annual dividend increase",
+    "expected annual share price appreciation",
+    "years invested",
+    "result: ending balance",
+    "result: total return",
+    "result: average annual return",
+    "result: annual dividend income",
+    "result: total dividend payments",
+    "result: yield on cost",
+    "chart: portfolio balance by year",
+    "chart: dividend income by year",
+    "chart: yield on cost by year",
+    "table: dividends each year"
+   ]
+  },
+  {
+   "name": "dripcalc.com",
+   "url": "https://www.dripcalc.com/",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "select a stock or ETF",
+    "projection chips 5 to 40 years",
+    "initial investment",
+    "share price",
+    "dividend per payment",
+    "dividends frequency (weekly to yearly)",
+    "annual dividends increase",
+    "share price increase",
+    "extra investment",
+    "extra invest frequency",
+    "length of investment",
+    "table: year-by-year breakdown with shares, yield, yield on cost",
+    "chart: end balance, no DRIP and investment",
+    "saved results",
+    "popular dividend calculators list",
+    "dividend safety rating"
+   ]
+  },
+  {
+   "name": "dividenddata.com",
+   "url": "https://www.dividenddata.com/dividend-calculator",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "stock or fund or custom yield",
+    "starting with",
+    "monthly contribution",
+    "years",
+    "income goal per month",
+    "assumptions: dividend growth",
+    "assumptions: price growth",
+    "assumptions: tax",
+    "result: when dividends cover the monthly goal",
+    "table: how much to invest for each monthly income"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "omnicalculator.com: share price",
+    "omnicalculator.com: annual dividend per share",
+    "dripcalc.com: share price",
+    "dripcalc.com: dividend per payment"
+   ],
+   "status": "match",
+   "ids": [
+    "dvPrice",
+    "dvDiv",
+    "dvMode"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: money invested",
+    "dripcalc.com: initial investment",
+    "marketbeat.com: starting principal",
+    "dividenddata.com: starting with"
+   ],
+   "status": "match",
+   "ids": [
+    "dvAmt"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: number of years",
+    "marketbeat.com: years invested",
+    "dripcalc.com: length of investment",
+    "dripcalc.com: projection chips 5 to 40 years",
+    "dividenddata.com: years"
+   ],
+   "status": "match",
+   "ids": [
+    "dvYears"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: initial annual dividend yield",
+    "dividenddata.com: stock or fund or custom yield",
+    "omnicalculator.com: result: dividend yield"
+   ],
+   "status": "match",
+   "ids": [
+    "dvYld",
+    "dvMode"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: compound frequency (yearly to daily)",
+    "marketbeat.com: distribution frequency (annually to weekly, every four weeks)",
+    "dripcalc.com: dividends frequency (weekly to yearly)"
+   ],
+   "status": "match",
+   "ids": [
+    "dvFreq"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: DRIP yes or no"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dvDrip",
+    "dvDvcT"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: annual contribution",
+    "dripcalc.com: extra investment",
+    "dripcalc.com: extra invest frequency",
+    "dividenddata.com: monthly contribution"
+   ],
+   "status": "match",
+   "ids": [
+    "dvAdd",
+    "dvAddF"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: expected annual dividend increase",
+    "dripcalc.com: annual dividends increase",
+    "dividenddata.com: assumptions: dividend growth"
+   ],
+   "status": "match",
+   "ids": [
+    "dvDG"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: expected annual share price appreciation",
+    "dripcalc.com: share price increase",
+    "dividenddata.com: assumptions: price growth"
+   ],
+   "status": "match",
+   "ids": [
+    "dvPG"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: dividend tax rate",
+    "marketbeat.com: tax-exempt dividend income allowed per year",
+    "dividenddata.com: assumptions: tax"
+   ],
+   "status": "match",
+   "ids": [
+    "dvTax",
+    "dvAllow"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency picker"
+   ],
+   "status": "match",
+   "ids": [
+    "dvCur"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: result: final balance",
+    "marketbeat.com: result: ending balance"
+   ],
+   "status": "match",
+   "ids": [
+    "dvBig",
+    "dvNumT"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: result: overall growth",
+    "omnicalculator.com: result: profit from dividends",
+    "marketbeat.com: result: total return",
+    "marketbeat.com: result: average annual return",
+    "marketbeat.com: result: annual dividend income",
+    "marketbeat.com: result: total dividend payments",
+    "marketbeat.com: result: yield on cost"
+   ],
+   "status": "match",
+   "ids": [
+    "dvNumT"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: table: dividends each year",
+    "dripcalc.com: table: year-by-year breakdown with shares, yield, yield on cost"
+   ],
+   "status": "match",
+   "ids": [
+    "dvSchT"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: chart: portfolio balance by year",
+    "marketbeat.com: chart: dividend income by year",
+    "dripcalc.com: chart: end balance, no DRIP and investment",
+    "marketbeat.com: chart: yield on cost by year"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dvChart",
+    "dvDvcT"
+   ]
+  },
+  {
+   "covers": [
+    "dividenddata.com: income goal per month",
+    "dividenddata.com: result: when dividends cover the monthly goal",
+    "dividenddata.com: table: how much to invest for each monthly income"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dvGoal",
+    "dvGoalT"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: investment type: portfolio or individual stock"
+   ],
+   "status": "match",
+   "ids": [
+    "dvMode"
+   ]
+  },
+  {
+   "covers": [
+    "marketbeat.com: choose a stock to populate dividend data",
+    "dripcalc.com: select a stock or ETF",
+    "dividenddata.com: stock or fund or custom yield"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "approve all + 100% QA, debug and errors found fixing, before handoff",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "covers": [
+    "dripcalc.com: saved results",
+    "dripcalc.com: popular dividend calculators list",
+    "dripcalc.com: dividend safety rating"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "approve all + 100% QA, debug and errors found fixing, before handoff",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "approve all + 100% QA, debug and errors found fixing, before handoff",
+    "date": "2026-12-28"
+   }
+  }
+ ]
+}

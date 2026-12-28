@@ -1,0 +1,51 @@
+{
+ "slug": "heloc-calculator",
+ "bodyClass": "p-hc",
+ "blocks": ["HELOC"],
+ "result": { "big": "hcBig", "body": "hcBody", "hint": "hcHint" },
+ "required": ["hcBal", "hcRate", "hcDraw", "hcRep"],
+ "fill": [
+  ["click", "hcClear"],
+  ["seg", "hcTU", "years"],
+  ["set", "hcLtv", "80"],
+  ["set", "hcBal", "50000"],
+  ["set", "hcRate", "8"],
+  ["set", "hcDraw", "5"],
+  ["set", "hcRep", "15"]
+ ],
+ "optionalSamples": {
+  "hcFeeP": ["1", "2.5", "0"],
+  "hcFee": ["500", "0"],
+  "hcAnn": ["75", "0"],
+  "hcExtra": ["200", "0"],
+  "hcDraws": ["10,000 at 12", "10000 at 12, 5000 at 24"],
+  "hcAdj": ["0.5", "-0.25", "0"],
+  "hcAdjF": ["1", "2"],
+  "hcAdjE": ["1", "2"],
+  "hcCap": ["12", "9"],
+  "hcVal": ["500000"],
+  "hcMort": ["210000", "0"],
+  "hcInc": ["8000"],
+  "hcDebt": ["2500", "0"],
+  "hcHeR": ["8.5"],
+  "hcHeY": ["15"]
+ },
+ "variants": [
+  [["seg", "hcTU", "months"], ["set", "hcDraw", "60"], ["set", "hcRep", "180"]],
+  [["click", "hcAdvBtn"], ["set", "hcFeeP", "1"], ["set", "hcFee", "500"], ["set", "hcAnn", "75"]],
+  [["click", "hcAdvBtn"], ["set", "hcExtra", "200"], ["set", "hcDraws", "10,000 at 12, 5,000 at 24"]],
+  [["click", "hcAdvBtn"], ["set", "hcAdj", "0.5"], ["set", "hcAdjF", "1"], ["set", "hcAdjE", "1"], ["set", "hcCap", "12"]],
+  [["click", "hcAdvBtn"], ["set", "hcVal", "500000"], ["set", "hcMort", "210000"], ["set", "hcLtv", "85"]],
+  [["click", "hcAdvBtn"], ["set", "hcInc", "8000"], ["set", "hcDebt", "2500"]],
+  [["click", "hcAdvBtn"], ["set", "hcHeR", "8.5"], ["set", "hcHeY", "15"]],
+  [["click", "hcAdvBtn"], ["click", "hcEvery"]]
+ ],
+ "scrollTo": "hcBody",
+ "errorState": [["set", "hcRate", "abc"]],
+ "pools": {
+  "hcBal": ["1", "100", "50000", "250000", "9999999"],
+  "hcRate": ["0", "0.5", "4.25", "8", "12", "100"],
+  "hcDraw": ["1", "5", "10", "20"],
+  "hcRep": ["1", "10", "15", "20"]
+ }
+}

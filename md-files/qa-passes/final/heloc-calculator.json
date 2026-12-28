@@ -1,0 +1,14 @@
+{
+ "slug": "heloc-calculator",
+ "pass": true,
+ "at": "2026-12-27T11:59:08.336Z",
+ "passHash": "932010f6112fe4d9",
+ "scriptHash": "b9ed0507a6cd6bef",
+ "cats": {
+  "textVsTool": 64,
+  "extremes": 40,
+  "visual": 26
+ },
+ "runs": 50,
+ "fails": []
+}

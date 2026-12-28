@@ -1,0 +1,14 @@
+{
+ "slug": "dividend-calculator",
+ "pass": true,
+ "at": "2026-12-28T14:56:44.003Z",
+ "passHash": "83ab971e1b01792d",
+ "scriptHash": "7b78c6e183a16fc7",
+ "cats": {
+  "textVsTool": 68,
+  "extremes": 34,
+  "visual": 32
+ },
+ "runs": 60,
+ "fails": []
+}

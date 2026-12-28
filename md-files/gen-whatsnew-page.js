@@ -7,6 +7,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-28', 'December 28, 2026', [
+    'New: ' + A('heloc-calculator', 'HELOC Calculator') + ' — the draw-period and repayment payments of a home equity line of credit, how much you can borrow against your home, the cost of a rate change and the total interest.',
+    'New: ' + A('dividend-calculator', 'Dividend Calculator') + ' — dividend income and the value of your shares with reinvesting and taking the cash side by side, a chart of money paid in, dividends and price growth, an income goal solver, a dividend cut test, yield on cost and income in today\'s money.',
+  ]],
   ['2026-12-27', 'December 27, 2026', [
     'New: ' + A('solo-401k-calculator', 'Solo 401(k) Calculator') + ' — the most you can put in as the employee and the employer for 2025, 2026 or 2027, with catch-up, Roth, income tax saved, a SEP IRA comparison, a ladder bar against the overall limit, a curve by profit, the profit needed for a goal, a spouse in the plan and deadlines.',
     'New: ' + A('college-savings-calculator', 'College Savings Calculator') + ' — how much of the bill your savings cover, with built-in College Board 2026-27 prices for four school types, a timeline of the account against each year\'s bill, the year money runs out, the monthly amount for 25, 50, 75 and 100 percent, 529 against a taxable account, the gap as a student loan and up to three children.',

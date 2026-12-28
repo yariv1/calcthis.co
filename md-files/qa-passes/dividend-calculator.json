@@ -1,0 +1,36 @@
+{
+ "slug": "dividend-calculator",
+ "pass": true,
+ "at": "2026-12-28T14:54:45.499Z",
+ "hash": "83ab971e1b01792d",
+ "viewports": {
+  "mobile": {
+   "steps": 3062,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 3062,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 260,
+  "fails": [],
+  "cmp": 30105
+ },
+ "shots": [
+  "md-files/qa-passes/shots/dividend-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/dividend-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/dividend-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/dividend-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/dividend-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/dividend-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/dividend-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/dividend-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/dividend-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/dividend-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/dividend-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/dividend-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

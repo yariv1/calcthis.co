@@ -1,0 +1,36 @@
+{
+ "slug": "heloc-calculator",
+ "pass": true,
+ "at": "2026-12-27T11:55:38.022Z",
+ "hash": "932010f6112fe4d9",
+ "viewports": {
+  "mobile": {
+   "steps": 1590,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 1590,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 256,
+  "fails": [],
+  "cmp": 28888
+ },
+ "shots": [
+  "md-files/qa-passes/shots/heloc-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/heloc-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/heloc-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/heloc-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/heloc-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/heloc-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/heloc-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/heloc-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/heloc-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/heloc-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/heloc-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/heloc-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}
