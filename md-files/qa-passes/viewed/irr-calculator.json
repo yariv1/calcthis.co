@@ -1,0 +1,19 @@
+{
+ "slug": "irr-calculator",
+ "hash": "52d50c37901bf76f",
+ "shots": [
+  "irr-calculator-1-empty-mobile.png",
+  "irr-calculator-2-filled-mobile.png",
+  "irr-calculator-3-result-mobile.png",
+  "irr-calculator-4-advanced-mobile.png",
+  "irr-calculator-5-error-mobile.png",
+  "irr-calculator-6-after-chaos-mobile.png",
+  "irr-calculator-1-empty-desktop.png",
+  "irr-calculator-2-filled-desktop.png",
+  "irr-calculator-3-result-desktop.png",
+  "irr-calculator-4-advanced-desktop.png",
+  "irr-calculator-5-error-desktop.png",
+  "irr-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-29T12:39:31.836Z"
+}

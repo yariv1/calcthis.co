@@ -1,0 +1,329 @@
+{
+ "slug": "irr-calculator",
+ "research": "md-files/calcthis-irr-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/irr-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "fixed: initial investment",
+    "fixed: holding years and months",
+    "fixed: ending balance",
+    "fixed: deposit or withdraw regular amount",
+    "fixed: frequency annually to weekly (7 options)",
+    "fixed: at beginning or end of period",
+    "irregular: initial investment",
+    "irregular: Year 1 to 8 cash flows with show more fields",
+    "result: IRR"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/internal-rate-of-return",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "initial investment",
+    "up to 30 yearly cash flows appearing as you type",
+    "currency per field",
+    "result: IRR",
+    "reload and clear",
+    "share result",
+    "example"
+   ]
+  },
+  {
+   "name": "inchcalculator.com",
+   "url": "https://www.inchcalculator.com/irr-calculator/",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "initial investment",
+    "Year 1 to 5 cash flows",
+    "result: IRR",
+    "result: ROI",
+    "result: net cash flow",
+    "share and embed",
+    "worked example two projects"
+   ]
+  },
+  {
+   "name": "gigacalculator.com",
+   "url": "https://www.gigacalculator.com/calculators/irr-calculator.php",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "initial investment",
+    "number of years up to 25",
+    "cash flow per year",
+    "result: IRR",
+    "result: gross return",
+    "result: net cash flow",
+    "share and embed"
+   ]
+  },
+  {
+   "name": "dqydj.com",
+   "url": "https://dqydj.com/irr-calculator/",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "period and amount rows",
+    "XIRR: date and amount rows",
+    "result: IRR",
+    "result: XIRR"
+   ]
+  },
+  {
+   "name": "snowball-analytics.com",
+   "url": "https://snowball-analytics.com/tools/calculator/investment/irr",
+   "openedLive": true,
+   "date": "2026-12-28",
+   "inputs": [
+    "measure IRR or XIRR or MIRR",
+    "frequency yearly quarterly monthly",
+    "cash flows at end or beginning of period",
+    "initial investment",
+    "rows with amount",
+    "repeat times N",
+    "plus minus button",
+    "add a cash flow",
+    "paste a list",
+    "discount rate for NPV",
+    "result: IRR yearly",
+    "result: NPV at your rate",
+    "result: MIRR",
+    "result: net cash flow",
+    "result: total returned",
+    "result: time covered",
+    "NPV profile curve",
+    "multiple IRR warning",
+    "step table",
+    "CSV copy link print"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net: irregular: initial investment",
+    "omnicalculator.com: initial investment",
+    "inchcalculator.com: initial investment",
+    "gigacalculator.com: initial investment",
+    "snowball-analytics.com: initial investment",
+    "dqydj.com: period and amount rows"
+   ],
+   "status": "match",
+   "ids": [
+    "irC0",
+    "irMode"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: irregular: Year 1 to 8 cash flows with show more fields",
+    "omnicalculator.com: up to 30 yearly cash flows appearing as you type",
+    "inchcalculator.com: Year 1 to 5 cash flows",
+    "gigacalculator.com: number of years up to 25",
+    "gigacalculator.com: cash flow per year",
+    "snowball-analytics.com: rows with amount",
+    "snowball-analytics.com: add a cash flow",
+    "snowball-analytics.com: plus minus button"
+   ],
+   "status": "exceed",
+   "ids": [
+    "irC1",
+    "irAdd",
+    "irDel"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: frequency yearly quarterly monthly",
+    "snowball-analytics.com: cash flows at end or beginning of period"
+   ],
+   "status": "match",
+   "ids": [
+    "irPU",
+    "irTim"
+   ]
+  },
+  {
+   "covers": [
+    "dqydj.com: XIRR: date and amount rows",
+    "snowball-analytics.com: measure IRR or XIRR or MIRR",
+    "dqydj.com: result: XIRR"
+   ],
+   "status": "exceed",
+   "ids": [
+    "irDt0",
+    "irAm0",
+    "irDAdd"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: fixed: initial investment",
+    "calculator.net: fixed: holding years and months",
+    "calculator.net: fixed: ending balance",
+    "calculator.net: fixed: deposit or withdraw regular amount",
+    "calculator.net: fixed: frequency annually to weekly (7 options)",
+    "calculator.net: fixed: at beginning or end of period"
+   ],
+   "status": "match",
+   "ids": [
+    "irInit",
+    "irYrs",
+    "irMos",
+    "irEnd",
+    "irAmt",
+    "irDW",
+    "irFq",
+    "irWhen"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: repeat times N",
+    "snowball-analytics.com: paste a list"
+   ],
+   "status": "exceed",
+   "ids": [
+    "irPaste"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: discount rate for NPV",
+    "snowball-analytics.com: result: NPV at your rate"
+   ],
+   "status": "match",
+   "ids": [
+    "irHur"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: result: MIRR"
+   ],
+   "status": "match",
+   "ids": [
+    "irFin",
+    "irRein"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: IRR",
+    "omnicalculator.com: result: IRR",
+    "inchcalculator.com: result: IRR",
+    "gigacalculator.com: result: IRR",
+    "dqydj.com: result: IRR",
+    "snowball-analytics.com: result: IRR yearly"
+   ],
+   "status": "match",
+   "ids": [
+    "irBig",
+    "irNumT"
+   ]
+  },
+  {
+   "covers": [
+    "inchcalculator.com: result: ROI",
+    "gigacalculator.com: result: gross return"
+   ],
+   "status": "match",
+   "ids": [
+    "irNumT"
+   ]
+  },
+  {
+   "covers": [
+    "inchcalculator.com: result: net cash flow",
+    "gigacalculator.com: result: net cash flow",
+    "snowball-analytics.com: result: net cash flow",
+    "snowball-analytics.com: result: total returned",
+    "snowball-analytics.com: result: time covered"
+   ],
+   "status": "match",
+   "ids": [
+    "irNumT"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: NPV profile curve"
+   ],
+   "status": "exceed",
+   "ids": [
+    "irChart2"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: multiple IRR warning"
+   ],
+   "status": "match",
+   "ids": [
+    "irSub",
+    "irNumT"
+   ]
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: step table",
+    "inchcalculator.com: worked example two projects"
+   ],
+   "status": "exceed",
+   "ids": [
+    "irHow",
+    "irFlowT"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: example",
+    "omnicalculator.com: reload and clear"
+   ],
+   "status": "match",
+   "ids": [
+    "irEx",
+    "irClear"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency per field"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "covers": [
+    "snowball-analytics.com: CSV copy link print"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result",
+    "inchcalculator.com: share and embed",
+    "gigacalculator.com: share and embed"
+   ],
+   "status": "dropped",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-28"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "5efd368f5759c270",
-  "date": "2026-12-28"
+  "hash": "d21d78783e0bcec0",
+  "date": "2026-12-29"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "3dbb2def749b49d7",
-  "date": "2026-12-28"
+  "hash": "2292cc6460951faa",
+  "date": "2026-12-29"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1126,5 +1126,9 @@
  "/dividend-calculator/": {
   "hash": "b0b09134360034cc",
   "date": "2026-12-28"
+ },
+ "/irr-calculator/": {
+  "hash": "9c07a6d32c186fdc",
+  "date": "2026-12-29"
  }
 }

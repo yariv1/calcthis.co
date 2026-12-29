@@ -48,5 +48,6 @@
  "college-savings-calculator",
  "solo-401k-calculator",
  "heloc-calculator",
- "dividend-calculator"
+ "dividend-calculator",
+ "irr-calculator"
 ]

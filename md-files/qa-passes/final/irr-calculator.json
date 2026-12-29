@@ -1,0 +1,14 @@
+{
+ "slug": "irr-calculator",
+ "pass": true,
+ "at": "2026-12-29T12:40:16.311Z",
+ "passHash": "52d50c37901bf76f",
+ "scriptHash": "8eacb8e9d07757c7",
+ "cats": {
+  "textVsTool": 96,
+  "extremes": 28,
+  "visual": 34
+ },
+ "runs": 64,
+ "fails": []
+}

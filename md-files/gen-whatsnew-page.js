@@ -7,6 +7,9 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2026-12-29', 'December 29, 2026', [
+    'New: ' + A('irr-calculator', 'IRR Calculator') + ' — the internal rate of return of cash flows by year, quarter or month, on exact dates (XIRR) or from a start amount, regular deposits and an ending balance, a chart of the money still invested at the IRR, every IRR when there are several, modified IRR, and what the last payment must be for a target rate.',
+  ]],
   ['2026-12-28', 'December 28, 2026', [
     'New: ' + A('heloc-calculator', 'HELOC Calculator') + ' — the draw-period and repayment payments of a home equity line of credit, how much you can borrow against your home, the cost of a rate change and the total interest.',
     'New: ' + A('dividend-calculator', 'Dividend Calculator') + ' — dividend income and the value of your shares with reinvesting and taking the cash side by side, a chart of money paid in, dividends and price growth, an income goal solver, a dividend cut test, yield on cost and income in today\'s money.',

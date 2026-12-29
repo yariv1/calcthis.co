@@ -230,6 +230,10 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/irr-calculator/": {
+    "t": "IRR Calculator: Internal Rate of Return and XIRR",
+    "d": "IRR calculator: type cash flows by year, month or exact date, or regular deposits, to get the internal rate of return and see your money grow at that rate."
+  },
   "/dividend-calculator/": {
     "t": "Dividend Calculator: Income, DRIP and Yield on Cost",
     "d": "Dividend calculator: the income your dividends pay, with reinvesting (DRIP), growth, tax, yield on cost and how much to invest for an income goal. Free."

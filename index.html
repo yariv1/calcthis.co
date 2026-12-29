@@ -155,6 +155,7 @@
         { "@type": "WebApplication", "name": "Solo 401(k) Calculator", "url": "https://calcthis.co/solo-401k-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "HELOC Calculator", "url": "https://calcthis.co/heloc-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Dividend Calculator", "url": "https://calcthis.co/dividend-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "IRR Calculator", "url": "https://calcthis.co/irr-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Car Loan Payoff Calculator", "url": "https://calcthis.co/car-loan-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Net Worth Calculator", "url": "https://calcthis.co/net-worth-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Auto Loan Refinance Calculator", "url": "https://calcthis.co/auto-loan-refinance-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -195,7 +196,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=398">
+<link rel="stylesheet" href="/assets/style.css?v=399">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -389,6 +390,7 @@
           <a href="/solo-401k-calculator/">Solo 401(k)</a>
           <a href="/heloc-calculator/">HELOC</a>
           <a href="/dividend-calculator/">Dividend</a>
+          <a href="/irr-calculator/">IRR</a>
           <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
           <a href="/net-worth-calculator/">Net Worth</a>
           <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
@@ -2244,6 +2246,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/irr-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#37503F" stroke-width="2"/><path d="M11 21l10-10M12 12h.01M20 20h.01" stroke="#B5761F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h3>IRR Calculator</h3>
+      <p>Internal rate of return and XIRR of any cash flows, with a chart of your money at that rate.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/dividend-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="18" rx="3" stroke="#37503F" stroke-width="2"/><path d="M5 13h22M10 20h5" stroke="#B5761F" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2815,6 +2828,7 @@
           <li><a href="/solo-401k-calculator/">Solo 401(k)</a><span> — the most you can put in a solo 401(k), with catch-up, Roth, tax saved and a SEP IRA comparison</span></li>
           <li><a href="/heloc-calculator/">HELOC</a><span> — HELOC payment, payment shock, APR and the largest line</span></li>
           <li><a href="/dividend-calculator/">Dividend</a><span> — dividend income, DRIP, yield on cost and an income goal</span></li>
+          <li><a href="/irr-calculator/">IRR</a><span> — internal rate of return and XIRR of cash flows</span></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff</a><span> — months left on your auto loan, today’s payoff and your car’s value against it</span></li>
           <li><a href="/net-worth-calculator/">Net Worth</a><span> — assets minus debts, liquid net worth, equity, a projection and a US comparison</span></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Refinance</a><span> — new car payment, interest saved, break-even and payoff amount</span></li>
@@ -2954,6 +2968,7 @@
           <li><a href="/solo-401k-calculator/">Solo 401(k) Calculator</a></li>
           <li><a href="/heloc-calculator/">HELOC Calculator</a></li>
           <li><a href="/dividend-calculator/">Dividend Calculator</a></li>
+          <li><a href="/irr-calculator/">IRR Calculator</a></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
           <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
@@ -3190,7 +3205,7 @@
       <span aria-hidden="true">·</span>
       <a href="/privacy-policy/">Privacy policy</a>
     </nav>
-    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-28">December 28, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-29">December 29, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
   </footer>
 <!--FOOTER:END-->
 
@@ -3210,7 +3225,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=398"></script>
+<script src="/assets/app.js?v=399"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

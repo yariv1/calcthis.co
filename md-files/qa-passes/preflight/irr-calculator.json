@@ -1,0 +1,12 @@
+{
+ "slug": "irr-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "52d50c37901bf76f",
+ "at": "2026-12-29T12:45:41.113Z",
+ "results": {
+  "silent": "ok   irr-calculator  fields 9",
+  "duplicate": "most overlap 4.8% with /net-present-value-calculator/ (limit 12%)",
+  "registration": "sitemap urls 283 | irr-calculator cards 1 inbound 282 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

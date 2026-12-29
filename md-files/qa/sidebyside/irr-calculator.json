@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-29",
+ "competitors": [
+  {"name": "calculator.net", "url": "https://www.calculator.net/irr-calculator.html", "reopenedAfterBuild": true, "gaps": []},
+  {"name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/internal-rate-of-return", "reopenedAfterBuild": true, "gaps": []},
+  {"name": "inchcalculator.com", "url": "https://www.inchcalculator.com/irr-calculator/", "reopenedAfterBuild": true, "gaps": []},
+  {"name": "gigacalculator.com", "url": "https://www.gigacalculator.com/calculators/irr-calculator.php", "reopenedAfterBuild": true, "gaps": []},
+  {"name": "dqydj.com", "url": "https://dqydj.com/irr-calculator/", "reopenedAfterBuild": true, "gaps": []},
+  {"name": "snowball-analytics.com", "url": "https://snowball-analytics.com/tools/calculator/investment/irr", "reopenedAfterBuild": true, "gaps": []}
+ ],
+ "weBeat": [
+  "Visual: a chart of the money still invested if it earned exactly the IRR (it grows, every payout comes out, it ends at zero) with the cash flows as bars below, plus the total at every rate with each IRR marked; Snowball has only a plain profile and a step table, the others draw nothing",
+  "Functional: three entry styles on one page (list by period, exact dates for XIRR, start + regular deposits + end), what would it take (last payment for a target rate, IRR if the last payment is 10 to 30% smaller or 1 to 2 periods earlier or later), every IRR when there are several with a warning, MIRR, a verdict against your target rate, paste with x N repeats; no single competitor has all of these",
+  "Anchors typed side by side: 5,000 in and 5 x 1,300 = 9.43% equals Omnicalculator logic; 10,000 / 3,000 / 4,000 / 5,000 / 3,000 = 18.03%, NPV at 10% 1,838.67, MIRR 14.74% equals Snowball; XIRR 18.01% equals Snowball, 37.34% equals the Microsoft XIRR example; calculator.net deposit cases (6.674%, 6.301%, 13.874%, -22.257%, 47.732%) equal to three digits"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "Inch, Gigacalculator and Omnicalculator results compared by their text and stated examples only, not every input driven",
+  "calculator.net beginning-of-period deposits use n + 1 payments (matched to its output, reason not documented by them)",
+  "IRRs above 1,000,000,000% and cash flows with more than two sign changes are shown but not checked against a competitor",
+  "share link, embed, CSV, print, per-field currency and saved results dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": []
+}
