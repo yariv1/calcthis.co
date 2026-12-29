@@ -222,7 +222,7 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, end of session #45 for session #46; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v398, 282 pages (HELOC + dividend added 2026-12-28). Nothing half-built, nothing waiting for deploy. Bing submit of heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
+- **State:** LIVE v399, 283 pages (IRR added 2026-12-29). Nothing half-built, nothing waiting for deploy. Bing submit of irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
 - **THE JOB:** the Money & Finance roadmap (§13e) is FINISHED (answered him: no calculators left on it). He moved to a new session to CONTINUE THE RESEARCH FOR NEW CALCULATORS; nothing is chosen. Read HANDOFF.md §2: ask ONE short question (new Money & Finance batch / new vertical / he sends fresh Ahrefs numbers), check the sitemap so nothing existing is proposed, offer Ahrefs phrase lists if useful; never the all-Hard list. Research report FIRST, wait for "Approve all".
 - **First reply:** exactly "Synced: v397 live; the money roadmap is finished; ready to research new calculators." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
@@ -246,8 +246,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v398 (live; HELOC + dividend calculators 2026-12-28)
-- **Total pages:** 282 stamped at v398
+- **Asset version:** v399 (live; IRR calculator 2026-12-29)
+- **Total pages:** 283 stamped at v399
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,6 +350,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 82 (2026-12-29, DEPLOYED v399 4d9fd2b3, Pages built, URL 200; Bing pending, GSC pending): IRR `/irr-calculator/`
+Research `md-files/calcthis-irr-research.md` ("Approve all"; share, embed, CSV, print, per-field currency, saved results dropped). Engine `CalcThis.irrEngine` (block `IRR`, ids `ir*`, css `p-ir`, currency `irCur`), source `md-files/ir-block.js` + `ir-splice.js` (run after edits), generator `gen-irr-page.js`. By period / On dates (XIRR, days/365) / Deposits (calculator.net convention: beginning = n+1 payments, matched to its output), every IRR with warning, MIRR, target-rate verdict, what-would-it-take tables, chart of the account at the IRR. Gates PASS (345 oracle runs, final 96/28/34, viewed 12/12, preflight dup 4.8% vs NPV). Anchors: Snowball 18.03% / XIRR 18.01%, Microsoft XIRR 37.34%, calculator.net deposit cases. Also re-dated the HELOC sidebyside after reopening its competitors. Not verified: real phone, other browsers, print, clipboard; Omni/Inch/Giga compared by stated examples only. No in-text link NPV -> IRR yet (would re-run NPV gates). NEXT: down payment, then Hard heads; research report first.
 
 ## Last session addendum 81 (2026-12-28, DEPLOYED v398 e63c6914, Pages built, URLs 200; Bing pending, GSC pending): HELOC `/heloc-calculator/` + DIVIDEND `/dividend-calculator/`
 Research `md-files/calcthis-heloc-research.md` and `calcthis-dividend-research.md` ("Approve all"; dividend drops: ticker lookup, saved results, share). Engines `hcEngine` (block HELOC, ids `hc*`, `hc-block.js`+`hc-splice.js`, `gen-heloc-page.js`) and `dvEngine` (block DIVIDEND, ids `dv*`, `dv-block.js`+`dv-splice.js`, `gen-dividend-page.js`, currency `dvCur` in checkPickerDesign). Dividend: reinvest vs cash, income goal solver, cut test, yield on cost, today money, every-four-weeks, average yearly growth. Gates PASS both (256 / 260 oracle runs, viewed 12/12, preflight dup 0.2%). Not verified: real phone, other browsers, print, clipboard; MarketBeat 1,248,101.26 example not reproduced (timing model differs); tax rules not built in. NEXT: IRR, down payment, then Hard heads (home affordability, DTI, debt payoff), RMD last (read IRS sources), car lease, student loan payoff; research report first.
