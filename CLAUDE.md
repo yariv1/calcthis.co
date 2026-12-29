@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-27, end of session #45 for session #46; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-29, end of session #46 for session #47; read all of `HANDOFF.md` before replying, it is short and fully current)
 
 - **State:** LIVE v399, 283 pages (IRR added 2026-12-29). Nothing half-built, nothing waiting for deploy. Bing submit of irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
-- **THE JOB:** the Money & Finance roadmap (§13e) is FINISHED (answered him: no calculators left on it). He moved to a new session to CONTINUE THE RESEARCH FOR NEW CALCULATORS; nothing is chosen. Read HANDOFF.md §2: ask ONE short question (new Money & Finance batch / new vertical / he sends fresh Ahrefs numbers), check the sitemap so nothing existing is proposed, offer Ahrefs phrase lists if useful; never the all-Hard list. Research report FIRST, wait for "Approve all".
-- **First reply:** exactly "Synced: v397 live; the money roadmap is finished; ready to research new calculators." Then work silently.
+- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR are DONE; **NEXT = down payment calculator (>10K Medium)**: do the research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then home affordability, DTI, debt payoff (Hard), car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
+- **First reply:** exactly "Synced: v399 live; IRR shipped; next down payment, then the Hard heads." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
