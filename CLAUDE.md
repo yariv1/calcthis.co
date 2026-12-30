@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-30, end of session #47 for session #48; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v401, 285 pages (home affordability added 2026-12-30). Nothing half-built, nothing waiting for deploy. Bing submit of home-affordability-calculator, down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
-- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment, home affordability are DONE; **NEXT = DTI (debt-to-income) calculator**: do the research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then debt payoff (Hard), car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
-- **First reply:** exactly "Synced: v401 live; home affordability shipped; next DTI, then the Hard heads." Then work silently.
+- **State:** LIVE v402, 286 pages (DTI added 2026-12-30). Nothing half-built, nothing waiting for deploy. Bing submit of debt-to-income-calculator, home-affordability-calculator, down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
+- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment, home affordability are DONE; DTI is DONE; **NEXT = debt payoff (Hard)**: research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
+- **First reply:** exactly "Synced: v402 live; DTI shipped; next debt payoff, then car lease, student loan, RMD." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -246,8 +246,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v401 (live; home affordability calculator 2026-12-30)
-- **Total pages:** 285 stamped at v401
+- **Asset version:** v402 (live; DTI calculator 2026-12-30)
+- **Total pages:** 286 stamped at v402
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,6 +350,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 85 (2026-12-30, DEPLOYED v402 d18686f6, Pages built, URLs 200; Bing pending, GSC pending): DEBT-TO-INCOME `/debt-to-income-calculator/`
+Research `md-files/calcthis-dti-research.md` ("Approve all"; share, embed, cite, print, CSV, saved results, lender links, per-field currency dropped). Engine `CalcThis.dtEngine` (block `DTI`, ids `dt*`, css `p-dt`, currency `dtCur`), source `md-files/dt-block.js` + `dt-splice.js` (run after edits), generator `gen-dti-page.js`, parity `md-files/qa/mk-dt-parity.js`. Income by source (month|year), nontaxable gross-up (typed %), debts by type, new payment, home you plan to buy (replaces or adds to housing), room at 36/45/50, FHA 43/31, VA 41 and own target, bar with 36/43/50 marks, payoff ladder, income needed, home price the budget fits. Gates PASS (291 oracle runs, final 82/26/34, viewed 12/12, preflight dup 4.6%). **He asked "100%?": manual 375px check found content links in default browser blue on EVERY calculator page (also the 5 earlier ones and Mortgage); fixed globally with `.content a:not([class])` in style.css (does not touch gate hashes).** Not verified: real phone, other browsers, print, clipboard; FHA 31/43 and VA 41 from competitor pages; gross-up % typed by the user; PMI 0.5% assumption. Dated: Florida surtaxes expire 2026-12-31; California 2026 CalEITC tables due late December. NEXT: debt payoff; research report first.
 
 ## Last session addendum 84 (2026-12-30, DEPLOYED v401 1baa693c, Pages built, URLs 200; Bing pending, GSC pending): HOME AFFORDABILITY `/home-affordability-calculator/`
 Research `md-files/calcthis-homeaffordability-research.md` ("Approve all"; share result dropped). Engine `CalcThis.afEngine` (block `AFFORD`, ids `af*`, css `p-af`, currency `afCur`), source `md-files/af-block.js` + `af-splice.js` (run after edits), generator `md-files/gen-afford-page.js`. Income mode (28/36, conventional 45%, automated 50%, FHA 31/43, VA 41, own ratios) + Monthly budget mode, cash cap, PMI 0.5% (assumption), debt-share sentence (Fannie Mae), rate table, income table, income bar + debt-share curve. Gates PASS (290 oracle runs, final 78/36/36, viewed 12/12, preflight dup 1.0% vs down payment). Faults fixed before handoff: duplicate id, optional field hiding the result, 1-dollar off-by-one at 0% rate, debts text overclaiming (debts only matter above about $667 a month in the example), worked-example table squeezing its first column on phones. Deviations: take-home pay typed (no paycheck engine), property tax US median 0.94% link (no Census county data). Not verified: real phone, other browsers, print, clipboard; competitors compared from page text; FHA 31/43 and VA 41 from competitor pages; calculator.net maintenance cost and NerdWallet bands answered differently (disclosed). NEXT: DTI, then debt payoff; research report first.

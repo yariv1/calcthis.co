@@ -280,3 +280,4 @@ BING 2026-11-22 (second batch): 89 URLs submitted manually, all appear as "Today
 - 2026-12-30 v400: /down-payment-calculator/ deployed (4e93ad76, Pages built, URL 200, IndexNow 284 URLs HTTP 200); Bing manual submit pending; GSC pending.
 - 2026-12-29 v399: /irr-calculator/ deployed (4d9fd2b3, Pages built, URL 200, IndexNow 283 URLs HTTP 200); Bing manual submit pending; GSC pending.
 - 2026-12-28 v398: /heloc-calculator/ and /dividend-calculator/ deployed (e63c6914, Pages built, URLs 200, IndexNow 282 URLs HTTP 200); Bing manual submit pending; GSC pending.
+- 2026-12-30 v402: /debt-to-income-calculator/ deployed (d18686f6, Pages built, URLs 200, IndexNow 286 URLs HTTP 200); Bing manual submit pending; GSC pending.
