@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "d21d78783e0bcec0",
-  "date": "2026-12-29"
+  "hash": "b42cbd785ca6b72b",
+  "date": "2026-12-30"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "2292cc6460951faa",
-  "date": "2026-12-29"
+  "hash": "e09e2f9a61fba8cf",
+  "date": "2026-12-30"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1130,5 +1130,9 @@
  "/irr-calculator/": {
   "hash": "9c07a6d32c186fdc",
   "date": "2026-12-29"
+ },
+ "/down-payment-calculator/": {
+  "hash": "7f2894006270835c",
+  "date": "2026-12-30"
  }
 }

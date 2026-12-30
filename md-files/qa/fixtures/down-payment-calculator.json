@@ -1,0 +1,332 @@
+{
+ "slug": "down-payment-calculator",
+ "bodyClass": "p-dp",
+ "blocks": [
+  "DPAY"
+ ],
+ "result": {
+  "big": "dpBig",
+  "body": "dpBody",
+  "hint": "dpHint"
+ },
+ "required": [
+  "dpPrice",
+  "dpDown",
+  "dpCash"
+ ],
+ "fill": [
+  [
+   "click",
+   "dpClear"
+  ],
+  [
+   "seg",
+   "dpMode",
+   "need"
+  ],
+  [
+   "seg",
+   "dpDU",
+   "pct"
+  ],
+  [
+   "seg",
+   "dpCU",
+   "pct"
+  ],
+  [
+   "set",
+   "dpType",
+   "conv"
+  ],
+  [
+   "set",
+   "dpPrice",
+   "400000"
+  ],
+  [
+   "set",
+   "dpDown",
+   "10"
+  ]
+ ],
+ "optionalSamples": {
+  "dpClose": [
+   "3",
+   "0"
+  ],
+  "dpRate": [
+   "6.5",
+   "0"
+  ],
+  "dpTerm": [
+   "30",
+   "15"
+  ],
+  "dpPmi": [
+   "0.5",
+   "0"
+  ],
+  "dpUf": [
+   "1.75"
+  ],
+  "dpMip": [
+   "0.55"
+  ],
+  "dpHave": [
+   "15000",
+   "0"
+  ],
+  "dpSave": [
+   "1000"
+  ],
+  "dpRet": [
+   "4",
+   "0"
+  ],
+  "dpGrow": [
+   "3",
+   "0"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "dpDU",
+    "usd"
+   ],
+   [
+    "set",
+    "dpDown",
+    "40000"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "dpCU",
+    "usd"
+   ],
+   [
+    "set",
+    "dpClose",
+    "9000"
+   ]
+  ],
+  [
+   [
+    "set",
+    "dpClose",
+    "3"
+   ],
+   [
+    "set",
+    "dpRate",
+    "6.5"
+   ],
+   [
+    "set",
+    "dpTerm",
+    "30"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "dpMode",
+    "afford"
+   ],
+   [
+    "set",
+    "dpCash",
+    "100000"
+   ],
+   [
+    "set",
+    "dpDown",
+    "20"
+   ],
+   [
+    "set",
+    "dpClose",
+    "3"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "dpMode",
+    "pct"
+   ],
+   [
+    "set",
+    "dpCash",
+    "60000"
+   ],
+   [
+    "set",
+    "dpClose",
+    "3"
+   ]
+  ],
+  [
+   [
+    "click",
+    "dpAdvBtn"
+   ],
+   [
+    "set",
+    "dpType",
+    "fha"
+   ],
+   [
+    "set",
+    "dpRate",
+    "6.5"
+   ],
+   [
+    "set",
+    "dpTerm",
+    "30"
+   ],
+   [
+    "set",
+    "dpUf",
+    "1.75"
+   ],
+   [
+    "set",
+    "dpMip",
+    "0.55"
+   ]
+  ],
+  [
+   [
+    "click",
+    "dpAdvBtn"
+   ],
+   [
+    "set",
+    "dpType",
+    "va"
+   ],
+   [
+    "set",
+    "dpRate",
+    "6.5"
+   ],
+   [
+    "set",
+    "dpTerm",
+    "30"
+   ]
+  ],
+  [
+   [
+    "click",
+    "dpAdvBtn"
+   ],
+   [
+    "set",
+    "dpClose",
+    "3"
+   ],
+   [
+    "set",
+    "dpRate",
+    "6.5"
+   ],
+   [
+    "set",
+    "dpTerm",
+    "30"
+   ],
+   [
+    "set",
+    "dpPmi",
+    "0.8"
+   ]
+  ],
+  [
+   [
+    "click",
+    "dpAdvBtn"
+   ],
+   [
+    "set",
+    "dpClose",
+    "3"
+   ],
+   [
+    "set",
+    "dpHave",
+    "15000"
+   ],
+   [
+    "set",
+    "dpSave",
+    "1000"
+   ],
+   [
+    "set",
+    "dpRet",
+    "4"
+   ],
+   [
+    "set",
+    "dpGrow",
+    "3"
+   ]
+  ]
+ ],
+ "scrollTo": "dpBody",
+ "errorState": [
+  [
+   "set",
+   "dpPrice",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "dpPrice": [
+   "1",
+   "1000",
+   "400000",
+   "2500000",
+   "999999999"
+  ],
+  "dpDown": [
+   "0",
+   "3.5",
+   "10",
+   "20",
+   "50",
+   "100"
+  ],
+  "dpClose": [
+   "0",
+   "3",
+   "5",
+   "20"
+  ],
+  "dpRate": [
+   "0",
+   "3",
+   "6.5",
+   "12"
+  ],
+  "dpTerm": [
+   "1",
+   "15",
+   "30",
+   "40"
+  ],
+  "dpCash": [
+   "1",
+   "5000",
+   "60000",
+   "900000"
+  ]
+ }
+}

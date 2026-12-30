@@ -1,0 +1,19 @@
+{
+ "slug": "down-payment-calculator",
+ "hash": "584209c48de5b231",
+ "shots": [
+  "down-payment-calculator-1-empty-mobile.png",
+  "down-payment-calculator-2-filled-mobile.png",
+  "down-payment-calculator-3-result-mobile.png",
+  "down-payment-calculator-4-advanced-mobile.png",
+  "down-payment-calculator-5-error-mobile.png",
+  "down-payment-calculator-6-after-chaos-mobile.png",
+  "down-payment-calculator-1-empty-desktop.png",
+  "down-payment-calculator-2-filled-desktop.png",
+  "down-payment-calculator-3-result-desktop.png",
+  "down-payment-calculator-4-advanced-desktop.png",
+  "down-payment-calculator-5-error-desktop.png",
+  "down-payment-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-30T12:18:05.065Z"
+}

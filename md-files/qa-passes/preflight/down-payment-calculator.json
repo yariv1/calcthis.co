@@ -1,0 +1,12 @@
+{
+ "slug": "down-payment-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "584209c48de5b231",
+ "at": "2026-12-30T12:21:25.479Z",
+ "results": {
+  "silent": "ok   down-payment-calculator  fields 12",
+  "duplicate": "most overlap 0.4% with /present-value-calculator/ (limit 12%)",
+  "registration": "sitemap urls 284 | down-payment-calculator cards 1 inbound 283 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

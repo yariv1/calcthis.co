@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-30",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/down-payment-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/down-payment", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "zillow.com", "url": "https://www.zillow.com/mortgage-calculator/down-payment-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "smartasset.com", "url": "https://smartasset.com/mortgage/down-payment-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "rocketmortgage.com", "url": "https://www.rocketmortgage.com/calculators/down-payment-calculator", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a chart of the cash to close (or the monthly payment, when rate and term are typed) at every down payment from 0.5% to 30%, your choice marked and the 20% PMI line drawn; none of the five competitors draws anything",
+  "Functional: three solves on one page (cash needed, home price your cash buys, down payment % from cash) with closing costs as a percentage or an amount, like calculator.net but with a side-by-side table at 3, 3.5, 5, 10, 15 and 20% plus yours (SmartAsset shows 3 options, Zillow chips show only the amount)",
+  "Functional: PMI in the monthly payment, the month it can be dropped, the lowest down payment for the loan type compared with yours, the 2026 conforming limit flag, FHA upfront and yearly premiums typed by you, and a savings plan that says how long it takes to reach the cash, with a rising home price; no competitor checked has the savings timeline with price growth",
+  "Anchors typed side by side with calculator.net: 100,000 cash at 20% down + 3% closing = 434,783 home (down 86,957, closing 13,043, loan 347,826); 500,000 home with 100,000 down = 115,000 cash, loan 400,000; 500,000 home with 100,000 cash = 17.0% down, loan 415,000"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "calculator.net monthly payment figures (2,370 / 2,725 / 2,827) not compared: its default rate and term are not typed here, loan amounts and cash match",
+  "PMI rate 0.5% a year is our assumption, FHA premium rates are typed by the user",
+  "VA and USDA zero-down rules come from competitor pages, not read on va.gov or usda.gov",
+  "Bankrate and realtor.com not opened; SmartAsset location, credit and lender offers, Rocket location, income and ONE+ programs, Omnicalculator share and per-field currency dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": []
+}

@@ -112,6 +112,7 @@ const PAGES = [
   { file: 'heloc-calculator/index.html',          slug: '/heloc-calculator/' },
   { file: 'dividend-calculator/index.html',          slug: '/dividend-calculator/' },
   { file: 'irr-calculator/index.html',          slug: '/irr-calculator/' },
+  { file: 'down-payment-calculator/index.html',          slug: '/down-payment-calculator/' },
   { file: 'car-loan-payoff-calculator/index.html',          slug: '/car-loan-payoff-calculator/' },
   { file: 'net-worth-calculator/index.html',          slug: '/net-worth-calculator/' },
   { file: 'auto-loan-refinance-calculator/index.html',          slug: '/auto-loan-refinance-calculator/' },
@@ -537,7 +538,7 @@ try { fs.readdirSync(path.join(__dirname, 'paycheck-calculator'), { withFileType
       while ((m = re.exec(h))) {
         if (!/data-search/.test(m[0])) continue;
         const id = (/id="([^"]+)"/.exec(m[0]) || [])[1];
-        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur' && id !== 'fvCur' && id !== 'roCur' && id !== 'siCur' && id !== 'cdCur' && id !== 'lpCur' && id !== 'nwCur' && id !== 'rfCur' && id !== 'r72Cur' && id !== 'rzCur' && id !== 'beCur' && id !== 'ptCur' && id !== 'mpCur' && id !== 'prvCur' && id !== 'npvCur' && id !== 'cxCur' && id !== 'hcCur' && id !== 'dvCur' && id !== 'irCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
+        if (id !== 'slCur' && id !== 'seCur' && id !== 'mkCur' && id !== 'pmCur' && id !== 'dcCur' && id !== 'cmCur' && id !== 'rtCur' && id !== 'upCur' && id !== 'tpCur' && id !== 'icCur' && id !== 'amCur' && id !== 'itCur' && id !== 'fvCur' && id !== 'roCur' && id !== 'siCur' && id !== 'cdCur' && id !== 'lpCur' && id !== 'nwCur' && id !== 'rfCur' && id !== 'r72Cur' && id !== 'rzCur' && id !== 'beCur' && id !== 'ptCur' && id !== 'mpCur' && id !== 'prvCur' && id !== 'npvCur' && id !== 'cxCur' && id !== 'hcCur' && id !== 'dvCur' && id !== 'irCur' && id !== 'dpCur') failures.push(path.relative(ROOT, full) + ': .csel[data-search] id="' + (id || '?') + '" — a state / place / county / country picker must be the .st-ta typeahead (calcthis-design-system.md "Typeahead field")');
       }
     });
   })(ROOT);

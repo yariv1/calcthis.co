@@ -1,0 +1,14 @@
+{
+ "slug": "down-payment-calculator",
+ "pass": true,
+ "at": "2026-12-30T12:18:09.911Z",
+ "passHash": "584209c48de5b231",
+ "scriptHash": "7fbee799af441e1f",
+ "cats": {
+  "textVsTool": 84,
+  "extremes": 40,
+  "visual": 42
+ },
+ "runs": 72,
+ "fails": []
+}

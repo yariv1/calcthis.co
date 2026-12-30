@@ -230,6 +230,10 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/down-payment-calculator/": {
+    "t": "Down Payment Calculator: Cash Needed and Home Price",
+    "d": "Down payment calculator: type the home price and down payment to see the cash you need with closing costs, or the home price your cash buys, plus PMI."
+  },
   "/irr-calculator/": {
     "t": "IRR Calculator: Internal Rate of Return and XIRR",
     "d": "IRR calculator: type cash flows by year, month or exact date, or regular deposits, to get the internal rate of return and see your money grow at that rate."

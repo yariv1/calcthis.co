@@ -1,0 +1,329 @@
+{
+ "slug": "down-payment-calculator",
+ "research": "md-files/calcthis-downpayment-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/down-payment-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "upfront cash available",
+    "home price",
+    "down payment percentage",
+    "down payment amount",
+    "include closing costs percent",
+    "include closing costs amount",
+    "interest rate",
+    "loan term in years",
+    "result: affordable home price",
+    "result: cash needed",
+    "result: down payment percentage",
+    "result: loan amount",
+    "result: monthly payment",
+    "result: closing costs",
+    "PMI warning under 20%",
+    "article: lowest down payment by loan type",
+    "article: FHA 3.5% and upfront premium",
+    "article: where to get down payment funds"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/down-payment",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "purchase amount",
+    "loan amount",
+    "down payment",
+    "down payment percentage",
+    "down payment savings",
+    "currency per field",
+    "share result",
+    "reload calculator",
+    "clear all changes",
+    "any two fields solve the rest"
+   ]
+  },
+  {
+   "name": "zillow.com",
+   "url": "https://www.zillow.com/mortgage-calculator/down-payment-calculator/",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "home price",
+    "down payment percentage chips 3 3.5 5 10 20 other",
+    "result: down payment amount",
+    "table: minimum down payment by loan type and property use",
+    "FAQ: 20% and PMI",
+    "FAQ: closing costs versus down payment"
+   ]
+  },
+  {
+   "name": "smartasset.com",
+   "url": "https://smartasset.com/mortgage/down-payment-calculator",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "home value",
+    "location",
+    "credit score",
+    "result: 3.5% FHA 5% conforming 20% side by side",
+    "result: mortgage amount per option",
+    "result: monthly payment with mortgage insurance per option",
+    "result: closing costs per option",
+    "FHA upfront premium in closing costs",
+    "local loan limits",
+    "lender rate offers"
+   ]
+  },
+  {
+   "name": "rocketmortgage.com",
+   "url": "https://www.rocketmortgage.com/calculators/down-payment-calculator",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "purchase location",
+    "purchase price",
+    "yearly income before taxes",
+    "credit profile",
+    "down payment programs from 1%",
+    "closing costs 3% to 5% note"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net: home price",
+    "omnicalculator.com: purchase amount",
+    "zillow.com: home price",
+    "smartasset.com: home value",
+    "rocketmortgage.com: purchase price"
+   ],
+   "status": "match",
+   "ids": [
+    "dpPrice"
+   ],
+   "note": "Cash needed and Down payment % modes"
+  },
+  {
+   "covers": [
+    "calculator.net: upfront cash available"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dpCash",
+    "dpMode"
+   ],
+   "note": "cash buys a home price, or gives the percentage"
+  },
+  {
+   "covers": [
+    "calculator.net: down payment percentage",
+    "calculator.net: down payment amount",
+    "omnicalculator.com: down payment",
+    "omnicalculator.com: down payment percentage",
+    "zillow.com: down payment percentage chips 3 3.5 5 10 20 other",
+    "zillow.com: result: down payment amount"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dpDown",
+    "dpDU",
+    "dpTblT"
+   ],
+   "note": "percent or amount, and the table shows 3, 3.5, 5, 10, 15 and 20% at once"
+  },
+  {
+   "covers": [
+    "calculator.net: include closing costs percent",
+    "calculator.net: include closing costs amount"
+   ],
+   "status": "match",
+   "ids": [
+    "dpClose",
+    "dpCU"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: interest rate",
+    "calculator.net: loan term in years"
+   ],
+   "status": "match",
+   "ids": [
+    "dpRate",
+    "dpTerm"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: affordable home price",
+    "calculator.net: result: cash needed",
+    "calculator.net: result: down payment percentage",
+    "omnicalculator.com: any two fields solve the rest",
+    "omnicalculator.com: loan amount"
+   ],
+   "status": "match",
+   "ids": [
+    "dpMode",
+    "dpBig",
+    "dpNumT"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: loan amount",
+    "calculator.net: result: monthly payment",
+    "calculator.net: result: closing costs",
+    "smartasset.com: result: mortgage amount per option",
+    "smartasset.com: result: closing costs per option",
+    "smartasset.com: result: monthly payment with mortgage insurance per option",
+    "smartasset.com: result: 3.5% FHA 5% conforming 20% side by side"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dpNumT",
+    "dpTblT",
+    "dpChart"
+   ],
+   "note": "every down payment from 0.5% to 30% on one chart, plus the table"
+  },
+  {
+   "covers": [
+    "calculator.net: PMI warning under 20%",
+    "zillow.com: FAQ: 20% and PMI"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dpNumT",
+    "dpPmi",
+    "dpChart"
+   ],
+   "note": "PMI in the payment, the date it can be dropped and the 20% line on the chart"
+  },
+  {
+   "covers": [
+    "calculator.net: article: lowest down payment by loan type",
+    "zillow.com: table: minimum down payment by loan type and property use",
+    "rocketmortgage.com: down payment programs from 1%"
+   ],
+   "status": "match",
+   "ids": [
+    "dpType",
+    "dpNumT"
+   ],
+   "note": "lowest down payment for the loan type, compared with yours; table in the text"
+  },
+  {
+   "covers": [
+    "calculator.net: article: FHA 3.5% and upfront premium",
+    "smartasset.com: FHA upfront premium in closing costs"
+   ],
+   "status": "match",
+   "ids": [
+    "dpType",
+    "dpUf",
+    "dpMip"
+   ]
+  },
+  {
+   "covers": [
+    "smartasset.com: local loan limits"
+   ],
+   "status": "match",
+   "ids": [
+    "dpNumT"
+   ],
+   "note": "the 2026 conforming loan limit (FHFA) is checked for USD"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: down payment savings",
+    "calculator.net: article: where to get down payment funds"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dpHave",
+    "dpSave",
+    "dpRet",
+    "dpGrow",
+    "dpSavT"
+   ],
+   "note": "how long to save it, with a rising home price"
+  },
+  {
+   "covers": [
+    "zillow.com: FAQ: closing costs versus down payment",
+    "rocketmortgage.com: closing costs 3% to 5% note"
+   ],
+   "status": "match",
+   "ids": [
+    "dpClose",
+    "dpCloseNote"
+   ],
+   "note": "note under the field and FAQ"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: clear all changes",
+    "omnicalculator.com: reload calculator"
+   ],
+   "status": "match",
+   "ids": [
+    "dpClear",
+    "dpEx"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency per field"
+   ],
+   "status": "dropped",
+   "note": "one currency picker for the whole page",
+   "signoff": {
+    "quote": "Approve all (the report listed lender, location, credit and income lookups, share, embed, CSV, print and saved results as dropped)",
+    "date": "2026-12-30"
+   }
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result"
+   ],
+   "status": "dropped",
+   "note": "share link",
+   "signoff": {
+    "quote": "Approve all (the report listed lender, location, credit and income lookups, share, embed, CSV, print and saved results as dropped)",
+    "date": "2026-12-30"
+   }
+  },
+  {
+   "covers": [
+    "smartasset.com: location",
+    "rocketmortgage.com: purchase location"
+   ],
+   "status": "dropped",
+   "note": "lookups tied to live lender data",
+   "signoff": {
+    "quote": "Approve all (the report listed lender, location, credit and income lookups, share, embed, CSV, print and saved results as dropped)",
+    "date": "2026-12-30"
+   }
+  },
+  {
+   "covers": [
+    "smartasset.com: credit score",
+    "rocketmortgage.com: credit profile",
+    "rocketmortgage.com: yearly income before taxes",
+    "smartasset.com: lender rate offers"
+   ],
+   "status": "dropped",
+   "note": "credit, income and lender offers need live rates and lender data",
+   "signoff": {
+    "quote": "Approve all (the report listed lender, location, credit and income lookups, share, embed, CSV, print and saved results as dropped)",
+    "date": "2026-12-30"
+   }
+  }
+ ]
+}
