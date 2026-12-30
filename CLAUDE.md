@@ -220,11 +220,11 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-29, end of session #46 for session #47; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-30, end of session #47 for session #48; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v399, 283 pages (IRR added 2026-12-29). Nothing half-built, nothing waiting for deploy. Bing submit of irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
-- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR are DONE; **NEXT = down payment calculator (>10K Medium)**: do the research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then home affordability, DTI, debt payoff (Hard), car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
-- **First reply:** exactly "Synced: v399 live; IRR shipped; next down payment, then the Hard heads." Then work silently.
+- **State:** LIVE v400, 284 pages (down payment added 2026-12-30). Nothing half-built, nothing waiting for deploy. Bing submit of down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
+- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment are DONE; **NEXT = home affordability calculator**: do the research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then DTI, debt payoff (Hard), car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
+- **First reply:** exactly "Synced: v400 live; down payment shipped; next home affordability, then the Hard heads." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - Never commit `calcthis logo.png` / `listings images/`.
@@ -246,8 +246,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v399 (live; IRR calculator 2026-12-29)
-- **Total pages:** 283 stamped at v399
+- **Asset version:** v400 (live; down payment calculator 2026-12-30)
+- **Total pages:** 284 stamped at v400
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -350,6 +350,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 83 (2026-12-30, DEPLOYED v400 4e93ad76, Pages built, URLs 200; Bing pending, GSC pending): DOWN PAYMENT `/down-payment-calculator/`
+Research `md-files/calcthis-downpayment-research.md` ("Approve all"; lender/credit/income lookups, share, embed, CSV, print, saved results, per-field currency dropped). Engine `CalcThis.dpEngine` (block `DPAY`, ids `dp*`, css `p-dp`, currency `dpCur`), source `md-files/dp-block.js` + `dp-splice.js` (run after edits), generator `gen-downpayment-page.js`, `md-files/qa/mk-dp-parity.js`. Cash needed / home I can buy / down payment %, closing costs % or $, PMI (0.5% a year = our labelled assumption), FHA premiums typed, minimum by loan type (HUD, Fannie Mae), 2026 conforming limit (FHFA), 0.5-30% ladder chart with 20% line, side-by-side table, saving timeline with rising price. Gates PASS (280 oracle runs, final 84/40/42, viewed 12/12, preflight dup 0.4%). Not verified: real phone, other browsers, print, clipboard; calculator.net monthly payments not compared; VA/USDA from competitor pages; Bankrate/realtor.com unopened. NEXT: home affordability, then DTI, debt payoff; research report first.
 
 ## Last session addendum 82 (2026-12-29, DEPLOYED v399 4d9fd2b3, Pages built, URL 200; Bing pending, GSC pending): IRR `/irr-calculator/`
 Research `md-files/calcthis-irr-research.md` ("Approve all"; share, embed, CSV, print, per-field currency, saved results dropped). Engine `CalcThis.irrEngine` (block `IRR`, ids `ir*`, css `p-ir`, currency `irCur`), source `md-files/ir-block.js` + `ir-splice.js` (run after edits), generator `gen-irr-page.js`. By period / On dates (XIRR, days/365) / Deposits (calculator.net convention: beginning = n+1 payments, matched to its output), every IRR with warning, MIRR, target-rate verdict, what-would-it-take tables, chart of the account at the IRR. Gates PASS (345 oracle runs, final 96/28/34, viewed 12/12, preflight dup 4.8% vs NPV). Anchors: Snowball 18.03% / XIRR 18.01%, Microsoft XIRR 37.34%, calculator.net deposit cases. Also re-dated the HELOC sidebyside after reopening its competitors. Not verified: real phone, other browsers, print, clipboard; Omni/Inch/Giga compared by stated examples only. No in-text link NPV -> IRR yet (would re-run NPV gates). NEXT: down payment, then Hard heads; research report first.
