@@ -230,6 +230,10 @@
     "t": "Car Loan Payoff Calculator: Pay It Off Early",
     "d": "Car loan payoff calculator: months left, interest saved by paying extra, today’s payoff amount and how your car’s value compares with what you owe. Free."
   },
+  "/home-affordability-calculator/": {
+    "t": "Home Affordability Calculator: How Much House Can I Afford",
+    "d": "Home affordability calculator: type your income, debts and down payment to see the home price that fits the 28/36 rule and what a lender may allow."
+  },
   "/down-payment-calculator/": {
     "t": "Down Payment Calculator: Cash Needed and Home Price",
     "d": "Down payment calculator: type the home price and down payment to see the cash you need with closing costs, or the home price your cash buys, plus PMI."

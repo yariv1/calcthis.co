@@ -1,0 +1,274 @@
+{
+ "slug": "home-affordability-calculator",
+ "bodyClass": "p-af",
+ "blocks": [
+  "AFFORD"
+ ],
+ "result": {
+  "big": "afBig",
+  "body": "afBody",
+  "hint": "afHint"
+ },
+ "required": [
+  "afInc",
+  "afDown",
+  "afRate",
+  "afTerm",
+  "afBud"
+ ],
+ "fill": [
+  [
+   "click",
+   "afClear"
+  ],
+  [
+   "seg",
+   "afMode",
+   "inc"
+  ],
+  [
+   "seg",
+   "afDU",
+   "pct"
+  ],
+  [
+   "set",
+   "afRule",
+   "conv45"
+  ],
+  [
+   "set",
+   "afInc",
+   "100000"
+  ],
+  [
+   "set",
+   "afDown",
+   "20"
+  ],
+  [
+   "set",
+   "afRate",
+   "6.5"
+  ],
+  [
+   "set",
+   "afTerm",
+   "30"
+  ]
+ ],
+ "optionalSamples": {
+  "afDebt": [
+   "500",
+   "0"
+  ],
+  "afBud": [
+   "2500"
+  ],
+  "afTax": [
+   "1",
+   "0"
+  ],
+  "afIns": [
+   "1500",
+   "0"
+  ],
+  "afHoa": [
+   "100"
+  ],
+  "afClose": [
+   "3",
+   "0"
+  ],
+  "afPmi": [
+   "0.5",
+   "0"
+  ],
+  "afMip": [
+   "0.55"
+  ],
+  "afOth": [
+   "800"
+  ],
+  "afTake": [
+   "6000"
+  ],
+  "afCash": [
+   "80000"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "afDU",
+    "usd"
+   ],
+   [
+    "set",
+    "afDown",
+    "60000"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "afMode",
+    "bud"
+   ],
+   [
+    "set",
+    "afBud",
+    "2500"
+   ]
+  ],
+  [
+   [
+    "click",
+    "afAdvBtn"
+   ],
+   [
+    "set",
+    "afRule",
+    "fha"
+   ],
+   [
+    "set",
+    "afDown",
+    "3.5"
+   ],
+   [
+    "set",
+    "afMip",
+    "0.55"
+   ]
+  ],
+  [
+   [
+    "click",
+    "afAdvBtn"
+   ],
+   [
+    "set",
+    "afRule",
+    "va"
+   ],
+   [
+    "set",
+    "afDown",
+    "0"
+   ]
+  ],
+  [
+   [
+    "click",
+    "afAdvBtn"
+   ],
+   [
+    "set",
+    "afRule",
+    "du50"
+   ]
+  ],
+  [
+   [
+    "click",
+    "afAdvBtn"
+   ],
+   [
+    "set",
+    "afRule",
+    "own"
+   ],
+   [
+    "set",
+    "afFront",
+    "28"
+   ],
+   [
+    "set",
+    "afBack",
+    "40"
+   ]
+  ],
+  [
+   [
+    "click",
+    "afAdvBtn"
+   ],
+   [
+    "set",
+    "afClose",
+    "3"
+   ],
+   [
+    "set",
+    "afCash",
+    "80000"
+   ],
+   [
+    "set",
+    "afOth",
+    "800"
+   ],
+   [
+    "set",
+    "afTake",
+    "6000"
+   ]
+  ]
+ ],
+ "scrollTo": "afBody",
+ "errorState": [
+  [
+   "set",
+   "afInc",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "afInc": [
+   "1",
+   "30000",
+   "100000",
+   "250000",
+   "999999999"
+  ],
+  "afDebt": [
+   "0",
+   "500",
+   "2000",
+   "8000"
+  ],
+  "afDown": [
+   "0",
+   "3.5",
+   "10",
+   "20",
+   "50",
+   "100"
+  ],
+  "afRate": [
+   "0",
+   "3",
+   "6.5",
+   "12"
+  ],
+  "afTerm": [
+   "1",
+   "15",
+   "30",
+   "40"
+  ],
+  "afBud": [
+   "100",
+   "2500",
+   "20000"
+  ],
+  "afTax": [
+   "0",
+   "1",
+   "3"
+  ]
+ }
+}

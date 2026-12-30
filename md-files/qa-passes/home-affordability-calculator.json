@@ -1,0 +1,36 @@
+{
+ "slug": "home-affordability-calculator",
+ "pass": true,
+ "at": "2026-12-30T16:22:19.426Z",
+ "hash": "a04af8f620e784f7",
+ "viewports": {
+  "mobile": {
+   "steps": 1990,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 1990,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 290,
+  "fails": [],
+  "compared": 33815
+ },
+ "shots": [
+  "md-files/qa-passes/shots/home-affordability-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/home-affordability-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

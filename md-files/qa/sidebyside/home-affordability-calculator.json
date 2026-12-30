@@ -1,0 +1,50 @@
+{
+ "date": "2026-12-30",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/house-affordability-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "nerdwallet.com",
+   "url": "https://www.nerdwallet.com/calculators/how-much-house-can-i-afford",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/home-affordability",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "zillow.com",
+   "url": "https://www.zillow.com/mortgage-calculator/house-affordability/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: a bar of your monthly income (housing, other debts, left over) with the 28% and 36% lines, and a curve of your total debt share at every price up to the lender limit with both limits and your answers marked; none of the four competitors draws either",
+  "Functional: three answers on one page (comfortable 28/36, the lender limit for your loan type, your own monthly budget), each saying what stops it (housing ratio, total debt ratio, cash or payment); calculator.net needs a re-run per rule, NerdWallet and Zillow give one",
+  "Functional: a rate table (-2 to +2 points, price lost or gained), the same rules at seven incomes plus yours (Zillow has only a fixed salary table), cash and closing costs that cap the price and say so, and a plain sentence on whether your total debt share is under the 36% / 45% Fannie Mae lines (NerdWallet shows only an Affordable band)",
+  "Anchors typed by hand: 100,000 a year, 500 debts, 20% down, 6.5% over 30 years, 1% tax, 1,500 insurance = comfortable 374,937 at 2,333.33 a month (P&I 1,895.89), lender limit at 45% = 530,571"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitors were reopened after the build and compared from page text and stated examples; no identical numbers were typed into each of them (calculator.net, Zillow and NerdWallet results differ from ours by their own rate, tax and insurance defaults)",
+  "FHA 31/43 and VA 41 ratios come from competitor pages (the HUD page was a 404, the VA ratio was not read on va.gov)",
+  "PMI 0.5% a year is our assumption; two deviations from the research report: take-home pay is typed by the user instead of worked out by the paycheck engine, and property tax has a US-median link (Census 0.94%) instead of county data",
+  "calculator.net budget tool takes maintenance as a box: here the note under the monthly payment says to take maintenance off first; NerdWallet affordable/stretch/difficult cutoffs beyond 36% not read, so the page says only what Fannie Mae allows",
+  "Bankrate, SmartAsset and realtor.com not opened; share link, live rates, lender and credit lookups, embed, CSV, print and saved results dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": [
+  "added a plain sentence on the total debt share against the 36% and 45% lines (NerdWallet shows a band); added the maintenance hint under the monthly payment (calculator.net budget tool)"
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "slug": "home-affordability-calculator",
+ "research": "md-files/calcthis-homeaffordability-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/house-affordability-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "annual income",
+    "monthly debts",
+    "loan term",
+    "interest rate",
+    "down payment percent or amount",
+    "property tax percent or amount a year",
+    "HOA percent or amount a year",
+    "insurance percent or amount a year",
+    "DTI rule 28/36 conventional, 31/43 FHA, 41 VA, custom 10-50",
+    "fixed monthly budget tool",
+    "budget includes tax HOA insurance maintenance toggles",
+    "result: house price",
+    "result: monthly payment breakdown",
+    "result: loan amount",
+    "PMI 0.5% under 20% down on custom DTI"
+   ]
+  },
+  {
+   "name": "nerdwallet.com",
+   "url": "https://www.nerdwallet.com/calculators/how-much-house-can-i-afford",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "annual pretax income",
+    "monthly debts",
+    "recurring expenses such as childcare",
+    "monthly payment you want",
+    "down payment dollars with percent shown",
+    "interest rate",
+    "loan term 15 20 30",
+    "show other costs",
+    "result: home price",
+    "result: DTI 36% with affordable stretch difficult bands",
+    "result: loan needed",
+    "result: monthly payment",
+    "explainer: 28/36 rule, FHA, VA"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/home-affordability",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "maximum monthly payment",
+    "loan term",
+    "interest rate",
+    "result: maximum loan",
+    "down payment",
+    "property tax",
+    "insurance",
+    "debt to income ratio",
+    "currency 22",
+    "share result",
+    "reload calculator"
+   ]
+  },
+  {
+   "name": "zillow.com",
+   "url": "https://www.zillow.com/mortgage-calculator/house-affordability/",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "annual income",
+    "calculate by monthly payment or DTI",
+    "monthly debts",
+    "down payment",
+    "interest rate",
+    "loan term in months",
+    "property tax",
+    "insurance",
+    "HOA",
+    "result: home price",
+    "result: monthly payment",
+    "table: salary to price"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net: annual income",
+    "nerdwallet.com: annual pretax income",
+    "zillow.com: annual income"
+   ],
+   "status": "match",
+   "ids": [
+    "afInc"
+   ],
+   "note": "income mode"
+  },
+  {
+   "covers": [
+    "calculator.net: monthly debts",
+    "nerdwallet.com: monthly debts",
+    "zillow.com: monthly debts"
+   ],
+   "status": "match",
+   "ids": [
+    "afDebt"
+   ]
+  },
+  {
+   "covers": [
+    "nerdwallet.com: recurring expenses such as childcare"
+   ],
+   "status": "match",
+   "ids": [
+    "afOth"
+   ],
+   "note": "other monthly costs under Go advanced, counted in what is left each month"
+  },
+  {
+   "covers": [
+    "nerdwallet.com: monthly payment you want",
+    "omnicalculator.com: maximum monthly payment",
+    "calculator.net: fixed monthly budget tool",
+    "zillow.com: calculate by monthly payment or DTI"
+   ],
+   "status": "match",
+   "ids": [
+    "afMode",
+    "afBud"
+   ],
+   "note": "Monthly budget mode"
+  },
+  {
+   "covers": [
+    "calculator.net: down payment percent or amount",
+    "nerdwallet.com: down payment dollars with percent shown",
+    "omnicalculator.com: down payment",
+    "zillow.com: down payment"
+   ],
+   "status": "match",
+   "ids": [
+    "afDown",
+    "afDU"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: interest rate",
+    "nerdwallet.com: interest rate",
+    "omnicalculator.com: interest rate",
+    "zillow.com: interest rate"
+   ],
+   "status": "match",
+   "ids": [
+    "afRate"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: loan term",
+    "nerdwallet.com: loan term 15 20 30",
+    "omnicalculator.com: loan term",
+    "zillow.com: loan term in months"
+   ],
+   "status": "match",
+   "ids": [
+    "afTerm"
+   ],
+   "note": "any number of years, decimals allowed"
+  },
+  {
+   "covers": [
+    "calculator.net: property tax percent or amount a year",
+    "omnicalculator.com: property tax",
+    "zillow.com: property tax"
+   ],
+   "status": "match",
+   "ids": [
+    "afTax",
+    "afUs"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: insurance percent or amount a year",
+    "omnicalculator.com: insurance",
+    "zillow.com: insurance"
+   ],
+   "status": "match",
+   "ids": [
+    "afIns"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: HOA percent or amount a year",
+    "zillow.com: HOA"
+   ],
+   "status": "match",
+   "ids": [
+    "afHoa"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: DTI rule 28/36 conventional, 31/43 FHA, 41 VA, custom 10-50",
+    "omnicalculator.com: debt to income ratio"
+   ],
+   "status": "exceed",
+   "ids": [
+    "afRule",
+    "afFront",
+    "afBack",
+    "afAnsT"
+   ],
+   "note": "conventional 45%, automated 50%, FHA, VA or typed ratios, shown next to the comfortable 28/36 answer"
+  },
+  {
+   "covers": [
+    "calculator.net: PMI 0.5% under 20% down on custom DTI"
+   ],
+   "status": "exceed",
+   "ids": [
+    "afPmi",
+    "afMip",
+    "afNumT"
+   ],
+   "note": "PMI and FHA premium in every payment, rates typed by you"
+  },
+  {
+   "covers": [
+    "nerdwallet.com: show other costs"
+   ],
+   "status": "match",
+   "ids": [
+    "afClose",
+    "afCash",
+    "afAdvBtn"
+   ],
+   "note": "closing costs and cash on hand under Go advanced"
+  },
+  {
+   "covers": [
+    "calculator.net: result: house price",
+    "nerdwallet.com: result: home price",
+    "zillow.com: result: home price",
+    "omnicalculator.com: result: maximum loan"
+   ],
+   "status": "exceed",
+   "ids": [
+    "afBig",
+    "afAnsT"
+   ],
+   "note": "three answers at once with what stops each one"
+  },
+  {
+   "covers": [
+    "calculator.net: result: monthly payment breakdown",
+    "nerdwallet.com: result: monthly payment",
+    "zillow.com: result: monthly payment",
+    "calculator.net: result: loan amount",
+    "nerdwallet.com: result: loan needed"
+   ],
+   "status": "match",
+   "ids": [
+    "afNumT"
+   ]
+  },
+  {
+   "covers": [
+    "nerdwallet.com: result: DTI 36% with affordable stretch difficult bands"
+   ],
+   "status": "exceed",
+   "ids": [
+    "afAnsT",
+    "afBar",
+    "afChart"
+   ],
+   "note": "housing and total debt share of income, with the 28, 36 and lender lines drawn"
+  },
+  {
+   "covers": [
+    "zillow.com: table: salary to price"
+   ],
+   "status": "exceed",
+   "ids": [
+    "afSalT"
+   ],
+   "note": "same rules at seven incomes plus yours"
+  },
+  {
+   "covers": [
+    "nerdwallet.com: explainer: 28/36 rule, FHA, VA"
+   ],
+   "status": "match",
+   "ids": [
+    "afHow"
+   ],
+   "note": "page text and FAQ"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: reload calculator"
+   ],
+   "status": "match",
+   "ids": [
+    "afClear",
+    "afEx"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency 22"
+   ],
+   "status": "exceed",
+   "ids": [
+    "afCur"
+   ],
+   "note": "searchable currency picker"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result"
+   ],
+   "status": "dropped",
+   "note": "share link",
+   "signoff": {
+    "quote": "Approve all (the report listed live rates, lender links, credit lookups, share, embed, CSV, print, saved results, per-field currency and slider-only entry as dropped)",
+    "date": "2026-12-30"
+   }
+  },
+  {
+   "covers": [
+    "calculator.net: budget includes tax HOA insurance maintenance toggles"
+   ],
+   "status": "match",
+   "ids": [
+    "afTax",
+    "afIns",
+    "afHoa",
+    "afOth"
+   ],
+   "note": "tax, insurance, HOA and other costs are always taken out of the budget"
+  }
+ ]
+}

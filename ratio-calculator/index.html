@@ -52,7 +52,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=400">
+<link rel="stylesheet" href="/assets/style.css?v=401">
 <style>
 .presets-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
@@ -310,6 +310,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <a href="/dividend-calculator/">Dividend</a>
           <a href="/irr-calculator/">IRR</a>
           <a href="/down-payment-calculator/">Down Payment</a>
+          <a href="/home-affordability-calculator/">Home Affordability</a>
           <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
           <a href="/net-worth-calculator/">Net Worth</a>
           <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
@@ -759,6 +760,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <li><a href="/dividend-calculator/">Dividend Calculator</a></li>
           <li><a href="/irr-calculator/">IRR Calculator</a></li>
           <li><a href="/down-payment-calculator/">Down Payment Calculator</a></li>
+          <li><a href="/home-affordability-calculator/">Home Affordability Calculator</a></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
           <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
@@ -999,7 +1001,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   </footer>
 <!--FOOTER:END-->
 
-<script src="/assets/app.js?v=400"></script>
+<script src="/assets/app.js?v=401"></script>
 <script>
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a;}
 function toInts(a,b){var sa=(''+a).split('.')[1]||'',sb=(''+b).split('.')[1]||'';var s=Math.pow(10,Math.max(sa.length,sb.length));var ai=Math.round(a*s),bi=Math.round(b*s);var g=gcd(ai,bi);return[ai/g,bi/g];}

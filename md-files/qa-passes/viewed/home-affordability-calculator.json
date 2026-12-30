@@ -1,0 +1,19 @@
+{
+ "slug": "home-affordability-calculator",
+ "hash": "a04af8f620e784f7",
+ "shots": [
+  "home-affordability-calculator-1-empty-mobile.png",
+  "home-affordability-calculator-2-filled-mobile.png",
+  "home-affordability-calculator-3-result-mobile.png",
+  "home-affordability-calculator-4-advanced-mobile.png",
+  "home-affordability-calculator-5-error-mobile.png",
+  "home-affordability-calculator-6-after-chaos-mobile.png",
+  "home-affordability-calculator-1-empty-desktop.png",
+  "home-affordability-calculator-2-filled-desktop.png",
+  "home-affordability-calculator-3-result-desktop.png",
+  "home-affordability-calculator-4-advanced-desktop.png",
+  "home-affordability-calculator-5-error-desktop.png",
+  "home-affordability-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-30T16:23:11.595Z"
+}

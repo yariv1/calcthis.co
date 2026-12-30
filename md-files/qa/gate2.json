@@ -50,5 +50,6 @@
  "heloc-calculator",
  "dividend-calculator",
  "irr-calculator",
- "down-payment-calculator"
+ "down-payment-calculator",
+ "home-affordability-calculator"
 ]

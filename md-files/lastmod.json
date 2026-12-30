@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "b42cbd785ca6b72b",
+  "hash": "a09ab2d71a317829",
   "date": "2026-12-30"
  },
  "/board-foot-calculator/": {
@@ -788,7 +788,7 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "e09e2f9a61fba8cf",
+  "hash": "bb16877fa6d07a28",
   "date": "2026-12-30"
  },
  "/contact/": {
@@ -1133,6 +1133,10 @@
  },
  "/down-payment-calculator/": {
   "hash": "7f2894006270835c",
+  "date": "2026-12-30"
+ },
+ "/home-affordability-calculator/": {
+  "hash": "35b7c14e5c78d773",
   "date": "2026-12-30"
  }
 }
