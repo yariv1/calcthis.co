@@ -1,0 +1,19 @@
+{
+ "slug": "debt-to-income-calculator",
+ "hash": "20459f4f5cd3b69a",
+ "shots": [
+  "debt-to-income-calculator-1-empty-mobile.png",
+  "debt-to-income-calculator-2-filled-mobile.png",
+  "debt-to-income-calculator-3-result-mobile.png",
+  "debt-to-income-calculator-4-advanced-mobile.png",
+  "debt-to-income-calculator-5-error-mobile.png",
+  "debt-to-income-calculator-6-after-chaos-mobile.png",
+  "debt-to-income-calculator-1-empty-desktop.png",
+  "debt-to-income-calculator-2-filled-desktop.png",
+  "debt-to-income-calculator-3-result-desktop.png",
+  "debt-to-income-calculator-4-advanced-desktop.png",
+  "debt-to-income-calculator-5-error-desktop.png",
+  "debt-to-income-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-30T21:42:21.365Z"
+}

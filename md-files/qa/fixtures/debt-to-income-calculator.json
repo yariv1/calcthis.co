@@ -1,0 +1,61 @@
+{
+ "slug": "debt-to-income-calculator",
+ "bodyClass": "p-dt",
+ "blocks": ["DTI"],
+ "result": { "big": "dtBig", "body": "dtBody", "hint": "dtHint" },
+ "required": ["dtSal"],
+ "fill": [
+  ["click", "dtClear"],
+  ["seg", "dtIP", "year"],
+  ["seg", "dtDP", "month"],
+  ["set", "dtSal", "72000"],
+  ["set", "dtRent", "1500"]
+ ],
+ "optionalSamples": {
+  "dtCard": ["150", "0"],
+  "dtStu": ["300"],
+  "dtAuto": ["400", "0"],
+  "dtOth": ["200"],
+  "dtNew": ["350", "0"],
+  "dtPen": ["1200"],
+  "dtInv": ["400"],
+  "dtOi": ["300"],
+  "dtNT": ["500"],
+  "dtGU": ["25", "0"],
+  "dtTax": ["300"],
+  "dtHoa": ["100"],
+  "dtIns": ["100"],
+  "dtHP": ["350000"],
+  "dtHD": ["20", "0"],
+  "dtHR": ["6.5", "0"],
+  "dtHT": ["30"],
+  "dtHX": ["1", "0"],
+  "dtHI": ["1500"],
+  "dtHH": ["100"],
+  "dtHM": ["0.5", "0"],
+  "dtTgt": ["36"]
+ },
+ "variants": [
+  [["seg", "dtIP", "month"], ["set", "dtSal", "6000"]],
+  [["seg", "dtDP", "year"], ["set", "dtRent", "18000"]],
+  [["click", "dtAdvBtn"], ["set", "dtHP", "350000"], ["set", "dtHD", "20"], ["set", "dtHR", "6.5"], ["set", "dtHT", "30"], ["set", "dtHX", "1"], ["set", "dtHI", "1500"]],
+  [["click", "dtAdvBtn"], ["set", "dtHP", "350000"], ["set", "dtHD", "5"], ["set", "dtHR", "6.5"], ["set", "dtHT", "30"], ["seg", "dtRep", "no"]],
+  [["click", "dtAdvBtn"], ["set", "dtPen", "1200"], ["set", "dtInv", "400"], ["set", "dtOi", "300"], ["set", "dtNT", "500"], ["set", "dtGU", "25"]],
+  [["click", "dtAdvBtn"], ["set", "dtTax", "300"], ["set", "dtHoa", "100"], ["set", "dtIns", "100"], ["set", "dtTgt", "30"]]
+ ],
+ "scrollTo": "dtBody",
+ "errorState": [["set", "dtSal", "abc"]],
+ "pools": {
+  "dtSal": ["1", "30000", "72000", "250000", "999999999"],
+  "dtRent": ["0", "1500", "4000"],
+  "dtCard": ["0", "150", "1200"],
+  "dtStu": ["0", "300", "2000"],
+  "dtAuto": ["0", "400", "1500"],
+  "dtOth": ["0", "200", "3000"],
+  "dtNew": ["0", "350", "2000"],
+  "dtHP": ["50000", "350000", "2000000"],
+  "dtHD": ["0", "5", "20", "100"],
+  "dtHR": ["0", "6.5", "12"],
+  "dtHT": ["1", "30", "40"]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "slug": "debt-to-income-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "20459f4f5cd3b69a",
+ "at": "2026-12-30T21:51:32.855Z",
+ "results": {
+  "silent": "ok   debt-to-income-calculator  fields 24",
+  "duplicate": "most overlap 4.6% with /home-affordability-calculator/ (limit 12%)",
+  "registration": "sitemap urls 286 | debt-to-income-calculator cards 1 inbound 285 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

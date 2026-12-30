@@ -158,6 +158,7 @@
         { "@type": "WebApplication", "name": "IRR Calculator", "url": "https://calcthis.co/irr-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Down Payment Calculator", "url": "https://calcthis.co/down-payment-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Home Affordability Calculator", "url": "https://calcthis.co/home-affordability-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "Debt-to-Income Ratio Calculator", "url": "https://calcthis.co/debt-to-income-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Car Loan Payoff Calculator", "url": "https://calcthis.co/car-loan-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Net Worth Calculator", "url": "https://calcthis.co/net-worth-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Auto Loan Refinance Calculator", "url": "https://calcthis.co/auto-loan-refinance-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -198,7 +199,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=401">
+<link rel="stylesheet" href="/assets/style.css?v=402">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -395,6 +396,7 @@
           <a href="/irr-calculator/">IRR</a>
           <a href="/down-payment-calculator/">Down Payment</a>
           <a href="/home-affordability-calculator/">Home Affordability</a>
+          <a href="/debt-to-income-calculator/">Debt-to-Income</a>
           <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
           <a href="/net-worth-calculator/">Net Worth</a>
           <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
@@ -2250,6 +2252,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/debt-to-income-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M6 24V12M13 24V6M20 24v-9M27 24V10" stroke="#37503F" stroke-width="2.2" stroke-linecap="round"/><path d="M4 27h24" stroke="#B5761F" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <h3>Debt-to-Income Ratio Calculator</h3>
+      <p>Your debt-to-income ratio and the lender limits you pass.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/home-affordability-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M5 15L16 6l11 9v11H5z" stroke="#37503F" stroke-width="2" stroke-linejoin="round"/><path d="M13 26v-7h6v7" stroke="#B5761F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2857,6 +2870,7 @@
           <li><a href="/irr-calculator/">IRR</a><span> — internal rate of return and XIRR of cash flows</span></li>
           <li><a href="/down-payment-calculator/">Down Payment</a><span> — cash needed at closing, affordable home price and PMI</span></li>
           <li><a href="/home-affordability-calculator/">Home Affordability</a><span> — how much house you can afford, 28/36 rule and lender limits</span></li>
+          <li><a href="/debt-to-income-calculator/">Debt-to-Income</a><span> — your debt-to-income ratio, lender limits and room left</span></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff</a><span> — months left on your auto loan, today’s payoff and your car’s value against it</span></li>
           <li><a href="/net-worth-calculator/">Net Worth</a><span> — assets minus debts, liquid net worth, equity, a projection and a US comparison</span></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Refinance</a><span> — new car payment, interest saved, break-even and payoff amount</span></li>
@@ -2999,6 +3013,7 @@
           <li><a href="/irr-calculator/">IRR Calculator</a></li>
           <li><a href="/down-payment-calculator/">Down Payment Calculator</a></li>
           <li><a href="/home-affordability-calculator/">Home Affordability Calculator</a></li>
+          <li><a href="/debt-to-income-calculator/">Debt-to-Income Ratio Calculator</a></li>
           <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
           <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
           <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
@@ -3255,7 +3270,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=401"></script>
+<script src="/assets/app.js?v=402"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

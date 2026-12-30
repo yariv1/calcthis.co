@@ -1,0 +1,14 @@
+{
+ "slug": "debt-to-income-calculator",
+ "pass": true,
+ "at": "2026-12-30T21:42:24.941Z",
+ "passHash": "20459f4f5cd3b69a",
+ "scriptHash": "f8008fd680941976",
+ "cats": {
+  "textVsTool": 82,
+  "extremes": 26,
+  "visual": 34
+ },
+ "runs": 38,
+ "fails": []
+}

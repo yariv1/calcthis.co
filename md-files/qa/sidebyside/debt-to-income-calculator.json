@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-30",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/debt-ratio-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "nerdwallet.com", "url": "https://www.nerdwallet.com/mortgages/calculators/debt-to-income-ratio", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/dti", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "wellsfargo.com", "url": "https://www.wellsfargo.com/goals-credit/debt-to-income-calculator/", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a bar of your monthly income split by debt type (housing, cards, student, car, other, new payment, left over) with the 36%, 43% and 50% lender lines drawn on it; calculator.net shows a colour band and a pie, the other three draw nothing",
+  "Functional: room left each month at five lender limits (conventional 36 / 45 / 50, FHA 43 with 31 housing, VA 41) plus your own target ratio, where Omnicalculator gives one limit and the others none",
+  "Functional: a new payment test (ratio before and after, over or inside each limit), a payoff ladder (ratio after each debt is gone, largest payment first), the yearly income needed for 36 / 43 / 50% and your target, and a home you plan to buy (principal, interest, tax, insurance, HOA, PMI) that replaces or adds to your housing costs, plus the home price your budget fits",
+  "Anchors typed by hand: CFPB example 6,000 a month income, 1,500 + 100 + 400 of debts = 33.33% back-end, 25% front-end, room 160 / 700 / 1,000 / 360 / 460; a 350 new payment = 39.17%; paying off the 400 = 26.67%; a 350,000 home with 20% down at 6.5% for 30 years = 2,186.46 a month"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone",
+  "other browsers",
+  "print preview",
+  "Copy button with a real clipboard",
+  "competitors were reopened after the build and compared from page text; no identical numbers were typed into each of them (calculator.net result and colour bands not compared number by number)",
+  "FHA 31/43 and VA 41 ratios come from competitor pages (the HUD and VA primary pages did not load)",
+  "the nontaxable gross-up percent is typed by the user: no rate was read from a source; PMI 0.5% a year is our assumption",
+  "Bankrate not opened (human check wall); share, embed, cite, print, CSV, saved results and lender links dropped with his Approve all sign-off"
+ ],
+ "fixedAfterReopening": []
+}

@@ -8,6 +8,8 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2026-12-30', 'December 30, 2026', [
+    'New: ' + A('debt-to-income-calculator', 'Debt-to-Income Ratio Calculator') + ' — your debt-to-income ratio from income and debts by type, front-end and back-end, the room you have left at five lender limits (conventional 36 / 45 / 50, FHA, VA) and your own target, the ratio with a new payment or a home you plan to buy, a payoff ladder, the income needed for a target ratio, and the home price your budget fits.',
+    'Fixed: text links under the calculators now use the site colour instead of the browser default blue.',
     'New: ' + A('home-affordability-calculator', 'Home Affordability Calculator') + ' — the home price that fits the 28/36 rule from your income, debts and down payment, the price a lender may allow under conventional, FHA, VA or your own ratios, the price for a monthly payment you choose, what stops each answer, a picture of where your income goes, and the price at other rates and incomes.',
     'New: ' + A('down-payment-calculator', 'Down Payment Calculator') + ' — the cash needed at closing, the home price your cash buys or the down payment percentage it makes, with closing costs, PMI and the month it can be dropped, a chart of every down payment from 0.5% to 30%, the lowest down payment by loan type, and how long it takes to save.',
   ]],

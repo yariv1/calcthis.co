@@ -1,0 +1,381 @@
+{
+ "slug": "debt-to-income-calculator",
+ "research": "md-files/calcthis-dti-research.md",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/debt-ratio-calculator.html",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "income: salary and earned income, per month or year",
+    "income: pension and Social Security",
+    "income: investment and savings",
+    "income: other income",
+    "debt: rental cost",
+    "debt: mortgage",
+    "debt: property tax",
+    "debt: HOA fees",
+    "debt: homeowner insurance",
+    "debt: credit cards",
+    "debt: student loan",
+    "debt: auto loan",
+    "debt: other loans and liabilities",
+    "each box per month or per year",
+    "result: back-end DTI",
+    "result: front-end DTI",
+    "result: total income and total debt",
+    "result: colour bar safe 36% very stressful 50%",
+    "result: income breakdown pie (housing, other debts, remaining)",
+    "result: house price you could buy after dropping rent and mortgage"
+   ]
+  },
+  {
+   "name": "nerdwallet.com",
+   "url": "https://www.nerdwallet.com/mortgages/calculators/debt-to-income-ratio",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "home value",
+    "down payment",
+    "loan term",
+    "annual interest rate",
+    "mortgage payment",
+    "do you know your total monthly recurring debt: yes or help me",
+    "total monthly debt payments including mortgage costs",
+    "gross monthly income",
+    "result: back-end DTI",
+    "article: front-end versus back-end ratio",
+    "article: debts that count and debts that do not count"
+   ]
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/dti",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "income per month or year",
+    "recurring monthly debt",
+    "result: DTI percent",
+    "extra debt info: monthly debt limit percent",
+    "extra debt info: additional debt you can take",
+    "currency 22",
+    "share result",
+    "reload calculator and clear all changes",
+    "embed and cite",
+    "bands: excellent healthy troubling dangerous extremely dangerous"
+   ]
+  },
+  {
+   "name": "wellsfargo.com",
+   "url": "https://www.wellsfargo.com/goals-credit/debt-to-income-calculator/",
+   "openedLive": true,
+   "date": "2026-12-30",
+   "inputs": [
+    "annual income before taxes",
+    "total monthly debt payments",
+    "itemize my debt",
+    "print",
+    "nontaxable income grossed up",
+    "alimony and child support income optional"
+   ]
+  }
+ ],
+ "features": [
+  {
+   "covers": [
+    "calculator.net: income: salary and earned income, per month or year",
+    "wellsfargo.com: annual income before taxes",
+    "omnicalculator.com: income per month or year",
+    "nerdwallet.com: gross monthly income"
+   ],
+   "status": "match",
+   "ids": [
+    "dtSal",
+    "dtIP"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: income: pension and Social Security"
+   ],
+   "status": "match",
+   "ids": [
+    "dtPen"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: income: investment and savings"
+   ],
+   "status": "match",
+   "ids": [
+    "dtInv"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: income: other income",
+    "wellsfargo.com: alimony and child support income optional"
+   ],
+   "status": "match",
+   "ids": [
+    "dtOi"
+   ]
+  },
+  {
+   "covers": [
+    "wellsfargo.com: nontaxable income grossed up"
+   ],
+   "status": "match",
+   "ids": [
+    "dtNT",
+    "dtGU"
+   ],
+   "note": "gross-up % is typed by the user (no rate read from a source), empty adds nothing"
+  },
+  {
+   "covers": [
+    "calculator.net: debt: rental cost",
+    "calculator.net: debt: mortgage"
+   ],
+   "status": "match",
+   "ids": [
+    "dtRent"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: property tax"
+   ],
+   "status": "match",
+   "ids": [
+    "dtTax"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: HOA fees"
+   ],
+   "status": "match",
+   "ids": [
+    "dtHoa"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: homeowner insurance"
+   ],
+   "status": "match",
+   "ids": [
+    "dtIns"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: credit cards"
+   ],
+   "status": "match",
+   "ids": [
+    "dtCard"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: student loan"
+   ],
+   "status": "match",
+   "ids": [
+    "dtStu"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: auto loan"
+   ],
+   "status": "match",
+   "ids": [
+    "dtAuto"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: debt: other loans and liabilities"
+   ],
+   "status": "match",
+   "ids": [
+    "dtOth"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: each box per month or per year",
+    "omnicalculator.com: income per month or year"
+   ],
+   "status": "match",
+   "ids": [
+    "dtIP",
+    "dtDP"
+   ],
+   "note": "two toggles, one for income and one for debts"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: recurring monthly debt",
+    "wellsfargo.com: total monthly debt payments",
+    "nerdwallet.com: total monthly debt payments including mortgage costs",
+    "nerdwallet.com: do you know your total monthly recurring debt: yes or help me",
+    "wellsfargo.com: itemize my debt"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dtRent",
+    "dtCard",
+    "dtStu",
+    "dtAuto",
+    "dtOth",
+    "dtNumT"
+   ],
+   "note": "debts always itemised in boxes, total shown in the numbers table"
+  },
+  {
+   "covers": [
+    "calculator.net: result: back-end DTI",
+    "nerdwallet.com: result: back-end DTI",
+    "omnicalculator.com: result: DTI percent"
+   ],
+   "status": "match",
+   "ids": [
+    "dtBig"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: front-end DTI",
+    "nerdwallet.com: article: front-end versus back-end ratio"
+   ],
+   "status": "match",
+   "ids": [
+    "dtNumT",
+    "dtHomeH"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: total income and total debt"
+   ],
+   "status": "match",
+   "ids": [
+    "dtNumT"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: colour bar safe 36% very stressful 50%",
+    "calculator.net: result: income breakdown pie (housing, other debts, remaining)"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dtBar",
+    "dtBarWrap"
+   ],
+   "note": "one bar per debt type with 36 / 43 / 50 marks"
+  },
+  {
+   "covers": [
+    "nerdwallet.com: home value",
+    "nerdwallet.com: down payment",
+    "nerdwallet.com: loan term",
+    "nerdwallet.com: annual interest rate",
+    "nerdwallet.com: mortgage payment"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dtHP",
+    "dtHD",
+    "dtHT",
+    "dtHR",
+    "dtHomeT",
+    "dtPlanT"
+   ],
+   "note": "also property tax, insurance, HOA and PMI, and the ratio before and after"
+  },
+  {
+   "covers": [
+    "nerdwallet.com: article: debts that count and debts that do not count"
+   ],
+   "status": "match",
+   "ids": [
+    "dtCountH"
+   ]
+  },
+  {
+   "covers": [
+    "omnicalculator.com: extra debt info: monthly debt limit percent",
+    "omnicalculator.com: extra debt info: additional debt you can take"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dtLimT",
+    "dtTgt"
+   ],
+   "note": "room left each month at five lender limits plus your own target, not one limit"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: bands: excellent healthy troubling dangerous extremely dangerous"
+   ],
+   "status": "match",
+   "ids": [
+    "dtTip",
+    "dtSub"
+   ],
+   "note": "wording follows the lender limits (36 / 45 / 50) instead of invented bands"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: currency 22"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dtCur"
+   ],
+   "note": "about 150 currencies"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: reload calculator and clear all changes"
+   ],
+   "status": "match",
+   "ids": [
+    "dtClear"
+   ]
+  },
+  {
+   "covers": [
+    "calculator.net: result: house price you could buy after dropping rent and mortgage"
+   ],
+   "status": "exceed",
+   "ids": [
+    "dtBudT",
+    "dtBudWrap",
+    "dtHR"
+   ],
+   "note": "price your 28/36 budget fits, with your own rate, term, down payment, tax, insurance, HOA and PMI (calculator.net uses fixed assumptions)"
+  },
+  {
+   "covers": [
+    "omnicalculator.com: share result",
+    "omnicalculator.com: embed and cite",
+    "wellsfargo.com: print"
+   ],
+   "status": "dropped",
+   "note": "share link, embed, cite, print were on the dropped list of the report",
+   "signoff": {
+    "quote": "Approve all",
+    "date": "2026-12-30"
+   }
+  }
+ ]
+}
