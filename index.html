@@ -144,6 +144,7 @@
         { "@type": "WebApplication", "name": "Property Tax Calculator", "url": "https://calcthis.co/property-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Simple Interest Calculator", "url": "https://calcthis.co/simple-interest-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Credit Card Payoff Calculator", "url": "https://calcthis.co/credit-card-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+        { "@type": "WebApplication", "name": "Debt Payoff Calculator", "url": "https://calcthis.co/debt-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Loan Payoff Calculator", "url": "https://calcthis.co/loan-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Mortgage Payoff Calculator", "url": "https://calcthis.co/mortgage-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
         { "@type": "WebApplication", "name": "Present Value Calculator", "url": "https://calcthis.co/present-value-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
@@ -199,7 +200,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/style.css?v=402">
+<link rel="stylesheet" href="/assets/style.css?v=403">
 <style>
   .cat-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .cat-grp--hidden{display:none}
@@ -382,6 +383,7 @@
           <a href="/property-tax-calculator/">Property Tax</a>
           <a href="/simple-interest-calculator/">Simple Interest</a>
           <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/debt-payoff-calculator/">Debt Payoff</a>
           <a href="/loan-payoff-calculator/">Loan Payoff</a>
           <a href="/mortgage-payoff-calculator/">Mortgage Payoff</a>
           <a href="/present-value-calculator/">Present Value</a>
@@ -2417,6 +2419,17 @@
       </span>
     </a>
 
+    <a class="calc" href="/debt-payoff-calculator/">
+      <span class="ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" stroke="#37503F" stroke-width="2"/><path d="M4 13h24" stroke="#B5761F" stroke-width="2.6"/><path d="M8 19h7" stroke="#8F5C13" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <h3>Debt Payoff Calculator</h3>
+      <p>Debt-free date and interest for all your debts, with snowball and avalanche side by side.</p>
+      <span class="go">Open calculator
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
     <a class="calc" href="/credit-card-payoff-calculator/">
       <span class="ico" aria-hidden="true">
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" stroke="#37503F" stroke-width="2"/><path d="M4 13h24" stroke="#B5761F" stroke-width="2.6"/><path d="M8 19h7" stroke="#8F5C13" stroke-width="2" stroke-linecap="round"/></svg>
@@ -2856,6 +2869,7 @@
           <li><a href="/property-tax-calculator/">Property Tax</a><span> — what a home pays in a year by state and county, or your own rate checked against it</span></li>
           <li><a href="/simple-interest-calculator/">Simple Interest</a><span> — interest, total, principal, rate or time, between two dates and with part payments</span></li>
           <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff</a><span> — debt-free date and interest for one card or several, with a balance transfer check</span></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff</a><span> — debt-free date and interest for all your debts, with snowball and avalanche side by side</span></li>
           <li><a href="/loan-payoff-calculator/">Loan Payoff</a><span> — when your current loan ends, what extra payments save and today’s payoff amount</span></li>
           <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff</a><span> — when your mortgage ends, what extra payments save and the month PMI can be cancelled</span></li>
           <li><a href="/present-value-calculator/">Present Value</a><span> — what a future amount or stream of payments is worth today</span></li>
@@ -2999,6 +3013,7 @@
           <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
           <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
           <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
           <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
           <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
           <li><a href="/present-value-calculator/">Present Value Calculator</a></li>
@@ -3250,7 +3265,7 @@
       <span aria-hidden="true">·</span>
       <a href="/privacy-policy/">Privacy policy</a>
     </nav>
-    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-30">December 30, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2026-12-31">December 31, 2026</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
   </footer>
 <!--FOOTER:END-->
 
@@ -3270,7 +3285,7 @@
   });
 })();
 </script>
-<script src="/assets/app.js?v=402"></script>
+<script src="/assets/app.js?v=403"></script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>

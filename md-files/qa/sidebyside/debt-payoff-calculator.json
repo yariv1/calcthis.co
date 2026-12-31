@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-31",
+ "competitors": [
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/debt-payoff", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "calculator.net", "url": "https://www.calculator.net/debt-payoff-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "ramseysolutions.com", "url": "https://www.ramseysolutions.com/debt/debt-calculator", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: stacked balance chart with one coloured band per debt, the payoff date of each debt in the legend and a dashed minimums-only line",
+  "Functional: snowball and avalanche side by side with the month of the first win and the extra interest in one sentence (Omnicalculator makes you switch the aim and compare; calculator.net has avalanche only; Ramsey snowball only)",
+  "Functional: any number of debts, loan or card minimum per debt, 0% promo months per debt, your own order, yearly and one-off extras",
+  "Functional: pay in a set time (payment needed), +25/+50/+100/+200 table, consolidation loan check with an upfront fee and the real APR"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy button with a real clipboard",
+  "Ramsey widget and Omnicalculator result tables not driven with numbers; their input lists were read from the page text",
+  "share link, national-average rates by debt type and the income box were dropped with his Approve all",
+  "lenders work interest day by day; this page uses balance x rate / 12 each month"
+ ]
+}

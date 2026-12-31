@@ -1,0 +1,14 @@
+{
+ "slug": "debt-payoff-calculator",
+ "pass": true,
+ "at": "2026-12-31T16:15:24.189Z",
+ "passHash": "4c1c5d31b9224011",
+ "scriptHash": "4d9311e6a92a0f53",
+ "cats": {
+  "textVsTool": 90,
+  "extremes": 34,
+  "visual": 38
+ },
+ "runs": 46,
+ "fails": []
+}

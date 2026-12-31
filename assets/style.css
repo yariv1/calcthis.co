@@ -5592,3 +5592,68 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-dt .content a:hover{color:var(--amber)}
 .p-dt .cb-note a,.p-dt .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
 /* DTI:CSSEND */
+
+/* DEBT:CSS ---- debt payoff calculator (page class p-db, also p-cc) ---- */
+.p-db .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-db .sl-head .card-h2{margin:0}
+.p-db .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-db .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-db .av-note:empty,.p-db .cb-note:empty{display:none}
+.p-db .av-note,.p-db .cb-note{margin-bottom:15px}
+.p-db .db-card,.p-db .db-ex1{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-db .db-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-db .db-btns{display:flex;gap:14px}
+.p-db .db-add{margin:0 0 15px}
+.p-db .db-pair{display:flex;gap:13px;align-items:flex-start}
+.p-db .db-pair>.fld{flex:1 1 0;min-width:0}
+.p-db .db-pair .inp,.p-db .db-pair input{min-width:0;width:100%}
+.p-db .db-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-db .db-chips > span{flex:1 0 100%}
+.p-db .db-ex{margin:10px 0 0;text-align:center}
+.p-db #dbBody > div{min-width:0}
+.p-db .db-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-db .db-bar i{display:block;height:100%}
+.p-db .db-p{background:#37503F}
+.p-db .db-i{background:#D4AC6C}
+.p-db .db-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-db .db-key span{display:inline-flex;align-items:center;gap:6px}
+.p-db .db-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-db .db-sw-base{background:#E8C98F}
+.p-db .db-sw-spare{background:#37503F}
+.p-db .db-road{margin:8px 0 12px}
+.p-db .db-rl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);margin:0 0 4px}
+.p-db .db-rl span{min-width:0;overflow-wrap:anywhere}
+.p-db .db-rl b{white-space:nowrap;font-weight:600;color:var(--ink-soft)}
+.p-db .db-track{position:relative;height:16px;border-radius:8px;background:#F1EADD;overflow:hidden}
+.p-db .db-track i{position:absolute;top:0;bottom:0;display:block}
+.p-db .db-base{left:0;background:#E8C98F}
+.p-db .db-spare{background:#37503F}
+.p-db .db-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft)}
+.p-db .db-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-db .db-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-db .db-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-db #dbBody .dtable{width:100%}
+.p-db #dbBody .dtable td:nth-child(n+2),.p-db #dbBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-db #dbBody tr.db-sum td{background:#FBF1DC;font-weight:700}
+.p-db #dbBody .dtable td,.p-db #dbBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-db #dbBody .dtable td.db-n{white-space:nowrap}
+.p-db #dbBody table.db-tight td,.p-db #dbBody table.db-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-db #dbBody table.db-stack,.p-db #dbBody table.db-stack tbody,.p-db #dbBody table.db-stack tr{display:block;width:100%}
+.p-db #dbBody table.db-stack thead{display:none}
+.p-db #dbBody table.db-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-db #dbBody table.db-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-db #dbBody table.db-stack td.db-n{white-space:normal}
+.p-db #dbBody table.db-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-db #dbBody table.db-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-db .db-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-db .db-panel{margin-top:6px}
+.p-db .db-pbtn{margin:8px 0}
+.p-db .db-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-db .db-sw-dash{background:none;border-top:2px dashed #1F1B16;height:0;width:16px;align-self:center}
+.p-db .db-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-db #dbBody table.db-stack td:nth-child(2):not([data-h]){justify-content:flex-end}
+.p-db #dbBody > div{min-width:0}
+.p-db .content a{color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+.p-db .content a:hover{color:var(--amber)}
+.p-db .cb-note a,.p-db .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+/* DEBT:CSSEND */

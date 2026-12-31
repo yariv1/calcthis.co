@@ -1,0 +1,12 @@
+{
+ "slug": "debt-payoff-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "4c1c5d31b9224011",
+ "at": "2026-12-31T16:18:22.891Z",
+ "results": {
+  "silent": "ok   debt-payoff-calculator  fields 11",
+  "duplicate": "most overlap 7.9% with /credit-card-payoff-calculator/ (limit 12%)",
+  "registration": "sitemap urls 287 | debt-payoff-calculator cards 1 inbound 286 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

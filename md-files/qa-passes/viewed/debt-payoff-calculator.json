@@ -1,0 +1,19 @@
+{
+ "slug": "debt-payoff-calculator",
+ "hash": "4c1c5d31b9224011",
+ "shots": [
+  "debt-payoff-calculator-1-empty-mobile.png",
+  "debt-payoff-calculator-2-filled-mobile.png",
+  "debt-payoff-calculator-3-result-mobile.png",
+  "debt-payoff-calculator-4-advanced-mobile.png",
+  "debt-payoff-calculator-5-error-mobile.png",
+  "debt-payoff-calculator-6-after-chaos-mobile.png",
+  "debt-payoff-calculator-1-empty-desktop.png",
+  "debt-payoff-calculator-2-filled-desktop.png",
+  "debt-payoff-calculator-3-result-desktop.png",
+  "debt-payoff-calculator-4-advanced-desktop.png",
+  "debt-payoff-calculator-5-error-desktop.png",
+  "debt-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2026-12-31T16:15:06.663Z"
+}
