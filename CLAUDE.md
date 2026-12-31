@@ -220,13 +220,14 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ---
 
-## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-30, end of session #47 for session #48; read all of `HANDOFF.md` before replying, it is short and fully current)
+## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-31, end of session #49 for session #50; read all of `HANDOFF.md` before replying, it is short and fully current)
 
 - **State:** LIVE v402, 286 pages (DTI added 2026-12-30). Nothing half-built, nothing waiting for deploy. Bing submit of debt-to-income-calculator, home-affordability-calculator, down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
 - **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment, home affordability are DONE; DTI is DONE; **NEXT = debt payoff (Hard)**: research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
 - **First reply:** exactly "Synced: v402 live; DTI shipped; next debt payoff, then car lease, student loan, RMD." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
+- **Lesson 2026-12-30:** after all gates also run a MANUAL 375px scan (blue links, split amounts, wide tables, NaN) before the first handoff; gates miss these. Content links are now global amber (`.content a:not([class])`).
 - Never commit `calcthis logo.png` / `listings images/`.
 - Never edit the QA tools (`md-files/qa/*.js`) to get a pass (auto mode blocks it); fix the page or ask him.
 - NOT important now: articles, sales tax, tipping, protein retitle, pregnancy/ovulation, dark mode, outreach, listings, GSC (only on "Start queue").
