@@ -2,6 +2,8 @@
 
 _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.md §10. Next batch = /auto-loan-calculator/ + the "not checked yet" list below, ~10 per day._
 
+**2026-12-31 (v403): NEW PAGE /debt-payoff-calculator/. DEPLOYED (50c2ca9f, Pages built, URL 200, IndexNow 287 URLs HTTP 200). Bing manual submit: PENDING (his sign-in), plus the 14 earlier pending pages. GSC on "Start queue": add it at the end of the queue.**
+
 **2026-12-27 (v397): NEW PAGE /solo-401k-calculator/. DEPLOYED (e2973307, Pages built, URL 200, IndexNow 280 URLs HTTP 200). Bing manual submit: PENDING for EIGHT pages (mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator, solo-401k-calculator; his sign-in). GSC on "Start queue": add at the end of the queue.**
 **2026-12-27 (v396): NEW PAGE /college-savings-calculator/. DEPLOYED (5fad52e9, Pages built, URL 200, IndexNow 279 URLs HTTP 200). Bing manual submit: PENDING for SEVEN pages (mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator; his sign-in). GSC on "Start queue": add at the end of the queue.**
 **2026-12-26 (v395): NEW PAGE /california-tax-bracket-calculator/. DEPLOYED (ffc58721, Pages built, URL 200, IndexNow 278 URLs HTTP 200). Bing manual submit: PENDING for SIX pages (mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator; his sign-in). GSC on "Start queue": add at the end of the queue.**

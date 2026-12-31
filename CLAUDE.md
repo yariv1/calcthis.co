@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-31, end of session #49 for session #50; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v402, 286 pages (DTI added 2026-12-30). Nothing half-built, nothing waiting for deploy. Bing submit of debt-to-income-calculator, home-affordability-calculator, down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
-- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment, home affordability are DONE; DTI is DONE; **NEXT = debt payoff (Hard)**: research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then car lease, student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
-- **First reply:** exactly "Synced: v402 live; DTI shipped; next debt payoff, then car lease, student loan, RMD." Then work silently.
+- **State:** LIVE v403, 287 pages (debt payoff added 2026-12-31). Nothing half-built, nothing waiting for deploy. Bing submit of debt-payoff-calculator, debt-to-income-calculator, home-affordability-calculator, down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
+- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment, home affordability are DONE; DTI is DONE; debt payoff is DONE; **NEXT = car lease**: research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
+- **First reply:** exactly "Synced: v403 live; debt payoff shipped; next car lease, then student loan, RMD." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - **Lesson 2026-12-30:** after all gates also run a MANUAL 375px scan (blue links, split amounts, wide tables, NaN) before the first handoff; gates miss these. Content links are now global amber (`.content a:not([class])`).
@@ -247,8 +247,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v402 (live; DTI calculator 2026-12-30)
-- **Total pages:** 286 stamped at v402
+- **Asset version:** v403 (live; debt payoff calculator 2026-12-31)
+- **Total pages:** 287 stamped at v403
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -351,6 +351,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 86 (2026-12-31, DEPLOYED v403 50c2ca9f, Pages built, URL 200; Bing pending, GSC pending): DEBT PAYOFF `/debt-payoff-calculator/`
+Research `md-files/calcthis-debtpayoff-research.md` ("Approve all"; share link, national-average rate by debt type, income box dropped). Engine `CalcThis.dbEngine` (block `DEBT`, ids `db*`, css `p-db`, currency `dbCur`), source `md-files/db-block.js` + `db-splice.js` (run after edits), generator `gen-debtpayoff-page.js`, parity `md-files/qa/mk-db-parity.js`. Mixed debts (loan = fixed payment, card = shrinking minimum), budget / extra / set-time modes, avalanche vs snowball vs own order with the month of the first win, stacked balance chart with a minimums line, promo months, yearly and one-off extras, keep or shrink the total, +25/50/100/200 table, consolidation check with fee, weighted average rate. Gates PASS (242 oracle runs, final 90/34/38, viewed 12/12, audit-silent ok, preflight dup 7.9% vs credit card payoff); manual 375px scan clean. `dbCur` added to `checkPickerDesign`. Not verified: real phone, other browsers, print, clipboard; Ramsey and Omnicalculator results read from page text only; chart shows minimums line, not two overlaid orders. Dated: Florida surtaxes expire 2026-12-31, CA 2026 CalEITC tables due late December, yearly IRS refresh. NEXT: car lease, student loan payoff, RMD last; research report first.
 
 ## Last session addendum 85 (2026-12-30, DEPLOYED v402 d18686f6, Pages built, URLs 200; Bing pending, GSC pending): DEBT-TO-INCOME `/debt-to-income-calculator/`
 Research `md-files/calcthis-dti-research.md` ("Approve all"; share, embed, cite, print, CSV, saved results, lender links, per-field currency dropped). Engine `CalcThis.dtEngine` (block `DTI`, ids `dt*`, css `p-dt`, currency `dtCur`), source `md-files/dt-block.js` + `dt-splice.js` (run after edits), generator `gen-dti-page.js`, parity `md-files/qa/mk-dt-parity.js`. Income by source (month|year), nontaxable gross-up (typed %), debts by type, new payment, home you plan to buy (replaces or adds to housing), room at 36/45/50, FHA 43/31, VA 41 and own target, bar with 36/43/50 marks, payoff ladder, income needed, home price the budget fits. Gates PASS (291 oracle runs, final 82/26/34, viewed 12/12, preflight dup 4.6%). **He asked "100%?": manual 375px check found content links in default browser blue on EVERY calculator page (also the 5 earlier ones and Mortgage); fixed globally with `.content a:not([class])` in style.css (does not touch gate hashes).** Not verified: real phone, other browsers, print, clipboard; FHA 31/43 and VA 41 from competitor pages; gross-up % typed by the user; PMI 0.5% assumption. Dated: Florida surtaxes expire 2026-12-31; California 2026 CalEITC tables due late December. NEXT: debt payoff; research report first.
