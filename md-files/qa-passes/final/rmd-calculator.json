@@ -1,0 +1,14 @@
+{
+ "slug": "rmd-calculator",
+ "pass": true,
+ "at": "2027-01-01T17:56:52.120Z",
+ "passHash": "bb2ce554781e1ccf",
+ "scriptHash": "278bc279be767e05",
+ "cats": {
+  "textVsTool": 56,
+  "extremes": 62,
+  "visual": 32
+ },
+ "runs": 94,
+ "fails": []
+}

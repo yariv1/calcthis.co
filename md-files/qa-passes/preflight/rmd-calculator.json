@@ -1,0 +1,12 @@
+{
+ "slug": "rmd-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "bb2ce554781e1ccf",
+ "at": "2027-01-01T18:03:41.639Z",
+ "results": {
+  "silent": "ok   rmd-calculator  fields 12",
+  "duplicate": "most overlap 0.1% with /loan-payoff-calculator/ (limit 12%)",
+  "registration": "sitemap urls 290 | rmd-calculator cards 1 inbound 289 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

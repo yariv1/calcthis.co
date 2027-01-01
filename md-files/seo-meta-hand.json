@@ -290,6 +290,10 @@
     "t": "Loan Payoff Calculator: Payoff Date and Extra Payments",
     "d": "Loan payoff calculator: payoff date and interest left on your balance, what extra payments save, the payment for a date you pick and today’s payoff amount."
   },
+  "/rmd-calculator/": {
+    "t": "RMD Calculator: Required Minimum Distribution by Age",
+    "d": "RMD calculator: type your birth year and account balance to get your required minimum distribution, the deadline, the tax and the years ahead. IRS tables."
+  },
   "/student-loan-payoff-calculator/": {
     "t": "Student Loan Payoff Calculator: Extra Payments and RAP",
     "d": "Student loan payoff calculator: payoff date and interest with extra payments, several loans, time in school, Tiered Standard vs RAP and a refinance check."

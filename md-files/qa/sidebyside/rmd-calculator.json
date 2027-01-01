@@ -1,0 +1,23 @@
+{
+ "date": "2027-01-01",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/rmd-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/rmd", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "schwab.com", "url": "https://www.schwab.com/ira/ira-calculators/rmd", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: a deadline ribbon that draws the two ways to time your first RMD (one in each year against two in the same year), plus a balance curve and RMD bars with the share of the balance by age; calculator.net has one chart, Omnicalculator and Schwab none",
+  "Functional: several accounts in one view with the IRA-total rule and the no-adding rule for workplace plans; the federal tax on the RMD from your other income; a gift to charity from an IRA; a shortfall check with the 25% and 10% excise tax; a yearly withdrawal above the RMD; and a take-it-now against wait-until-April comparison with tax",
+  "Functional: start age by birth year (73 or 75, 1959 flagged) instead of a fixed age 73, any year 2022 to 2100, a Joint Life table lookup from the IRS table, and a year-by-year table to 100 or 120 with today's money"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy button with a real clipboard",
+  "competitor result panels were only checked for their inputs after the build, except calculator.net's 300,000 anchor which was compared before the build (12,195.12 and 12,776.58 match)",
+  "Table II and Table III values were parsed from the IRS Publication 590-B (2025) page; spot-checked, not compared cell by cell with a second source",
+  "1959 start age (73) follows the proposed regulations, not final law; an exactly-10-years-younger spouse depends on birthdays and is treated as Uniform Lifetime",
+  "federal tax uses 2025 and 2026 brackets on ordinary income only (no Social Security taxability, state tax, NIIT); QCD limit 111,000 used for 2026 and later years",
+  "inherited IRAs, Roth accounts and the 403(b) pre-1987 rule are not modelled"
+ ]
+}

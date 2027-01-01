@@ -8,6 +8,7 @@ const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
   ['2027-01-01', 'January 1, 2027', [
+    'New: ' + A('rmd-calculator', 'RMD Calculator') + ' — your required minimum distribution for any year from 2022 on, with the start age set by your birth year, the IRS uniform and joint life tables, several accounts at once, the tax on the withdrawal, a gift to charity, a shortfall and penalty check, taking the first one now against waiting, and a year-by-year table.',
     'New: ' + A('student-loan-payoff-calculator', 'Student Loan Payoff Calculator') + ' — payoff date and interest for several student loans at once, with extra payments every month, quarter or year, school and grace-period interest, loans you will still borrow, highest rate first against smallest balance first, a chart of every loan paying down, the federal Tiered Standard Plan against the new income-based RAP, and a private refinance check.',
     'New: ' + A('car-lease-calculator', 'Car Lease Calculator') + ' — the monthly lease payment, the price that fits a payment, money factor or APR from a quote, due at signing, tax on the payment, negative equity, the mileage bill, lease against buying and a payment ladder.',
   ]],

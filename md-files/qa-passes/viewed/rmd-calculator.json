@@ -1,0 +1,19 @@
+{
+ "slug": "rmd-calculator",
+ "hash": "bb2ce554781e1ccf",
+ "shots": [
+  "rmd-calculator-1-empty-mobile.png",
+  "rmd-calculator-2-filled-mobile.png",
+  "rmd-calculator-3-result-mobile.png",
+  "rmd-calculator-4-advanced-mobile.png",
+  "rmd-calculator-5-error-mobile.png",
+  "rmd-calculator-6-after-chaos-mobile.png",
+  "rmd-calculator-1-empty-desktop.png",
+  "rmd-calculator-2-filled-desktop.png",
+  "rmd-calculator-3-result-desktop.png",
+  "rmd-calculator-4-advanced-desktop.png",
+  "rmd-calculator-5-error-desktop.png",
+  "rmd-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2027-01-01T17:57:17.319Z"
+}

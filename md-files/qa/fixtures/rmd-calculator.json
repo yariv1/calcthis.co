@@ -1,0 +1,48 @@
+{
+ "slug": "rmd-calculator",
+ "bodyClass": "p-rm",
+ "blocks": ["RMDC"],
+ "result": { "big": "rmBig", "body": "rmBody", "hint": "rmHint" },
+ "required": ["rmBorn", "rmBal"],
+ "fill": [
+  ["click", "rmClear"],
+  ["seg", "rmSp", "no"],
+  ["seg", "rmKind", "ira"],
+  ["set", "rmFs", "single"],
+  ["set", "rmBorn", "1953"],
+  ["set", "rmYear", "2026"],
+  ["set", "rmBal", "500000"]
+ ],
+ "optionalSamples": {
+  "rmYear": ["2027", "2035", "2060"],
+  "rmRet": ["5", "0", "7.5"],
+  "rmB2": ["80000"],
+  "rmB3": ["25000"],
+  "rmB4": ["12000"],
+  "rmInc": ["40000", "0"],
+  "rmQcd": ["10000", "0"],
+  "rmTook": ["4000", "0"],
+  "rmWd": ["30000"],
+  "rmInf": ["3"]
+ },
+ "variants": [
+  [["seg", "rmSp", "yes"], ["set", "rmSpBorn", "1968"]],
+  [["seg", "rmSp", "yes"], ["set", "rmSpBorn", "1963"]],
+  [["set", "rmBorn", "1960"], ["set", "rmYear", "2036"]],
+  [["set", "rmBorn", "1959"], ["set", "rmYear", "2032"]],
+  [["set", "rmBorn", "1958"], ["set", "rmYear", "2031"]],
+  [["click", "rmAdvBtn"], ["seg", "rmKind", "plan"]],
+  [["click", "rmAdvBtn"], ["set", "rmT2", "plan"], ["set", "rmB2", "80000"], ["set", "rmB3", "25000"]],
+  [["click", "rmAdvBtn"], ["set", "rmFs", "mfj"], ["set", "rmInc", "60000"], ["set", "rmQcd", "5000"]],
+  [["click", "rmAdvBtn"], ["set", "rmFs", "hoh"], ["set", "rmInc", "40000"], ["set", "rmTook", "4000"]],
+  [["click", "rmAdvBtn"], ["set", "rmRet", "5"], ["set", "rmWd", "60000"], ["set", "rmInf", "3"]],
+  [["click", "rmAdvBtn"], ["set", "rmRet", "5"], ["click", "rmAll"]]
+ ],
+ "scrollTo": "rmBody",
+ "errorState": [["set", "rmBorn", "abc"]],
+ "pools": {
+  "rmBorn": ["1940", "1950", "1951", "1953", "1959", "1960", "1970"],
+  "rmYear": ["2025", "2026", "2027", "2040", "2100"],
+  "rmBal": ["1", "100", "500000", "9999999"]
+ }
+}
