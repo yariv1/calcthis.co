@@ -1,0 +1,19 @@
+{
+ "slug": "student-loan-payoff-calculator",
+ "hash": "0615814a9cef4de2",
+ "shots": [
+  "student-loan-payoff-calculator-1-empty-mobile.png",
+  "student-loan-payoff-calculator-2-filled-mobile.png",
+  "student-loan-payoff-calculator-3-result-mobile.png",
+  "student-loan-payoff-calculator-4-advanced-mobile.png",
+  "student-loan-payoff-calculator-5-error-mobile.png",
+  "student-loan-payoff-calculator-6-after-chaos-mobile.png",
+  "student-loan-payoff-calculator-1-empty-desktop.png",
+  "student-loan-payoff-calculator-2-filled-desktop.png",
+  "student-loan-payoff-calculator-3-result-desktop.png",
+  "student-loan-payoff-calculator-4-advanced-desktop.png",
+  "student-loan-payoff-calculator-5-error-desktop.png",
+  "student-loan-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2027-01-01T11:37:04.421Z"
+}

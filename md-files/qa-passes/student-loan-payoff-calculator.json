@@ -1,0 +1,35 @@
+{
+ "slug": "student-loan-payoff-calculator",
+ "pass": true,
+ "at": "2027-01-01T11:32:53.362Z",
+ "hash": "0615814a9cef4de2",
+ "viewports": {
+  "mobile": {
+   "steps": 2687,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 2687,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 251,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/student-loan-payoff-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

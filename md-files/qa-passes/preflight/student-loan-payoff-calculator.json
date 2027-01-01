@@ -1,0 +1,12 @@
+{
+ "slug": "student-loan-payoff-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "0615814a9cef4de2",
+ "at": "2027-01-01T11:41:32.005Z",
+ "results": {
+  "silent": "ok   student-loan-payoff-calculator  fields 18",
+  "duplicate": "most overlap 4.6% with /debt-payoff-calculator/ (limit 12%)",
+  "registration": "sitemap urls 289 | student-loan-payoff-calculator cards 1 inbound 288 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

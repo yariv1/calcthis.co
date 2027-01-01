@@ -1,0 +1,49 @@
+{
+ "date": "2027-01-01",
+ "competitors": [
+  {
+   "name": "calculator.net",
+   "url": "https://www.calculator.net/student-loan-calculator.html",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "omnicalculator.com",
+   "url": "https://www.omnicalculator.com/finance/student-loan",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "studentloanplanner.com",
+   "url": "https://www.studentloanplanner.com/student-loan-payoff-calculator/",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "ramseysolutions.com",
+   "url": "https://www.ramseysolutions.com/debt/student-loan-payoff-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  },
+  {
+   "name": "smartasset.com",
+   "url": "https://smartasset.com/student-loans/student-loan-calculator",
+   "reopenedAfterBuild": true,
+   "gaps": []
+  }
+ ],
+ "weBeat": [
+  "Visual: stacked balance chart loan by loan with the payoff date of each loan and a dashed payments-only line, plus a chart of what you owe while still in school (calculator.net shows a pie, Omnicalculator nothing)",
+  "Functional: any number of loans, each with its own balance, rate and either payment or time left; in-school and grace months with interest added or paid per loan, and yearly borrowing, in the same page (calculator.net has the projection as a separate tool for one loan)",
+  "Functional: Tiered Standard Plan and RAP next to your own payments (time, total paid, amount discharged) from studentaid.gov rules; snowball against avalanche with the month of the first win; extra every month, 3 months, year or once; refinance check with fee and APR"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy button with a real clipboard",
+  "competitor result panels were not re-driven with numbers after the build: calculator.net projection example (40,000 borrowed, 44,263.99 after graduation) has inputs that are not visible, so it was not reproduced",
+  "federal interest rates and origination fees are typed by the user, not built in",
+  "RAP modelled on the pooled federal balance with a constant or typed-rise income; servicers work interest daily",
+  "Ramsey example (38,883 at 6.53%: 350 a month Aug 2040, 20,651 interest; 550 a month Nov 2033, 10,277) not matched: this page gives 171 months and 20,947.60 at 350, and 90 months and 10,336.93 at 550 (about 1% different; their timing convention is not shown)"
+ ]
+}

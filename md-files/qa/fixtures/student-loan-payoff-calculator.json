@@ -1,0 +1,394 @@
+{
+ "slug": "student-loan-payoff-calculator",
+ "bodyClass": "p-sln",
+ "blocks": [
+  "STUDENT"
+ ],
+ "result": {
+  "big": "slnBig",
+  "body": "slnBody",
+  "hint": "slnHint"
+ },
+ "required": [
+  "slnB1",
+  "slnR1",
+  "slnM1",
+  "slnT1",
+  "slnB2",
+  "slnR2",
+  "slnM2",
+  "slnB3",
+  "slnR3",
+  "slnM3",
+  "slnBud",
+  "slnYears",
+  "slnMonths"
+ ],
+ "fill": [
+  [
+   "click",
+   "slnClear"
+  ],
+  [
+   "seg",
+   "slnMode",
+   "extra"
+  ],
+  [
+   "seg",
+   "slnOrder",
+   "high"
+  ],
+  [
+   "click",
+   "slnAddLoan"
+  ],
+  [
+   "click",
+   "slnAddLoan"
+  ],
+  [
+   "set",
+   "slnB1",
+   "28000"
+  ],
+  [
+   "set",
+   "slnR1",
+   "6.5"
+  ],
+  [
+   "set",
+   "slnM1",
+   "318"
+  ],
+  [
+   "set",
+   "slnB2",
+   "9500"
+  ],
+  [
+   "set",
+   "slnR2",
+   "4.99"
+  ],
+  [
+   "set",
+   "slnM2",
+   "105"
+  ],
+  [
+   "set",
+   "slnB3",
+   "7500"
+  ],
+  [
+   "set",
+   "slnR3",
+   "8.2"
+  ],
+  [
+   "set",
+   "slnM3",
+   "120"
+  ]
+ ],
+ "optionalSamples": {
+  "slnSY": [
+   "2"
+  ],
+  "slnAGI": [
+   "50000"
+  ],
+  "slnLR": [
+   "5.5"
+  ],
+  "slnNB": [
+   "8000"
+  ]
+ },
+ "variants": [
+  [
+   [
+    "seg",
+    "slnS1",
+    "term"
+   ],
+   [
+    "set",
+    "slnT1",
+    "10"
+   ],
+   [
+    "seg",
+    "slnMode",
+    "time"
+   ],
+   [
+    "set",
+    "slnYears",
+    "5"
+   ],
+   [
+    "set",
+    "slnMonths",
+    "6"
+   ]
+  ],
+  [
+   [
+    "set",
+    "slnSY",
+    "2"
+   ],
+   [
+    "set",
+    "slnGM",
+    "6"
+   ],
+   [
+    "seg",
+    "slnIP",
+    "pay"
+   ],
+   [
+    "set",
+    "slnNB",
+    "8000"
+   ],
+   [
+    "set",
+    "slnNR",
+    "6.5"
+   ],
+   [
+    "set",
+    "slnNT",
+    "10"
+   ],
+   [
+    "seg",
+    "slnRoll",
+    "no"
+   ],
+   [
+    "seg",
+    "slnOrder",
+    "mine"
+   ]
+  ],
+  [
+   [
+    "seg",
+    "slnF2",
+    "prv"
+   ],
+   [
+    "set",
+    "slnAGI",
+    "50000"
+   ],
+   [
+    "set",
+    "slnDep",
+    "2"
+   ],
+   [
+    "set",
+    "slnGr",
+    "3"
+   ],
+   [
+    "set",
+    "slnLR",
+    "5.5"
+   ],
+   [
+    "set",
+    "slnLT",
+    "120"
+   ],
+   [
+    "set",
+    "slnLF",
+    "300"
+   ]
+  ],
+  [
+   [
+    "click",
+    "slnEx"
+   ],
+   [
+    "set",
+    "slnQr",
+    "300"
+   ],
+   [
+    "set",
+    "slnYr",
+    "500"
+   ],
+   [
+    "click",
+    "slnAddExtra"
+   ],
+   [
+    "set",
+    "slnXA1",
+    "1000"
+   ],
+   [
+    "set",
+    "slnXM1",
+    "6"
+   ]
+  ]
+ ],
+ "scrollTo": "slnBody",
+ "errorState": [
+  [
+   "set",
+   "slnB1",
+   "abc"
+  ]
+ ],
+ "pools": {
+  "slnB1": [
+   "0",
+   "1",
+   "800",
+   "28000",
+   "250000"
+  ],
+  "slnR1": [
+   "0",
+   "5",
+   "6.5",
+   "29.99",
+   "100"
+  ],
+  "slnM1": [
+   "0",
+   "25",
+   "318",
+   "5000"
+  ],
+  "slnB2": [
+   "0",
+   "500",
+   "9500"
+  ],
+  "slnR2": [
+   "0",
+   "4.99",
+   "8.2"
+  ],
+  "slnM2": [
+   "0",
+   "75",
+   "105"
+  ],
+  "slnBud": [
+   "0",
+   "50",
+   "600",
+   "5000",
+   "900000"
+  ],
+  "slnExtra": [
+   "0",
+   "50",
+   "100",
+   "9999"
+  ],
+  "slnYears": [
+   "0",
+   "1",
+   "3",
+   "30"
+  ],
+  "slnMonths": [
+   "0",
+   "6",
+   "30"
+  ],
+  "slnSY": [
+   "0",
+   "1",
+   "2.5",
+   "10",
+   "11"
+  ],
+  "slnGM": [
+   "0",
+   "6",
+   "60",
+   "61"
+  ],
+  "slnNB": [
+   "0",
+   "2500",
+   "8000"
+  ],
+  "slnNR": [
+   "0",
+   "6.5",
+   "100"
+  ],
+  "slnNT": [
+   "0",
+   "5",
+   "10",
+   "50"
+  ],
+  "slnQr": [
+   "0",
+   "100",
+   "5000"
+  ],
+  "slnYr": [
+   "0",
+   "100",
+   "5000"
+  ],
+  "slnAGI": [
+   "0",
+   "9000",
+   "50000",
+   "250000"
+  ],
+  "slnDep": [
+   "0",
+   "2",
+   "20",
+   "21"
+  ],
+  "slnGr": [
+   "0",
+   "3",
+   "50"
+  ],
+  "slnLR": [
+   "0",
+   "5.5",
+   "30"
+  ],
+  "slnLT": [
+   "0",
+   "12",
+   "120",
+   "600"
+  ],
+  "slnLF": [
+   "0",
+   "300",
+   "999999"
+  ],
+  "slnLP": [
+   "0",
+   "50",
+   "700"
+  ]
+ }
+}

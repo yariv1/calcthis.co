@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "746b8f23480d9342",
+  "hash": "dd6b6999e2158b0e",
   "date": "2027-01-01"
  },
  "/board-foot-calculator/": {
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "05a9ec9ffdd0ae56",
-  "date": "2026-12-30"
+  "hash": "188e9e8cffd1648b",
+  "date": "2027-01-01"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1149,6 +1149,10 @@
  },
  "/car-lease-calculator/": {
   "hash": "60f2abd74c5dd29c",
+  "date": "2027-01-01"
+ },
+ "/student-loan-payoff-calculator/": {
+  "hash": "195166113192ac0a",
   "date": "2027-01-01"
  }
 }

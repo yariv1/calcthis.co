@@ -7,6 +7,13 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..') + path.sep;
 const A = (slug, name) => { if (!fs.existsSync(ROOT + slug + '/index.html')) throw new Error('missing page ' + slug); return '<a href="/' + slug + '/">' + name + '</a>'; };
 const ENTRIES = [
+  ['2027-01-01', 'January 1, 2027', [
+    'New: ' + A('student-loan-payoff-calculator', 'Student Loan Payoff Calculator') + ' — payoff date and interest for several student loans at once, with extra payments every month, quarter or year, school and grace-period interest, loans you will still borrow, highest rate first against smallest balance first, a chart of every loan paying down, the federal Tiered Standard Plan against the new income-based RAP, and a private refinance check.',
+    'New: ' + A('car-lease-calculator', 'Car Lease Calculator') + ' — the monthly lease payment, the price that fits a payment, money factor or APR from a quote, due at signing, tax on the payment, negative equity, the mileage bill, lease against buying and a payment ladder.',
+  ]],
+  ['2026-12-31', 'December 31, 2026', [
+    'New: ' + A('debt-payoff-calculator', 'Debt Payoff Calculator') + ' — loans and credit cards together, paid with a budget, an extra amount or a set time, highest rate against smallest balance first, a stacked balance chart, promo months, one-off extras and a consolidation check.',
+  ]],
   ['2026-12-30', 'December 30, 2026', [
     'New: ' + A('debt-to-income-calculator', 'Debt-to-Income Ratio Calculator') + ' — your debt-to-income ratio from income and debts by type, front-end and back-end, the room you have left at five lender limits (conventional 36 / 45 / 50, FHA, VA) and your own target, the ratio with a new payment or a home you plan to buy, a payoff ladder, the income needed for a target ratio, and the home price your budget fits.',
     'Fixed: text links under the calculators now use the site colour instead of the browser default blue.',

@@ -1,0 +1,361 @@
+{
+  "slug": "student-loan-payoff-calculator",
+  "research": "md-files/calcthis-studentloan-research.md",
+  "competitors": [
+    {
+      "name": "calculator.net",
+      "url": "https://www.calculator.net/student-loan-calculator.html",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "simple: any three of balance, remaining term, rate and payment",
+        "extra payment per month",
+        "extra payment per year",
+        "one-time extra payment",
+        "payoff altogether option",
+        "result: new payoff time",
+        "result: months saved and interest saved",
+        "result: total interest and total payments",
+        "result: principal versus interest pie",
+        "result: both schedules side by side",
+        "projection: years to graduate",
+        "projection: loan per year",
+        "projection: current balance",
+        "projection: loan term after school",
+        "projection: grace period in months",
+        "projection: pay interest during school yes or no",
+        "result: balance after graduation and after grace"
+      ]
+    },
+    {
+      "name": "omnicalculator.com",
+      "url": "https://www.omnicalculator.com/finance/student-loan",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "loan balance",
+        "interest rate",
+        "loan term",
+        "monthly payment",
+        "extra monthly payment",
+        "currency picker",
+        "result: payoff time",
+        "result: total interest",
+        "result: interest saved by extra payments",
+        "result: amortization schedule"
+      ]
+    },
+    {
+      "name": "studentloanplanner.com",
+      "url": "https://www.studentloanplanner.com/student-loan-payoff-calculator/",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "federal or private loans",
+        "several loans with balance and rate",
+        "income-driven repayment plan comparison",
+        "payment under the standard plan",
+        "extra payment",
+        "result: payoff time and total paid",
+        "warning about paying ahead on income-driven plans"
+      ]
+    },
+    {
+      "name": "ramseysolutions.com",
+      "url": "https://www.ramseysolutions.com/debt/student-loan-payoff-calculator",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "loan balance",
+        "interest rate",
+        "monthly income",
+        "monthly payment",
+        "extra payment",
+        "result: debt-free date",
+        "argument: snowball",
+        "budgeting app link"
+      ]
+    },
+    {
+      "name": "smartasset.com",
+      "url": "https://smartasset.com/student-loans/student-loan-calculator",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "loan amount",
+        "interest rate",
+        "loan term",
+        "result: monthly payment",
+        "result: total interest",
+        "lender or refinance offers"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "covers": [
+        "calculator.net: simple: any three of balance, remaining term, rate and payment",
+        "omnicalculator.com: loan balance",
+        "omnicalculator.com: interest rate",
+        "omnicalculator.com: loan term",
+        "omnicalculator.com: monthly payment",
+        "studentloanplanner.com: several loans with balance and rate",
+        "ramseysolutions.com: loan balance",
+        "ramseysolutions.com: interest rate",
+        "ramseysolutions.com: monthly payment",
+        "smartasset.com: loan amount",
+        "smartasset.com: interest rate",
+        "smartasset.com: loan term"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnLoans",
+        "slnAddLoan"
+      ],
+      "note": "any number of loans, each with balance, rate and either its payment or its time left"
+    },
+    {
+      "covers": [
+        "omnicalculator.com: currency picker"
+      ],
+      "status": "match",
+      "ids": [
+        "slnCur"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: extra payment per month",
+        "omnicalculator.com: extra monthly payment",
+        "studentloanplanner.com: extra payment",
+        "ramseysolutions.com: extra payment"
+      ],
+      "status": "match",
+      "ids": [
+        "slnMode",
+        "slnExtra",
+        "slnBud"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: extra payment per year"
+      ],
+      "status": "match",
+      "ids": [
+        "slnYr"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: one-time extra payment"
+      ],
+      "status": "match",
+      "ids": [
+        "slnExtras",
+        "slnAddExtra"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: payoff altogether option"
+      ],
+      "status": "match",
+      "ids": [
+        "slnMode",
+        "slnTimeF"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: new payoff time",
+        "omnicalculator.com: result: payoff time",
+        "studentloanplanner.com: result: payoff time and total paid",
+        "ramseysolutions.com: result: debt-free date"
+      ],
+      "status": "match",
+      "ids": [
+        "slnBig",
+        "slnSub"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: months saved and interest saved",
+        "omnicalculator.com: result: interest saved by extra payments"
+      ],
+      "status": "match",
+      "ids": [
+        "slnTrapT",
+        "slnTip"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: total interest and total payments",
+        "omnicalculator.com: result: total interest",
+        "smartasset.com: result: total interest"
+      ],
+      "status": "match",
+      "ids": [
+        "slnSub"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: principal versus interest pie"
+      ],
+      "status": "match",
+      "ids": [
+        "slnBar",
+        "slnBarKey"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: both schedules side by side"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnTrapT",
+        "slnChart"
+      ],
+      "note": "your payments only against a faster plan in a table, plus a stacked balance chart loan by loan"
+    },
+    {
+      "covers": [
+        "omnicalculator.com: result: amortization schedule"
+      ],
+      "status": "match",
+      "ids": [
+        "slnSchT",
+        "slnAll"
+      ]
+    },
+    {
+      "covers": [
+        "smartasset.com: result: monthly payment"
+      ],
+      "status": "match",
+      "ids": [
+        "slnLoanT",
+        "slnSteps"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: projection: years to graduate",
+        "calculator.net: projection: grace period in months",
+        "calculator.net: projection: pay interest during school yes or no",
+        "calculator.net: result: balance after graduation and after grace"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnSY",
+        "slnGM",
+        "slnIP",
+        "slnPreT",
+        "slnPre"
+      ],
+      "note": "interest before the first payment added or paid, per loan, with a chart of the balance while in school and the date of the first payment"
+    },
+    {
+      "covers": [
+        "calculator.net: projection: loan per year",
+        "calculator.net: projection: current balance",
+        "calculator.net: projection: loan term after school"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnNB",
+        "slnNR",
+        "slnNT",
+        "slnLoans"
+      ],
+      "note": "current loans and borrowing each year together, with a rate and repayment years for the new loans"
+    },
+    {
+      "covers": [
+        "studentloanplanner.com: federal or private loans"
+      ],
+      "status": "match",
+      "ids": [
+        "slnLoans"
+      ],
+      "note": "Federal or Private per loan under Go advanced"
+    },
+    {
+      "covers": [
+        "studentloanplanner.com: income-driven repayment plan comparison",
+        "studentloanplanner.com: payment under the standard plan"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnPlT",
+        "slnPlNote",
+        "slnAGI",
+        "slnDep",
+        "slnGr"
+      ],
+      "note": "your payments, Tiered Standard Plan and RAP side by side with time, total paid and what is discharged"
+    },
+    {
+      "covers": [
+        "ramseysolutions.com: argument: snowball"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnOrder",
+        "slnMotT"
+      ],
+      "note": "snowball next to avalanche with the month of the first win and the extra interest"
+    },
+    {
+      "covers": [
+        "smartasset.com: lender or refinance offers"
+      ],
+      "status": "exceed",
+      "ids": [
+        "slnLR",
+        "slnLK",
+        "slnLT",
+        "slnLP",
+        "slnLF",
+        "slnLnT"
+      ],
+      "note": "refinance check with your own rate, term or payment and fee, with a warning that a private loan leaves the federal plans"
+    },
+    {
+      "covers": [
+        "ramseysolutions.com: monthly income"
+      ],
+      "status": "match",
+      "ids": [
+        "slnAGI"
+      ],
+      "note": "yearly income is used for the RAP payment"
+    },
+    {
+      "covers": [
+        "studentloanplanner.com: warning about paying ahead on income-driven plans"
+      ],
+      "status": "dropped",
+      "note": "paid-ahead IDR warning: the page states RAP rules read on studentaid.gov instead",
+      "signoff": {
+        "quote": "Approve all",
+        "date": "2027-01-01"
+      }
+    },
+    {
+      "covers": [
+        "ramseysolutions.com: budgeting app link"
+      ],
+      "status": "dropped",
+      "note": "advertising link to a budgeting app",
+      "signoff": {
+        "quote": "Approve all",
+        "date": "2027-01-01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "student-loan-payoff-calculator",
+ "pass": true,
+ "at": "2027-01-01T11:42:16.520Z",
+ "passHash": "0615814a9cef4de2",
+ "scriptHash": "58785799c05dc84d",
+ "cats": {
+  "textVsTool": 98,
+  "extremes": 40,
+  "visual": 38
+ },
+ "runs": 58,
+ "fails": []
+}

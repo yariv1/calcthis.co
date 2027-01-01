@@ -5724,3 +5724,72 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-ls .cb-note a,.p-ls .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
 .p-ls .ls-ex{margin:10px 0 0;text-align:center}
 /* LEASE:CSSEND */
+
+/* STUDENT:CSS ---- student loan payoff calculator (page class p-sln, also p-cc) ---- */
+.p-sln .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-sln .sl-head .card-h2{margin:0}
+.p-sln .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-sln .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-sln .av-note:empty,.p-sln .cb-note:empty{display:none}
+.p-sln .av-note,.p-sln .cb-note{margin-bottom:15px}
+.p-sln .sln-card,.p-sln .sln-ex1{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-sln .sln-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-sln .sln-btns{display:flex;gap:14px}
+.p-sln .sln-add{margin:0 0 15px}
+.p-sln .sln-pair{display:flex;gap:13px;align-items:flex-start}
+.p-sln .sln-pair>.fld{flex:1 1 0;min-width:0}
+.p-sln .sln-pair .inp,.p-sln .sln-pair input{min-width:0;width:100%}
+.p-sln .sln-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-sln .sln-chips > span{flex:1 0 100%}
+.p-sln .sln-ex{margin:10px 0 0;text-align:center}
+.p-sln #slnBody > div{min-width:0}
+.p-sln .sln-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-sln .sln-bar i{display:block;height:100%}
+.p-sln .sln-p{background:#37503F}
+.p-sln .sln-i{background:#D4AC6C}
+.p-sln .sln-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-sln .sln-key span{display:inline-flex;align-items:center;gap:6px}
+.p-sln .sln-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-sln .sln-sw-base{background:#E8C98F}
+.p-sln .sln-sw-spare{background:#37503F}
+.p-sln .sln-road{margin:8px 0 12px}
+.p-sln .sln-rl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);margin:0 0 4px}
+.p-sln .sln-rl span{min-width:0;overflow-wrap:anywhere}
+.p-sln .sln-rl b{white-space:nowrap;font-weight:600;color:var(--ink-soft)}
+.p-sln .sln-track{position:relative;height:16px;border-radius:8px;background:#F1EADD;overflow:hidden}
+.p-sln .sln-track i{position:absolute;top:0;bottom:0;display:block}
+.p-sln .sln-base{left:0;background:#E8C98F}
+.p-sln .sln-spare{background:#37503F}
+.p-sln .sln-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft)}
+.p-sln .sln-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-sln .sln-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-sln .sln-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-sln #slnBody .dtable{width:100%}
+.p-sln #slnBody .dtable td:nth-child(n+2),.p-sln #slnBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-sln #slnBody tr.sln-sum td{background:#FBF1DC;font-weight:700}
+.p-sln #slnBody .dtable td,.p-sln #slnBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-sln #slnBody .dtable td.sln-n{white-space:nowrap}
+.p-sln #slnBody table.sln-tight td,.p-sln #slnBody table.sln-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-sln #slnBody table.sln-stack,.p-sln #slnBody table.sln-stack tbody,.p-sln #slnBody table.sln-stack tr{display:block;width:100%}
+.p-sln #slnBody table.sln-stack thead{display:none}
+.p-sln #slnBody table.sln-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-sln #slnBody table.sln-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-sln #slnBody table.sln-stack td.sln-n{white-space:normal}
+.p-sln #slnBody table.sln-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-sln #slnBody table.sln-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-sln .sln-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-sln .sln-panel{margin-top:6px}
+.p-sln .sln-pbtn{margin:8px 0}
+.p-sln .sln-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-sln .sln-sw-dash{background:none;border-top:2px dashed #1F1B16;height:0;width:16px;align-self:center}
+.p-sln .sln-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-sln #slnBody table.sln-stack td:nth-child(2):not([data-h]){justify-content:flex-end}
+.p-sln #slnBody > div{min-width:0}
+.p-sln .content a{color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+.p-sln .content a:hover{color:var(--amber)}
+.p-sln .cb-note a,.p-sln .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+.p-sln .sln-card .seg{width:100%}
+.p-sln .sln-card .fld > .seg{margin-top:0}
+.p-sln #slnPre{margin:4px 0 8px}
+.p-sln .sln-l-pre{stroke-linecap:round}
+/* STUDENT:CSSEND */
