@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-31, end of session #49 for session #50; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v405, 289 pages (student loan payoff added 2027-01-01). Nothing half-built, nothing waiting for deploy. Bing submit of student-loan-payoff-calculator plus 16 earlier pages pending.
-- **THE JOB:** his chosen Ahrefs mix: debt payoff, car lease and student loan payoff are DONE; **NEXT = RMD calculator (LAST)**: research report now (read IRS Pub 590-B, the uniform lifetime table and SECURE 2.0 ages first; competitors opened live, parity, one visual + one functional differentiator), SHORT report, wait for "Approve all". Do not ask him which vertical. HANDOFF.md §2 has the detail.
-- **First reply:** exactly "Synced: v405 live; student loan shipped; next RMD." Then work silently.
+- **State:** LIVE v406, 290 pages (RMD calculator added 2027-01-01). Nothing half-built, nothing waiting for deploy. Bing submit of rmd-calculator plus 17 earlier pages pending.
+- **THE JOB:** his Ahrefs mix (debt payoff, car lease, student loan payoff, RMD) is FINISHED. Next calculator = ask him for fresh Ahrefs numbers; research report first, wait for "Approve all".
+- **First reply:** exactly "Synced: v406 live; RMD shipped; Ahrefs mix finished." Then ask what to build next.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - **Lesson 2026-12-30:** after all gates also run a MANUAL 375px scan (blue links, split amounts, wide tables, NaN) before the first handoff; gates miss these. Content links are now global amber (`.content a:not([class])`).
@@ -247,8 +247,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v405 (live; student loan payoff calculator 2027-01-01)
-- **Total pages:** 289 stamped at v405
+- **Asset version:** v406 (live; RMD calculator 2027-01-01)
+- **Total pages:** 290 stamped at v406
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -351,6 +351,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 89 (2027-01-01, DEPLOYED v406 d5c30577, Pages built, URL 200; Bing pending, GSC pending): RMD `/rmd-calculator/`
+RMD calculator `/rmd-calculator/` (research `md-files/calcthis-rmd-research.md`, "Approve all"; inherited IRA calculator link and share result dropped). Engine `CalcThis.rmEngine` (block `RMDC`, ids `rm*`, css `p-rm`, currency `rmCur`), source `md-files/rm-block.js` + `rm-splice.js` (run after edits), generator `gen-rmd-page.js`, parity `md-files/qa/mk-rm-parity.js`. Start age by birth year (72 / 73 / 75; 1959 = 73 per proposed regs, flagged), Uniform Table III, Joint Table II only for a sole-beneficiary spouse 11+ years younger, several accounts (IRAs totalled, workplace plans not), tax on the RMD, gift to charity, shortfall + 25% / 10% penalty, first RMD now vs April 1, year-by-year table to 100 / 120 with today's money. Gates PASS (175 oracle runs, final 56/62/32, viewed 12/12, audit-silent ok, preflight dup 0.1%); manual 375px clean. Not verified: real phone, other browsers, print, clipboard; Tables II / III parsed from Pub 590-B 2025 HTML and spot-checked only; tax = ordinary brackets only (no Social Security, state, NIIT); QCD limit 111,000 (2026) reused for later years; inherited IRAs and Roth not modelled. Dated: yearly IRS refresh (QCD limit, Pub 590-B). NEXT: ask him.
 
 ## Last session addendum 88 (2027-01-01, DEPLOYED v405 d477a1d2, Pages built, URLs 200; Bing pending, GSC pending): STUDENT LOAN PAYOFF `/student-loan-payoff-calculator/`
 Research `md-files/calcthis-studentloan-research.md` ("Approve all"; share link, lender/refinance partner ads, Ramsey EveryDollar link, paid-ahead IDR warning, federal default rates and fees dropped). Engine `CalcThis.slnEngine` (block `STUDENT`, ids `sln*`, css `p-sln`, currency `slnCur`), source `md-files/sln-block.js` + `sln-splice.js` (run after edits), generator `gen-studentloan-page.js`, parity `md-files/qa/mk-sln-parity.js`. Several loans (payment or time left), extra every month / quarter / year, budget and set-time modes, school and grace simple interest, yearly borrowing, snowball vs avalanche, stacked per-loan chart, Tiered Standard Plan vs RAP (AGI bands, dependents, income rise), private refinance check. Gates PASS (251 oracle runs, final 98/40/38, viewed 12/12, audit-silent ok after dependents note fix, preflight dup 4.6% vs debt payoff); extra hostile fuzz 220 rounds clean; manual 375px scan clean. `slnCur` added to `checkPickerDesign`. What's New also got the missing debt payoff and car lease entries. Not verified: real phone, other browsers, print, clipboard; advanced panel only by DOM checks; competitor result panels not re-driven; Ramsey example about 1% different (171 months / 20,947.60 vs Aug 2040 / 20,651); RAP on pooled federal balance; servicers compute interest daily. Dated: Florida surtaxes expire 2026-12-31, CA 2026 CalEITC tables due late December, yearly IRS refresh. NEXT: RMD calculator LAST (read IRS Pub 590-B, uniform lifetime table, SECURE 2.0 ages first); research report first.
