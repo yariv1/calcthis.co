@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "0a9cb437aa0409d8",
-  "date": "2026-12-31"
+  "hash": "746b8f23480d9342",
+  "date": "2027-01-01"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -1146,5 +1146,9 @@
  "/debt-payoff-calculator/": {
   "hash": "f2b51f9e9f9ff646",
   "date": "2026-12-31"
+ },
+ "/car-lease-calculator/": {
+  "hash": "60f2abd74c5dd29c",
+  "date": "2027-01-01"
  }
 }

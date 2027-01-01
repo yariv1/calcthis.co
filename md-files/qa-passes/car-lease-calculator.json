@@ -1,0 +1,35 @@
+{
+ "slug": "car-lease-calculator",
+ "pass": true,
+ "at": "2027-01-01T09:43:25.338Z",
+ "hash": "ff7f3129f714a01e",
+ "viewports": {
+  "mobile": {
+   "steps": 3985,
+   "fails": []
+  },
+  "desktop": {
+   "steps": 3985,
+   "fails": []
+  }
+ },
+ "oracle": {
+  "runs": 239,
+  "fails": []
+ },
+ "shots": [
+  "md-files/qa-passes/shots/car-lease-calculator-1-empty-mobile.png",
+  "md-files/qa-passes/shots/car-lease-calculator-2-filled-mobile.png",
+  "md-files/qa-passes/shots/car-lease-calculator-3-result-mobile.png",
+  "md-files/qa-passes/shots/car-lease-calculator-4-advanced-mobile.png",
+  "md-files/qa-passes/shots/car-lease-calculator-5-error-mobile.png",
+  "md-files/qa-passes/shots/car-lease-calculator-6-after-chaos-mobile.png",
+  "md-files/qa-passes/shots/car-lease-calculator-1-empty-desktop.png",
+  "md-files/qa-passes/shots/car-lease-calculator-2-filled-desktop.png",
+  "md-files/qa-passes/shots/car-lease-calculator-3-result-desktop.png",
+  "md-files/qa-passes/shots/car-lease-calculator-4-advanced-desktop.png",
+  "md-files/qa-passes/shots/car-lease-calculator-5-error-desktop.png",
+  "md-files/qa-passes/shots/car-lease-calculator-6-after-chaos-desktop.png"
+ ],
+ "console": []
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "car-lease-calculator",
+ "hash": "ff7f3129f714a01e",
+ "shots": [
+  "car-lease-calculator-1-empty-mobile.png",
+  "car-lease-calculator-2-filled-mobile.png",
+  "car-lease-calculator-3-result-mobile.png",
+  "car-lease-calculator-4-advanced-mobile.png",
+  "car-lease-calculator-5-error-mobile.png",
+  "car-lease-calculator-6-after-chaos-mobile.png",
+  "car-lease-calculator-1-empty-desktop.png",
+  "car-lease-calculator-2-filled-desktop.png",
+  "car-lease-calculator-3-result-desktop.png",
+  "car-lease-calculator-4-advanced-desktop.png",
+  "car-lease-calculator-5-error-desktop.png",
+  "car-lease-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2027-01-01T09:44:20.585Z"
+}

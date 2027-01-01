@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Lease Calculator: Payment, Price and Lease vs Buy</title>
+<meta name="description" content="Car lease calculator: monthly payment, money factor, mileage bill and lease vs buy. Find the price for a payment or check the rate hidden in a quote.">
+<link rel="canonical" href="https://calcthis.co/car-lease-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Car Lease Calculator: Payment, Price and Lease vs Buy">
+<meta property="og:description" content="Car lease calculator: monthly payment, money factor, mileage bill and lease vs buy. Find the price for a payment or check the rate hidden in a quote.">
+<meta property="og:url" content="https://calcthis.co/car-lease-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/datepicker.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=404">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7WYH4X731J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7WYH4X731J');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6832331505671007" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Car Lease Calculator",
+  "url": "https://calcthis.co/car-lease-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free car lease calculator: monthly lease payment from price, term, money factor or APR and residual value, with depreciation, rent charge and tax split out, what is due at signing, mileage overage cost, lease versus buy with a month by month chart, the price to agree for a payment you want and the money factor hidden in a quote."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a car lease payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two parts. The car loses value: (lease amount − residual) ÷ months. You also pay a rent charge: (lease amount + residual) × money factor. Tax is added on top. For a $36,000 car with a $22,800 residual over 36 months that is $344.31 for the value lost, $144.99 of rent charge and $29.36 of tax, $518.65 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a money factor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The money factor is the lease’s interest rate written as a small decimal. Multiply it by 2400 to get the APR: 0.00250 × 2400 = 6%. To go the other way, divide the APR by 2400. Use the “Rate as” buttons to type the money factor, the APR or the total rent charge from your quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the residual value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is what the lessor expects the car to be worth when the lease ends, usually given as a percent of the sticker price (MSRP). A higher residual means the car loses less value, so the payment is lower. The lessor sets it, not you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the price for a monthly payment I want?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose “Price for my payment”, type the payment with tax, the term, the rate and the residual. With a 0.00250 money factor, a 60% residual of a $38,000 sticker price, $2,000 down and 6% tax, a $450 payment fits a price of about $33,861."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I check the rate in a quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose “Rate in my quote” and type the price, the term, the residual and the payment with tax. The calculator works out the money factor and APR. For the example car, a payment of $480 means a money factor of 0.00187, an APR of 4.49%. If that is higher than the rate you were told, the difference is in the price or the fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to lease or to buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The payment is usually lower on a lease, but you own nothing at the end. Under Go advanced type your loan rate and what the car would be worth when the lease ends; the calculator shows the cost of each after resale, and the month buying starts to cost less. In the example, leasing costs $20,671.42 and buying, after the car’s worth of $21,000, costs $21,992.90."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I drive more miles than the lease allows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You pay a fee for every extra mile, often 15 to 30 cents. With 12,000 miles a year allowed, 13,500 driven and $0.25 a mile over 36 months, the bill is $1,125.00 for 4,500 extra miles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is due at signing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first payment, any cash down, fees paid up front, tax paid up front and a refundable security deposit if there is one. In the example, with the $1,195 of fees added to the lease, it is $2,518.65: $518.65 for the first month and $2,000 down. If the fees are paid at signing instead, it is $3,675.30 and the payment falls to $480.30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a bigger down payment lower the payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but it is also money you cannot get back if the car is stolen or written off early. In the example each extra $1,000 of down payment lowers the payment by about $32.09. Many people put little or nothing down on a lease."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does tax on a lease work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the state. Some charge tax on every payment, some on the whole lease up front, some also on the cash down. Under Go advanced choose the way your state does it. The calculator shows both the monthly tax and any tax paid at signing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from the auto loan calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A loan pays off the price and you own the car. A lease pays for the part of the price the car loses during the term, plus the rent charge, and you give the car back. For buying, use the auto loan calculator."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "CalcThis",
+      "item": "https://calcthis.co/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Car Lease Calculator",
+      "item": "https://calcthis.co/car-lease-calculator/"
+    }
+  ]
+}
+</script>
+<meta property="og:site_name" content="CalcThis">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://calcthis.co/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcThis — free, purpose-built calculators">
+<meta name="twitter:title" content="Car Lease Calculator: Payment, Price and Lease vs Buy">
+<meta name="twitter:description" content="Car lease calculator: monthly payment, money factor, mileage bill and lease vs buy. Find the price for a payment or check the rate hidden in a quote.">
+<meta name="twitter:image" content="https://calcthis.co/assets/og-default.png">
+</head>
+<body class="p-bmr p-cc p-ls">
+<div class="wrap">
+
+<!--HEADER:START-->
+  <header>
+    <a class="hdr-back" href="/blog/" aria-label="Back to blog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+      <svg class="ic-open" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <img src="/assets/favicon.svg" width="24" height="24" alt="CalcThis">
+      <span>Calc<b>This</b></span>
+    </a>
+    <nav class="menu" id="siteMenu" hidden>
+      <div class="menu-search"><div class="menu-sx"><input id="menuSearch" type="search" placeholder="Search calculators or states…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search calculators" enterkeyhint="search"></div><div class="menu-results" id="menuResults" hidden></div></div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <a href="/">Home</a>
+          <a href="/blog/">Blog</a>
+          <span class="menu-col-head">Construction &amp; Gardening</span>
+          <a href="/board-foot-calculator/">Board Foot</a>
+          <a href="/gravel-calculator/">Gravel</a>
+          <a href="/sand-calculator/">Sand</a>
+          <a href="/topsoil-calculator/">Topsoil</a>
+          <a href="/mulch-calculator/">Mulch</a>
+          <a href="/concrete-calculator/">Concrete</a>
+          <a href="/flooring-calculator/">Flooring</a>
+          <a href="/tile-calculator/">Tile</a>
+          <a href="/paint-calculator/">Paint</a>
+          <a href="/wallpaper-calculator/">Wallpaper</a>
+          <a href="/square-footage-calculator/">Square Footage</a>
+          <a href="/tape-measure-fraction-calculator/">Tape Measure Fraction</a>
+          <a href="/stair-calculator/">Stair</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">Health &amp; Fitness</span>
+          <a href="/pace-calculator/">Pace</a>
+          <a href="/race-time-predictor/">Race Time Predictor</a>
+          <a href="/vo2-max-calculator/">VO2 Max</a>
+          <a href="/heart-rate-zone-calculator/">Heart Rate Zone</a>
+          <a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate</a>
+          <a href="/bmi-calculator/">BMI</a>
+          <a href="/body-fat-calculator/">Body Fat</a>
+          <a href="/ideal-weight-calculator/">Ideal Weight</a>
+          <a href="/lean-body-mass-calculator/">Lean Body Mass</a>
+          <a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio</a>
+          <a href="/gmi-calculator/">GMI</a>
+          <a href="/a1c-calculator/">A1C</a>
+          <a href="/calorie-calculator/">Calorie</a>
+          <a href="/calorie-deficit-calculator/">Calorie Deficit</a>
+          <a href="/bmr-calculator/">BMR</a>
+          <a href="/tdee-calculator/">TDEE / Calories</a>
+          <a href="/one-rep-max-calculator/">One Rep Max</a>
+          <a href="/sleep-calculator/">Sleep</a>
+          <a href="/water-intake-calculator/">Water Intake</a>
+          <a href="/macro-calculator/">Macro</a>
+          <a href="/protein-intake-calculator/">Protein Intake</a>
+          <a href="/steps-to-miles-calculator/">Steps to Miles</a>
+          <a href="/dog-age-calculator/">Dog Age</a>
+          <a href="/cat-age-calculator/">Cat Age</a>
+          <a href="/calories-burned-calculator/">Calories Burned</a>
+          <a href="/calories-burned-walking-calculator/">Calories Burned Walking</a>
+          <a href="/calories-burned-running-calculator/">Calories Burned Running</a>
+          <a href="/keto-calculator/">Keto</a>
+          <a href="/net-carb-calculator/">Net Carb</a>
+          <a href="/intermittent-fasting-calculator/">Intermittent Fasting</a>
+          <a href="/bsa-calculator/">BSA</a>
+          <a href="/dog-food-calculator/">Dog Food</a>
+          <a href="/ffmi-calculator/">FFMI</a>
+          <a href="/bulking-calculator/">Bulking</a>
+          <a href="/weight-loss-calculator/">Weight Loss</a>
+          <a href="/weight-loss-percentage-calculator/">Weight Loss %</a>
+          <a href="/max-heart-rate-calculator/">Max Heart Rate</a>
+          <a href="/caffeine-calculator/">Caffeine</a>
+          <a href="/caffeine-half-life-calculator/">Caffeine Half Life</a>
+          <a href="/fiber-calculator/">Fiber</a>
+          <a href="/creatine-calculator/">Creatine</a>
+          <a href="/vitamin-d-calculator/">Vitamin D</a>
+          <a href="/body-recomposition-calculator/">Body Recomposition</a>
+        </div>
+        <div class="menu-col">
+          <span class="menu-col-head">School &amp; Grades</span>
+          <a href="/final-grade-calculator/">Final Grade</a>
+          <a href="/gpa-calculator/">GPA</a>
+          <a href="/grade-calculator/">Grade</a>
+          <a href="/semester-grade-calculator/">Semester Grade</a>
+          <a href="/test-score-calculator/">Test Score</a>
+          <a href="/grade-curve-calculator/">Grade Curve</a>
+          <span class="menu-col-head">Math &amp; Numbers</span>
+          <a href="/fraction-calculator/">Fraction</a>
+          <a href="/standard-deviation-calculator/">Standard Deviation</a>
+          <a href="/p-value-calculator/">P-Value</a>
+          <a href="/confidence-interval-calculator/">Confidence Interval</a>
+          <a href="/z-score-calculator/">Z Score</a>
+          <a href="/t-test-calculator/">T-Test</a>
+          <a href="/correlation-coefficient-calculator/">Correlation Coefficient</a>
+          <a href="/linear-regression-calculator/">Linear Regression</a>
+          <a href="/chi-square-calculator/">Chi Square</a>
+          <a href="/anova-calculator/">ANOVA</a>
+          <a href="/scientific-notation-calculator/">Scientific Notation</a>
+          <a href="/average-calculator/">Average</a>
+          <a href="/batting-average-calculator/">Batting Average</a>
+          <a href="/stock-average-calculator/">Stock Average</a>
+          <a href="/dice-average-calculator/">Dice Average</a>
+          <a href="/time-average-calculator/">Time Average</a>
+          <a href="/weighted-average-calculator/">Weighted Average</a>
+          <a href="/ratio-calculator/">Ratio</a>
+          <a href="/percentage-calculator/">Percentage</a>
+          <a href="/percentage-change-calculator/">Percentage Change</a>
+          <a href="/age-calculator/">Age</a>
+          <a href="/date-calculator/">Date</a>
+          <a href="/time-calculator/">Time</a>
+          <a href="/hours-calculator/">Hours</a>
+          <a href="/seconds-to-hours-calculator/">Seconds to Hours</a>
+          <a href="/minutes-to-hours-calculator/">Minutes to Hours</a>
+          <a href="/seconds-to-minutes-calculator/">Seconds to Minutes</a>
+          <a href="/triangle-calculator/">Triangle</a>
+          <a href="/random-number-generator/">Random Number</a>
+          <span class="menu-col-head">Cooking &amp; Kitchen</span>
+          <a href="/recipe-converter/">Recipe Converter</a>
+          <a href="/turkey-cooking-time-calculator/">Turkey Cooking Time</a>
+          <a href="/turkey-thawing-time-calculator/">Turkey Thawing Time</a>
+          <a href="/turkey-size-calculator/">Turkey Size</a>
+          <span class="menu-col-head">Medication &amp; Lab</span>
+          <a href="/mg-to-ml-calculator/">mg to mL</a>
+          <a href="/dilution-calculator/">Dilution</a>
+          <a href="/retatrutide-dosage-calculator/">Retatrutide Dosage</a>
+          <a href="/serial-dilution-calculator/">Serial Dilution</a>
+          <a href="/peptide-reconstitution-calculator/">Peptide Reconstitution</a>
+          <!--UNITNAV:START-->
+          <span class="menu-col-head">Unit Converters</span>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/length-converter/">Length Converter</a>
+          <a href="/weight-converter/">Weight Converter</a>
+          <a href="/volume-converter/">Volume Converter</a>
+          <a href="/temperature-converter/">Temperature Converter</a>
+          <a href="/area-converter/">Area Converter</a>
+          <a href="/speed-converter/">Speed Converter</a>
+          <a href="/data-storage-converter/">Data Storage Converter</a>
+          <a href="/cooking-converter/">Cooking Converter</a>
+          <a href="/px-to-rem-converter/">PX to REM Converter</a>
+          <!--UNITNAV:END-->
+          <span class="menu-col-head">Money &amp; Finance</span>
+          <a href="/mortgage-calculator/">Mortgage</a>
+          <a href="/loan-calculator/">Loan</a>
+          <a href="/auto-loan-calculator/">Auto Loan</a>
+          <a href="/car-sales-tax-calculator/">Car Sales Tax</a>
+          <a href="/overtime-calculator/">Overtime</a>
+          <a href="/no-tax-on-overtime-calculator/">No Tax on Overtime</a>
+          <a href="/no-tax-on-tips-calculator/">No Tax on Tips</a>
+          <a href="/roth-ira-calculator/">Roth IRA</a>
+          <a href="/roi-calculator/">ROI</a>
+          <a href="/future-value-calculator/">Future Value</a>
+          <a href="/capital-gains-tax-calculator/">Capital Gains Tax</a>
+          <a href="/401k-calculator/">401(k)</a>
+          <a href="/cagr-calculator/">CAGR</a>
+          <a href="/rule-of-72-calculator/">Rule of 72</a>
+          <a href="/raise-calculator/">Raise</a>
+          <a href="/break-even-calculator/">Break Even</a>
+          <a href="/property-tax-calculator/">Property Tax</a>
+          <a href="/simple-interest-calculator/">Simple Interest</a>
+          <a href="/credit-card-payoff-calculator/">Credit Card Payoff</a>
+          <a href="/debt-payoff-calculator/">Debt Payoff</a>
+          <a href="/car-lease-calculator/" class="current">Car Lease</a>
+          <a href="/loan-payoff-calculator/">Loan Payoff</a>
+          <a href="/mortgage-payoff-calculator/">Mortgage Payoff</a>
+          <a href="/present-value-calculator/">Present Value</a>
+          <a href="/net-present-value-calculator/">Net Present Value</a>
+          <a href="/cd-calculator/">CD</a>
+          <a href="/fers-retirement-calculator/">FERS Retirement</a>
+          <a href="/california-tax-bracket-calculator/">California Tax Bracket</a>
+          <a href="/college-savings-calculator/">College Savings</a>
+          <a href="/solo-401k-calculator/">Solo 401(k)</a>
+          <a href="/heloc-calculator/">HELOC</a>
+          <a href="/dividend-calculator/">Dividend</a>
+          <a href="/irr-calculator/">IRR</a>
+          <a href="/down-payment-calculator/">Down Payment</a>
+          <a href="/home-affordability-calculator/">Home Affordability</a>
+          <a href="/debt-to-income-calculator/">Debt-to-Income</a>
+          <a href="/car-loan-payoff-calculator/">Car Loan Payoff</a>
+          <a href="/net-worth-calculator/">Net Worth</a>
+          <a href="/auto-loan-refinance-calculator/">Auto Refinance</a>
+          <a href="/cash-out-refinance-calculator/">Cash-Out Refinance</a>
+          <a href="/salary-calculator/">Salary</a>
+          <a href="/markup-calculator/">Markup</a>
+          <a href="/profit-margin-calculator/">Profit Margin</a>
+          <a href="/discount-calculator/">Discount</a>
+          <a href="/commission-calculator/">Commission</a>
+          <a href="/realtor-commission-calculator/">Realtor Commission</a>
+          <a href="/unit-price-calculator/">Unit Price</a>
+          <a href="/compound-interest-calculator/">Compound Interest</a>
+          <a href="/amortization-calculator/">Amortization</a>
+          <a href="/self-employment-tax-calculator/">Self-Employment Tax</a>
+          <a href="/income-tax-calculator/">Income Tax</a>
+          <a href="/income-tax-calculator/california/">California Income Tax</a>
+          <a href="/income-tax-calculator/texas/">Texas Income Tax</a>
+          <!--STAXNAV:START-->
+          <a href="/sales-tax-calculator/">Sales Tax</a>
+          <a href="/sales-tax-calculator/california/">California Sales Tax</a>
+          <a href="/sales-tax-calculator/chicago/">Chicago Sales Tax</a>
+          <a href="/sales-tax-calculator/florida/">Florida Sales Tax</a>
+          <a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax</a>
+          <a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax</a>
+          <a href="/sales-tax-calculator/michigan/">Michigan Sales Tax</a>
+          <a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax</a>
+          <a href="/sales-tax-calculator/missouri/">Missouri Sales Tax</a>
+          <a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax</a>
+          <a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax</a>
+          <a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax</a>
+          <a href="/sales-tax-calculator/ohio/">Ohio Sales Tax</a>
+          <a href="/sales-tax-calculator/texas/">Texas Sales Tax</a>
+          <a href="/sales-tax-calculator/virginia/">Virginia Sales Tax</a>
+          <!--STAXNAV:END-->
+          <a href="/tip-calculator/">Tip</a>
+          <a href="/how-much-to-tip/">How Much to Tip</a>
+        </div>
+        <!--PAYNAV:START-->
+        <div class="menu-col">
+          <span class="menu-col-head">Paycheck Calculators</span>
+          <a href="/paycheck-calculator/">Paycheck Calculator (all states)</a>
+          <a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a>
+          <a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a>
+          <a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/california/">California Paycheck Calculator</a>
+          <a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a>
+          <a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a>
+          <a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a>
+          <a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a>
+          <a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a>
+          <a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a>
+          <a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a>
+          <a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a>
+          <a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a>
+          <a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a>
+          <a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a>
+          <a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a>
+          <a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a>
+          <a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a>
+          <a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a>
+          <a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a>
+          <a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a>
+          <a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a>
+          <a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a>
+          <a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a>
+          <a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a>
+          <a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a>
+          <a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a>
+          <a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a>
+        </div>
+        <!--PAYNAV:END-->
+      </div>
+    </nav>
+  </header>
+  <!--HEADER:END-->
+
+  <section class="hero">
+    <div class="eyebrow">Know what the lease really costs</div>
+    <h1>Car Lease Calculator</h1>
+    <p>Type the price, the lease term, the <strong>money factor</strong> and the residual, and get the monthly payment, what is due at signing and the total cost. A $36,000 car for 36 months at a money factor of 0.00250 and a 60% residual, with $2,000 down and 6% tax, costs <strong>$518.65 a month</strong>. You can also find the price for a payment you want, or the rate hidden in a quote, and compare leasing with buying.</p>
+  </section>
+
+  <div class="grid">
+
+    <!-- INPUT -->
+    <div class="card">
+      <div class="card-pad">
+        <div id="lsMain">
+        <div class="sl-head"><h2 class="card-h2">Your lease</h2><div class="csel sl-cur" id="lsCur" data-value="USD" data-search="1" aria-label="Currency"><button type="button" class="csel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="csel-val">USD</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="csel-panel" role="listbox"></div></div></div>
+        <div class="fld"><span class="lab">What do you want to find?</span><div class="seg cc-seg" id="lsMode" role="group" aria-label="What do you want to find?"><button type="button" data-v="pay" class="on">Monthly payment</button><button type="button" data-v="price">Price for my payment</button><button type="button" data-v="rate">Rate in my quote</button></div></div>
+        <p class="av-note" id="lsModeNote" style="display:none"></p>
+        <div id="lsPF"><div class="fld"><label class="lab" for="lsP">Price you agree with the dealer <span class="unit">$</span></label><div class="inp"><input id="lsP" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 36000"></div></div><p class="av-note" id="lsPN" style="display:none"></p></div>
+        <div id="lsTPF" style="display:none"><div class="fld"><label class="lab" for="lsTP">Payment a month you want or were quoted, with tax <span class="unit">$</span></label><div class="inp"><input id="lsTP" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 450"></div></div><p class="av-note" id="lsTPN" style="display:none"></p></div>
+        <div class="fld"><label class="lab" for="lsT">Lease term in months</label><div class="inp"><input id="lsT" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 36"></div></div><p class="av-note" id="lsTN" style="display:none"></p>
+        <div id="lsRF"><div class="fld"><span class="lab">Rate as</span><div class="seg cc-seg" id="lsRT" role="group" aria-label="Rate as"><button type="button" data-v="mf" class="on">Money factor</button><button type="button" data-v="apr">APR</button><button type="button" data-v="chg">Rent charge</button></div></div><div class="fld"><label class="lab" for="lsR">Money factor</label><div class="inp"><input id="lsR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.0025"></div></div><p class="av-note" id="lsRN" style="display:none"></p></div>
+        <div class="fld"><span class="lab">Value at the end (residual) as</span><div class="seg cc-seg" id="lsS" role="group" aria-label="Value at the end (residual) as"><button type="button" data-v="pct" class="on">Percent of MSRP</button><button type="button" data-v="amt">Money</button></div></div>
+        <p class="av-note" id="lsSN" style="display:none"></p>
+        <div class="fld"><label class="lab" for="lsRes">Residual value <span class="unit">%</span></label><div class="inp"><input id="lsRes" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 60"></div></div><p class="av-note" id="lsResN" style="display:none"></p>
+        <div id="lsMF"><div class="fld"><label class="lab" for="lsM">Sticker price, MSRP (optional) <span class="unit">$</span></label><div class="inp"><input id="lsM" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 38000"></div></div><p class="av-note" id="lsMN" style="display:none"></p></div>
+        <div class="fld"><label class="lab" for="lsD">Cash down payment (optional) <span class="unit">$</span></label><div class="inp"><input id="lsD" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2000"></div></div><p class="av-note" id="lsDN" style="display:none"></p>
+        <div class="fld"><label class="lab" for="lsX">Sales tax (optional) <span class="unit">%</span></label><div class="inp"><input id="lsX" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"></div></div><p class="av-note" id="lsXN" style="display:none"></p>
+        </div>
+        <div class="res-hint" id="lsHint" style="display:none;text-align:left;margin:4px 0 8px"></div>
+        <div id="lsAdvIn" style="display:none">
+          <div class="proj-sep"></div>
+          <div class="fld"><span class="lab">How tax is charged</span><div class="seg cc-seg" id="lsTX" role="group" aria-label="How tax is charged"><button type="button" data-v="pay" class="on">On each payment</button><button type="button" data-v="down">On payments and cash down</button><button type="button" data-v="all">Once, at signing</button></div></div>
+          <p class="av-note" id="lsTXN" style="display:none"></p>
+          <div class="fld"><span class="lab">Fees are</span><div class="seg cc-seg" id="lsFee" role="group" aria-label="Fees are"><button type="button" data-v="in" class="on">Added to the lease</button><button type="button" data-v="at">Paid at signing</button></div></div>
+          <p class="av-note" id="lsFeeN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsAq">Acquisition or dealer fee (optional) <span class="unit">$</span></label><div class="inp"><input id="lsAq" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 795"></div></div><p class="av-note" id="lsAqN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsRg">Registration and other fees (optional) <span class="unit">$</span></label><div class="inp"><input id="lsRg" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 400"></div></div><p class="av-note" id="lsRgN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsTr">Trade-in value (optional) <span class="unit">$</span></label><div class="inp"><input id="lsTr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5000"></div></div><p class="av-note" id="lsTrN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsOw">Amount you still owe on the trade-in (optional) <span class="unit">$</span></label><div class="inp"><input id="lsOw" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3000"></div></div><p class="av-note" id="lsOwN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsRb">Rebates and incentives (optional) <span class="unit">$</span></label><div class="inp"><input id="lsRb" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000"></div></div><p class="av-note" id="lsRbN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsDp">Refundable security deposit (optional) <span class="unit">$</span></label><div class="inp"><input id="lsDp" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500"></div></div><p class="av-note" id="lsDpN" style="display:none"></p>
+          <p class="zs-sech">Mileage</p>
+          <div class="fld"><label class="lab" for="lsAM">Miles a year the lease allows</label><div class="inp"><input id="lsAM" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 12000"></div></div><p class="av-note" id="lsAMN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsEM">Miles a year you expect to drive</label><div class="inp"><input id="lsEM" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 13500"></div></div><p class="av-note" id="lsEMN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsOF">Fee for each extra mile <span class="unit">$</span></label><div class="inp"><input id="lsOF" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.25"></div></div><p class="av-note" id="lsOFN" style="display:none"></p>
+          <p class="zs-sech">If you bought it instead</p>
+          <div class="fld"><label class="lab" for="lsBR">Loan interest rate <span class="unit">%</span></label><div class="inp"><input id="lsBR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6.5"></div></div><p class="av-note" id="lsBRN" style="display:none"></p>
+          <div class="fld"><label class="lab" for="lsRV">What the car is worth when the lease ends <span class="unit">$</span></label><div class="inp"><input id="lsRV" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 21000"></div></div><p class="av-note" id="lsRVN" style="display:none"></p>
+        </div>
+        <div class="add-row split" style="margin-top:16px">
+          <button class="linkbtn" id="lsClear" type="button">Clear fields</button>
+          <button class="advbtn" id="lsAdvBtn" type="button">
+            <span id="lsAdvBtnLab">Go advanced</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+        <p class="ls-ex"><button class="linkbtn" id="lsEx" type="button">See an example</button></p>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card">
+      <div class="card-pad">
+        <div class="bf-res">
+          <div class="res-lab" id="lsLab">Monthly payment</div>
+          <div class="res-big"><span id="lsBig">—</span></div>
+          <div class="res-sub" id="lsSub">Type the price, the term, the rate and the residual.</div>
+        </div>
+        <div id="lsBody" style="display:none">
+          <p class="res-tip adv-tip" id="lsTip"></p>
+          <div class="ls-bar" id="lsBar" role="img" aria-label="What each payment pays for"></div>
+          <div class="ls-key" id="lsBarKey"></div>
+          <p class="cb-note" id="lsBarNote"></p>
+          <div id="lsSignWrap">
+            <p class="bm-h">What you pay at signing</p>
+            <div class="cc-tbl"><table class="dtable" id="lsSignT"></table></div>
+          </div>
+          <div id="lsCostWrap">
+            <p class="bm-h">What the whole lease costs</p>
+            <div class="cc-tbl"><table class="dtable" id="lsCostT"></table></div>
+            <p class="cb-note" id="lsCostNote" style="display:none"></p>
+          </div>
+          <div id="lsMiWrap">
+            <p class="bm-h">Mileage</p>
+            <div class="cc-tbl"><table class="dtable" id="lsMiT"></table></div>
+            <p class="cb-note" id="lsMiNote" style="display:none"></p>
+          </div>
+          <div id="lsBuyWrap">
+            <p class="bm-h">Lease or buy</p>
+            <div class="cc-tbl"><table class="dtable" id="lsBuyT"></table></div>
+            <p class="cb-note" id="lsBuyNote" style="display:none"></p>
+          </div>
+          <div id="lsChartWrap">
+            <p class="bm-h">Cash paid, month by month</p>
+            <div id="lsChart"></div>
+          </div>
+          <div id="lsLadWrap">
+            <p class="bm-h">What moves the payment</p>
+            <div class="cc-tbl"><table class="dtable" id="lsLadT"></table></div>
+            <p class="cb-note" id="lsLadNote" style="display:none"></p>
+          </div>
+          <div class="cc-tools ls-tools" id="lsTools"><button class="linkbtn" type="button" data-copy="lsCopyTxt">Copy result</button><button class="linkbtn" type="button" id="lsPrint">Print</button></div>
+          <div id="lsCopyTxt" style="display:none;white-space:pre-line"></div>
+          <p class="bm-h" id="lsHowH">How it is worked out</p>
+          <ol class="cc-steps" id="lsHow"></ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- mobile sticky bar -->
+  <div class="mbar" id="mbar">
+    <span class="mbar-lab" id="lsMLab">Payment a month</span>
+    <div class="mbar-vals"><b id="lsMVal">—</b></div>
+  </div>
+
+  <div class="related-calcs">
+    <p class="related-calcs-h">More calculators that may interest you</p>
+    <div class="pills">
+      <a class="pill" href="/auto-loan-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1-5h10l1 5M8 17v2M16 17v2"/></svg>
+        Auto Loan Calculator
+      </a>
+      <a class="pill" href="/car-sales-tax-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M7 7h.01M17 17h.01"/></svg>
+        Car Sales Tax Calculator
+      </a>
+      <a class="pill" href="/auto-loan-refinance-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5"/></svg>
+        Auto Loan Refinance Calculator
+      </a>
+      <a class="pill" href="/car-loan-payoff-calculator/">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18L20 8M4 20h16"/></svg>
+        Car Loan Payoff Calculator
+      </a>
+    </div>
+  </div>
+
+  <section class="content">
+    <div class="grid2">
+      <div>
+        <h2>How to use the car lease calculator</h2>
+        <p>Choose what you want to find. <strong>Monthly payment</strong> needs the price, the term in months, the lease rate and the residual. <strong>Price for my payment</strong> starts from the payment you want, with tax, and works out the price to agree. <strong>Rate in my quote</strong> starts from a quote and works out the money factor and APR inside it. The lease rate can be typed as a money factor or as an APR, and the residual as a percent of the sticker price or as money. The currency at the top changes how money is shown; it does not convert it.</p>
+        <p>Under <strong>Go advanced</strong> you can add fees, a trade-in and what you owe on it, rebates, a security deposit, the way your state charges tax, the mileage the lease allows and what you expect to drive, and a loan to compare buying.</p>
+
+        <h2 id="lsFormula">How a lease payment is calculated</h2>
+        <div class="formula">
+          payment = (lease amount − residual) ÷ months + (lease amount + residual) × money factor, plus tax
+          <small>lease amount = price + fees added − cash down − trade-in equity − rebates · money factor = APR ÷ 2400</small>
+        </div>
+
+        <h2 id="lsExample">Worked example: $50,000 for 36 months</h2>
+        <table class="dtable">
+          <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Price</td><td>$50,000</td></tr>
+            <tr><td>Cash down</td><td>$10,000</td></tr>
+            <tr><td>Residual value</td><td>$24,000</td></tr>
+            <tr><td>Money factor</td><td>0.00208 (APR 4.99%)</td></tr>
+            <tr><td>Sales tax</td><td>7%</td></tr>
+          </tbody>
+        </table>
+        <p>You lease $40,000. The car loses $16,000 over 36 months, which is $444.44 a month. The rent charge is ($40,000 + $24,000) × 0.00208 = $133.12. Tax of 7% on those two adds $40.43, so the payment is <strong>$617.99</strong>. Tax on the cash down is $700.00, so $11,317.99 is due at signing with the first payment. The 36 payments total $22,247.78. Buying the same car at the end costs $24,000 plus tax, so the lease plus buying it is $58,627.78.</p>
+        <p>Bought with a loan at the same 4.99%, the same car costs $1,198.69 a month, $3,500 of tax up front, and $56,652.92 in total over the same 36 months. The lease figures match the calculator.net auto lease example.</p>
+
+        <h2 id="lsMf">Money factor and APR</h2>
+        <p>The money factor is the rate of the lease written as a small decimal. Multiply it by 2400 to get the APR. A money factor of 0.00250 is an APR of 6%; 0.00125 is 3%. Because the rent charge is taken on the lease amount plus the residual, not on a falling balance, the money factor is not exactly a loan rate, but the APR it gives is the standard way to compare it with a loan.</p>
+        <p>In the example car, lowering the money factor by 0.0005 lowers the payment from $518.65 to $487.91. Taking $1,000 off the price lowers it to $486.56.</p>
+
+        <h2 id="lsMiles">Mileage</h2>
+        <p>Most leases allow 10,000 to 15,000 miles a year. Drive more and you pay a fee for each extra mile. At $0.25 a mile, 13,500 miles a year against 12,000 allowed over 36 months is 4,500 extra miles and a bill of $1,125.00. Buying the car at the end avoids the bill but you then own a car with those miles.</p>
+      </div>
+
+      <div>
+        <h2 id="lsPrice">Find the price for a payment</h2>
+        <p>Start from the payment you can afford. With a money factor of 0.00250, a 60% residual of a $38,000 sticker price, $2,000 down, 6% tax and fees of $1,195 added to the lease, a payment of $450 a month for 36 months fits a price of about $33,861. Use it as a number to negotiate toward.</p>
+
+        <h2 id="lsQuote">Check the rate in a quote</h2>
+        <p>A dealer can show a low payment and a high rate at the same time. Type the price, the term, the residual and the payment from the quote, and the calculator works out the money factor it implies. For the example car a payment of $480 implies a money factor of 0.00187, an APR of 4.49%. If the rate is higher than the lessor’s buy rate you were told, ask where the difference is.</p>
+
+        <h2 id="lsBuy">Lease or buy?</h2>
+        <p>A lease payment is often lower because you only pay for the part of the price the car loses. You also pay tax on the payments instead of on the whole price. Against that, you own nothing at the end and the mileage limit applies. Under Go advanced, type a loan rate and what you think the car is worth when the lease ends. For the example car, leasing costs $20,671.42 over 36 months and buying at 6.5% costs $42,992.90 in cash, $21,992.90 after the car’s worth of $21,000. Leasing costs less the whole way.</p>
+
+        <h2 id="lsDue">Due at signing</h2>
+        <p>The first payment, any cash down, fees paid up front, tax paid up front and a refundable deposit. Fees can instead be added to the lease, which lowers what you pay at signing but you pay interest on them. In the example the fees of $1,195 added to the lease raise the payment from $480.30 to $518.65.</p>
+
+        <h2>Related tools</h2>
+        <p>To compare with buying, use the <a href="/auto-loan-calculator/">auto loan calculator</a>. To work out the tax on a car purchase, use the <a href="/car-sales-tax-calculator/">car sales tax calculator</a>. If you already own a car loan, see the <a href="/auto-loan-refinance-calculator/">auto loan refinance calculator</a>.</p>
+        <h2>Sources</h2>
+        <ul>
+          <li>Consumer Financial Protection Bureau, Regulation M, 12 CFR 1013.4 (read on 2027-01-01): the lease disclosures, gross and adjusted capitalized cost, residual value, depreciation and any amortized amounts, rent charge (the base payments minus the depreciation) and the amount due at lease signing.</li>
+          <li>Federal Trade Commission, “Financing or Leasing a Car” (read on 2027-01-01): a lease pays for the car’s expected depreciation plus a rent charge, taxes and fees; most standard leases allow 15,000 miles a year or fewer; extra miles, excess wear and early termination cost extra; look at the total cost, not only the monthly payment; negative equity on a trade-in raises what you finance or lease.</li>
+          <li>The feature set was checked against the lease calculators of calculator.net and Omnicalculator. The money factor × 2400 = APR rule is the one both use.</li>
+        </ul>
+        <p><small>This is an estimate from the numbers you type. A dealer’s quote can differ: tax rules, fees and rounding vary by state and lender, and the residual and money factor are set by the lessor. It is not financial advice.</small></p>
+      </div>
+    </div>
+
+    <h2 id="lsFaq" style="margin-top:36px">Common questions</h2>
+    <details class="faq"><summary>How is a car lease payment calculated?</summary><p>Two parts. The car loses value: (lease amount − residual) ÷ months. You also pay a rent charge: (lease amount + residual) × money factor. Tax is added on top. For a $36,000 car with a $22,800 residual over 36 months that is $344.31 for the value lost, $144.99 of rent charge and $29.36 of tax, $518.65 a month.</p></details>
+    <details class="faq"><summary>What is a money factor?</summary><p>The money factor is the lease’s interest rate written as a small decimal. Multiply it by 2400 to get the APR: 0.00250 × 2400 = 6%. To go the other way, divide the APR by 2400. Use the “Rate as” buttons to type the money factor, the APR or the total rent charge from your quote.</p></details>
+    <details class="faq"><summary>What is the residual value?</summary><p>It is what the lessor expects the car to be worth when the lease ends, usually given as a percent of the sticker price (MSRP). A higher residual means the car loses less value, so the payment is lower. The lessor sets it, not you.</p></details>
+    <details class="faq"><summary>How do I find the price for a monthly payment I want?</summary><p>Choose “Price for my payment”, type the payment with tax, the term, the rate and the residual. With a 0.00250 money factor, a 60% residual of a $38,000 sticker price, $2,000 down and 6% tax, a $450 payment fits a price of about $33,861.</p></details>
+    <details class="faq"><summary>How can I check the rate in a quote?</summary><p>Choose “Rate in my quote” and type the price, the term, the residual and the payment with tax. The calculator works out the money factor and APR. For the example car, a payment of $480 means a money factor of 0.00187, an APR of 4.49%. If that is higher than the rate you were told, the difference is in the price or the fees.</p></details>
+    <details class="faq"><summary>Is it cheaper to lease or to buy?</summary><p>The payment is usually lower on a lease, but you own nothing at the end. Under Go advanced type your loan rate and what the car would be worth when the lease ends; the calculator shows the cost of each after resale, and the month buying starts to cost less. In the example, leasing costs $20,671.42 and buying, after the car’s worth of $21,000, costs $21,992.90.</p></details>
+    <details class="faq"><summary>What happens if I drive more miles than the lease allows?</summary><p>You pay a fee for every extra mile, often 15 to 30 cents. With 12,000 miles a year allowed, 13,500 driven and $0.25 a mile over 36 months, the bill is $1,125.00 for 4,500 extra miles.</p></details>
+    <details class="faq"><summary>What is due at signing?</summary><p>The first payment, any cash down, fees paid up front, tax paid up front and a refundable security deposit if there is one. In the example, with the $1,195 of fees added to the lease, it is $2,518.65: $518.65 for the first month and $2,000 down. If the fees are paid at signing instead, it is $3,675.30 and the payment falls to $480.30.</p></details>
+    <details class="faq"><summary>Does a bigger down payment lower the payment?</summary><p>Yes, but it is also money you cannot get back if the car is stolen or written off early. In the example each extra $1,000 of down payment lowers the payment by about $32.09. Many people put little or nothing down on a lease.</p></details>
+    <details class="faq"><summary>How does tax on a lease work?</summary><p>It depends on the state. Some charge tax on every payment, some on the whole lease up front, some also on the cash down. Under Go advanced choose the way your state does it. The calculator shows both the monthly tax and any tax paid at signing.</p></details>
+    <details class="faq"><summary>How is this different from the auto loan calculator?</summary><p>A loan pays off the price and you own the car. A lease pays for the part of the price the car loses during the term, plus the rent charge, and you give the car back. For buying, use the auto loan calculator.</p></details>
+  </section>
+
+<!--FOOTER:START-->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-stack">
+<div class="footer-col" style="order:1">
+        <button class="footer-col-btn" aria-expanded="true" type="button">
+          <span class="fttl"><span class="ft1">Construction &amp;</span> <span class="ft2">Gardening</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel Calculator</a></li>
+          <li><a href="/sand-calculator/">Sand Calculator</a></li>
+          <li><a href="/topsoil-calculator/">Topsoil Calculator</a></li>
+          <li><a href="/mulch-calculator/">Mulch Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/square-footage-calculator/">Square Footage Calculator</a></li>
+          <li><a href="/tape-measure-fraction-calculator/">Tape Measure Fraction Calculator</a></li>
+          <li><a href="/stair-calculator/">Stair Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Cooking &amp;</span> <span class="ft2">Kitchen</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/recipe-converter/">Recipe Converter</a></li>
+          <li><a href="/turkey-cooking-time-calculator/">Turkey Cooking Time Calculator</a></li>
+          <li><a href="/turkey-thawing-time-calculator/">Turkey Thawing Time Calculator</a></li>
+          <li><a href="/turkey-size-calculator/">Turkey Size Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:5">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Medication &amp;</span> <span class="ft2">Lab</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mg-to-ml-calculator/">mg to mL Calculator</a></li>
+          <li><a href="/dilution-calculator/">Dilution Calculator</a></li>
+          <li><a href="/retatrutide-dosage-calculator/">Retatrutide Dosage Calculator</a></li>
+          <li><a href="/serial-dilution-calculator/">Serial Dilution Calculator</a></li>
+          <li><a href="/peptide-reconstitution-calculator/">Peptide Reconstitution Calculator</a></li>
+        </ul>
+      </div>
+
+<div class="footer-col" style="order:6">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Money &amp;</span> <span class="ft2">Finance</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/mortgage-calculator/">Mortgage Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/car-sales-tax-calculator/">Car Sales Tax Calculator</a></li>
+          <li><a href="/overtime-calculator/">Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-overtime-calculator/">No Tax on Overtime Calculator</a></li>
+          <li><a href="/no-tax-on-tips-calculator/">No Tax on Tips Calculator</a></li>
+          <li><a href="/roth-ira-calculator/">Roth IRA Calculator</a></li>
+          <li><a href="/roi-calculator/">ROI Calculator</a></li>
+          <li><a href="/future-value-calculator/">Future Value Calculator</a></li>
+          <li><a href="/capital-gains-tax-calculator/">Capital Gains Tax Calculator</a></li>
+          <li><a href="/401k-calculator/">401(k) Calculator</a></li>
+          <li><a href="/cagr-calculator/">CAGR Calculator</a></li>
+          <li><a href="/rule-of-72-calculator/">Rule of 72 Calculator</a></li>
+          <li><a href="/raise-calculator/">Raise Calculator</a></li>
+          <li><a href="/break-even-calculator/">Break Even Calculator</a></li>
+          <li><a href="/property-tax-calculator/">Property Tax Calculator</a></li>
+          <li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li>
+          <li><a href="/credit-card-payoff-calculator/">Credit Card Payoff Calculator</a></li>
+          <li><a href="/debt-payoff-calculator/">Debt Payoff Calculator</a></li>
+          <li><a href="/car-lease-calculator/">Car Lease Calculator</a></li>
+          <li><a href="/loan-payoff-calculator/">Loan Payoff Calculator</a></li>
+          <li><a href="/mortgage-payoff-calculator/">Mortgage Payoff Calculator</a></li>
+          <li><a href="/present-value-calculator/">Present Value Calculator</a></li>
+          <li><a href="/net-present-value-calculator/">Net Present Value Calculator</a></li>
+          <li><a href="/cd-calculator/">CD Calculator</a></li>
+          <li><a href="/fers-retirement-calculator/">FERS Retirement Calculator</a></li>
+          <li><a href="/california-tax-bracket-calculator/">California Tax Bracket Calculator</a></li>
+          <li><a href="/college-savings-calculator/">College Savings Calculator</a></li>
+          <li><a href="/solo-401k-calculator/">Solo 401(k) Calculator</a></li>
+          <li><a href="/heloc-calculator/">HELOC Calculator</a></li>
+          <li><a href="/dividend-calculator/">Dividend Calculator</a></li>
+          <li><a href="/irr-calculator/">IRR Calculator</a></li>
+          <li><a href="/down-payment-calculator/">Down Payment Calculator</a></li>
+          <li><a href="/home-affordability-calculator/">Home Affordability Calculator</a></li>
+          <li><a href="/debt-to-income-calculator/">Debt-to-Income Ratio Calculator</a></li>
+          <li><a href="/car-loan-payoff-calculator/">Car Loan Payoff Calculator</a></li>
+          <li><a href="/net-worth-calculator/">Net Worth Calculator</a></li>
+          <li><a href="/auto-loan-refinance-calculator/">Auto Loan Refinance Calculator</a></li>
+          <li><a href="/cash-out-refinance-calculator/">Cash-Out Refinance Calculator</a></li>
+          <li><a href="/salary-calculator/">Salary Calculator</a></li>
+          <li><a href="/markup-calculator/">Markup Calculator</a></li>
+          <li><a href="/profit-margin-calculator/">Profit Margin Calculator</a></li>
+          <li><a href="/discount-calculator/">Discount Calculator</a></li>
+          <li><a href="/commission-calculator/">Commission Calculator</a></li>
+          <li><a href="/realtor-commission-calculator/">Realtor Commission Calculator</a></li>
+          <li><a href="/unit-price-calculator/">Unit Price Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/amortization-calculator/">Amortization Calculator</a></li>
+          <li><a href="/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/">Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/california/">California Income Tax Calculator</a></li>
+          <li><a href="/income-tax-calculator/texas/">Texas Income Tax Calculator</a></li>
+          <!--STAXFOOT:START-->
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/california/">California Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/chicago/">Chicago Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/florida/">Florida Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/las-vegas/">Las Vegas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/los-angeles/">Los Angeles Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/michigan/">Michigan Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/minnesota/">Minnesota Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/missouri/">Missouri Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-jersey/">New Jersey Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/new-york-city/">New York City Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/north-carolina/">North Carolina Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/ohio/">Ohio Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/texas/">Texas Sales Tax Calculator</a></li>
+          <li><a href="/sales-tax-calculator/virginia/">Virginia Sales Tax Calculator</a></li>
+          <!--STAXFOOT:END-->
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/how-much-to-tip/">How Much to Tip</a></li>
+        </ul>
+      </div>
+      </div>
+
+      <div class="footer-right">
+<div class="footer-col footer-col--two" style="order:2">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Health &amp;</span> <span class="ft2">Lifestyle</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/pace-calculator/">Pace Calculator</a></li>
+          <li><a href="/race-time-predictor/">Race Time Predictor</a></li>
+          <li><a href="/vo2-max-calculator/">VO2 Max Calculator</a></li>
+          <li><a href="/heart-rate-zone-calculator/">Heart Rate Zone Calculator</a></li>
+          <li><a href="/zone-2-heart-rate-calculator/">Zone 2 Heart Rate Calculator</a></li>
+          <li><a href="/bmi-calculator/">BMI Calculator</a></li>
+          <li><a href="/body-fat-calculator/">Body Fat Calculator</a></li>
+          <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li>
+          <li><a href="/lean-body-mass-calculator/">Lean Body Mass Calculator</a></li>
+          <li><a href="/waist-to-hip-ratio-calculator/">Waist-to-Hip Ratio Calculator</a></li>
+          <li><a href="/gmi-calculator/">GMI Calculator</a></li>
+          <li><a href="/a1c-calculator/">A1C Calculator</a></li>
+          <li><a href="/calorie-calculator/">Calorie Calculator</a></li>
+          <li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li>
+          <li><a href="/bmr-calculator/">BMR Calculator</a></li>
+          <li><a href="/tdee-calculator/">TDEE Calculator</a></li>
+          <li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li>
+          <li><a href="/sleep-calculator/">Sleep Calculator</a></li>
+          <li><a href="/water-intake-calculator/">Water Intake Calculator</a></li>
+          <li><a href="/macro-calculator/">Macro Calculator</a></li>
+          <li><a href="/protein-intake-calculator/">Protein Intake Calculator</a></li>
+          <li><a href="/steps-to-miles-calculator/">Steps to Miles Calculator</a></li>
+          <li><a href="/dog-age-calculator/">Dog Age Calculator</a></li>
+          <li><a href="/cat-age-calculator/">Cat Age Calculator</a></li>
+          <li><a href="/calories-burned-calculator/">Calories Burned Calculator</a></li>
+          <li><a href="/calories-burned-walking-calculator/">Calories Burned Walking Calculator</a></li>
+          <li><a href="/calories-burned-running-calculator/">Calories Burned Running Calculator</a></li>
+          <li><a href="/keto-calculator/">Keto Calculator</a></li>
+          <li><a href="/net-carb-calculator/">Net Carb Calculator</a></li>
+          <li><a href="/intermittent-fasting-calculator/">Intermittent Fasting Calculator</a></li>
+          <li><a href="/bsa-calculator/">BSA Calculator</a></li>
+          <li><a href="/dog-food-calculator/">Dog Food Calculator</a></li>
+          <li><a href="/ffmi-calculator/">FFMI Calculator</a></li>
+          <li><a href="/bulking-calculator/">Bulking Calculator</a></li>
+          <li><a href="/weight-loss-calculator/">Weight Loss Calculator</a></li>
+          <li><a href="/weight-loss-percentage-calculator/">Weight Loss Percentage Calculator</a></li>
+          <li><a href="/max-heart-rate-calculator/">Max Heart Rate Calculator</a></li>
+          <li><a href="/caffeine-calculator/">Caffeine Calculator</a></li>
+          <li><a href="/caffeine-half-life-calculator/">Caffeine Half Life Calculator</a></li>
+          <li><a href="/fiber-calculator/">Fiber Calculator</a></li>
+          <li><a href="/creatine-calculator/">Creatine Calculator</a></li>
+          <li><a href="/vitamin-d-calculator/">Vitamin D Calculator</a></li>
+          <li><a href="/body-recomposition-calculator/">Body Recomposition Calculator</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-sub">
+<div class="footer-subcol">
+<div class="footer-col" style="order:3">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">School &amp;</span> <span class="ft2">Grades</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-calculator/">Grade Calculator</a></li>
+          <li><a href="/semester-grade-calculator/">Semester Grade Calculator</a></li>
+          <li><a href="/test-score-calculator/">Test Score Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:START-->
+<div class="footer-col" style="order:7">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Unit</span> <span class="ft2">Converters</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/unit-converter/">Unit Converter</a></li>
+          <li><a href="/length-converter/">Length Converter</a></li>
+          <li><a href="/weight-converter/">Weight Converter</a></li>
+          <li><a href="/volume-converter/">Volume Converter</a></li>
+          <li><a href="/temperature-converter/">Temperature Converter</a></li>
+          <li><a href="/area-converter/">Area Converter</a></li>
+          <li><a href="/speed-converter/">Speed Converter</a></li>
+          <li><a href="/data-storage-converter/">Data Storage Converter</a></li>
+          <li><a href="/cooking-converter/">Cooking Measurement Converter</a></li>
+          <li><a href="/px-to-rem-converter/">PX to REM Converter</a></li>
+        </ul>
+      </div>
+<!--UNITFOOT:END-->
+</div>
+
+<div class="footer-col" style="order:4">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Math &amp;</span> <span class="ft2">Numbers</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/fraction-calculator/">Fraction Calculator</a></li>
+          <li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li>
+          <li><a href="/p-value-calculator/">P-Value Calculator</a></li>
+          <li><a href="/confidence-interval-calculator/">Confidence Interval Calculator</a></li>
+          <li><a href="/z-score-calculator/">Z-Score Calculator</a></li>
+          <li><a href="/t-test-calculator/">T-Test Calculator</a></li>
+          <li><a href="/correlation-coefficient-calculator/">Correlation Coefficient Calculator</a></li>
+          <li><a href="/linear-regression-calculator/">Linear Regression Calculator</a></li>
+          <li><a href="/chi-square-calculator/">Chi Square Calculator</a></li>
+          <li><a href="/anova-calculator/">ANOVA Calculator</a></li>
+          <li><a href="/scientific-notation-calculator/">Scientific Notation Calculator</a></li>
+          <li><a href="/weighted-average-calculator/">Weighted Average Calculator</a></li>
+          <li><a href="/average-calculator/">Average Calculator</a></li>
+          <li><a href="/batting-average-calculator/">Batting Average Calculator</a></li>
+          <li><a href="/stock-average-calculator/">Stock Average Calculator</a></li>
+          <li><a href="/dice-average-calculator/">Dice Average Calculator</a></li>
+          <li><a href="/time-average-calculator/">Time Average Calculator</a></li>
+          <li><a href="/ratio-calculator/">Ratio Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/percentage-change-calculator/">Percentage Change Calculator</a></li>
+          <li><a href="/age-calculator/">Age Calculator</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/time-calculator/">Time Calculator</a></li>
+          <li><a href="/hours-calculator/">Hours Calculator</a></li>
+          <li><a href="/seconds-to-hours-calculator/">Seconds to Hours Calculator</a></li>
+          <li><a href="/minutes-to-hours-calculator/">Minutes to Hours Calculator</a></li>
+          <li><a href="/seconds-to-minutes-calculator/">Seconds to Minutes Calculator</a></li>
+          <li><a href="/triangle-calculator/">Triangle Calculator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+        </div>
+      </div>
+
+      <!--PAYFOOT:START-->
+      <div class="footer-col footer-col--wide">
+        <button class="footer-col-btn" aria-expanded="false" type="button">
+          <span class="fttl"><span class="ft1">Paycheck</span> <span class="ft2">Calculators</span></span>
+          <svg class="footer-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="footer-links">
+          <li><a href="/paycheck-calculator/">Paycheck Calculator (all states)</a></li>
+          <li><a href="/paycheck-calculator/alabama/">Alabama Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/alaska/">Alaska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arizona/">Arizona Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/arkansas/">Arkansas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/california/">California Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/colorado/">Colorado Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/florida/">Florida Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/georgia/">Georgia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/hawaii/">Hawaii Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/illinois/">Illinois Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/indiana/">Indiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/iowa/">Iowa Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/kentucky/">Kentucky Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/louisiana/">Louisiana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/maryland/">Maryland Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/massachusetts/">Massachusetts Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/michigan/">Michigan Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/minnesota/">Minnesota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/missouri/">Missouri Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/montana/">Montana Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nebraska/">Nebraska Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/nevada/">Nevada Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-hampshire/">New Hampshire Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-jersey/">New Jersey Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york/">New York Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/new-york-city/">New York City Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/north-carolina/">North Carolina Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/ohio/">Ohio Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oklahoma/">Oklahoma Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/oregon/">Oregon Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/pennsylvania/">Pennsylvania Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/south-dakota/">South Dakota Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/tennessee/">Tennessee Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/texas/">Texas Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/utah/">Utah Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/virginia/">Virginia Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/washington/">Washington Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wisconsin/">Wisconsin Paycheck Calculator</a></li>
+          <li><a href="/paycheck-calculator/wyoming/">Wyoming Paycheck Calculator</a></li>
+        </ul>
+      </div>
+      <!--PAYFOOT:END-->
+
+    </div>
+    <nav class="footer-legal-nav" aria-label="Legal">
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whats-new/">What's new</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">Contact</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms-of-use/">Terms of use</a>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy-policy/">Privacy policy</a>
+    </nav>
+    <p class="footer-copy">© 2026 CalcThis. All rights reserved. Page last updated: <time datetime="2027-01-01">January 1, 2027</time>. Results are estimates — confirm details with your supplier or a qualified professional before making decisions.</p>
+  </footer>
+<!--FOOTER:END-->
+
+</div>
+
+<script src="/assets/app.js?v=404"></script>
+<script>CalcThis.initLeaseCalc();</script>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+ "slug": "car-lease-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "ff7f3129f714a01e",
+ "at": "2027-01-01T09:47:33.512Z",
+ "results": {
+  "silent": "ok   car-lease-calculator  fields 18",
+  "duplicate": "most overlap 0.8% with /credit-card-payoff-calculator/ (limit 12%)",
+  "registration": "sitemap urls 288 | car-lease-calculator cards 1 inbound 287 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "date": "2027-01-01",
+ "competitors": [
+  { "name": "calculator.net", "url": "https://www.calculator.net/auto-lease-calculator.html", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "omnicalculator.com", "url": "https://www.omnicalculator.com/finance/car-lease", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: each payment split into a coloured bar (car losing value, rent charge, tax) and a lease-vs-buy chart of cash paid month by month with the month buying starts to cost less (neither competitor draws anything)",
+  "Functional: price for the payment you want, and the money factor and APR hidden in a quote, in one tool (calculator.net has only the reverse price tab, Omnicalculator neither)",
+  "Functional: mileage bill at turn-in, due at signing line by line with fees rolled in or paid, negative equity from a trade-in, tax on the payment, on the payment and the cash down or once, rent charge accepted as the rate input",
+  "Functional: lease vs buy with a typed loan rate and typed resale value, cost after the car's worth, and a table of the payment for each $1,000 off and each 0.0005 of money factor"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy button with a real clipboard",
+  "both competitor pages were reopened after the build and their input lists compared (calculator.net: price, term, interest rate or money factor, down, trade-in, tax, residual; Omnicalculator: MSRP, negotiated price, term, tax, residual factor, money factor or lease charge, dealer and registration fee, down payment, trade-in, other reductions, 21 currencies); their result panels were not re-driven with numbers this time, the 617.99 and 169.33 examples were driven earlier the same day",
+  "share link was dropped with his Approve all; embed, cite and lender links not built",
+  "state-specific lease tax rules and bank fee schedules are not built in: the user types the tax and fees"
+ ]
+}

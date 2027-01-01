@@ -5657,3 +5657,70 @@ body .fld + .av-note,body .fld + .cb-note{margin-top:-6px}
 .p-db .content a:hover{color:var(--amber)}
 .p-db .cb-note a,.p-db .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
 /* DEBT:CSSEND */
+
+/* LEASE:CSS ---- car lease calculator (page class p-ls, also p-cc) ---- */
+.p-ls .sl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.p-ls .sl-head .card-h2{margin:0}
+.p-ls .sl-cur{width:auto;min-width:110px;flex:0 0 auto}
+.p-ls .sl-cur .csel-panel{left:auto;right:0;width:300px;max-width:86vw;max-height:min(380px,60vh)}
+.p-ls .av-note:empty,.p-ls .cb-note:empty{display:none}
+.p-ls .av-note,.p-ls .cb-note{margin-bottom:15px}
+.p-ls .ls-card,.p-ls .ls-ex1{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 2px;margin:0 0 14px;background:#FCFAF6}
+.p-ls .ls-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink)}
+.p-ls .ls-btns{display:flex;gap:14px}
+.p-ls .ls-add{margin:0 0 15px}
+.p-ls .ls-pair{display:flex;gap:13px;align-items:flex-start}
+.p-ls .ls-pair>.fld{flex:1 1 0;min-width:0}
+.p-ls .ls-pair .inp,.p-ls .ls-pair input{min-width:0;width:100%}
+.p-ls .ls-chips{align-items:center;margin:0 0 15px;font-size:14px;color:var(--ink-soft)}
+.p-ls .ls-chips > span{flex:1 0 100%}
+.p-ls .ls-ex{margin:10px 0 0;text-align:center}
+.p-ls #lsBody > div{min-width:0}
+.p-ls .ls-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#F1EADD;margin:6px 0 8px}
+.p-ls .ls-bar i{display:block;height:100%}
+.p-ls .ls-p{background:#37503F}
+.p-ls .ls-i{background:#D4AC6C}
+.p-ls .ls-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink-soft);margin:6px 0 8px}
+.p-ls .ls-key span{display:inline-flex;align-items:center;gap:6px}
+.p-ls .ls-sw{display:inline-block;width:14px;height:10px;border-radius:2px;flex:0 0 auto}
+.p-ls .ls-sw-base{background:#E8C98F}
+.p-ls .ls-sw-spare{background:#37503F}
+.p-ls .ls-road{margin:8px 0 12px}
+.p-ls .ls-rl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);margin:0 0 4px}
+.p-ls .ls-rl span{min-width:0;overflow-wrap:anywhere}
+.p-ls .ls-rl b{white-space:nowrap;font-weight:600;color:var(--ink-soft)}
+.p-ls .ls-track{position:relative;height:16px;border-radius:8px;background:#F1EADD;overflow:hidden}
+.p-ls .ls-track i{position:absolute;top:0;bottom:0;display:block}
+.p-ls .ls-base{left:0;background:#E8C98F}
+.p-ls .ls-spare{background:#37503F}
+.p-ls .ls-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft)}
+.p-ls .ls-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-ls .ls-steps{margin:0 0 15px;padding-left:20px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.p-ls .ls-steps li{margin:0 0 6px;overflow-wrap:anywhere}
+.p-ls #lsBody .dtable{width:100%}
+.p-ls #lsBody .dtable td:nth-child(n+2),.p-ls #lsBody .dtable th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.p-ls #lsBody tr.ls-sum td{background:#FBF1DC;font-weight:700}
+.p-ls #lsBody .dtable td,.p-ls #lsBody .dtable th{overflow-wrap:break-word;word-break:normal}
+.p-ls #lsBody .dtable td.ls-n{white-space:nowrap}
+.p-ls #lsBody table.ls-tight td,.p-ls #lsBody table.ls-tight th{font-size:13px;padding-left:3px;padding-right:3px}
+.p-ls #lsBody table.ls-stack,.p-ls #lsBody table.ls-stack tbody,.p-ls #lsBody table.ls-stack tr{display:block;width:100%}
+.p-ls #lsBody table.ls-stack thead{display:none}
+.p-ls #lsBody table.ls-stack tr{padding:6px 0;border-bottom:1.5px solid var(--line)}
+.p-ls #lsBody table.ls-stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:2px 6px;text-align:right;overflow-wrap:anywhere;font-size:14px}
+.p-ls #lsBody table.ls-stack td.ls-n{white-space:normal}
+.p-ls #lsBody table.ls-stack td:first-child{display:block;text-align:left;font-weight:700}
+.p-ls #lsBody table.ls-stack td[data-h]::before{content:attr(data-h);text-align:left;color:var(--ink-soft);overflow-wrap:normal}
+.p-ls .ls-tools{display:flex;flex-wrap:wrap;gap:8px 18px}
+.p-ls .ls-panel{margin-top:6px}
+.p-ls .ls-pbtn{margin:8px 0}
+.p-ls .ls-code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;background:#FCFAF6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ink)}
+.p-ls .ls-sw-dash{background:none;border-top:2px dashed #1F1B16;height:0;width:16px;align-self:center}
+.p-ls .ls-svg{display:block;width:100%;height:auto;max-width:420px;margin:6px auto 0}
+.p-ls .ls-t{background:#6B5F52}
+.p-ls #lsBody table.ls-stack td:nth-child(2):not([data-h]){justify-content:flex-end}
+.p-ls #lsBody > div{min-width:0}
+.p-ls .content a{color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+.p-ls .content a:hover{color:var(--amber)}
+.p-ls .cb-note a,.p-ls .av-note a{font-weight:600;color:#8F5C13;text-decoration:underline;text-underline-offset:2px}
+.p-ls .ls-ex{margin:10px 0 0;text-align:center}
+/* LEASE:CSSEND */

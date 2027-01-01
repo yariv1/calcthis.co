@@ -290,6 +290,10 @@
     "t": "Loan Payoff Calculator: Payoff Date and Extra Payments",
     "d": "Loan payoff calculator: payoff date and interest left on your balance, what extra payments save, the payment for a date you pick and today’s payoff amount."
   },
+  "/car-lease-calculator/": {
+    "t": "Car Lease Calculator: Payment, Price and Lease vs Buy",
+    "d": "Car lease calculator: monthly payment, money factor, mileage bill and lease vs buy. Find the price for a payment or check the rate hidden in a quote."
+  },
   "/debt-payoff-calculator/": {
     "t": "Debt Payoff Calculator: Snowball vs Avalanche",
     "d": "Debt payoff calculator: debt-free date and total interest for all your debts. Snowball vs avalanche side by side, your own order, extra payments."

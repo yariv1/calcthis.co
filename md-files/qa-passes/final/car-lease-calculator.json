@@ -1,0 +1,14 @@
+{
+ "slug": "car-lease-calculator",
+ "pass": true,
+ "at": "2027-01-01T09:44:24.638Z",
+ "passHash": "ff7f3129f714a01e",
+ "scriptHash": "bf9f8416ed945c47",
+ "cats": {
+  "textVsTool": 108,
+  "extremes": 64,
+  "visual": 32
+ },
+ "runs": 62,
+ "fails": []
+}

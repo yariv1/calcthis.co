@@ -1,0 +1,296 @@
+{
+  "slug": "car-lease-calculator",
+  "research": "md-files/calcthis-carlease-research.md",
+  "competitors": [
+    {
+      "name": "calculator.net",
+      "url": "https://www.calculator.net/auto-lease-calculator.html",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "auto price",
+        "lease term in months",
+        "rate as interest rate or money factor",
+        "down payment",
+        "trade-in value",
+        "sales tax",
+        "residual value in dollars",
+        "tab: monthly payment to total price (reverse)",
+        "result: monthly payment",
+        "result: monthly depreciation",
+        "result: monthly interest (rent charge)",
+        "result: monthly tax",
+        "result: money factor equivalent APR",
+        "result: upfront tax",
+        "result: total of payments",
+        "result: total cost to own after lease ends",
+        "result: if purchased block (payment, tax, upfront, loan, interest, total)"
+      ]
+    },
+    {
+      "name": "omnicalculator.com",
+      "url": "https://www.omnicalculator.com/finance/car-lease",
+      "openedLive": true,
+      "date": "2027-01-01",
+      "inputs": [
+        "MSRP",
+        "negotiated price",
+        "term in months or years",
+        "sales tax",
+        "residual factor as percent of MSRP",
+        "money factor or lease charge",
+        "dealer fee",
+        "registration fee",
+        "down payment",
+        "trade-in",
+        "other reductions",
+        "currency picker",
+        "result: net capitalized cost",
+        "result: residual value",
+        "result: payment before tax and monthly tax",
+        "result: formulas shown",
+        "share, reload and clear"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "covers": [
+        "calculator.net: auto price",
+        "omnicalculator.com: negotiated price"
+      ],
+      "status": "match",
+      "ids": [
+        "lsP"
+      ]
+    },
+    {
+      "covers": [
+        "omnicalculator.com: MSRP",
+        "omnicalculator.com: residual factor as percent of MSRP"
+      ],
+      "status": "match",
+      "ids": [
+        "lsM",
+        "lsS"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: lease term in months",
+        "omnicalculator.com: term in months or years"
+      ],
+      "status": "match",
+      "ids": [
+        "lsT"
+      ],
+      "note": "months, with the years shown in the note under the field"
+    },
+    {
+      "covers": [
+        "calculator.net: rate as interest rate or money factor",
+        "omnicalculator.com: money factor or lease charge"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsRT",
+        "lsR"
+      ],
+      "note": "money factor, APR or the total rent charge"
+    },
+    {
+      "covers": [
+        "calculator.net: down payment",
+        "omnicalculator.com: down payment"
+      ],
+      "status": "match",
+      "ids": [
+        "lsD"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: trade-in value",
+        "omnicalculator.com: trade-in"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsTr",
+        "lsOw"
+      ],
+      "note": "trade-in with what is still owed: negative equity is added to the lease"
+    },
+    {
+      "covers": [
+        "omnicalculator.com: other reductions"
+      ],
+      "status": "match",
+      "ids": [
+        "lsRb"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: sales tax",
+        "omnicalculator.com: sales tax"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsX",
+        "lsTX"
+      ],
+      "note": "tax on the payment, on the payment and the cash down, or once at signing"
+    },
+    {
+      "covers": [
+        "calculator.net: residual value in dollars"
+      ],
+      "status": "match",
+      "ids": [
+        "lsS",
+        "lsRes"
+      ]
+    },
+    {
+      "covers": [
+        "omnicalculator.com: dealer fee",
+        "omnicalculator.com: registration fee"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsAq",
+        "lsRg",
+        "lsFee"
+      ],
+      "note": "fees added to the lease or paid at signing"
+    },
+    {
+      "covers": [
+        "omnicalculator.com: currency picker"
+      ],
+      "status": "match",
+      "ids": [
+        "lsCur"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: tab: monthly payment to total price (reverse)"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsMode",
+        "lsTP"
+      ],
+      "note": "price for a payment, and a third mode: the money factor hidden in a quote"
+    },
+    {
+      "covers": [
+        "calculator.net: result: monthly payment",
+        "omnicalculator.com: result: payment before tax and monthly tax"
+      ],
+      "status": "match",
+      "ids": [
+        "lsBig",
+        "lsSub"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: monthly depreciation",
+        "calculator.net: result: monthly interest (rent charge)",
+        "calculator.net: result: monthly tax"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsTip",
+        "lsBar"
+      ],
+      "note": "a coloured bar of each payment: car losing value, rent charge, tax"
+    },
+    {
+      "covers": [
+        "calculator.net: result: money factor equivalent APR"
+      ],
+      "status": "match",
+      "ids": [
+        "lsRN",
+        "lsSub"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: upfront tax",
+        "calculator.net: result: total of payments"
+      ],
+      "status": "match",
+      "ids": [
+        "lsSignT",
+        "lsCostT"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: total cost to own after lease ends"
+      ],
+      "status": "match",
+      "ids": [
+        "lsCostT"
+      ]
+    },
+    {
+      "covers": [
+        "calculator.net: result: if purchased block (payment, tax, upfront, loan, interest, total)"
+      ],
+      "status": "exceed",
+      "ids": [
+        "lsBuyT",
+        "lsBR",
+        "lsRV",
+        "lsChart"
+      ],
+      "note": "loan rate and resale typed by the user, cash and cost-after-resale month by month, the month buying starts to cost less"
+    },
+    {
+      "covers": [
+        "omnicalculator.com: result: net capitalized cost",
+        "omnicalculator.com: result: residual value"
+      ],
+      "status": "match",
+      "ids": [
+        "lsBarNote",
+        "lsResN"
+      ]
+    },
+    {
+      "covers": [
+        "omnicalculator.com: result: formulas shown"
+      ],
+      "status": "match",
+      "ids": [
+        "lsHow"
+      ]
+    },
+    {
+      "covers": [
+        "omnicalculator.com: share, reload and clear"
+      ],
+      "status": "match",
+      "ids": [
+        "lsClear"
+      ],
+      "note": "reload and clear are covered by the Clear button; the share link is dropped (next line)"
+    },
+    {
+      "covers": [
+        "omnicalculator.com: share, reload and clear"
+      ],
+      "status": "dropped",
+      "note": "share link",
+      "signoff": {
+        "quote": "Approve all",
+        "date": "2027-01-01"
+      }
+    }
+  ]
+}
