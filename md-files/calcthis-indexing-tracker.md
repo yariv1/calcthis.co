@@ -2,6 +2,7 @@
 
 _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.md §10. Next batch = /auto-loan-calculator/ + the "not checked yet" list below, ~10 per day._
 
+**2027-01-01 (v405): NEW PAGE /student-loan-payoff-calculator/. DEPLOYED (d477a1d2, Pages built, URL 200, IndexNow 289 URLs HTTP 200). Bing manual submit: PENDING (his sign-in), plus the 16 earlier pending pages. GSC: not requested (only on his "Start queue").**
 **2027-01-01 (v404): NEW PAGE /car-lease-calculator/. DEPLOYED (f84b8305, Pages built, URL 200, IndexNow 288 URLs HTTP 200). Bing manual submit: PENDING (his sign-in), plus the 15 earlier pending pages. GSC: not requested (only on his "Start queue").**
 **2026-12-31 (v403): NEW PAGE /debt-payoff-calculator/. DEPLOYED (50c2ca9f, Pages built, URL 200, IndexNow 287 URLs HTTP 200). Bing manual submit: PENDING (his sign-in), plus the 14 earlier pending pages. GSC on "Start queue": add it at the end of the queue.**
 
