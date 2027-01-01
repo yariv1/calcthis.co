@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-31, end of session #49 for session #50; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v403, 287 pages (debt payoff added 2026-12-31). Nothing half-built, nothing waiting for deploy. Bing submit of debt-payoff-calculator, debt-to-income-calculator, home-affordability-calculator, down-payment-calculator, irr-calculator, heloc-calculator, dividend-calculator, mortgage-payoff, present-value, net-present-value, cd-calculator, fers-retirement-calculator, california-tax-bracket-calculator, college-savings-calculator and solo-401k-calculator pending.
-- **THE JOB:** continue his chosen Ahrefs mix: HELOC, dividend, IRR, down payment, home affordability are DONE; DTI is DONE; debt payoff is DONE; **NEXT = car lease**: research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then student loan payoff, RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the full detail.
-- **First reply:** exactly "Synced: v403 live; debt payoff shipped; next car lease, then student loan, RMD." Then work silently.
+- **State:** LIVE v404, 288 pages (car lease added 2027-01-01). Nothing half-built, nothing waiting for deploy. Bing submit of car-lease-calculator plus 15 earlier pages pending.
+- **THE JOB:** his chosen Ahrefs mix: debt payoff and car lease are DONE; **NEXT = student loan payoff**: research report now (competitors opened live, parity, one visual + one functional differentiator, sources read), SHORT report, wait for "Approve all". Then RMD LAST (read IRS sources). The direction is decided: do not ask him which vertical. HANDOFF.md §2 has the detail.
+- **First reply:** exactly "Synced: v404 live; car lease shipped; next student loan, RMD." Then work silently.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - **Lesson 2026-12-30:** after all gates also run a MANUAL 375px scan (blue links, split amounts, wide tables, NaN) before the first handoff; gates miss these. Content links are now global amber (`.content a:not([class])`).
@@ -247,8 +247,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v403 (live; debt payoff calculator 2026-12-31)
-- **Total pages:** 287 stamped at v403
+- **Asset version:** v404 (live; car lease calculator 2027-01-01)
+- **Total pages:** 288 stamped at v404
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -351,6 +351,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 87 (2027-01-01, DEPLOYED v404 f84b8305, Pages built, URLs 200; Bing pending, GSC pending): CAR LEASE `/car-lease-calculator/`
+Research `md-files/calcthis-carlease-research.md` ("Approve all"; share link, embed, cite dropped). Engine `CalcThis.lsEngine` (block `LEASE`, ids `ls*`, css `p-ls`, currency `lsCur`), source `md-files/ls-block.js` + `ls-splice.js` (run after edits), generator `gen-carlease-page.js`, parity `md-files/qa/mk-ls-parity.js`. Payment / price for a payment / rate in a quote (money factor, APR or rent charge), due at signing, tax on payment / payment + down / once, negative equity, mileage bill, lease vs buy with typed loan rate and resale, payment ladder. Gates PASS (239 oracle runs, final 108/64/32, viewed 12/12, preflight dup 0.8%); manual 375px scan clean. Sources read: CFPB Reg M 12 CFR 1013.4, FTC leasing page. Not verified: real phone, other browsers, print, clipboard; state lease-tax rules not built; competitor result panels not re-driven after build. NEXT: student loan payoff, RMD last; research report first.
 
 ## Last session addendum 86 (2026-12-31, DEPLOYED v403 50c2ca9f, Pages built, URL 200; Bing pending, GSC pending): DEBT PAYOFF `/debt-payoff-calculator/`
 Research `md-files/calcthis-debtpayoff-research.md` ("Approve all"; share link, national-average rate by debt type, income box dropped). Engine `CalcThis.dbEngine` (block `DEBT`, ids `db*`, css `p-db`, currency `dbCur`), source `md-files/db-block.js` + `db-splice.js` (run after edits), generator `gen-debtpayoff-page.js`, parity `md-files/qa/mk-db-parity.js`. Mixed debts (loan = fixed payment, card = shrinking minimum), budget / extra / set-time modes, avalanche vs snowball vs own order with the month of the first win, stacked balance chart with a minimums line, promo months, yearly and one-off extras, keep or shrink the total, +25/50/100/200 table, consolidation check with fee, weighted average rate. Gates PASS (242 oracle runs, final 90/34/38, viewed 12/12, audit-silent ok, preflight dup 7.9% vs credit card payoff); manual 375px scan clean. `dbCur` added to `checkPickerDesign`. Not verified: real phone, other browsers, print, clipboard; Ramsey and Omnicalculator results read from page text only; chart shows minimums line, not two overlaid orders. Dated: Florida surtaxes expire 2026-12-31, CA 2026 CalEITC tables due late December, yearly IRS refresh. NEXT: car lease, student loan payoff, RMD last; research report first.
