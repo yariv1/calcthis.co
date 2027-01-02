@@ -224,8 +224,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 - **State:** LIVE v408, 291 pages (Coast FIRE calculator added 2027-01-02). Nothing half-built, nothing waiting for deploy. Bing submit of coast-fire-calculator, rmd-calculator plus 17 earlier pages pending.
 - **THE JOB:** coast FIRE shipped. Remaining candidates (HANDOFF.md section 1): annuity, Roth conversion, retirement withdrawal, emergency fund, Social Security break-even, Illinois estate tax, pension. Ask him which; research report first, wait for "Approve all".
-- **First reply:** exactly "Synced: v408 live; Coast FIRE shipped." Then ask what to build next.
-- GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
+- **First reply:** exactly "Synced: v408 live; Coast FIRE shipped." Then ask ONE question: which calculator next (annuity, Roth conversion, retirement withdrawal, emergency fund, SS break-even, IL estate tax, pension), or run the GSC queue first.
+- GSC only on "Start queue" (2027-01-02 he said it, then interrupted: NOTHING was requested; still to request: debt-payoff, car-lease, student-loan-payoff, rmd, coast-fire, older queue; details HANDOFF.md §4). Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - **Lesson 2026-12-30:** after all gates also run a MANUAL 375px scan (blue links, split amounts, wide tables, NaN) before the first handoff; gates miss these. Content links are now global amber (`.content a:not([class])`).
 - Never commit `calcthis logo.png` / `listings images/`.

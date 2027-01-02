@@ -2,7 +2,7 @@
 
 _How-to for requesting indexing with Claude in Chrome + the next batch: HANDOFF.md §10. Next batch = /auto-loan-calculator/ + the "not checked yet" list below, ~10 per day._
 
-**2027-01-02 (v408): NEW PAGE /coast-fire-calculator/. DEPLOYED (e6735e5a, Pages built, URL 200, IndexNow 291 URLs HTTP 200). Bing manual submit: PENDING (his sign-in). GSC: add to queue (quota exceeded 2027-01-01; request debt-payoff, car-lease, student-loan-payoff, rmd, coast-fire first, check status before each).**
+**2027-01-02 (v408): NEW PAGE /coast-fire-calculator/. DEPLOYED (e6735e5a, Pages built, URL 200, IndexNow 291 URLs HTTP 200). Bing manual submit: PENDING (his sign-in). GSC: he said "Start queue" 2027-01-02 but interrupted before anything ran, so 0 requested; add to queue (quota exceeded 2027-01-01; request debt-payoff, car-lease, student-loan-payoff, rmd, coast-fire first, check status before each).**
 
 **2027-01-01 (v406): NEW PAGE /rmd-calculator/. DEPLOYED (d5c30577, Pages built, URL 200, IndexNow 290 URLs HTTP 200). Bing manual submit: PENDING (his sign-in), plus the 17 earlier pending pages. GSC: not requested (only on his "Start queue").**
 
