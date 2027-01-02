@@ -1,0 +1,22 @@
+{
+ "date": "2027-01-02",
+ "competitors": [
+  { "name": "nerdwallet.com", "url": "https://www.nerdwallet.com/investing/calculators/coast-fire-calculator", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "miniwebtool.com", "url": "https://miniwebtool.com/coast-fire-calculator/", "reopenedAfterBuild": true, "gaps": [] },
+  { "name": "clark.com", "url": "https://clark.com/coast-fire-calculator/", "reopenedAfterBuild": true, "gaps": [] }
+ ],
+ "weBeat": [
+  "Visual: your savings and the rising coast number drawn as two lines with the age you cross marked, plus one bar per retirement age showing the coast number against what you have today, with the ages you already reach in green; NerdWallet shows a number only, MiniWebtool one crossing chart, Clark a table",
+  "Functional: the earliest retirement age your money already coasts to and the most yearly spending it supports today (reverse solves), the coast number at 4% to 8% returns side by side, and every retirement age 50 to 70 in one table; the competitors show one retirement age at a time",
+  "Functional: a benefit that starts after you retire, part-time income that stops at an age, plan-to-an-age with a share left, a yearly rise in saving, a share of saving kept after you coast, a lump sum, today's or future money and a currency picker, all on one page with every box explained under it"
+ ],
+ "gapsLeft": [],
+ "unverified": [
+  "real phone, other browsers, print",
+  "Copy button with a real clipboard",
+  "competitor result panels: their forms need typing and were compared by their page text and published examples (NerdWallet 195K for 60,000 at 6%, MiniWebtool 263,555 at 7% and 3%), not re-driven after the build",
+  "Clark Howard's own example (coast age 44) was not reproduced: its Social Security and growth settings were not all readable",
+  "the 4% rule (25 times spending) is the competitors' convention; the Trinity study text was not read",
+  "steady yearly returns only: no market swings, taxes or fees"
+ ]
+}

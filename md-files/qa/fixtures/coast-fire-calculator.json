@@ -1,0 +1,47 @@
+{
+ "slug": "coast-fire-calculator",
+ "bodyClass": "p-cf",
+ "blocks": ["COAST"],
+ "result": { "big": "cfBig", "body": "cfBody", "hint": "cfHint" },
+ "required": ["cfAge", "cfRetAge", "cfSpend"],
+ "fill": [
+  ["click", "cfClear"],
+  ["set", "cfAge", "30"],
+  ["set", "cfRetAge", "65"],
+  ["set", "cfSpend", "60000"]
+ ],
+ "optionalSamples": {
+  "cfInv": ["50000", "0", "400000"],
+  "cfMonth": ["500", "0"],
+  "cfRate": ["7", "5.5"],
+  "cfInfl": ["3", "0"],
+  "cfWr": ["4", "3.5"],
+  "cfLife": ["90", "100"],
+  "cfPost": ["5", "4"],
+  "cfLeave": ["0", "20"],
+  "cfSs": ["24000"],
+  "cfSsAge": ["67", "62"],
+  "cfOth": ["10000"],
+  "cfPart": ["20000"],
+  "cfPartAge": ["62", "70"],
+  "cfRise": ["2", "0"],
+  "cfAfter": ["0", "50"],
+  "cfLump": ["50000"],
+  "cfLumpAge": ["45", "60"]
+ },
+ "variants": [
+  [["click", "cfAdvBtn"], ["set", "cfInv", "50000"], ["set", "cfMonth", "500"]],
+  [["click", "cfAdvBtn"], ["set", "cfLife", "90"], ["set", "cfLeave", "10"]],
+  [["click", "cfAdvBtn"], ["set", "cfSs", "24000"], ["set", "cfSsAge", "67"], ["set", "cfPart", "20000"], ["set", "cfPartAge", "62"]],
+  [["click", "cfAdvBtn"], ["set", "cfInv", "100000"], ["set", "cfMonth", "800"], ["set", "cfRise", "2"], ["set", "cfAfter", "30"], ["set", "cfLump", "50000"], ["set", "cfLumpAge", "45"]],
+  [["set", "cfInv", "900000"], ["click", "cfFut"]],
+  [["set", "cfAge", "50"], ["set", "cfRetAge", "52"], ["set", "cfInv", "20000"]]
+ ],
+ "scrollTo": "cfBody",
+ "errorState": [["set", "cfAge", "abc"]],
+ "pools": {
+  "cfAge": ["16", "25", "30", "45", "60", "99"],
+  "cfRetAge": ["17", "40", "55", "65", "70", "100"],
+  "cfSpend": ["1", "24000", "60000", "250000", "99999999"]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "coast-fire-calculator",
+ "hash": "a76b6f4f82217980",
+ "shots": [
+  "coast-fire-calculator-1-empty-mobile.png",
+  "coast-fire-calculator-2-filled-mobile.png",
+  "coast-fire-calculator-3-result-mobile.png",
+  "coast-fire-calculator-4-advanced-mobile.png",
+  "coast-fire-calculator-5-error-mobile.png",
+  "coast-fire-calculator-6-after-chaos-mobile.png",
+  "coast-fire-calculator-1-empty-desktop.png",
+  "coast-fire-calculator-2-filled-desktop.png",
+  "coast-fire-calculator-3-result-desktop.png",
+  "coast-fire-calculator-4-advanced-desktop.png",
+  "coast-fire-calculator-5-error-desktop.png",
+  "coast-fire-calculator-6-after-chaos-desktop.png"
+ ],
+ "at": "2027-01-02T18:11:30.759Z"
+}

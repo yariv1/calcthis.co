@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "353d8aae7bcbf917",
-  "date": "2027-01-01"
+  "hash": "ce8fb30462311431",
+  "date": "2027-01-02"
  },
  "/board-foot-calculator/": {
   "hash": "41e9c86bf0956ae1",
@@ -788,8 +788,8 @@
   "date": "2026-11-20"
  },
  "/whats-new/": {
-  "hash": "3efc48db32e809a8",
-  "date": "2027-01-01"
+  "hash": "0de481fb1a0b0221",
+  "date": "2027-01-02"
  },
  "/contact/": {
   "hash": "a6aa9bb68b171a76",
@@ -1158,5 +1158,9 @@
  "/rmd-calculator/": {
   "hash": "13581943381f5d30",
   "date": "2027-01-01"
+ },
+ "/coast-fire-calculator/": {
+  "hash": "1d96eca7be841233",
+  "date": "2027-01-02"
  }
 }

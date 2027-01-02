@@ -1,0 +1,12 @@
+{
+ "slug": "coast-fire-calculator",
+ "pass": true,
+ "failed": [],
+ "hash": "a76b6f4f82217980",
+ "at": "2027-01-02T19:10:11.022Z",
+ "results": {
+  "silent": "ok   coast-fire-calculator  fields 20",
+  "duplicate": "most overlap 0.2% with /auto-loan-refinance-calculator/ (limit 12%)",
+  "registration": "sitemap urls 291 | coast-fire-calculator cards 1 inbound 290 ld WebApplication,FAQPage,BreadcrumbList | AUDIT PASS"
+ }
+}

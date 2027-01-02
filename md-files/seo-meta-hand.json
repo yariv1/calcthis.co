@@ -290,6 +290,10 @@
     "t": "Loan Payoff Calculator: Payoff Date and Extra Payments",
     "d": "Loan payoff calculator: payoff date and interest left on your balance, what extra payments save, the payment for a date you pick and today’s payoff amount."
   },
+  "/coast-fire-calculator/": {
+    "t": "Coast FIRE Calculator: Your Number and Coast Age",
+    "d": "Coast FIRE calculator: the amount to invest today so growth alone funds retirement, your progress, the age you coast and what to save to get there."
+  },
   "/rmd-calculator/": {
     "t": "RMD Calculator: Required Minimum Distribution by Age",
     "d": "RMD calculator: type your birth year and account balance to get your required minimum distribution, the deadline, the tax and the years ahead. IRS tables."
