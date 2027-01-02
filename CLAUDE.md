@@ -222,9 +222,9 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## ⛔ SESSION HANDOFF — START HERE (rewritten 2026-12-31, end of session #49 for session #50; read all of `HANDOFF.md` before replying, it is short and fully current)
 
-- **State:** LIVE v406, 290 pages (RMD calculator added 2027-01-01). Nothing half-built, nothing waiting for deploy. Bing submit of rmd-calculator plus 17 earlier pages pending.
-- **THE JOB:** his Ahrefs mix (debt payoff, car lease, student loan payoff, RMD) is FINISHED. Next calculator = ask him for fresh Ahrefs numbers; research report first, wait for "Approve all".
-- **First reply:** exactly "Synced: v406 live; RMD shipped; Ahrefs mix finished." Then ask what to build next.
+- **State:** LIVE v408, 291 pages (Coast FIRE calculator added 2027-01-02). Nothing half-built, nothing waiting for deploy. Bing submit of coast-fire-calculator, rmd-calculator plus 17 earlier pages pending.
+- **THE JOB:** coast FIRE shipped. Remaining candidates (HANDOFF.md section 1): annuity, Roth conversion, retirement withdrawal, emergency fund, Social Security break-even, Illinois estate tax, pension. Ask him which; research report first, wait for "Approve all".
+- **First reply:** exactly "Synced: v408 live; Coast FIRE shipped." Then ask what to build next.
 - GSC only on "Start queue". Dated items to mention once in the report: HANDOFF.md §4.
 - **Never offer deploy while any known fault is open**; script-check at 375px that no amount splits in a table cell and no table is wider than the screen.
 - **Lesson 2026-12-30:** after all gates also run a MANUAL 375px scan (blue links, split amounts, wide tables, NaN) before the first handoff; gates miss these. Content links are now global amber (`.content a:not([class])`).
@@ -247,8 +247,8 @@ must be built from the article's actual units, every time, not pasted from a tem
 
 ## Project state
 
-- **Asset version:** v406 (live; RMD calculator 2027-01-01)
-- **Total pages:** 290 stamped at v406
+- **Asset version:** v408 (live; Coast FIRE calculator 2027-01-02)
+- **Total pages:** 291 stamped at v408
 - **Model:** Sonnet 5
 
 ### New this session — global `.csel` custom-dropdown component
@@ -351,6 +351,9 @@ Mortgage · Loan · Auto Loan · Overtime · Paycheck · Sales Tax · Tip
 Total live calculators: **89** (v322, + max heart rate, v321, + weight loss percentage, v320, + weight loss by date, v319, + bulking, + FFMI, + dog food, + BSA, + intermittent fasting, + A1C, GMI, dog age, cat age, calories burned x3, keto, net carb)
 
 ---
+
+## Last session addendum 90 (2027-01-02, DEPLOYED v408 e6735e5a, Pages built, URL 200; Bing pending, GSC pending): COAST FIRE `/coast-fire-calculator/`
+Research `md-files/calcthis-coastfire-research.md` ("Approve all"; embed, share link, presets, single/couple dropped). Engine `CalcThis.cfEngine` (block `COAST`, ids `cf*`, css `p-cf`, currency `cfCur`), source `md-files/cf-block.js` + `cf-splice.js` (run after edits), generator `gen-coastfire-page.js`, parity `md-files/qa/mk-cf-parity.js`. Coast number, progress, coast age, coast-sooner saving, earliest retirement age reached, max spending supported, benefits starting later, part-time income, plan-to-age, lump sum, returns table, ladder chart, year-by-year table. Gates PASS (271 oracle runs, final 52/34/36, viewed 12/12, preflight dup 0.2%); extra 1,400-step fuzz clean; manual 375px clean. Not verified: real phone, other browsers, print, clipboard; competitor forms not re-driven; 4% rule unread primary source. NEXT: ask him (annuity, Roth conversion, retirement withdrawal, emergency fund, SS break-even, IL estate tax, pension).
 
 ## Last session addendum 89 (2027-01-01, DEPLOYED v406 d5c30577, Pages built, URL 200; Bing pending, GSC pending): RMD `/rmd-calculator/`
 RMD calculator `/rmd-calculator/` (research `md-files/calcthis-rmd-research.md`, "Approve all"; inherited IRA calculator link and share result dropped). Engine `CalcThis.rmEngine` (block `RMDC`, ids `rm*`, css `p-rm`, currency `rmCur`), source `md-files/rm-block.js` + `rm-splice.js` (run after edits), generator `gen-rmd-page.js`, parity `md-files/qa/mk-rm-parity.js`. Start age by birth year (72 / 73 / 75; 1959 = 73 per proposed regs, flagged), Uniform Table III, Joint Table II only for a sole-beneficiary spouse 11+ years younger, several accounts (IRAs totalled, workplace plans not), tax on the RMD, gift to charity, shortfall + 25% / 10% penalty, first RMD now vs April 1, year-by-year table to 100 / 120 with today's money. Gates PASS (175 oracle runs, final 56/62/32, viewed 12/12, audit-silent ok, preflight dup 0.1%); manual 375px clean. Not verified: real phone, other browsers, print, clipboard; Tables II / III parsed from Pub 590-B 2025 HTML and spot-checked only; tax = ordinary brackets only (no Social Security, state, NIIT); QCD limit 111,000 (2026) reused for later years; inherited IRAs and Roth not modelled. Dated: yearly IRS refresh (QCD limit, Pub 590-B). NEXT: ask him.
